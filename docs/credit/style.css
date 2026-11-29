@@ -242,6 +242,20 @@ html:not(.no-scores) #welcome, html:not(.no-scores) #free-score { display: none;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 8px 24px rgba(31, 107, 199, 0.25); }
 .install-hint { display: flex; gap: 10px; margin: 6px 0 8px; padding: 12px 0 0; border-top: 1px solid var(--hair); }
 .install-hint .ic { color: var(--tint-ink); margin-top: 2px; }
+
+/* Get a score free: the button under Add a score, and the list of free places it opens. Each row is the place,
+   what it shows, its link out and the way back into the form. */
+#score-get { display: flex; width: 100%; margin-top: 10px; }
+#score-get .ic { width: 18px; height: 18px; }
+.sources { margin-top: 26px; }
+.sources h3 { margin: 0 0 6px; }
+.sources > .note { margin: 0; }
+.sources .rows { margin: 10px 0 14px; border-top: 1px solid var(--hair); }
+.place { padding: 12px 0 6px; }
+.place-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; margin-top: 4px; }
+.place-acts .link { min-height: 40px; padding: 6px 0; }
+.sources .source { margin: 10px 0 0; }
+.sources .buttons { margin-top: 6px; }
 .install-hint p { margin: 0; }
 
 /* the newest score of each bureau and model: a ruled list, the number at the right */
@@ -518,6 +532,8 @@ a.out .ic { display: inline-block; width: 0.8em; height: 0.8em; margin-left: 3px
 
   h2 { font-size: 32px; margin-bottom: 18px; }
   .primary { display: inline-flex; width: auto; min-width: 300px; }
+  #score-get { display: inline-flex; width: auto; min-width: 300px; margin: 10px 0 0; }
+  .sources { max-width: 640px; }
   .cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 72px; align-items: start; }
   .cols > div > h3:first-child, .cols > .guide > .g-sec:first-child > h3 { margin-top: 12px; }
   .cols-reports { grid-template-areas: "main top" "main foot"; grid-template-rows: auto 1fr; }

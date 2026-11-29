@@ -41,6 +41,16 @@
                            numbers are not whole numbers is not drawn. Leave the list empty for a model with no
                            published bands.
                     source the id of the link (in links) where the range and the bands come from; null for none
+
+   freeScores     The free places to see a score that Get a score free lists on Scores, in the order shown.
+                  Credit pulls nothing itself: each row opens the place in its own tab, and I have my number
+                  opens the Add a score form with the bureau, the model and the name already filled in.
+                    id      fixed
+                    name    the place, as the row's title and as "Where it came from" in the form
+                    what    one sentence on what it shows
+                    link    the id of its link (in links)
+                    bureau  whose data the score comes from: "equifax", "experian" or "transunion"
+                    model   the id of the model it shows (in models)
 */
 window.CreditOfficial = {
   allowedHosts: [
@@ -293,5 +303,12 @@ window.CreditOfficial = {
       bands: [],
       source: null
     }
+  ],
+
+  freeScores: [
+    { id: "experian", name: "Experian's free account", what: "A FICO Score 8 with your Experian report.", link: "experian-free", bureau: "experian", model: "fico8" },   // reports F100, L45
+    { id: "equifax", name: "Equifax's free account", what: "A VantageScore 3.0 with your Equifax report.", link: "equifax-free", bureau: "equifax", model: "vantage3" },   // reports F101, F102, L42
+    { id: "transunion", name: "TransUnion's free account", what: "A VantageScore 3.0 with your TransUnion report.", link: "transunion-free-score", bureau: "transunion", model: "vantage3" },   // reports F103, L49
+    { id: "myfico", name: "myFICO's free plan", what: "A FICO Score 8 from Equifax data, updated monthly.", link: "myfico-plans", bureau: "equifax", model: "fico8" }   // reports F99, L51
   ]
 };

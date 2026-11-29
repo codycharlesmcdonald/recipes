@@ -19,6 +19,8 @@
   let view = "scores";
   const open = { score: null, pull: null, card: null };   // "new", or the id of the entry open for changing
   const forms = { score: null, pull: null, card: null };  // the open form of each kind, kept so a redraw never empties it
+  let sourcesOpen = false;                     // the list of free places to see a score, on Scores
+  let scoreFill = null;                        // what a new score form starts with when it opens from that list
   let historyShown = HISTORY_PAGE;
   let chart = null;
   let renderedDay = null;
@@ -119,7 +121,7 @@
 
   // ---------- scores ----------
 
-  function scoreForm(entry) {
+  function scoreForm(entry, fill) {
     const form = el("form", { class: "entry-form score-form", novalidate: true, autocomplete: "off" });
     const score = el("input", { type: "text", inputmode: "numeric", pattern: "[0-9]*", class: "f-score", maxlength: 4, autocomplete: "off", required: true });
     const date = dateInput(entry && entry.date);
@@ -145,6 +147,12 @@
     } else if (newest) {
       mdl.value = newest.model;
       modelName.value = newest.modelName || "";
+    }
+    // opened from the list of free places: what that place shows is already picked
+    if (!entry && fill) {
+      if (C.BUREAUS.includes(fill.bureau)) bureau.value = fill.bureau;
+      if (C.model(fill.model)) { mdl.value = fill.model; modelName.value = ""; }
+      if (fill.source) source.value = C.cleanText(fill.source, C.MAX.source);
     }
 
     function sync() {
@@ -309,6 +317,52 @@
     $("#history-more").hidden = all.length <= historyShown;
   }
 
+  // A new score form, plain or with what one of the free places shows already picked.
+  function startScore(fill) {
+    sourcesOpen = false;
+    scoreFill = fill || null;
+    setOpen("score", null);
+    setOpen("score", "new");
+    render();
+    $("#score-new .f-score").focus();
+  }
+
+  // Get a score free. Credit can't pull a score, so this lists the free places that show one. Each opens in its
+  // own tab, and I have my number brings the form up with that place's bureau, model and name filled in.
+  // Built once: nothing in it depends on the log.
+  function buildSources() {
+    const host = $("#score-sources");
+    const official = C.official();
+    const places = (Array.isArray(official.freeScores) ? official.freeScores : []).filter(s => C.isObj(s) && typeof s.name === "string" && s.name.trim());
+    const list = el("ul", { class: "rows" });
+    const row = (title, what, link, fill) => {
+      const acts = el("div", { class: "place-acts" });
+      if (link) acts.appendChild(link);
+      const have = el("button", { type: "button", class: "link have" }, "I have my number");
+      have.addEventListener("click", () => startScore(fill));
+      acts.appendChild(have);
+      list.appendChild(el("li", { class: "row-item place" },
+        el("div", { class: "row-main" }, el("span", { class: "row-title" }, title), el("span", { class: "row-sub" }, what)),
+        acts));
+    };
+    for (const s of places) {
+      row(s.name, typeof s.what === "string" ? s.what : "", G.link(s.link), { bureau: s.bureau, model: s.model, source: s.name });
+    }
+    row("Your card company or lender", "Often on your statement or when you sign in.", null, null);
+
+    const close = el("button", { type: "button", class: "link sources-close" }, "Close");
+    close.addEventListener("click", () => { sourcesOpen = false; render(); $("#score-get").focus(); });
+    const more = G.link("cfpb-free-score");
+    host.textContent = "";
+    host.append(
+      el("h3", {}, "Get a score free"),
+      el("p", { class: "note" }, "Credit doesn't pull scores, so nothing about you leaves this device. These places show you one free. Open one, get your number there, then come back and tap I have my number."),
+      list,
+      el("p", { class: "note" }, "The bureaus' free accounts need you to sign up, and Experian's and TransUnion's show card offers. A free score may be a different model or bureau from the one a lender uses."),
+      more ? el("p", { class: "source" }, "More: ", more) : "",
+      el("div", { class: "buttons" }, close));
+  }
+
   function renderScores(day) {
     const has = state.scores.length > 0;
     root.classList.toggle("no-scores", !has);
@@ -316,7 +370,10 @@
     $("#score-add").hidden = open.score === "new";
     const slot = $("#score-new");
     slot.textContent = "";
-    if (open.score === "new") slot.appendChild(formFor("score", () => scoreForm(null)));
+    if (open.score === "new") slot.appendChild(formFor("score", () => scoreForm(null, scoreFill)));
+    $("#score-get").hidden = open.score === "new" || sourcesOpen;
+    $("#score-sources").hidden = open.score === "new" || !sourcesOpen;
+    $("#free-score").hidden = sourcesOpen;     // with no scores yet, the same places are already in the open list
 
     const due = C.pullStatus(state.pulls, state.settings.reminderMonths, day).filter(s => s.due);
     $("#reports-due-scores").hidden = !due.length || !has;
@@ -720,7 +777,9 @@
     options($("#reminder-months"), C.REMINDER_CHOICES.map(n => [String(n), n === 1 ? "month" : n + " months"]));
     $("#install-hint").hidden = standalone();
 
-    $("#score-add").addEventListener("click", () => { setOpen("score", "new"); render(); $("#score-new .f-score").focus(); });
+    $("#score-add").addEventListener("click", () => startScore(null));
+    buildSources();
+    $("#score-get").addEventListener("click", () => { sourcesOpen = true; render(); });
     $("#pull-add").addEventListener("click", () => { setOpen("pull", "new"); render(); });
     $("#card-add").addEventListener("click", () => { setOpen("card", "new"); render(); $("#card-new .f-name").focus(); });
     $("#history-more").addEventListener("click", () => { historyShown += HISTORY_PAGE; render(); });
