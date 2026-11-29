@@ -17,10 +17,12 @@ self.addEventListener("install", ev => {
   ev.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 
+// Caches belong to the whole site, and Taper shares pantsonmyhead.com with other apps. Only Taper's own older
+// caches are cleared here; anything else on the site is left alone.
 self.addEventListener("activate", ev => {
   ev.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.indexOf("taper-") === 0 && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
