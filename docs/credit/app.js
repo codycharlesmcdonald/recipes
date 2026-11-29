@@ -1,0 +1,799 @@
+/* Credit: keep the scores you were given, the days you pulled your reports and your card balances, and read
+   plain answers about credit. Everything lives in this browser's storage under one key; nothing is sent
+   anywhere. This file draws Scores, Reports, Utilization and Settings and wires the page together; the sums
+   are in core.js, the chart in draw.js, and the guide pages in guide-view.js. */
+(function () {
+  "use strict";
+
+  const C = window.Credit.core;
+  const D = window.Credit.draw;
+  const G = window.Credit.guide;
+  const el = D.el;
+
+  const VIEWS = ["scores", "reports", "utilization", "learn", "protect", "fix", "settings"];
+  const HISTORY_PAGE = 20;
+  const TOAST_MS = 8000;
+  const REPORT_SITE = "annual-report";         // the link id in official.js of the one official free report site
+
+  let state = C.load();
+  let view = "scores";
+  const open = { score: null, pull: null, card: null };   // "new", or the id of the entry open for changing
+  const forms = { score: null, pull: null, card: null };  // the open form of each kind, kept so a redraw never empties it
+  let historyShown = HISTORY_PAGE;
+  let chart = null;
+  let renderedDay = null;
+  let toastTimer = null, toastUndo = null;
+  let askedToKeep = false;
+
+  const $ = sel => document.querySelector(sel);
+  const root = document.documentElement;
+
+  const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
+  // "a", "a and b", "a, b, and c"
+  function listWords(items) {
+    if (items.length < 3) return items.join(" and ");
+    return items.slice(0, -1).join(", ") + ", and " + items[items.length - 1];
+  }
+
+  // ---------- saving ----------
+
+  function persist() {
+    if (!C.save(state)) toast("This device wouldn't save that. Save a backup from Settings.");
+    // ask the browser, once, to keep this site's storage when space runs short
+    if (!askedToKeep && navigator.storage && navigator.storage.persist) {
+      askedToKeep = true;
+      navigator.storage.persist().catch(() => {});
+    }
+  }
+
+  // after any change to the scores, pulls or cards
+  function commit() {
+    C.touch(state, C.today());
+    persist();
+  }
+
+  function toast(text, undo) {
+    $("#toast-text").textContent = text;
+    toastUndo = undo || null;
+    $("#toast-undo").hidden = !undo;
+    $("#toast").hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, TOAST_MS);
+  }
+
+  function hideToast() {
+    clearTimeout(toastTimer);
+    $("#toast").hidden = true;
+    toastUndo = null;
+  }
+
+  // ---------- forms ----------
+
+  function field(label, input) {
+    return el("label", { class: "stack" }, el("span", null, label), input);
+  }
+
+  function options(select, list) {
+    for (const [value, words] of list) select.appendChild(el("option", { value }, words));
+  }
+
+  // The form open for one kind of entry. It is built once and put back as it is on every redraw, so what a
+  // person has typed stays while the page behind it changes.
+  function formFor(kind, build) {
+    if (!forms[kind] || forms[kind].id !== open[kind]) forms[kind] = { id: open[kind], node: build() };
+    return forms[kind].node;
+  }
+
+  function setOpen(kind, id) {
+    open[kind] = id;
+    if (id === null) forms[kind] = null;
+  }
+
+  function formButtons(form, entry, onRemove, kind) {
+    const save = D.button("solid", "check", "Save", { type: "submit" });
+    const cancel = el("button", { type: "button", class: "link f-cancel" }, "Cancel");
+    cancel.addEventListener("click", () => { setOpen(kind, null); render(); });
+    const row = el("div", { class: "buttons" }, save);
+    if (entry) {
+      const remove = D.button("danger", "trash", "Remove", { class: "danger f-remove" });
+      remove.addEventListener("click", onRemove);
+      row.appendChild(remove);
+    }
+    row.appendChild(cancel);
+    return row;
+  }
+
+  function dateInput(value) {
+    const day = C.today();
+    const input = el("input", { type: "date", class: "f-date", max: day, required: true });
+    input.value = value || day;
+    return input;
+  }
+
+  // What a date box holds, or the words to show when it can't be used.
+  function readDate(input) {
+    if (!C.validDay(input.value)) return { error: "Pick a date." };
+    if (input.value > C.today()) return { error: "That date hasn't happened yet." };
+    return { day: input.value };
+  }
+
+  // ---------- scores ----------
+
+  function scoreForm(entry) {
+    const form = el("form", { class: "entry-form score-form", novalidate: true, autocomplete: "off" });
+    const score = el("input", { type: "text", inputmode: "numeric", pattern: "[0-9]*", class: "f-score", maxlength: 4, autocomplete: "off", required: true });
+    const date = dateInput(entry && entry.date);
+    const bureau = el("select", { class: "f-bureau" });
+    options(bureau, C.BUREAUS.map(b => [b, C.bureauName(b)]));
+    const mdl = el("select", { class: "f-model" });
+    options(mdl, C.models().map(m => [m.id, m.name]));
+    const modelName = el("input", { type: "text", class: "f-model-name", maxlength: C.MAX.modelName, autocomplete: "off" });
+    const source = el("input", { type: "text", class: "f-source", maxlength: C.MAX.source, autocomplete: "off", placeholder: "My bank's app" });
+    const note = el("input", { type: "text", class: "f-note", maxlength: C.MAX.note, autocomplete: "off" });
+    const hint = el("p", { class: "note f-hint" });
+    const err = el("p", { class: "error", role: "alert", hidden: true });
+    const nameField = field("Model name", modelName);
+
+    const newest = state.scores[state.scores.length - 1];
+    if (entry) {
+      score.value = String(entry.score);
+      bureau.value = entry.bureau;
+      mdl.value = entry.model;
+      modelName.value = entry.modelName || "";
+      source.value = entry.source || "";
+      note.value = entry.note || "";
+    } else if (newest) {
+      mdl.value = newest.model;
+      modelName.value = newest.modelName || "";
+    }
+
+    function sync() {
+      const m = C.model(mdl.value);
+      nameField.hidden = mdl.value !== "other";
+      hint.textContent = !m ? "" : m.id === "other" ? "A whole number from " + m.min + " to " + m.max + "." : m.name + " runs from " + m.min + " to " + m.max + ".";
+    }
+    mdl.addEventListener("change", sync);
+    sync();
+
+    const remove = () => {
+      const i = state.scores.findIndex(x => x.id === entry.id);
+      if (i < 0) return;
+      const gone = state.scores.splice(i, 1)[0];
+      setOpen("score", null);
+      commit();
+      render();
+      toast("Removed the " + gone.score + " from " + D.shortDay(gone.date) + ".", () => {
+        state.scores.push(gone);
+        state.scores.sort(C.byDate);
+        commit();
+        render();
+      });
+    };
+
+    form.append(
+      el("div", { class: "pair" }, field("Score", score), field("Date", date)),
+      hint,
+      el("div", { class: "pair" }, field("Bureau", bureau), field("Model", mdl)),
+      nameField,
+      field("Where it came from (optional)", source),
+      field("Note (optional)", note),
+      err,
+      formButtons(form, entry, remove, "score"));
+
+    form.addEventListener("submit", ev => {
+      ev.preventDefault();
+      const fail = text => { err.textContent = text; err.hidden = false; };
+      err.hidden = true;
+      const m = C.model(mdl.value);
+      if (!m || !C.BUREAUS.includes(bureau.value)) return fail("Pick a bureau and a model.");
+      const raw = score.value.trim();
+      const n = /^\d{1,4}$/.test(raw) ? Number(raw) : NaN;
+      if (!Number.isInteger(n) || n < m.min || n > m.max) {
+        return fail((m.id === "other" ? "This score" : m.name) + " runs from " + m.min + " to " + m.max + ". Type a whole number in that range.");
+      }
+      const when = readDate(date);
+      if (when.error) return fail(when.error);
+      const name = C.cleanText(modelName.value, C.MAX.modelName);
+      if (m.id === "other" && !name) return fail("Give the model a name.");
+      const e = { id: entry ? entry.id : C.newId(), date: when.day, bureau: bureau.value, model: m.id, score: n };
+      if (m.id === "other") e.modelName = name;
+      const from = C.cleanText(source.value, C.MAX.source);
+      if (from) e.source = from;
+      const words = C.cleanText(note.value, C.MAX.note);
+      if (words) e.note = words;
+      if (!entry && state.scores.length >= C.MAX.scores) return fail("That's the most scores Credit keeps. Remove an old one first.");
+      const i = entry ? state.scores.findIndex(x => x.id === entry.id) : -1;
+      if (i >= 0) state.scores[i] = e;
+      else state.scores.push(e);
+      state.scores.sort(C.byDate);
+      setOpen("score", null);
+      commit();
+      render();
+      toast(entry ? "Saved the change." : "Saved " + n + " for " + C.bureauName(e.bureau) + ".");
+    });
+    return form;
+  }
+
+  function changeLine(it) {
+    if (!it.prev) return el("p", { class: "change" }, "First one logged");
+    const since = " since " + D.shortDay(it.prev.date);
+    if (it.change > 0) return el("p", { class: "change up" }, D.icon("rise"), "Up " + it.change + since);
+    if (it.change < 0) return el("p", { class: "change" }, D.icon("fall"), "Down " + -it.change + since);
+    return el("p", { class: "change" }, D.icon("level"), "Same as " + D.shortDay(it.prev.date));
+  }
+
+  // The newest score for each bureau and model, the change since the one before, and the maker's band.
+  function renderLatest() {
+    const box = $("#latest");
+    box.textContent = "";
+    for (const it of C.latest(state.scores)) {
+      const e = it.entry;
+      const names = el("div", { class: "latest-names" },
+        el("p", { class: "latest-bureau" }, C.bureauName(e.bureau)),
+        el("p", { class: "note" }, C.modelLabel(e)));
+      const band = C.bandFor(e.model, e.score);
+      if (band) names.appendChild(el("p", { class: "note band" }, band.maker + " calls this " + band.name + "."));
+      const nums = el("div", { class: "latest-nums" },
+        el("p", { class: "latest-score" }, String(e.score)),
+        changeLine(it),
+        el("p", { class: "note" }, D.shortDay(e.date)));
+      box.appendChild(el("div", { class: "latest-row" }, names, nums));
+    }
+  }
+
+  function fillTable(table, head, rows) {
+    table.textContent = "";
+    const tr = table.createTHead().insertRow();
+    for (const h of head) tr.appendChild(el("th", { scope: "col" }, h));
+    const body = table.createTBody();
+    for (const row of rows) {
+      const r = body.insertRow();
+      for (const cell of row) r.insertCell().textContent = cell;
+    }
+  }
+
+  const seriesClass = s => "b-" + s.bureau + " m-" + s.model;
+
+  function renderChart(day) {
+    chart = null;
+    for (const b of document.querySelectorAll("#scores .range button")) {
+      b.setAttribute("aria-checked", String(b.dataset.range === state.settings.range));
+    }
+    const host = $("#score-chart"), legend = $("#score-legend");
+    host.textContent = "";
+    legend.textContent = "";
+    const win = C.chartWindow(state.scores, state.settings.range, day);
+    const series = !win ? [] : C.seriesList(win.entries).map(s => ({
+      key: s.key,
+      label: C.seriesLabel(s),
+      cls: seriesClass(s),
+      points: s.entries.map(e => ({ date: e.date, value: e.score }))
+    }));
+    $("#chart-empty").hidden = !win || series.length > 0;
+    $("#score-numbers").hidden = !series.length;
+    host.hidden = !series.length;
+    if (!series.length) return;
+    for (const s of series) legend.appendChild(el("li", null, D.key(s.cls), s.label));
+    fillTable($("#score-table"), ["Date", "Bureau", "Model", "Score"],
+      win.entries.slice().reverse().map(e => [D.mediumDay(e.date), C.bureauName(e.bureau), C.modelLabel(e), String(e.score)]));
+    // the chart measures the space it has, so it is drawn only while Scores is on screen
+    if (view !== "scores") return;
+    chart = D.lineChart(host, {
+      series,
+      start: win.start,
+      end: win.end,
+      today: day,
+      label: "Scores from " + D.longDay(win.start) + " to " + D.longDay(win.end) + ", one line for each bureau and model. Show the numbers below the chart for every value."
+    });
+  }
+
+  function scoreRow(e) {
+    const isOpen = open.score === e.id;
+    const main = el("span", { class: "row-main" },
+      el("span", { class: "row-title" }, C.bureauName(e.bureau) + ", " + C.modelLabel(e)),
+      el("span", { class: "row-sub" }, D.mediumDay(e.date) + (e.source ? ", from " + e.source : "")));
+    if (e.note) main.appendChild(el("span", { class: "row-sub" }, e.note));
+    const b = el("button", { type: "button", class: "row" + (isOpen ? " picked" : ""), "aria-expanded": String(isOpen) },
+      main, el("span", { class: "row-value" }, String(e.score)));
+    b.addEventListener("click", () => { setOpen("score", isOpen ? null : e.id); render(); });
+    const li = el("li", { class: "row-item" }, b);
+    if (isOpen) li.appendChild(formFor("score", () => scoreForm(e)));
+    return li;
+  }
+
+  function renderHistory() {
+    const list = $("#history-list");
+    list.textContent = "";
+    const all = state.scores.slice().reverse();
+    for (const e of all.slice(0, historyShown)) list.appendChild(scoreRow(e));
+    $("#history-more").hidden = all.length <= historyShown;
+  }
+
+  function renderScores(day) {
+    const has = state.scores.length > 0;
+    root.classList.toggle("no-scores", !has);
+    $("#score-add-label").textContent = has ? "Add a score" : "Add your first score";
+    $("#score-add").hidden = open.score === "new";
+    const slot = $("#score-new");
+    slot.textContent = "";
+    if (open.score === "new") slot.appendChild(formFor("score", () => scoreForm(null)));
+
+    const due = C.pullStatus(state.pulls, state.settings.reminderMonths, day).filter(s => s.due);
+    $("#reports-due-scores").hidden = !due.length || !has;
+    $("#reports-due-scores-text").textContent = due.length ? dueWords(due) : "";
+
+    const backup = C.backupDue(state, day);
+    $("#backup-nudge").hidden = !backup;
+    if (backup) {
+      $("#backup-nudge-text").textContent = backup.never
+        ? "What you've typed lives only on this device. Save a backup so it survives a lost phone or a cleared browser."
+        : "Your last backup was " + plural(backup.days, "day", "days") + " ago, and you've made changes since.";
+    }
+    renderLatest();
+    renderChart(day);
+    renderHistory();
+  }
+
+  // ---------- reports ----------
+
+  function dueWords(due) {
+    const names = due.map(s => C.bureauName(s.bureau));
+    return "Your " + listWords(names) + (names.length === 1 ? " report is due." : " reports are due.");
+  }
+
+  function pullForm(entry) {
+    const form = el("form", { class: "entry-form pull-form", novalidate: true, autocomplete: "off" });
+    const which = el("select", { class: "f-which" });
+    options(which, (entry ? [] : [["all", "All three"]]).concat(C.BUREAUS.map(b => [b, C.bureauName(b)])));
+    if (entry) which.value = entry.bureau;
+    const date = dateInput(entry && entry.date);
+    const err = el("p", { class: "error", role: "alert", hidden: true });
+
+    const remove = () => {
+      const i = state.pulls.findIndex(x => x.id === entry.id);
+      if (i < 0) return;
+      const gone = state.pulls.splice(i, 1)[0];
+      setOpen("pull", null);
+      commit();
+      render();
+      toast("Removed the " + C.bureauName(gone.bureau) + " pull from " + D.shortDay(gone.date) + ".", () => {
+        state.pulls.push(gone);
+        state.pulls.sort(C.byDate);
+        commit();
+        render();
+      });
+    };
+
+    form.append(
+      el("div", { class: "pair" }, field("Which report", which), field("Date pulled", date)),
+      err,
+      formButtons(form, entry, remove, "pull"));
+
+    form.addEventListener("submit", ev => {
+      ev.preventDefault();
+      const fail = text => { err.textContent = text; err.hidden = false; };
+      err.hidden = true;
+      const when = readDate(date);
+      if (when.error) return fail(when.error);
+      const bureaus = which.value === "all" && !entry ? C.BUREAUS : C.BUREAUS.filter(b => b === which.value);
+      if (!bureaus.length) return fail("Pick a report.");
+      if (!entry && state.pulls.length + bureaus.length > C.MAX.pulls) return fail("That's the most pulls Credit keeps. Remove an old one first.");
+      let made = [];
+      if (entry) {
+        const i = state.pulls.findIndex(x => x.id === entry.id);
+        if (i >= 0) state.pulls[i] = { id: entry.id, date: when.day, bureau: bureaus[0] };
+      } else {
+        made = bureaus.map(b => ({ id: C.newId(), date: when.day, bureau: b }));
+        state.pulls = state.pulls.concat(made);
+      }
+      state.pulls.sort(C.byDate);
+      setOpen("pull", null);
+      commit();
+      render();
+      if (entry) return toast("Saved the change.");
+      const ids = new Set(made.map(p => p.id));
+      toast("Logged your " + listWords(bureaus.map(C.bureauName)) + (bureaus.length === 1 ? " report" : " reports") + " for " + D.shortDay(when.day) + ".", () => {
+        state.pulls = state.pulls.filter(p => !ids.has(p.id));
+        commit();
+        render();
+      });
+    });
+    return form;
+  }
+
+  function pullRow(p) {
+    const isOpen = open.pull === p.id;
+    const b = el("button", { type: "button", class: "row" + (isOpen ? " picked" : ""), "aria-expanded": String(isOpen) },
+      el("span", { class: "row-main" }, el("span", { class: "row-title" }, C.bureauName(p.bureau))),
+      el("span", { class: "row-value small" }, D.mediumDay(p.date)));
+    b.addEventListener("click", () => { setOpen("pull", isOpen ? null : p.id); render(); });
+    const li = el("li", { class: "row-item" }, b);
+    if (isOpen) li.appendChild(formFor("pull", () => pullForm(p)));
+    return li;
+  }
+
+  function reportSite() {
+    const links = C.official().links;
+    const site = C.isObj(links) && C.isObj(links[REPORT_SITE]) ? links[REPORT_SITE] : null;
+    const url = site ? C.safeUrl(site.url) : null;
+    return url ? { url, label: String(site.label || "") } : null;
+  }
+
+  function renderReports(day) {
+    const months = state.settings.reminderMonths;
+    const status = C.pullStatus(state.pulls, months, day);
+    const due = status.filter(s => s.due);
+    $("#reports-due").hidden = !due.length;
+    $("#reports-due-text").textContent = due.length ? dueWords(due) : "";
+    const more = $("#reports-due-link");
+    more.textContent = "";
+    if (due.length && reportSite()) more.append("Get them free at ", G.link(REPORT_SITE), ".");
+
+    const list = $("#pull-status");
+    list.textContent = "";
+    for (const s of status) {
+      let words = "No pull logged yet";
+      if (s.last && s.due) words = "Pulled " + D.shortDay(s.last) + ". Due since " + D.shortDay(s.next) + ".";
+      else if (s.last) words = "Pulled " + D.shortDay(s.last) + ". Next one " + D.shortDay(s.next) + ".";
+      list.appendChild(el("li", { class: "row-item" }, el("div", { class: "row static" },
+        el("span", { class: "row-main" }, el("span", { class: "row-title" }, C.bureauName(s.bureau)), el("span", { class: "row-sub" }, words)),
+        s.due ? el("span", { class: "due-tag" }, D.icon("alert"), "Due") : null)));
+    }
+
+    $("#pull-add").hidden = open.pull === "new";
+    const slot = $("#pull-new");
+    slot.textContent = "";
+    if (open.pull === "new") slot.appendChild(formFor("pull", () => pullForm(null)));
+
+    $("#reminder-months").value = String(months);
+    $("#calendar-note").textContent = "This saves a calendar file with an event that repeats every " + (months === 1 ? "month" : months + " months") +
+      ", starting " + D.mediumDay(C.reminderStart(state.pulls, months, day)) + ". Open the file to add it to your calendar.";
+
+    const pulls = $("#pull-list");
+    pulls.textContent = "";
+    for (const p of state.pulls.slice().reverse()) pulls.appendChild(pullRow(p));
+    $("#pulls-empty").hidden = state.pulls.length > 0;
+    $("#pulls-help").hidden = !state.pulls.length;
+  }
+
+  // A repeating all-day event, made here in the browser. The first one falls on the day the next pull is due.
+  function calendarFile() {
+    const day = C.today(), months = state.settings.reminderMonths;
+    const site = reportSite();
+    const body = C.icsText({
+      start: C.reminderStart(state.pulls, months, day),
+      months,
+      summary: "Check my credit reports",
+      description: "Pull your free credit reports, read them for anything wrong, and log the day in Credit." + (site ? "\n" + site.label + ": " + site.url : ""),
+      url: site ? site.url : null,
+      uid: "credit-reports-" + C.newId() + "@pantsonmyhead.com",
+      stamp: new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z")
+    });
+    return new File([body], "credit-report-reminder.ics", { type: "text/calendar" });
+  }
+
+  // ---------- utilization ----------
+
+  // A bar of how much of a limit is in use, with marks at 10% and 30%. Its sizes are SVG attributes.
+  function meter(pct) {
+    const svg = D.svgEl("svg", { class: "meter" + (pct > 100 ? " over" : ""), width: "100%", height: 10, role: "img", "aria-label": C.percent(pct) + " of the limit in use" });
+    D.svgEl("rect", { class: "m-track", x: 0, y: 1, width: "100%", height: 8, rx: 4 }, svg);
+    const w = Math.max(0, Math.min(100, pct));
+    if (w > 0) D.svgEl("rect", { class: "m-fill", x: 0, y: 1, width: Math.max(w, 1.5).toFixed(2) + "%", height: 8, rx: 4 }, svg);
+    for (const mark of [10, 30]) D.svgEl("line", { class: "m-mark", x1: mark + "%", x2: mark + "%", y1: 0, y2: 10 }, svg);
+    return svg;
+  }
+
+  function payLines(m) {
+    const out = [];
+    if (m.over > 0) out.push("Over the limit by " + C.dollars(m.over) + ".");
+    out.push(m.pay30 > 0 ? "Pay " + C.dollars(m.pay30) + " to reach 30%." : "At or under 30% now.");
+    out.push(m.pay10 > 0 ? "Pay " + C.dollars(m.pay10) + " to reach 10%." : "At or under 10% now.");
+    return out;
+  }
+
+  function cardForm(entry) {
+    const form = el("form", { class: "entry-form card-form", novalidate: true, autocomplete: "off" });
+    const name = el("input", { type: "text", class: "f-name", maxlength: C.MAX.cardName, autocomplete: "off", placeholder: "Blue travel card", required: true });
+    const balance = el("input", { type: "text", inputmode: "decimal", class: "f-balance", maxlength: 12, autocomplete: "off", placeholder: "0", required: true });
+    const limit = el("input", { type: "text", inputmode: "decimal", class: "f-limit", maxlength: 12, autocomplete: "off", placeholder: "0", required: true });
+    const err = el("p", { class: "error", role: "alert", hidden: true });
+    if (entry) {
+      name.value = entry.name;
+      balance.value = String(entry.balance);
+      limit.value = String(entry.limit);
+    }
+
+    const remove = () => {
+      const i = state.cards.findIndex(x => x.id === entry.id);
+      if (i < 0) return;
+      const gone = state.cards.splice(i, 1)[0];
+      setOpen("card", null);
+      commit();
+      render();
+      toast("Removed " + gone.name + ".", () => {
+        state.cards.splice(Math.min(i, state.cards.length), 0, gone);
+        commit();
+        render();
+      });
+    };
+
+    form.append(
+      field("Nickname", name),
+      el("div", { class: "pair" }, field("Balance", balance), field("Limit", limit)),
+      el("p", { class: "note f-hint" }, "Whole dollars. A nickname you make up is all Credit needs."),
+      err,
+      formButtons(form, entry, remove, "card"));
+
+    form.addEventListener("submit", ev => {
+      ev.preventDefault();
+      const fail = text => { err.textContent = text; err.hidden = false; };
+      err.hidden = true;
+      const nick = C.cleanText(name.value, C.MAX.cardName);
+      if (!nick) return fail("Give the card a nickname.");
+      // a long run of digits is a card number, and Credit never keeps one
+      if (nick.replace(/[\s-]/g, "").match(/\d{8,}/)) return fail("That looks like a card number. Use a nickname you make up.");
+      const bal = C.parseDollars(balance.value);
+      if (bal === null) return fail("Type the balance in dollars, like 450.");
+      const lim = C.parseDollars(limit.value);
+      if (lim === null) return fail("Type the limit in dollars, like 3000. Type 0 for a card with no limit.");
+      if (!entry && state.cards.length >= C.MAX.cards) return fail("That's the most cards Credit keeps. Remove one first.");
+      const card = { id: entry ? entry.id : C.newId(), name: nick, balance: bal, limit: lim };
+      const i = entry ? state.cards.findIndex(x => x.id === entry.id) : -1;
+      if (i >= 0) state.cards[i] = card;
+      else state.cards.push(card);
+      setOpen("card", null);
+      commit();
+      render();
+      toast(entry ? "Saved the change." : "Added " + nick + ".");
+    });
+    return form;
+  }
+
+  function cardRow(c) {
+    const isOpen = open.card === c.id;
+    const m = C.cardMath(c.balance, c.limit);
+    const main = el("span", { class: "row-main" }, el("span", { class: "row-title" }, c.name));
+    if (m.pct === null) {
+      main.appendChild(el("span", { class: "row-sub" }, C.dollars(c.balance) + " balance, no limit"));
+      main.appendChild(el("span", { class: "row-sub" }, "With no limit there's no percentage to work out."));
+    } else {
+      main.appendChild(el("span", { class: "row-sub" }, C.dollars(c.balance) + " of " + C.dollars(c.limit)));
+      main.appendChild(meter(m.pct));
+      for (const line of payLines(m)) main.appendChild(el("span", { class: "row-sub" + (line.indexOf("Over") === 0 ? " over-text" : "") }, line));
+    }
+    const b = el("button", { type: "button", class: "row card" + (isOpen ? " picked" : ""), "aria-expanded": String(isOpen) },
+      main, el("span", { class: "row-value" }, C.percent(m.pct)));
+    b.addEventListener("click", () => { setOpen("card", isOpen ? null : c.id); render(); });
+    const li = el("li", { class: "row-item" }, b);
+    if (isOpen) li.appendChild(formFor("card", () => cardForm(c)));
+    return li;
+  }
+
+  function renderUtilization() {
+    const total = $("#util-total");
+    total.textContent = "";
+    total.hidden = !state.cards.length;
+    if (state.cards.length) {
+      const t = C.totals(state.cards);
+      total.appendChild(el("p", { class: "date" }, t.counted === state.cards.length ? "All cards" : "All cards with a limit"));
+      if (t.pct === null) {
+        total.appendChild(el("p", { class: "note" }, "Give a card a limit to see a total."));
+      } else {
+        total.appendChild(el("p", { class: "hero" }, el("span", { class: "hero-num", id: "util-total-pct" }, C.percent(t.pct)), el("span", { class: "hero-note" }, C.dollars(t.balance) + " of " + C.dollars(t.limit))));
+        total.appendChild(meter(t.pct));
+        total.appendChild(el("p", { class: "note marks" }, "The marks are at 10% and 30%."));
+        for (const line of payLines(t)) total.appendChild(el("p", { class: line.indexOf("Over") === 0 ? "over-text" : "" }, line));
+      }
+      if (t.leftOut.length) total.appendChild(el("p", { class: "note left-out" }, "Left out of the total, with no limit: " + listWords(t.leftOut) + "."));
+    }
+
+    const list = $("#card-list");
+    list.textContent = "";
+    for (const c of state.cards) list.appendChild(cardRow(c));
+    $("#cards-empty").hidden = state.cards.length > 0;
+    $("#cards-help").hidden = !state.cards.length;
+    $("#card-add").hidden = open.card === "new";
+    const slot = $("#card-new");
+    slot.textContent = "";
+    if (open.card === "new") slot.appendChild(formFor("card", () => cardForm(null)));
+  }
+
+  // ---------- settings, backups and files ----------
+
+  function renderSettings() {
+    const last = state.settings.lastBackup;
+    $("#backup-status").textContent = last ? "Last backup saved " + D.mediumDay(last) + "." : "No backup saved yet.";
+  }
+
+  const backupFile = () => new File([C.backupText(state, C.today())], "credit-backup-" + C.today() + ".json", { type: "application/json" });
+  const csvFile = () => new File([C.csvText(state)], "credit-" + C.today() + ".csv", { type: "text/csv" });
+
+  // On a phone the share sheet is the dependable way to save a file (Save to Files, AirDrop, Mail).
+  // Resolves true once the file was handed over, false if the person closed the share sheet.
+  async function handOver(file) {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file] });
+        return true;
+      } catch (e) {
+        if (e && e.name === "AbortError") return false;
+      }
+    }
+    const url = URL.createObjectURL(file);
+    const link = el("a", { href: url, download: file.name });
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    return true;
+  }
+
+  async function saveBackup() {
+    if (!(await handOver(backupFile()))) return;
+    state.settings.lastBackup = C.today();
+    state.settings.changed = false;
+    persist();
+    render();
+  }
+
+  // A backup file is read as data and nothing else: it is checked, cut down to the expected shape, and its
+  // words only ever reach the page as text.
+  async function restore(file) {
+    let backup = null;
+    try {
+      if (file.size <= C.MAX.fileChars) backup = C.readBackup(await file.text());
+    } catch (e) {
+      backup = null;
+    }
+    if (!backup) return toast("That file isn't a Credit backup.");
+    const fresh = C.freshFrom(state, backup.data);
+    const parts = listWords([
+      plural(fresh.scores.length, "score", "scores"),
+      plural(fresh.pulls.length, "report pull", "report pulls"),
+      plural(fresh.cards.length, "card", "cards")]);
+    if (!window.confirm("Add " + parts + " from this backup" + (Object.keys(backup.settings).length ? " and use its settings" : "") + "?")) return;
+    C.merge(state, backup);
+    commit();
+    render();
+    toast("Restored " + parts + ".");
+  }
+
+  function eraseAll() {
+    if (!window.confirm("Erase every score, report pull, card, and setting from this device? This can't be undone.")) return;
+    C.erase();
+    state = C.blank();
+    for (const kind in open) setOpen(kind, null);
+    historyShown = HISTORY_PAGE;
+    render();
+    toast("Everything is erased.");
+  }
+
+  // ---------- the guide ----------
+
+  function renderGuide() {
+    for (const p of G.PAGES) G.renderPage($("#" + p + "-page"), p);
+    G.renderSection($("#free-score"), "scores", "free-score");
+    G.renderSection($("#free-reports"), "reports", "free-reports");
+    G.renderSection($("#what-to-check"), "reports", "what-to-check");
+    G.renderSection($("#which-balance"), "utilization", "which-balance");
+    const g = window.CreditGuide;
+    $("#about-disclaimer").textContent = C.isObj(g) && typeof g.disclaimer === "string" ? g.disclaimer : "";
+  }
+
+  // ---------- moving between sections ----------
+
+  function standalone() {
+    return navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  }
+
+  // The address says which section is showing (#reports) and, on a guide page, which part of it (#learn/bands).
+  function showView() {
+    const parts = location.hash.slice(1).split("/");
+    const next = VIEWS.includes(parts[0]) ? parts[0] : "scores";
+    const moved = next !== view;
+    view = next;
+    root.setAttribute("data-view", view);
+    for (const a of document.querySelectorAll("[data-nav]")) {
+      const on = a.dataset.nav === view || (a.dataset.nav === "guide" && G.PAGES.includes(view));
+      if (on) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    }
+    render();
+    const part = parts[1] && /^[a-z0-9-]+$/.test(parts[1]) ? document.getElementById("g-" + view + "-" + parts[1]) : null;
+    if (part) part.scrollIntoView();
+    else if (moved) window.scrollTo(0, 0);
+  }
+
+  function render() {
+    const day = C.today();
+    renderScores(day);
+    renderReports(day);
+    renderUtilization();
+    renderSettings();
+    renderedDay = day;
+  }
+
+  // ---------- wiring ----------
+
+  function start() {
+    options($("#reminder-months"), C.REMINDER_CHOICES.map(n => [String(n), n === 1 ? "month" : n + " months"]));
+    $("#install-hint").hidden = standalone();
+
+    $("#score-add").addEventListener("click", () => { setOpen("score", "new"); render(); $("#score-new .f-score").focus(); });
+    $("#pull-add").addEventListener("click", () => { setOpen("pull", "new"); render(); });
+    $("#card-add").addEventListener("click", () => { setOpen("card", "new"); render(); $("#card-new .f-name").focus(); });
+    $("#history-more").addEventListener("click", () => { historyShown += HISTORY_PAGE; render(); });
+    $("#toast-undo").addEventListener("click", () => {
+      const undo = toastUndo;
+      hideToast();
+      if (undo) undo();
+    });
+
+    for (const b of document.querySelectorAll("#scores .range button")) {
+      b.addEventListener("click", () => {
+        state.settings.range = b.dataset.range;
+        if (state.scores.length) persist();
+        renderChart(C.today());
+      });
+    }
+
+    $("#reminder-months").addEventListener("change", ev => {
+      const n = Number(ev.target.value);
+      if (!C.REMINDER_CHOICES.includes(n)) return;
+      state.settings.reminderMonths = n;
+      persist();
+      render();
+    });
+    $("#calendar-add").addEventListener("click", () => handOver(calendarFile()));
+
+    $("#backup-save").addEventListener("click", saveBackup);
+    $("#backup-nudge-save").addEventListener("click", saveBackup);
+    $("#export-csv").addEventListener("click", () => handOver(csvFile()));
+    $("#backup-restore").addEventListener("click", () => $("#backup-file").click());
+    $("#backup-file").addEventListener("change", ev => {
+      const f = ev.target.files && ev.target.files[0];
+      ev.target.value = "";
+      if (f) restore(f);
+    });
+    $("#erase").addEventListener("click", eraseAll);
+
+    G.onToast(toast);
+
+    // a tap anywhere outside the chart closes its tooltip
+    document.addEventListener("pointerdown", ev => {
+      if (chart && !chart.host.contains(ev.target)) chart.hide();
+    });
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => renderChart(C.today()), 150);
+    });
+
+    // redraw when the day turns over, and when another tab of the app changes the log
+    setInterval(() => { if (C.today() !== renderedDay) render(); }, 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && C.today() !== renderedDay) render(); });
+    window.addEventListener("storage", ev => {
+      if (ev.key !== C.KEY && ev.key !== null) return;
+      state = C.load();
+      for (const kind in open) setOpen(kind, null);
+      render();
+    });
+    window.addEventListener("hashchange", showView);
+
+    renderGuide();
+    showView();
+
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {});
+    }
+  }
+
+  // for the tests in tests/index.html
+  Object.assign(window.Credit, { render, renderGuide, showView, backupFile, csvFile, calendarFile, restore, chart: () => chart });
+  Object.defineProperty(window.Credit, "state", { get: () => state });
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();

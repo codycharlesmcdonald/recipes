@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Credit">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<title>Credit</title>
+<script src="boot.js"></script>
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v9M7.5 12h9"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5V20"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v4.5M12 17.4v.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-rise" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-fall" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-level" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3.5h10V8M7 17H5a1.5 1.5 0 0 1-1.5-1.5v-6A1.5 1.5 0 0 1 5 8h14a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 19 17h-2"/><rect x="7" y="13.5" width="10" height="7" rx="1"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3M13 4h7v7M20 4l-9 9"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h17"/><path d="m4.5 15 4.5-4.5 3.5 3 7-7.5"/><circle cx="19.5" cy="6" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L13.5 3z"/><path d="M13.5 3v5.5H19M8.5 13h7M8.5 16.5h7"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.5 4 4.5V18c4 0 6.5.5 8 2 1.5-1.500 4-2 8-2V4.5c-4 0-6.5.5-8 2zM12 6.5V20"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+  </defs>
+</svg>
+
+<header class="appbar">
+  <div class="appbar-inner">
+    <a class="brand" href="#scores"><img src="icons/icon-180.png" alt=""><span>Credit</span></a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#scores" data-nav="scores">Scores</a>
+      <a href="#reports" data-nav="reports">Reports</a>
+      <a href="#utilization" data-nav="utilization">Utilization</a>
+      <a href="#learn" data-nav="learn">Learn</a>
+      <a href="#protect" data-nav="protect">Protect</a>
+      <a href="#fix" data-nav="fix">Fix errors</a>
+      <a href="#settings" data-nav="settings">Settings</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <nav class="range guide-nav" aria-label="Guide pages">
+    <a href="#learn" data-nav="learn">Learn</a>
+    <a href="#protect" data-nav="protect">Protect</a>
+    <a href="#fix" data-nav="fix">Fix errors</a>
+  </nav>
+
+  <section id="scores" aria-labelledby="scores-h">
+    <div id="welcome" class="welcome">
+      <img class="welcome-icon" src="icons/icon-180.png" alt="">
+      <h1>Credit</h1>
+      <p class="lead">Keep your credit scores, the days you checked your reports, and your card balances in one place, with plain answers about how credit works.</p>
+      <p class="lead">Credit never pulls a score for you. Type in a score you got somewhere else and it keeps the history.</p>
+      <p class="lead">Everything you type stays on this device. There's no account, nothing to sign up for, and nothing is sent anywhere.</p>
+      <div id="install-hint" class="note install-hint" hidden>
+        <svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>
+        <p>On iPhone, add Credit to your Home Screen before you start: tap Share, then Add to Home Screen. A browser
+          can clear a site's saved data if you don't visit for a while, and the Home Screen app helps keep it. A
+          backup is the sure way to keep it.</p>
+      </div>
+    </div>
+    <h2 id="scores-h">Scores</h2>
+    <div id="reports-due-scores" class="nudge" hidden>
+      <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>
+      <div>
+        <p id="reports-due-scores-text" class="note"></p>
+        <a class="link" href="#reports"><span>Go to Reports</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div id="latest" class="latest"></div>
+    <button id="score-add" class="primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span id="score-add-label">Add a score</span></button>
+    <div id="score-new"></div>
+    <div id="backup-nudge" class="nudge below" hidden>
+      <svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>
+      <div>
+        <p id="backup-nudge-text" class="note"></p>
+        <button id="backup-nudge-save" type="button" class="tinted"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><span>Save a backup</span></button>
+      </div>
+    </div>
+    <div id="free-score" class="guide"></div>
+    <div class="cols cols-scores">
+    <div id="scores-over-time">
+      <h3>Over time</h3>
+      <div class="range" role="radiogroup" aria-label="Date range">
+        <button type="button" role="radio" data-range="6m">6 months</button>
+        <button type="button" role="radio" data-range="1y">1 year</button>
+        <button type="button" role="radio" data-range="2y">2 years</button>
+        <button type="button" role="radio" data-range="all">All</button>
+      </div>
+      <figure class="chart">
+        <figcaption>
+          <ul id="score-legend" class="legend"></ul>
+        </figcaption>
+        <div id="score-chart" class="plot"></div>
+        <p id="chart-empty" class="note" hidden>No scores in this range. Pick a longer one.</p>
+        <details id="score-numbers">
+          <summary>Show the numbers</summary>
+          <table id="score-table"></table>
+        </details>
+      </figure>
+    </div>
+    <div id="scores-history">
+      <h3>History</h3>
+      <p class="note">Tap a score to change it or remove it.</p>
+      <ul id="history-list" class="rows"></ul>
+      <button id="history-more" type="button" class="link" hidden><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg><span>Show earlier scores</span></button>
+    </div>
+    </div>
+  </section>
+
+  <section id="reports" aria-labelledby="reports-h">
+    <h2 id="reports-h">Reports</h2>
+    <div id="reports-due" class="nudge flat" hidden>
+      <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>
+      <div>
+        <p id="reports-due-text" class="note"></p>
+        <p id="reports-due-link" class="note"></p>
+      </div>
+    </div>
+    <div class="cols cols-reports">
+      <div id="free-reports" class="guide area-top"></div>
+      <div class="area-main">
+        <h3>Your reports</h3>
+        <ul id="pull-status" class="rows plain"></ul>
+        <button id="pull-add" class="primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Log a report pull</span></button>
+        <div id="pull-new"></div>
+        <h3>Reminder</h3>
+        <label class="field">Remind me every <select id="reminder-months"></select></label>
+        <p class="note">A reminder shows on Scores and Reports when a report is due.</p>
+        <div class="buttons">
+          <button id="calendar-add" type="button" class="tinted"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span>Add to calendar</span></button>
+        </div>
+        <p id="calendar-note" class="note"></p>
+        <h3>Pull history</h3>
+        <p id="pulls-empty" class="note">No pulls logged yet.</p>
+        <p id="pulls-help" class="note" hidden>Tap a pull to change it or remove it.</p>
+        <ul id="pull-list" class="rows"></ul>
+      </div>
+      <div id="what-to-check" class="guide area-foot"></div>
+    </div>
+  </section>
+
+  <section id="utilization" aria-labelledby="utilization-h">
+    <h2 id="utilization-h">Utilization</h2>
+    <div class="cols">
+      <div class="area-main">
+        <h3>Your cards</h3>
+        <p class="note">Add each card by a nickname you make up, with its balance and its limit. Credit works out how much of the limit is in use, for each card and for all of them together. It never needs a card number.</p>
+        <div id="util-total" class="total" hidden></div>
+        <ul id="card-list" class="rows"></ul>
+        <p id="cards-empty" class="note">No cards yet.</p>
+        <p id="cards-help" class="note" hidden>Tap a card to change it or remove it.</p>
+        <button id="card-add" class="primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Add a card</span></button>
+        <div id="card-new"></div>
+      </div>
+      <div id="which-balance" class="guide area-side"></div>
+    </div>
+  </section>
+
+  <section id="learn" aria-labelledby="learn-h"><div id="learn-page" class="guide guide-page"></div></section>
+  <section id="protect" aria-labelledby="protect-h"><div id="protect-page" class="guide guide-page"></div></section>
+  <section id="fix" aria-labelledby="fix-h"><div id="fix-page" class="guide guide-page"></div></section>
+
+  <section id="settings" aria-labelledby="settings-h">
+    <h2 id="settings-h">Settings</h2>
+    <div class="cols">
+      <div class="area-main">
+        <h3>Where your data lives</h3>
+        <p>Everything you type stays on this device, in this browser's storage for this site. Nothing is sent anywhere and there's no account.</p>
+        <p>If you clear this browser's website data, or delete the app from your Home Screen, what you typed may be gone. Save a backup now and then.</p>
+        <h3>Backup</h3>
+        <p class="note">A backup is a file with your scores, report pulls, cards, and settings. Restoring one adds its entries to what's here and takes its settings. Export CSV saves the same entries as a table for a spreadsheet.</p>
+        <p id="backup-status" class="note"></p>
+        <div class="buttons">
+          <button id="backup-save" type="button" class="tinted"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><span>Save a backup</span></button>
+          <button id="backup-restore" type="button" class="tinted"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span>Restore a backup</span></button>
+          <button id="export-csv" type="button" class="link"><svg class="ic" aria-hidden="true"><use href="#i-table"/></svg><span>Export CSV</span></button>
+        </div>
+        <input id="backup-file" type="file" accept="application/json,.json" hidden>
+        <h3>Erase</h3>
+        <p class="note">This removes every score, report pull, card, and setting from this device. A backup file you saved stays where you put it.</p>
+        <div class="buttons">
+          <button id="erase" type="button" class="danger"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg><span>Erase everything</span></button>
+        </div>
+      </div>
+      <div class="area-side">
+        <h3>About Credit</h3>
+        <p>Credit is free, with nothing to sign up for. It keeps what you type on your own device and never pulls a score for you.</p>
+        <p>It will never ask for a card number, an account number, a Social Security number, a date of birth, a password, or a PIN.</p>
+        <p id="about-disclaimer" class="note"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Sections">
+  <a href="#scores" data-nav="scores"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span>Scores</span></a>
+  <a href="#reports" data-nav="reports"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><span>Reports</span></a>
+  <a href="#utilization" data-nav="utilization"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg><span>Utilization</span></a>
+  <a href="#learn" data-nav="guide"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>Guide</span></a>
+  <a href="#settings" data-nav="settings"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg><span>Settings</span></a>
+</nav>
+
+<div id="toast" class="toast" role="status" hidden>
+  <span id="toast-text"></span>
+  <button id="toast-undo" type="button"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg><span>Undo</span></button>
+</div>
+
+<script src="official.js"></script>
+<script src="guide.js"></script>
+<script src="core.js"></script>
+<script src="draw.js"></script>
+<script src="guide-view.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
