@@ -1,6 +1,6 @@
 // Pure helpers: no page, no clock, no storage. Tested in tests/index.html.
 
-export const SITE_TITLE = "Hi, My Name is Food";
+export const SITE_TITLE = "Whole Fam Eats";
 export const UID_DOMAIN = "pantsonmyhead.com";
 export const MAX_MINUTES = 20160; // two weeks, the most tools/build.py accepts for a total time
 export const MAX_DAYS = 14; // the most days a recipe can say it needs; tools/build.py holds the same number
@@ -37,7 +37,7 @@ export function parseRoute(hash) {
   if (!path.startsWith("/") || path === "/") return { name: "home", arg: null, query }; // "", "#/", and a bare "#app" from the skip link
   if ((m = path.match(/^\/r\/([a-z0-9-]+)$/))) return { name: "recipe", arg: m[1], query };
   if ((m = path.match(/^\/draft\/([a-z0-9]+)$/))) return { name: "draft", arg: m[1], query };
-  if ((m = path.match(/^\/(browse|saved|shopping|prep|draft)\/?$/))) return { name: m[1], arg: null, query };
+  if ((m = path.match(/^\/(browse|saved|shopping|prep|draft|cookin|admin)\/?$/))) return { name: m[1], arg: null, query };
   return { name: "missing", arg: null, query };
 }
 

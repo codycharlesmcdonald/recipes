@@ -10,7 +10,7 @@ import { cleanMine, withRecipe } from "./own.js";
 
 // mine is his own recipes: a list of recipe files, newest first (see own.js). A page that finds it in a later
 // format than this one leaves it alone and says to reload.
-export const FORMAT = { stars: 1, shopping: 1, plan: 1, drafts: 1, eatAt: 1, mine: 1 };
+export const FORMAT = { stars: 1, shopping: 1, plan: 1, drafts: 1, eatAt: 1, mine: 1, journal: 1, admin: 1 };
 
 const list = (x) => (Array.isArray(x) ? x : []);
 
@@ -48,6 +48,23 @@ export function eatAt() {
   return realTime(t) ? t : "18:30";
 }
 export function setEatAt(t) { return store.set("eatAt", FORMAT.eatAt, t); }
+
+// What's cookin'? the journal: { id, date "YYYY-MM-DD", dish, recipeId, notes, at }, newest day first, and on
+// one day the last added first. Each field is checked on the way in, as with the others.
+export function journal() {
+  const day = (x) => (typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x) ? x : "");
+  return list(store.get("journal", FORMAT.journal, []))
+    .filter((e) => e && typeof e === "object" && typeof e.id === "string" && e.id && typeof e.dish === "string" && e.dish.trim())
+    .map((e) => ({ id: e.id, date: day(e.date), dish: e.dish, recipeId: typeof e.recipeId === "string" ? e.recipeId : "",
+      notes: typeof e.notes === "string" ? e.notes : "", at: Number.isFinite(e.at) ? e.at : 0 }))
+    .sort((a, b) => (a.date === b.date ? b.at - a.at : a.date < b.date ? 1 : -1));
+}
+export function addJournal(entry) { return store.put("journal", FORMAT.journal, [entry, ...journal().filter((e) => e.id !== entry.id)]); }
+export function deleteJournal(id) { return store.put("journal", FORMAT.journal, journal().filter((e) => e.id !== id)); }
+
+// the admin switch on this device (pages/admin.js): true shows "Edit on GitHub" on cookbook recipes
+export function admin() { return store.get("admin", FORMAT.admin, false) === true; }
+export function setAdmin(on) { return store.put("admin", FORMAT.admin, on === true); }
 
 export function myRecipes() { return cleanMine(store.get("mine", FORMAT.mine, [])); }
 // true when the device itself holds this recipe, not only this visit (a browser that saves nothing holds his

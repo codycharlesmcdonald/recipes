@@ -11,9 +11,11 @@ import { shopping } from "./pages/shopping.js";
 import { prep } from "./pages/prep.js";
 import { draft } from "./pages/draft.js";
 import { recipe } from "./pages/recipe.js";
+import { cookin } from "./pages/cookin.js";
+import { admin } from "./pages/admin.js";
 
 const app = document.getElementById("app");
-const PAGES = { home, browse, saved, shopping, prep, draft, recipe };
+const PAGES = { home, browse, saved, shopping, prep, draft, recipe, cookin, admin };
 let data = null;
 let leave = null; // what the page on show wants done when it is left (the recipe page lets go of the screen lock)
 let unstick = null;

@@ -1,4 +1,4 @@
-// Home: the five doors, set like a cookbook's contents page, with the chapters and what is in them beside the doors.
+// Home: the six doors, set like a cookbook's contents page, with the chapters and what is in them beside the doors.
 import { h, put } from "../dom.js";
 import { countText, chapterList, chapterOf, SITE_TITLE } from "../lib.js";
 import { counts } from "../shopping-list.js";
@@ -14,11 +14,13 @@ export function home(app, data) {
   const toGet = counts(state.shopping()).toGet;
   const planned = state.plan().items.filter((x) => here(x.id)).length;
   const saved = state.stars().filter(here).length;
+  const nCooked = state.journal().length;
 
   const doors = [
     ["Draft", "#/draft", "Write a recipe in the cookbook's format and add it to your recipes.", nDrafts ? countText(nDrafts, "draft", "drafts") : "No drafts"],
     ["Shopping", "#/shopping", "One running list. Add to it from any recipe.", toGet ? toGet + " to get" : "Nothing to get"],
     ["Prep", "#/prep", "Pick what you're cooking and when you eat. Get the start times and a calendar file.", planned ? planned + " planned" : "Nothing planned"],
+    ["What's cookin'?", "#/cookin", "A journal of what you cooked, when, and how it went.", nCooked ? countText(nCooked, "entry", "entries") : "Nothing yet"],
     ["Saved", "#/saved", "The recipes you starred.", saved ? saved + " saved" : "None saved"],
     ["Browse", "#/browse", "Every recipe, by chapter, with search.", countText(data.recipes.length, "recipe", "recipes")],
   ];

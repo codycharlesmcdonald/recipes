@@ -1,44 +1,44 @@
-/* Colours come from the cookbook's own palette: #434343, #8aa899, #e1d9cc, #f4f2ef, #ffffff.
-   The greens, the firmer rule and the outline of controls are that sage and that sand taken darker or lighter.
-   --line and --rule are hairlines between things. --control is the edge of anything that is pressed or typed
-   into, and is dark enough against the page to be seen (3 to 1 or better). System fonts only. */
+/* Black and white (Cody, Dec 2, 2026: "black & white colours"). --line and --rule are hairlines between things.
+   --control is the edge of anything that is pressed or typed into, dark enough against the page to be seen.
+   System fonts for the site; --hand is the handwriting face of the note cards. */
 :root {
-  --paper: #f4f2ef;
+  --paper: #ffffff;
   --surface: #ffffff;
-  --line: #e1d9cc;
-  --rule: #cdc3b2;
-  --control: #8f8672;
-  --ink: #434343;
-  --ink-soft: #666c68;
-  --head: #2f4a3d;
-  --accent: #3f6453;
-  --accent-fill: #8aa899;
-  --tint: #e3eae5;
+  --line: #e4e4e4;
+  --rule: #c8c8c8;
+  --control: #767676;
+  --ink: #000000;
+  --ink-soft: #555555;
+  --head: #000000;
+  --accent: #000000;
+  --accent-fill: #000000;
+  --tint: #f2f2f2;
   --on-accent: #ffffff;
-  --warn: #8a4b2a;
+  --warn: #000000;
   --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5.6 11.4l3.7 3.7 7.1-8.2' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --serif: "Iowan Old Style", Charter, Georgia, "Times New Roman", serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --hand: "Patrick Hand", Noteworthy, "Bradley Hand", "Segoe Print", cursive;
   --bar: 54px;
   --gutter: 40px;
   --nav-pad: 14px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #25302b;
-    --surface: #2d3933;
-    --line: #42514a;
-    --rule: #5a6b62;
-    --control: #8aa899;
-    --ink: #ece6db;
-    --ink-soft: #b3bdb6;
-    --head: #e1d9cc;
-    --accent: #a9c4b6;
-    --accent-fill: #8aa899;
-    --tint: #364840;
-    --on-accent: #25302b;
-    --warn: #e2ad8b;
-    --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5.6 11.4l3.7 3.7 7.1-8.2' fill='none' stroke='%2325302b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --paper: #000000;
+    --surface: #000000;
+    --line: #333333;
+    --rule: #4d4d4d;
+    --control: #8c8c8c;
+    --ink: #ffffff;
+    --ink-soft: #b3b3b3;
+    --head: #ffffff;
+    --accent: #ffffff;
+    --accent-fill: #ffffff;
+    --tint: #262626;
+    --on-accent: #000000;
+    --warn: #ffffff;
+    --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5.6 11.4l3.7 3.7 7.1-8.2' fill='none' stroke='%23000000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
 }
 
@@ -75,6 +75,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   display: inline-flex; align-items: center; border-radius: 6px;
   background: linear-gradient(var(--accent-fill), var(--accent-fill)) no-repeat var(--nav-pad) 100% / 0 2px;
 }
+.nav-icon { display: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .nav a:hover { color: var(--accent); background-image: linear-gradient(var(--rule), var(--rule)); background-size: calc(100% - 2 * var(--nav-pad)) 2px; }
 .nav a[aria-current="page"] { color: var(--head); font-weight: 650; background-image: linear-gradient(var(--accent-fill), var(--accent-fill)); background-size: calc(100% - 2 * var(--nav-pad)) 2px; }
 
@@ -91,7 +92,7 @@ p { margin: 0 0 12px; }
 .small, small { font-size: 15px; max-width: 29rem; }
 .lede { font-size: 19px; color: var(--ink-soft); max-width: 40rem; margin-bottom: 8px; text-wrap: pretty; }
 .empty { font: italic 20px/1.5 var(--serif); color: var(--ink-soft); margin: 14px 0 18px; max-width: 34rem; }
-.warn { color: var(--warn); }
+.warn { color: var(--warn); font-weight: 650; } /* black and white: a warning is told apart by its weight */
 .count { margin: 0 0 4px; }
 .kicker { margin: 0 0 10px; font-size: 15px; color: var(--ink-soft); }
 .kicker a { color: inherit; display: inline-block; padding: 13px 0; margin: -13px 0; }
@@ -235,7 +236,7 @@ a.row-link { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax
 .days, .yours { display: inline-block; font: 500 14px/1.35 var(--sans); color: var(--ink); border: 1px solid var(--rule); border-radius: 5px; padding: 0 8px; white-space: nowrap; }
 /* The mark on one of his own recipes ("Yours"): the same outline as the days tag, in the colour of the site's
    own words, so the two can sit side by side and still be told apart. */
-.yours { color: var(--accent); flex: none; }
+.yours { color: var(--ink-soft); flex: none; }
 button.star { width: 44px; padding: 0; border-color: transparent; color: var(--accent); flex: none; margin-right: -10px; }
 button.star[aria-pressed="true"] { background: transparent; border-color: transparent; }
 button.star.with-text { width: auto; margin: 0; padding: 0 16px 0 12px; border-color: var(--control); color: var(--head); }
@@ -352,7 +353,7 @@ fieldset.time { border: 0; padding: 0; margin: 0 0 20px; min-width: 0; }
 fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-bottom: 6px; }
 .time-boxes { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 12px; }
 .say { margin: 12px 0 0; color: var(--head); font-weight: 500; max-width: 34rem; }
-.say.warn { color: var(--warn); } /* the line refuses something: the colour of the list of what is missing */
+.say.warn { color: var(--warn); font-weight: 650; } /* the line refuses something: the colour of the list of what is missing */
 .days-field { margin: 0 0 20px; }
 .days-field .field { margin: 0; }
 .days-field .say:empty { margin: 0; } /* in the page while empty, so its words are heard when they arrive; no room taken until then */
@@ -432,7 +433,8 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
 
 /* ---------- phone ---------- */
 @media (max-width: 699px) {
-  :root { --gutter: 16px; }
+  :root { --gutter: 16px; --bar: 60px; }
+  .top { position: sticky; top: 0; z-index: 9; background: var(--paper); }
   .top-in { padding-top: 12px; padding-bottom: 10px; }
   body[data-page="home"] .top { border-bottom: 0; }
   body[data-page="home"] .brand { display: none; }
@@ -440,7 +442,8 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; gap: 0; margin: 0; background: var(--surface); border-top: 1px solid var(--rule);
     padding: 0 max(2px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(2px, env(safe-area-inset-left));
   }
-  .nav a { flex: 1; min-width: 0; min-height: var(--bar); padding: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; border-radius: 0; border-top: 2px solid transparent; }
+  .nav a { flex: 1; min-width: 0; min-height: var(--bar); padding: 0; display: flex; flex-direction: column; gap: 3px; align-items: center; justify-content: center; font-size: 12px; border-radius: 0; border-top: 2px solid transparent; white-space: nowrap; }
+  .nav-icon { display: block; }
   .nav a, .nav a:hover, .nav a[aria-current="page"] { background-image: none; }
   .nav a[aria-current="page"] { border-top-color: var(--accent); }
   .nav a:focus-visible { outline-offset: -3px; }
@@ -481,7 +484,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   body { font-size: 11pt; padding: 0; }
   .top, .skip, .actions, .panel, .kicker, .star, .status, .filter, .field, .row, .stack, details.help, .add-own, .remove, .pick-row, .when-boxes,
   .finish, .form, .drafts, .new-title, .preview-label, .keep-on, .guess, .guess-line, .count, .lede, .plan-note, .warn, .no-print,
-  .own-line, .own-said, .own-ask, .mine-list, .newer,
+  .own-line, .own-said, .own-ask, .mine-list, .newer, .note-panel, .suggest-panel, .admin-line, .journal-form,
   main[data-page="draft"] > h1 { display: none !important; }
   .print-only { display: block; }
   .recipe .ingredients[hidden] { display: block !important; } /* the shopping picker was open: the paper still gets the ingredients */
@@ -515,3 +518,30 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   ol.timeline .what { font-size: 13pt; }
   .preview { border-top: 0; padding-top: 0; }
 }
+
+/* ---------- the note card: a recipe as a handwritten index card, kept as a picture ---------- */
+.note-panel, .suggest-panel { border-top: 2px solid var(--accent-fill); padding: 16px 0 0; margin: 26px 0 8px; max-width: 40rem; }
+.note-panel h2, .suggest-panel h2 { margin-top: 0; }
+.note-card { background: #ffffff; color: #000000; border: 1px solid #c8c8c8; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); padding: 18px 22px 22px; font: 21px/32px var(--hand); margin: 12px 0 16px; }
+.note-card .note-title { font: 30px/40px var(--hand); margin: 0 0 8px; padding-bottom: 6px; border-bottom: 2px solid #000000; }
+.note-card .note-body { background: repeating-linear-gradient(to bottom, transparent 0 31px, #d4d4d4 31px 32px); }
+.note-card h3 { font: 24px/32px var(--hand); color: #000000; margin: 0; text-decoration: underline; text-underline-offset: 4px; }
+.note-card ul, .note-card ol { margin: 0; padding-left: 26px; }
+.note-card li, .note-card p { margin: 0; line-height: 32px; }
+.suggest-panel textarea { width: 100%; min-height: 9rem; font: 16px/1.5 var(--sans); padding: 10px 12px; border: 1px solid var(--control); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.suggest-panel select, .journal-form select { min-height: 44px; }
+a.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 8px; font: 600 16px/1.2 var(--sans); text-decoration: none; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); }
+a.button:hover { background: var(--head); }
+
+/* ---------- What's cookin'? the journal ---------- */
+.journal-form { max-width: 40rem; }
+.journal-form .field { margin-bottom: 14px; }
+.journal-form label { display: block; font-weight: 600; margin-bottom: 6px; }
+.journal-form input, .journal-form textarea { width: 100%; font: 17px/1.5 var(--sans); padding: 10px 12px; border: 1px solid var(--control); border-radius: 8px; background: var(--surface); color: var(--ink); min-height: 44px; }
+.journal-form textarea { min-height: 7rem; }
+ol.journal { list-style: none; margin: 24px 0 0; padding: 0; border-top: 2px solid var(--head); max-width: 40rem; }
+ol.journal > li { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.journal-when { font-size: 15px; color: var(--ink-soft); margin: 0 0 2px; }
+.journal-dish { font: 600 21px/1.3 var(--serif); margin: 0 0 4px; }
+.journal-notes { white-space: pre-wrap; margin: 0 0 6px; font: 20px/1.4 var(--hand); }
+.admin-line { margin-top: 10px; }

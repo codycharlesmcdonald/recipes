@@ -1,0 +1,9 @@
+{
+  "name": "Whole Fam Eats",
+  "short_name": "Fam Eats",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff"
+}

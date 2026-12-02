@@ -10,6 +10,9 @@ import { isOwnId, plainId, twinOf, sameWords, recipeFileOf } from "../own.js";
 import { starButton } from "../lists.js";
 import * as state from "../state.js";
 import { SITE_TITLE } from "./home.js";
+import { notePanel } from "../notecard.js";
+import { suggestPanel } from "../suggest.js";
+import { sourceEditHref } from "./admin.js";
 
 function ownLines(r, data, onDelete) {
   // What is said under the heading about his own recipes: on one of them, that it is his and where it is
@@ -136,6 +139,25 @@ export function recipe(app, data, route) {
   } }, r.own === true ? "Edit" : "Edit a copy as a draft");
   const pdf = pdfHref(r);
 
+  // the note card and a suggestion open under the things to do with the recipe, one at a time
+  const extra = h("div", { class: "recipe-extra" });
+  let opened = null; // [button, panel]
+  const toggle = (btn, make) => {
+    const same = opened && opened[0] === btn;
+    if (opened) { opened[0].setAttribute("aria-expanded", "false"); opened[1].remove(); opened = null; }
+    if (same) return;
+    const panel = make(() => { toggle(btn, make); btn.focus(); });
+    btn.setAttribute("aria-expanded", "true");
+    extra.append(panel);
+    opened = [btn, panel];
+    panel.scrollIntoView({ block: "nearest" });
+  };
+  const cardBtn = h("button", { type: "button", class: "linklike", "aria-expanded": "false" }, "Note card");
+  cardBtn.addEventListener("click", () => toggle(cardBtn, (close) => notePanel(r, close)));
+  const suggestBtn = h("button", { type: "button", class: "linklike", "aria-expanded": "false" }, "Suggest a change");
+  suggestBtn.addEventListener("click", () => toggle(suggestBtn, (close) => suggestPanel(r, close)));
+  const github = state.admin() ? sourceEditHref(r) : "";
+
   // his own recipe: its file, and Delete, answered in a line of their own right under the things to do with
   // it (in a wide window that is the column beside the title, under the links that were pressed)
   const status = statusLine();
@@ -184,12 +206,17 @@ export function recipe(app, data, route) {
     h("div", { class: "row minor" },
       h("button", { type: "button", class: "linklike", onclick: () => window.print() }, "Print"),
       pdf ? h("a", { href: pdf, target: "_blank", rel: "noopener" }, "Tablet PDF") : null,
+      cardBtn,
+      h("a", { href: "#/cookin?dish=" + r.id }, "We cooked this"),
+      suggestBtn,
+      github ? h("a", { href: github, target: "_blank", rel: "noopener" }, "Edit on GitHub") : null,
       ownActions));
 
   status.textContent = takeWord() || ""; // "Added to your recipes", left by Draft
   app.className = "recipe";
   put(app,
     h("div", { class: "recipe-top" }, h("header", { class: "recipe-head" }, recipeHead(r), ownLines(r, data, askDelete)), actions, file ? said : null),
+    extra,
     cols);
   return () => wake.stop();
 }

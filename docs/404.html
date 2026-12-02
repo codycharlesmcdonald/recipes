@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Not here</title>
+<script>
+// The recipe site moved from /grub to /wholefameats on Dec 2, 2026. GitHub Pages serves this page for any
+// address it cannot find, so every old /grub address (a page, a recipe's #/r/ link, a PDF) lands on its match.
+(function () {
+  var p = location.pathname;
+  if (p === "/grub" || p.indexOf("/grub/") === 0) {
+    location.replace("/wholefameats" + p.slice(5) + location.search + location.hash);
+  }
+})();
+</script>
+<style>
+  body { font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; margin: 48px 16px; color: #000; background: #fff; }
+  a { color: #000; }
+</style>
+</head>
+<body>
+<h1>Not here</h1>
+<p>There is no page at this address. <a href="/">Go to the start</a>.</p>
+</body>
+</html>

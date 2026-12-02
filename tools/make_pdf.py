@@ -2,8 +2,8 @@
 
     python3 -I tools/make_pdf.py recipes/<file>.json [--out folder]
 
-The PDF goes to docs/grub/pdf/<id>-v<version>.pdf, where the site links to it. Once the new PDF is there, the
-PDFs of that recipe's earlier versions are taken out of docs/grub/pdf, so a file the site no longer links to
+The PDF goes to docs/wholefameats/pdf/<id>-v<version>.pdf, where the site links to it. Once the new PDF is there, the
+PDFs of that recipe's earlier versions are taken out of docs/wholefameats/pdf, so a file the site no longer links to
 does not stay published. With --out the PDF goes to the folder given, and nothing is taken out of anywhere.
 
 The page is asked for at 509.3 x 679.1 pt, the Paper Pro's screen (1620 x 2160 px at 229 ppi). Chrome writes
@@ -83,7 +83,7 @@ def minutes_text(n):
 
 def days_label(r):
     """The tag of a recipe that needs more than one day: "2-day recipe". Empty for a same-day recipe.
-    The same words as daysLabel in docs/grub/js/lib.js; tools/test_build.py checks the two agree."""
+    The same words as daysLabel in docs/wholefameats/js/lib.js; tools/test_build.py checks the two agree."""
     days = r.get("days")
     if isinstance(days, int) and not isinstance(days, bool) and 2 <= days <= 14:
         return "%d-day recipe" % days
@@ -220,12 +220,12 @@ def remove_earlier_pdfs(folder, recipe_id, version):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("recipe")
-    ap.add_argument("--out", default=None, help="folder for the PDF (default: docs/grub/pdf, where the site links to it)")
+    ap.add_argument("--out", default=None, help="folder for the PDF (default: docs/wholefameats/pdf, where the site links to it)")
     args = ap.parse_args()
     src = os.path.abspath(args.recipe)
     r = json.load(open(src, encoding="utf-8"))
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    out_dir = os.path.abspath(args.out) if args.out else os.path.join(root, "docs", "grub", "pdf")
+    out_dir = os.path.abspath(args.out) if args.out else os.path.join(root, "docs", "wholefameats", "pdf")
     work_dir = os.path.join(root, "pdf-work")          # the HTML each PDF is printed from; not published
     os.makedirs(out_dir, exist_ok=True)
     os.makedirs(work_dir, exist_ok=True)

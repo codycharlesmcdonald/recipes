@@ -153,13 +153,13 @@ const doorCounts = () => Object.fromEntries($$("ol.doors a").map((a) => [text(a.
 try {
   await flow("home", async () => {
     await open("#/");
-    check("home: five doors, in order", $$("ol.doors a .door-name").map(text), ["Draft", "Shopping", "Prep", "Saved", "Browse"]);
-    check("home: where the doors lead", $$("ol.doors a").map((a) => a.getAttribute("href")), ["#/draft", "#/shopping", "#/prep", "#/saved", "#/browse"]);
+    check("home: six doors, in order", $$("ol.doors a .door-name").map(text), ["Draft", "Shopping", "Prep", "What's cookin'?", "Saved", "Browse"]);
+    check("home: where the doors lead", $$("ol.doors a").map((a) => a.getAttribute("href")), ["#/draft", "#/shopping", "#/prep", "#/cookin", "#/saved", "#/browse"]);
     check("home: the counts with nothing kept yet", $$("ol.doors a .door-count").map(text),
-      ["No drafts", "Nothing to get", "Nothing planned", "None saved", data.recipes.length + " recipes"]);
-    check("home: each door says what it is for", $$("ol.doors a .door-what").map((x) => text(x).length > 15), [true, true, true, true, true]);
-    check("home: the five areas are reachable from every page", $$("#nav a").map((a) => [text(a), a.getAttribute("href")]),
-      [["Draft", "#/draft"], ["Shopping", "#/shopping"], ["Prep", "#/prep"], ["Saved", "#/saved"], ["Browse", "#/browse"]]);
+      ["No drafts", "Nothing to get", "Nothing planned", "Nothing yet", "None saved", data.recipes.length + " recipes"]);
+    check("home: each door says what it is for", $$("ol.doors a .door-what").map((x) => text(x).length > 15), [true, true, true, true, true, true]);
+    check("home: the six areas are reachable from every page", $$("#nav a").map((a) => [text(a), a.getAttribute("href")]),
+      [["Draft", "#/draft"], ["Shopping", "#/shopping"], ["Prep", "#/prep"], ["Cookin'", "#/cookin"], ["Saved", "#/saved"], ["Browse", "#/browse"]]);
     check("home: the site title links home", $(".brand").getAttribute("href"), "#/");
     check("home: the chapters", $$("ul.chapters .chapter-name").map(text), allChapters);
     check("home: a chapter leads to Browse, narrowed to it", $$("ul.chapters a")[0].getAttribute("href"), "#/browse?chapter=" + encodeURIComponent(data.sections[0]));
@@ -229,7 +229,7 @@ try {
     check("browse: the Browse door shows every recipe, whatever was picked last time", [rowTitles().length, $("#search").value, text($(".count"))], [data.recipes.length, "", data.recipes.length + " recipes"]);
 
     await go("#/r/pad-thai-baby", "recipe");
-    check("recipe: the address #/r/<id> still works", [text($("h1")), doc().title], ["Pad Thai, Baby", "Pad Thai, Baby | Hi, My Name is Food"]);
+    check("recipe: the address #/r/<id> still works", [text($("h1")), doc().title], ["Pad Thai, Baby", "Pad Thai, Baby | Whole Fam Eats"]);
     check("recipe: ticking ingredients and numbered steps", [$$(".ingredients ul.ing input[type=checkbox]").length, $$(".ingredients li.aside").length, $$(".method ol.steps li").length],
       [realIngredients(padThai).length, 3, padThai.steps.reduce((n, g) => n + g.items.length, 0)]);
     check("recipe: the things to do with it", ["Add to shopping list", "Plan a meal", "Print", "Edit a copy as a draft"].map((x) => Boolean(button(x))), [true, true, true, true]);
@@ -242,7 +242,7 @@ try {
       check("recipe: its status line is in the page while it is empty, and takes no room there",
         [$(".switch-note").getAttribute("role"), text($(".switch-note")), win().getComputedStyle($(".switch-note")).display === "none", $(".switch-note").getBoundingClientRect().height], ["status", "", false, 0]);
     }
-    check("recipe: a line for the paper names the cookbook and the chapter, and is not on the screen", [text($(".print-only")), win().getComputedStyle($(".print-only")).display], ["Hi, My Name is Food, Grub", "none"]);
+    check("recipe: a line for the paper names the cookbook and the chapter, and is not on the screen", [text($(".print-only")), win().getComputedStyle($(".print-only")).display], ["Whole Fam Eats, Grub", "none"]);
     audit("recipe");
     // a window shorter than the ingredient list
     frame.setAttribute("height", "500");
@@ -891,13 +891,13 @@ try {
     check("days: and with the slip put right the control moves on as it would have", [daysBox().value, daysSaid(), $("#takes").classList.contains("warn")],
       ["3", "The total time is 48 hours or more, so this is set to 3 days.", false]);
     check("days: a line that only says why the control moved is quiet, and the control is not marked as wrong",
-      [$("#days-note").classList.contains("warn"), daysBox().hasAttribute("aria-invalid"), styleOf($("#days-note")).color === quietNote, styleOf(daysBox()).borderTopColor === plainEdge], [false, false, true, true]);
+      [$("#days-note").classList.contains("warn"), daysBox().hasAttribute("aria-invalid"), (styleOf($("#days-note")).color === quietNote && Number(styleOf($("#days-note")).fontWeight) < 600), styleOf(daysBox()).borderTopColor === plainEdge], [false, false, true, true]);
     pick(daysBox(), "2");
     const tooFew = "The total time is 48 hours or more, so this recipe needs at least 3 days. Under Days it needs, pick 3 days or more.";
     check("days: choosing fewer days than the time allows is refused in plain words that name the recipe and the control, where the other problems show and beside the control, and no file is made",
       [daysBox().value, needed(), daysSaid(), $("#recipe-file").value], ["2", "No recipe file yet. " + tooFew, tooFew, ""]);
     check("days: a refusal does not look like the quiet note: the line is in the warning colour, the control is marked as wrong and edged in the same colour, and the colour can be read on the page",
-      [$("#days-note").classList.contains("warn"), daysBox().getAttribute("aria-invalid"), styleOf($("#days-note")).color === quietNote, styleOf(daysBox()).borderTopColor === styleOf($("#days-note")).color,
+      [$("#days-note").classList.contains("warn"), daysBox().getAttribute("aria-invalid"), (styleOf($("#days-note")).color === quietNote && Number(styleOf($("#days-note")).fontWeight) < 600), styleOf(daysBox()).borderTopColor === styleOf($("#days-note")).color,
         styleOf(daysBox()).borderTopColor === plainEdge, contrast(styleOf($("#days-note")).color, pageColour()) >= 4.5, $("#days-note").getAttribute("role")],
       [true, "true", false, true, false, true, "status"]);
     button("Copy recipe file").click();
@@ -1065,7 +1065,7 @@ try {
       check("yours: what he typed is only ever text on its page, and on paper it says whose recipe it is", [text($(".headnote")), $("#app img"), text($(".book-line"))],
         ["<img src=x> & toast", null, "Your own recipe, Snacks"]);
       check("yours: its page has Edit, its recipe file and Delete, and no tablet PDF", $$(".row.minor button, .row.minor a").map(text),
-        ["Print", "Edit", "Download recipe file", "Copy recipe file", "Delete"]);
+        ["Print", "Note card", "We cooked this", "Suggest a change", "Edit", "Download recipe file", "Copy recipe file", "Delete"]);
       check("yours: the mark sits after the time, heard as its own sentence", [text($(".recipe-head .meta")).startsWith(timeFacts(toast).ready + ". Yours."), $(".recipe-head .meta .yours").nextElementSibling.textContent],
         [true, "."]);
       audit("one of his own recipes");
@@ -1527,7 +1527,7 @@ try {
     await go("#/saved", "saved");
     check("damaged: Saved draws", rowTitles(), ["Pad Thai, Baby"]);
     await go("#/", "home");
-    check("damaged: Home counts what is real", doorCounts(), { Draft: "2 drafts", Shopping: "1 to get", Prep: "2 planned", Saved: "1 saved", Browse: data.recipes.length + " recipes" });
+    check("damaged: Home counts what is real", doorCounts(), { Draft: "2 drafts", Shopping: "1 to get", Prep: "2 planned", "What's cookin'?": "Nothing yet", Saved: "1 saved", Browse: data.recipes.length + " recipes" });
 
     // and if a page does fail for a reason nobody thought of, it says so and the site carries on
     const real = win().Intl.DateTimeFormat;
@@ -1685,8 +1685,58 @@ try {
         box(nameBox).bottom - box(planLine.querySelector(".days")).bottom >= 3.5, box(planLine.querySelector(".t")).top - box(nameBox).top >= 3.5],
       [true, true, true, true]);
     const bar = $("#nav").getBoundingClientRect();
-    check("phone: the five names are a bar at the bottom", [win().getComputedStyle($("#nav")).position, Math.round(bar.bottom), Math.round(bar.width), $$("#nav a").map(text)],
-      ["fixed", 844, 390, ["Draft", "Shopping", "Prep", "Saved", "Browse"]]);
+    check("phone: the six names are a bar at the bottom", [win().getComputedStyle($("#nav")).position, Math.round(bar.bottom), Math.round(bar.width), $$("#nav a").map(text)],
+      ["fixed", 844, 390, ["Draft", "Shopping", "Prep", "Cookin'", "Saved", "Browse"]]);
+  });
+
+  await flow("note card, suggestions, the journal and admin", async () => {
+    wipe();
+    await open("#/r/aioli");
+    const r = data.recipes.find((x) => x.id === "aioli");
+    button("Note card").click();
+    check("note card: opens under the recipe with its title and every step", [text($(".note-card .note-title")), $$(".note-card ol li").length, button("Note card").getAttribute("aria-expanded")],
+      [r.title, r.steps.reduce((n, g) => n + g.items.length, 0), "true"]);
+    check("note card: written in the handwriting face", /Patrick Hand/.test(styleOf($(".note-card")).fontFamily), true);
+    button("Save as image").click();
+    await until("the card picture", () => handed.length > 0, 8000);
+    const [cardName, cardWords] = await lastFile();
+    check("note card: kept as a picture named for the recipe", [cardName, cardWords.length > 5000, cardWords.slice(1, 4)], ["aioli-card.png", true, "PNG"]);
+    button("Close").click();
+    check("note card: Close puts it away", [$(".note-card"), button("Note card").getAttribute("aria-expanded")], [null, "false"]);
+
+    button("Suggest a change").click();
+    const mail = () => decodeURIComponent($(".suggest-panel a.button").getAttribute("href"));
+    check("suggest: starts from the recipe's title, in an email to Cody", [$("#s-text").value, mail().startsWith("mailto:cody@pantsonmyhead.com?subject=Whole Fam Eats suggestion: " + r.title + ", title")], [r.title, true]);
+    pick($("#s-part"), "Steps");
+    check("suggest: the steps, numbered, when Steps is picked", $("#s-text").value.startsWith("1. "), true);
+    type($("#s-text"), "1. Less garlic.");
+    check("suggest: the part and the change go in the email", [mail().includes("Part: Steps"), mail().includes("1. Less garlic.")], [true, true]);
+
+    check("journal: the recipe's We cooked this opens the journal with it", hrefOf(".row.minor a[href^='#/cookin']"), "#/cookin?dish=aioli");
+    await go("#/cookin?dish=aioli", "cookin");
+    check("journal: We cooked this fills in the dish", $("#j-dish").value, r.title);
+    type($("#j-notes"), "Too much garlic.\nKids loved it.");
+    button("Add to the journal").click();
+    check("journal: added, linked to the recipe, notes kept as written", [text($("ol.journal .journal-dish")), hrefOf("ol.journal .journal-dish a"), $("ol.journal .journal-notes").textContent],
+      [r.title, "#/r/aioli", "Too much garlic.\nKids loved it."]);
+    type($("#j-dish"), "Tacos from the truck");
+    button("Add to the journal").click();
+    check("journal: any words do, and the last added on a day is first", $$("ol.journal .journal-dish").map(text), ["Tacos from the truck", r.title]);
+    audit("journal");
+    $$("ol.journal button").find((b) => text(b) === "Delete").click();
+    check("journal: Delete takes it off", $$("ol.journal .journal-dish").map(text), [r.title]);
+    await go("#/", "home");
+    check("journal: Home counts it", doorCounts()["What's cookin'?"], "1 entry");
+
+    await go("#/admin", "admin");
+    $("#admin-on").click();
+    await go("#/r/aioli", "recipe");
+    check("admin: switched on, a cookbook recipe links to its file on GitHub", hrefOf("a[href*='github.com']"), "https://github.com/codycharlesmcdonald/recipes/edit/main/recipes/aioli.json");
+    await go("#/admin", "admin");
+    $("#admin-on").click();
+    await go("#/r/aioli", "recipe");
+    check("admin: switched off, no link", $("a[href*='github.com']"), null);
+    wipe();
   });
 } finally {
   wipe();

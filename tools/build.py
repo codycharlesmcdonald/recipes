@@ -1,4 +1,4 @@
-"""Check every recipe in recipes/ and write the one data file the site loads, docs/grub/data/recipes.json.
+"""Check every recipe in recipes/ and write the one data file the site loads, docs/wholefameats/data/recipes.json.
 
     python3 -I -B tools/build.py
 
@@ -80,16 +80,16 @@ def check(r, name):
 
 
 def unlinked_pdfs(root, recipes):
-    """The PDFs in <root>/docs/grub/pdf that no recipe links to: an earlier version's file, or one whose recipe
+    """The PDFs in <root>/docs/wholefameats/pdf that no recipe links to: an earlier version's file, or one whose recipe
     is gone. They go out with the site all the same, so the build names them."""
-    folder = os.path.join(root, "docs", "grub", "pdf")
+    folder = os.path.join(root, "docs", "wholefameats", "pdf")
     linked = {r["pdf"] for r in recipes if r.get("pdf")}
     names = os.listdir(folder) if os.path.isdir(folder) else []
     return sorted("pdf/" + n for n in names if n.lower().endswith(".pdf") and "pdf/" + n not in linked)
 
 
 def main(root=ROOT):
-    """Check the recipes in <root>/recipes and write <root>/docs/grub/data/recipes.json. root is this project,
+    """Check the recipes in <root>/recipes and write <root>/docs/wholefameats/data/recipes.json. root is this project,
     except in tools/test_build.py, which builds a throwaway folder."""
     recipes, bad = [], 0
     for path in sorted(glob.glob(os.path.join(root, "recipes", "*.json"))):
@@ -108,14 +108,14 @@ def main(root=ROOT):
         bad += bool(errs)
         if not errs:
             pdf = "pdf/%s-v%s.pdf" % (r["id"], r["version"])
-            if os.path.exists(os.path.join(root, "docs", "grub", pdf)):
+            if os.path.exists(os.path.join(root, "docs", "wholefameats", pdf)):
                 r["pdf"] = pdf
             recipes.append(r)
     if bad:
         sys.exit("%d recipe file(s) failed; nothing written" % bad)
     recipes.sort(key=lambda r: (SECTION_ORDER.index(r.get("section")) if r.get("section") in SECTION_ORDER else len(SECTION_ORDER),
                                 r["title"].lower()))
-    out = os.path.join(root, "docs", "grub", "data", "recipes.json")
+    out = os.path.join(root, "docs", "wholefameats", "data", "recipes.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
         json.dump({"sections": SECTION_ORDER, "recipes": recipes}, fh, ensure_ascii=False, separators=(",", ":"))
@@ -124,7 +124,7 @@ def main(root=ROOT):
     spare = unlinked_pdfs(root, recipes)
     if spare:
         one = len(spare) == 1
-        print("Note: no recipe links to %s in docs/grub: %s. %s still published with the site. tools/make_pdf.py "
+        print("Note: no recipe links to %s in docs/wholefameats: %s. %s still published with the site. tools/make_pdf.py "
               "takes out a recipe's earlier PDFs when it makes the new one; a file left over can be deleted."
               % ("this PDF" if one else "these %d PDFs" % len(spare), ", ".join(spare), "It is" if one else "They are"))
 

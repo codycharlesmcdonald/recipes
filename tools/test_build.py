@@ -38,8 +38,8 @@ DAYS_SHAPE = "days must be a whole number from 2 to 14 (leave it out for a recip
 
 
 def site_lib():
-    """The words of docs/grub/js/lib.js, where the site keeps the same numbers and the tag's words."""
-    with open(os.path.join(ROOT, "docs", "grub", "js", "lib.js"), encoding="utf-8") as fh:
+    """The words of docs/wholefameats/js/lib.js, where the site keeps the same numbers and the tag's words."""
+    with open(os.path.join(ROOT, "docs", "wholefameats", "js", "lib.js"), encoding="utf-8") as fh:
         return fh.read()
 
 
@@ -154,7 +154,7 @@ class TheRealRecipes(unittest.TestCase):
 
 
 class OwnRecipeAddresses(unittest.TestCase):
-    """A visitor's own recipes live at "my--" and a plain id on their device (docs/grub/js/own.js). That never
+    """A visitor's own recipes live at "my--" and a plain id on their device (docs/wholefameats/js/own.js). That never
     meets a cookbook address because the build refuses "--" in an id, so these hold the two to the same rule."""
 
     def test_an_address_of_ones_own_is_never_a_cookbook_id(self):
@@ -165,7 +165,7 @@ class OwnRecipeAddresses(unittest.TestCase):
         self.assertEqual(build.check(recipe(id="beans"), "beans"), [])
 
     def test_the_site_holds_the_same_id_rule(self):
-        with open(os.path.join(ROOT, "docs", "grub", "js", "own.js"), encoding="utf-8") as fh:
+        with open(os.path.join(ROOT, "docs", "wholefameats", "js", "own.js"), encoding="utf-8") as fh:
             own = fh.read()
         self.assertIn('const ID = /' + build.ID_RE.pattern.replace("(-", "(?:-") + '/;', own)
         self.assertEqual(int(re.search(r"export const MAX_ID = (\d+);", own).group(1)), 60)
@@ -182,9 +182,9 @@ class WholeBuild(unittest.TestCase):
                 with open(os.path.join(root, "recipes", r["id"] + ".json"), "w", encoding="utf-8") as fh:
                     json.dump(r, fh)
             if pdfs:
-                os.makedirs(os.path.join(root, "docs", "grub", "pdf"))
+                os.makedirs(os.path.join(root, "docs", "wholefameats", "pdf"))
             for name in pdfs:       # stand-ins: the build only looks at which files are there
-                with open(os.path.join(root, "docs", "grub", "pdf", name), "wb") as fh:
+                with open(os.path.join(root, "docs", "wholefameats", "pdf", name), "wb") as fh:
                     fh.write(b"%PDF-1.4\n")
             said, stopped = io.StringIO(), None
             with contextlib.redirect_stdout(said):
@@ -192,7 +192,7 @@ class WholeBuild(unittest.TestCase):
                     build.main(root)
                 except SystemExit as e:
                     stopped = str(e)
-            out = os.path.join(root, "docs", "grub", "data", "recipes.json")
+            out = os.path.join(root, "docs", "wholefameats", "data", "recipes.json")
             data = None
             if os.path.exists(out):
                 with open(out, encoding="utf-8") as fh:
@@ -229,10 +229,10 @@ class WholeBuild(unittest.TestCase):
         self.assertEqual(data["recipes"][0]["pdf"], "pdf/soaked-beans-v2.pdf")
         note = [line for line in said.splitlines() if line.startswith("Note:")]
         self.assertEqual(len(note), 1, said)
-        self.assertIn("these 2 PDFs in docs/grub: pdf/old-stew-v3.pdf, pdf/soaked-beans-v1.pdf. They are still published", note[0])
+        self.assertIn("these 2 PDFs in docs/wholefameats: pdf/old-stew-v3.pdf, pdf/soaked-beans-v1.pdf. They are still published", note[0])
         self.assertNotIn("soaked-beans-v2.pdf", note[0])
         said, _stopped, _data = self.run_build([beans], pdfs=["soaked-beans-v2.pdf", "soaked-beans-v1.pdf"])
-        self.assertIn("Note: no recipe links to this PDF in docs/grub: pdf/soaked-beans-v1.pdf. It is still published", said)
+        self.assertIn("Note: no recipe links to this PDF in docs/wholefameats: pdf/soaked-beans-v1.pdf. It is still published", said)
 
     def test_no_note_when_every_pdf_is_linked(self):
         beans = recipe(id="soaked-beans", title="Soaked Beans", version=2)
@@ -295,7 +295,7 @@ class TabletPdfPage(unittest.TestCase):
         # make_pdf.py asks for 509.3 x 679.1 pt and Chrome writes a little under that; the tablet's screen is
         # 1620 x 2160 px at 229 px to the inch. Read from the files themselves, the first page's size.
         measured = 0
-        for path in sorted(glob.glob(os.path.join(ROOT, "docs", "grub", "pdf", "*.pdf"))):
+        for path in sorted(glob.glob(os.path.join(ROOT, "docs", "wholefameats", "pdf", "*.pdf"))):
             with open(path, "rb") as fh:
                 box = re.search(rb"/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]", fh.read())
             if not box:
