@@ -20,8 +20,7 @@
   let view = "scores";
   const open = { score: null, pull: null, card: null, report: null };   // "new", or the id of the entry open for changing
   const forms = { score: null, pull: null, card: null, report: null };
-  let reading = null;                          // a report just read from a file and not saved yet: { rep } or { error }
-  let updateCards = true;                      // whether saving that report also updates the cards on Utilization  // the open form of each kind, kept so a redraw never empties it
+  let reading = null;                          // the last Pull & log batch: { results: [{ rep, pdf } | { dup } | { error, entry }] }
   let sourcesOpen = false;                     // the list of free places to see a score, on Scores
   let scoreFill = null;                        // what a new score form starts with when it opens from that list
   let historyShown = HISTORY_PAGE;
@@ -492,31 +491,100 @@
     return "Credit couldn't find any words in that file. If it's a scan or a photo, save the report from the bureau's site as a PDF instead.";
   }
 
-  // The file is read here, in this browser, and nothing in it is run or sent anywhere.
-  async function readReport(file) {
-    if (!file) return;
+  const F = window.Credit.files;
+  const MAX_FILES = 6;
+
+  // Reads one file here, in this browser. Nothing in it is run or sent anywhere.
+  async function readOne(file) {
+    try {
+      if (file.size > C.MAX.reportBytes) return { error: "big" };
+      return R.read(await window.Credit.pdfText(new Uint8Array(await file.arrayBuffer())));
+    } catch (e) {
+      return { error: "empty" };
+    }
+  }
+
+  const sameReport = (a, b) => a.bureau === b.bureau && a.date === b.date && a.accounts.length === b.accounts.length && a.inquiries.length === b.inquiries.length;
+
+  // Pull & log: every file picked is read, and each good one is saved and logged at once, with its PDF kept on
+  // this device. One toast can undo the whole batch. A file that won't read is noted in the problem log.
+  async function readReports(files) {
+    files = Array.from(files || []).slice(0, MAX_FILES);
+    if (!files.length) return;
     $("#report-reading").hidden = false;
     $("#report-pick").disabled = true;
-    let result;
-    try {
-      if (file.size > C.MAX.reportBytes) result = { error: "big" };
-      else result = R.read(await window.Credit.pdfText(new Uint8Array(await file.arrayBuffer())));
-    } catch (e) {
-      result = { error: "empty" };
+    const day = C.today();
+    const results = [];
+    for (const file of files) {
+      const result = await readOne(file);
+      if (result.error) {
+        const entry = F.logError("read", result.error, result.bureau || "unknown bureau");
+        results.push({ error: readError(result.error, result.bureau), entry });
+        continue;
+      }
+      const date = C.validDay(result.date) && result.date <= day ? result.date : day;
+      const rep = C.tidyImport(Object.assign({}, result, { id: C.newId(), date, saved: day }));
+      if (!rep) {
+        const entry = F.logError("read", "unread", result.bureau || "unknown bureau");
+        results.push({ error: readError("unread", result.bureau), entry });
+      } else if (state.imports.concat(results.filter(r => r.rep).map(r => r.rep)).some(x => sameReport(x, rep))) {
+        results.push({ dup: rep });
+      } else {
+        results.push({ rep, file });
+      }
     }
     $("#report-reading").hidden = true;
     $("#report-pick").disabled = false;
-    if (result.error) reading = { error: readError(result.error, result.bureau) };
-    else {
-      const day = C.today();
-      const date = C.validDay(result.date) && result.date <= day ? result.date : day;
-      const rep = C.tidyImport(Object.assign({}, result, { id: C.newId(), date, saved: day }));
-      reading = rep ? { rep } : { error: readError("unread", result.bureau) };
-    }
-    updateCards = true;
-    render();
+    $("#pull-next").hidden = true;
+    await saveBatch(results);
     const box = $("#report-result");
     if (box.scrollIntoView) box.scrollIntoView({ block: "start" });
+  }
+
+  async function saveBatch(results) {
+    const fresh = results.filter(r => r.rep);
+    const room = C.MAX.imports - state.imports.length;
+    for (const r of fresh.slice(Math.max(room, 0))) { r.error = "That's the most reports Credit keeps. Remove an old one first."; r.rep = null; }
+    const keep = fresh.filter(r => r.rep);
+    const before = { imports: state.imports, pulls: state.pulls };
+    for (const r of keep) {
+      const rep = r.rep;
+      state.imports = state.imports.concat([rep]).sort(C.byDate);
+      if (!state.pulls.some(p => p.bureau === rep.bureau && p.date === rep.date) && state.pulls.length < C.MAX.pulls) {
+        state.pulls = state.pulls.concat([{ id: C.newId(), date: rep.date, bureau: rep.bureau }]).sort(C.byDate);
+      }
+      r.pdf = await F.savePdf(rep.id, r.file);
+      r.file = null;
+    }
+    reading = { results };
+    if (keep.length) commit();
+    render();
+    if (!keep.length) return;
+    const names = listWords(keep.map(r => C.bureauName(r.rep.bureau)));
+    toast("Saved and logged your " + names + " " + (keep.length === 1 ? "report" : "reports") + ".", () => {
+      for (const r of keep) F.removePdf(r.rep.id);
+      state.imports = before.imports;
+      state.pulls = before.pulls;
+      reading = null;
+      commit();
+      render();
+    });
+  }
+
+  // The cards on Utilization the newly saved reports would update, applied oldest report first.
+  function batchCardPlan(reps) {
+    let cards = state.cards;
+    const changed = [];
+    for (const rep of reps.slice().sort(C.byDate)) {
+      const plan = C.cardsFromReport(cards, rep);
+      cards = plan.cards;
+      for (const n of plan.changed) if (changed.indexOf(n) < 0) changed.push(n);
+    }
+    return { cards, changed };
+  }
+
+  function sendLink(entry) {
+    return el("a", { class: "tinted", href: F.mailLink(entry) }, D.icon("up"), el("span", null, "Send this to Cody"));
   }
 
   function summaryWords(rep) {
@@ -584,56 +652,39 @@
     const slot = $("#report-result");
     slot.textContent = "";
     if (!reading) return;
-    if (reading.error) {
-      const close = el("button", { type: "button", class: "link" }, "Close");
-      close.addEventListener("click", () => { reading = null; render(); });
-      slot.appendChild(el("div", { class: "entry-form read-error" }, el("p", { class: "error", role: "alert" }, reading.error), el("div", { class: "buttons" }, close)));
-      return;
+    const box = el("div", { class: "entry-form read-results" });
+    const saved = reading.results.filter(r => r.rep);
+    for (const r of reading.results) {
+      if (r.rep) {
+        box.appendChild(reportView(r.rep));
+        if (!r.pdf) box.appendChild(el("p", { class: "note" }, "This browser wouldn't keep the PDF itself, so only the summary is saved."));
+      } else if (r.dup) {
+        box.appendChild(el("p", { class: "note" }, "Your " + C.bureauName(r.dup.bureau) + " report from " + D.mediumDay(r.dup.date) + " was already saved, so it was skipped."));
+      } else {
+        box.appendChild(el("div", null, el("p", { class: "error", role: "alert" }, r.error),
+          r.entry ? el("p", { class: "note" }, "If this keeps happening, send it to Cody. The email says only what failed, nothing from your report.") : null,
+          r.entry ? el("div", { class: "buttons" }, sendLink(r.entry)) : null));
+      }
     }
-    const rep = reading.rep;
-    const form = el("form", { class: "entry-form report-form", novalidate: true });
-    form.appendChild(reportView(rep));
-    const cardPlan = C.cardsFromReport(state.cards, rep);
-    if (cardPlan.changed.length) {
-      const box = el("input", { type: "checkbox", class: "f-cards" });
-      box.checked = updateCards;
-      box.addEventListener("change", () => { updateCards = box.checked; });
-      form.appendChild(el("label", { class: "check" }, box, el("span", null, "Also update " + listWords(cardPlan.changed) + " on Utilization with this report's balances and limits")));
+    const buttons = el("div", { class: "buttons" });
+    const plan = batchCardPlan(saved.map(r => r.rep));
+    if (plan.changed.length && !reading.cardsDone) {
+      const upd = D.button("solid", "check", "Update " + listWords(plan.changed) + " on Utilization");
+      upd.addEventListener("click", () => {
+        const before = state.cards;
+        state.cards = plan.cards;
+        reading.cardsDone = true;
+        commit();
+        render();
+        toast("Updated " + listWords(plan.changed) + ".", () => { state.cards = before; reading && (reading.cardsDone = false); commit(); render(); });
+      });
+      buttons.appendChild(upd);
     }
-    form.appendChild(el("p", { class: "note" }, "Saving keeps this summary on this device and logs your " + C.bureauName(rep.bureau) + " report pull for " + D.mediumDay(rep.date) + "."));
-    const save = D.button("solid", "check", "Save", { type: "submit" });
-    const cancel = el("button", { type: "button", class: "link f-cancel" }, "Cancel");
-    cancel.addEventListener("click", () => { reading = null; render(); });
-    form.appendChild(el("div", { class: "buttons" }, save, cancel));
-    form.addEventListener("submit", ev => { ev.preventDefault(); saveReading(cardPlan.changed.length > 0 && updateCards); });
-    slot.appendChild(form);
-  }
-
-  function saveReading(withCards) {
-    const rep = reading && reading.rep;
-    if (!rep) return;
-    if (state.imports.length >= C.MAX.imports) return toast("That's the most reports Credit keeps. Remove an old one first.");
-    const before = { cards: state.cards, pulls: state.pulls };
-    state.imports = state.imports.concat([rep]).sort(C.byDate);
-    if (!state.pulls.some(p => p.bureau === rep.bureau && p.date === rep.date) && state.pulls.length < C.MAX.pulls) {
-      state.pulls = state.pulls.concat([{ id: C.newId(), date: rep.date, bureau: rep.bureau }]).sort(C.byDate);
-    }
-    let changed = [];
-    if (withCards) {
-      const plan = C.cardsFromReport(state.cards, rep);
-      state.cards = plan.cards;
-      changed = plan.changed;
-    }
-    reading = null;
-    commit();
-    render();
-    toast("Saved your " + C.bureauName(rep.bureau) + " report" + (changed.length ? " and updated " + listWords(changed) : "") + ".", () => {
-      state.imports = state.imports.filter(x => x.id !== rep.id);
-      state.cards = before.cards;
-      state.pulls = before.pulls;
-      commit();
-      render();
-    });
+    const close = el("button", { type: "button", class: "link" }, "Done");
+    close.addEventListener("click", () => { reading = null; render(); });
+    buttons.appendChild(close);
+    box.appendChild(buttons);
+    slot.appendChild(box);
   }
 
   function importRow(r) {
@@ -656,14 +707,31 @@
         setOpen("report", null);
         commit();
         render();
+        // The PDF waits until the toast is gone, so Undo brings the whole report back.
+        const pdfGone = setTimeout(() => F.removePdf(gone.id), TOAST_MS + 500);
         toast("Removed the " + C.bureauName(gone.bureau) + " report from " + D.shortDay(gone.date) + ".", () => {
+          clearTimeout(pdfGone);
           state.imports.push(gone);
           state.imports.sort(C.byDate);
           commit();
           render();
         });
       });
-      li.appendChild(el("div", { class: "entry-form" }, reportView(r), el("div", { class: "buttons" }, remove)));
+      const buttons = el("div", { class: "buttons" });
+      const pdf = D.button("tinted", "doc", "Open the PDF", { hidden: true });
+      pdf.addEventListener("click", async () => {
+        const blob = await F.getPdf(r.id);
+        if (!blob) return toast("The PDF isn't on this device anymore.");
+        const url = URL.createObjectURL(new Blob([blob], { type: "application/pdf" }));
+        const link = el("a", { href: url, target: "_blank", rel: "noopener noreferrer" });
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      });
+      F.hasPdf(r.id).then(has => { pdf.hidden = !has; });
+      buttons.append(pdf, remove);
+      li.appendChild(el("div", { class: "entry-form" }, reportView(r), buttons));
     }
     return li;
   }
@@ -684,6 +752,9 @@
     const more = $("#reports-due-link");
     more.textContent = "";
     if (due.length && reportSite()) more.append("Get them free at ", G.link(REPORT_SITE), ".");
+
+    const site = reportSite();
+    $("#pull-go").href = site ? site.url : "#reports";
 
     const list = $("#pull-status");
     list.textContent = "";
@@ -860,6 +931,12 @@
   function renderSettings() {
     const last = state.settings.lastBackup;
     $("#backup-status").textContent = last ? "Last backup saved " + D.mediumDay(last) + "." : "No backup saved yet.";
+    const errs = F.errors();
+    $("#errors-status").textContent = errs.length
+      ? plural(errs.length, "problem", "problems") + " noted on this device, the latest on " + errs[errs.length - 1].at + "."
+      : "Nothing has gone wrong on this device.";
+    $("#errors-buttons").hidden = !errs.length;
+    if (errs.length) $("#errors-send").href = F.mailLink(errs[errs.length - 1]);
   }
 
   const backupFile = () => new File([C.backupText(state, C.today())], "credit-backup-" + C.today() + ".json", { type: "application/json" });
@@ -918,6 +995,8 @@
   function eraseAll() {
     if (!window.confirm("Erase every score, report pull, card, saved report, and setting from this device? This can't be undone.")) return;
     C.erase();
+    F.clearPdfs();
+    F.clearErrors();
     state = C.blank();
     reading = null;
     for (const kind in open) setOpen(kind, null);
@@ -983,10 +1062,15 @@
     $("#pull-add").addEventListener("click", () => { setOpen("pull", "new"); render(); });
     $("#report-pick").addEventListener("click", () => $("#report-file").click());
     $("#report-file").addEventListener("change", ev => {
-      const file = ev.target.files && ev.target.files[0];
+      const files = Array.from(ev.target.files || []);
       ev.target.value = "";
-      readReport(file);
+      readReports(files);
     });
+    $("#pull-go").addEventListener("click", ev => {
+      if (!reportSite()) ev.preventDefault();
+      $("#pull-next").hidden = false;
+    });
+    $("#errors-clear").addEventListener("click", () => { F.clearErrors(); render(); });
     $("#card-add").addEventListener("click", () => { setOpen("card", "new"); render(); $("#card-new .f-name").focus(); });
     $("#history-more").addEventListener("click", () => { historyShown += HISTORY_PAGE; render(); });
     $("#toast-undo").addEventListener("click", () => {

@@ -583,3 +583,10 @@ ul.changes { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
 label.check { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; }
 label.check input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; }
 .row-value .row-sub { display: block; text-align: right; }
+
+/* Pull & log (added 2026-12-07) */
+.steps { margin: 6px 0 0; padding-left: 1.3em; }
+.steps li { margin: 4px 0; }
+.buttons .primary { width: auto; margin-top: 0; }
+.read-results { display: grid; gap: 14px; }
+.read-results .result-head { font-weight: 600; margin: 0; }

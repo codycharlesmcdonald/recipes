@@ -146,13 +146,21 @@
       </div>
     </div>
     <div class="cols cols-reports">
-      <div id="free-reports" class="guide area-top"></div>
       <div class="area-main">
-        <h3>Read a report</h3>
-        <p class="note">Save your report from the bureau's site as a PDF, then pick the file here. Credit reads it on this device and keeps the lenders, balances, limits, statuses, and hard inquiries. Nothing is uploaded, and account numbers, your Social Security number, birth date, and addresses are never kept.</p>
-        <input id="report-file" type="file" accept="application/pdf,.pdf" hidden>
-        <button id="report-pick" class="primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><span>Read a report file</span></button>
-        <p id="report-reading" class="note" role="status" hidden>Reading the file.</p>
+        <h3>Pull &amp; log</h3>
+        <ol class="steps note">
+          <li>Tap Pull &amp; log. AnnualCreditReport.com opens in a new tab. It gives free reports from all three bureaus every week.</li>
+          <li>Save each report there as a PDF.</li>
+          <li>Come back here and pick all the PDFs at once. Credit reads them, logs each pull, shows what changed, and keeps the PDFs.</li>
+        </ol>
+        <p class="note">All of it stays on this device. Nothing is uploaded, and account numbers, your Social Security number, birth date, and addresses are never kept in the log.</p>
+        <input id="report-file" type="file" accept="application/pdf,.pdf" multiple hidden>
+        <div class="buttons">
+          <a id="pull-go" class="button primary" href="#reports" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><span>Pull &amp; log</span></a>
+          <button id="report-pick" class="tinted" type="button"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span>Pick report PDFs</span></button>
+        </div>
+        <p id="pull-next" class="note" hidden>When your reports are saved, tap Pick report PDFs and choose them all.</p>
+        <p id="report-reading" class="note" role="status" hidden>Reading the files.</p>
         <div id="report-result"></div>
         <h3>Saved reports</h3>
         <p id="imports-empty" class="note">No reports read yet.</p>
@@ -174,6 +182,7 @@
         <p id="pulls-help" class="note" hidden>Tap a pull to change it or remove it.</p>
         <ul id="pull-list" class="rows"></ul>
       </div>
+      <div id="free-reports" class="guide area-top"></div>
       <div id="what-to-check" class="guide area-foot"></div>
     </div>
   </section>
@@ -215,6 +224,13 @@
           <button id="export-csv" type="button" class="link"><svg class="ic" aria-hidden="true"><use href="#i-table"/></svg><span>Export CSV</span></button>
         </div>
         <input id="backup-file" type="file" accept="application/json,.json" hidden>
+        <h3>Problems</h3>
+        <p id="errors-status" class="note">Nothing has gone wrong on this device.</p>
+        <p class="note">If something breaks, Credit notes what and where, never your numbers. Send it to Cody and he'll fix it.</p>
+        <div id="errors-buttons" class="buttons" hidden>
+          <a id="errors-send" class="button tinted" href="#settings"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><span>Send the latest to Cody</span></a>
+          <button id="errors-clear" type="button" class="link"><span>Clear</span></button>
+        </div>
         <h3>Erase</h3>
         <p class="note">This removes every score, report pull, card, saved report, and setting from this device. A backup file you saved stays where you put it.</p>
         <div class="buttons">
@@ -244,6 +260,7 @@
   <button id="toast-undo" type="button"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg><span>Undo</span></button>
 </div>
 
+<script src="files.js"></script>
 <script src="official.js"></script>
 <script src="guide.js"></script>
 <script src="core.js"></script>
