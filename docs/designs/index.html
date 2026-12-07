@@ -152,6 +152,42 @@
   [data-d="g"] .things a:hover .name, [data-d="g"] .things a:focus-visible .name { color: #ffb59e; text-shadow: 0 0 24px rgba(255, 140, 110, 0.55); }
   [data-d="g"] footer { margin-top: 56px; color: #6d7393; font-size: 15px; }
 
+  /* ================= H: Doodle in band colors (F's slips, E's colors) ================= */
+  [data-d="h"] body, [data-d="i"] body { background: #f6f1e7; color: #2b2b33; font: 18px/1.6 "Chalkboard SE", "Marker Felt", "Comic Neue", -apple-system, sans-serif; }
+  [data-d="h"] main, [data-d="i"] main { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  [data-d="h"] .mast, [data-d="i"] .mast { text-align: center; }
+  [data-d="h"] .mast .doodle, [data-d="i"] .mast .doodle { display: block; width: 180px; height: auto; margin: 0 auto 8px; }
+  [data-d="h"] h1, [data-d="i"] h1 { font: 700 clamp(44px, 9vw, 76px)/1 "Marker Felt", "Chalkboard SE", -apple-system, sans-serif; margin: 0 0 10px; color: #e9573f; transform: rotate(-2deg); }
+  [data-d="h"] h1 .w3, [data-d="i"] h1 .w3 { color: #3b6e8f; }
+  [data-d="h"] .intro, [data-d="i"] .intro { margin: 0 0 40px; font-size: 20px; color: #5b5a62; }
+  [data-d="h"] .things, [data-d="i"] .things { list-style: none; margin: 0; padding: 0; }
+  [data-d="h"] .things li, [data-d="i"] .things li { margin: 0 0 20px; }
+  [data-d="h"] .things li:nth-child(odd) a, [data-d="i"] .things li:nth-child(odd) a { transform: rotate(-0.8deg); }
+  [data-d="h"] .things li:nth-child(even) a, [data-d="i"] .things li:nth-child(even) a { transform: rotate(0.8deg); }
+  [data-d="h"] .things a, [data-d="i"] .things a { display: block; padding: 24px 28px; border: 2px solid #2b2b33; box-shadow: 6px 6px 0 #2b2b33; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  [data-d="h"] .things a:hover, [data-d="h"] .things a:focus-visible, [data-d="i"] .things a:hover, [data-d="i"] .things a:focus-visible { transform: rotate(0deg) translate(-2px, -2px); box-shadow: 9px 9px 0 #2b2b33; outline: none; }
+  [data-d="h"] .num, [data-d="h"] .tag, [data-d="h"] .go, [data-d="i"] .num, [data-d="i"] .tag, [data-d="i"] .go { display: none; }
+  [data-d="h"] .name, [data-d="i"] .name { display: inline; font: 700 34px/1.2 "Marker Felt", "Chalkboard SE", sans-serif; }
+  [data-d="h"] .what, [data-d="i"] .what { display: block; margin-top: 6px; }
+  [data-d="h"] footer, [data-d="i"] footer { text-align: center; margin-top: 36px; font-size: 16px; color: #5b5a62; }
+  /* H: each slip filled with its band color */
+  [data-d="h"] .things li:nth-child(1) a { background: #e9573f; color: #fff7ee; }
+  [data-d="h"] .things li:nth-child(2) a { background: #3b6e8f; color: #f2f7fb; }
+  [data-d="h"] .things li:nth-child(3) a { background: #2f7d5b; color: #f1fbf5; }
+  [data-d="h"] .things li:nth-child(4) a { background: #f2b134; color: #2b2b33; }
+  /* I: white slips, the band color as the shadow and the marker highlight */
+  [data-d="i"] .things a { background: #fff; }
+  [data-d="i"] .things li:nth-child(1) { --band: #e9573f; }
+  [data-d="i"] .things li:nth-child(2) { --band: #3b6e8f; }
+  [data-d="i"] .things li:nth-child(3) { --band: #2f7d5b; }
+  [data-d="i"] .things li:nth-child(4) { --band: #f2b134; }
+  [data-d="i"] .things li a { box-shadow: 7px 7px 0 var(--band); }
+  [data-d="i"] .things li a:hover, [data-d="i"] .things li a:focus-visible { box-shadow: 10px 10px 0 var(--band); }
+  [data-d="i"] .name { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--band) 45%, transparent) 62%); }
+
+  /* Comment link in the picker */
+  .pick .say { margin-left: auto; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; color: inherit; }
+
   a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 </style>
 </head>
@@ -165,6 +201,9 @@
   <button type="button" data-pick="e">E. Bands</button>
   <button type="button" data-pick="f">F. Doodle</button>
   <button type="button" data-pick="g">G. Night</button>
+  <button type="button" data-pick="h">H. Doodle in color</button>
+  <button type="button" data-pick="i">I. Doodle, color shadows</button>
+  <a class="say" href="https://3.basecamp.com/6205570/buckets/47149354/todos/10584109231" target="_blank" rel="noopener">Leave a comment</a>
   <p class="about" id="about"></p>
 </nav>
 <main>
@@ -226,6 +265,8 @@
     d: "Zine: a newspaper masthead with a double rule, projects as two columns of stories, drop caps.",
     e: "Bands: each project is its own full-width color band, so the page reads like a stack of posters.",
     f: "Doodle: a drawing of pants worn as a hat, marker type, tilted paper slips with a hard shadow.",
+    h: "F's doodle and marker type, each slip filled with its E band color: tomato, blue, green, gold.",
+    i: "F's white paper slips, each with its E band color as the hard shadow and the marker underline.",
     g: "Night: dark blue with a soft purple and coral glow, light italic serif, names glow on hover."
   };
   var root = document.documentElement;
