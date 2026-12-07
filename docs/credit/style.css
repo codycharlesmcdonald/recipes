@@ -571,3 +571,15 @@ a.out .ic { display: inline-block; width: 0.8em; height: 0.8em; margin-left: 3px
   html.print-letter .letter-builder > :not(.letter) { display: none !important; }
   html.print-letter .letter { margin: 0; padding: 0; font-size: 12pt; }
 }
+
+/* A report read from a file: what it says and what changed */
+.report-view { display: grid; gap: 8px; }
+.report-view h4 { font-size: 17px; font-weight: 650; margin: 14px 0 0; }
+.report-view .report-summary { margin: 0; }
+.report-view p { margin: 0; }
+.report-view .rows { margin: 0; }
+ul.changes { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.row.flagged .row-title { color: var(--danger); }
+label.check { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; }
+label.check input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; }
+.row-value .row-sub { display: block; text-align: right; }

@@ -17,7 +17,9 @@
   const BACKUP_EVERY = 30;                        // days after a backup before the next reminder, if anything changed
   // the most a saved log or a backup file may hold; anything past these is dropped
   const MAX = { scores: 5000, pulls: 2000, cards: 100, id: 40, modelName: 40, source: 60, note: 200, cardName: 30,
-    dollars: 9999999, fileChars: 2000000 };
+    dollars: 9999999, fileChars: 4000000, imports: 60, importAccounts: 80, importInquiries: 80, lender: 40, status: 60,
+    reportBytes: 30 * 1024 * 1024 };
+  const KINDS = ["card", "loan", "mortgage", "collection", "other"];   // the kinds of account a report can show
 
   const isObj = v => !!v && typeof v === "object" && !Array.isArray(v);
   const isInt = v => typeof v === "number" && Number.isInteger(v);
@@ -117,7 +119,7 @@
   }
 
   function blank() {
-    return { version: VERSION, scores: [], pulls: [], cards: [], settings: blankSettings() };
+    return { version: VERSION, scores: [], pulls: [], cards: [], imports: [], settings: blankSettings() };
   }
 
   function newId() {
@@ -160,7 +162,95 @@
     const name = cleanText(x.name, MAX.cardName);
     const whole = n => isInt(n) && n >= 0 && n <= MAX.dollars;
     if (!name || !whole(x.balance) || !whole(x.limit)) return null;
-    return { id: x.id, name, balance: x.balance, limit: x.limit };
+    const card = { id: x.id, name, balance: x.balance, limit: x.limit };
+    // a card made from a report remembers the lender it came from, so the next report updates it
+    if (typeof x.from === "string" && /^[A-Z0-9]{1,40}$/.test(x.from)) card.from = x.from;
+    return card;
+  }
+
+  // ---------- reports read from a file ----------
+  // What a report said, as far as Credit keeps it: lenders, kinds, balances, limits, opened days, statuses,
+  // and hard inquiries. No account numbers, no addresses, no Social Security number, no birth date.
+
+  const dollarsOrNull = n => (isInt(n) && n >= 0 && n <= MAX.dollars ? n : null);
+
+  function tidyAccount(x) {
+    if (!isObj(x)) return null;
+    const name = cleanText(x.name, MAX.lender);
+    if (!name || !KINDS.includes(x.kind)) return null;
+    const limit = dollarsOrNull(x.limit);
+    return {
+      name, kind: x.kind, open: x.open === true, balance: dollarsOrNull(x.balance), limit: limit > 0 ? limit : null,
+      opened: validDay(x.opened) ? x.opened : null, status: cleanText(x.status, MAX.status), late: x.late === true
+    };
+  }
+
+  function tidyInquiry(x) {
+    if (!isObj(x) || !validDay(x.date)) return null;
+    const name = cleanText(x.name, MAX.lender);
+    return name ? { name, date: x.date } : null;
+  }
+
+  function tidyImport(x) {
+    if (!isObj(x) || !validId(x.id) || !BUREAUS.includes(x.bureau) || !validDay(x.date) || !validDay(x.saved)) return null;
+    const some = (raw, max, each) => (Array.isArray(raw) ? raw.slice(0, max).map(each).filter(Boolean) : []);
+    return {
+      id: x.id, bureau: x.bureau, date: x.date, saved: x.saved,
+      accounts: some(x.accounts, MAX.importAccounts, tidyAccount),
+      inquiries: some(x.inquiries, MAX.importInquiries, tidyInquiry),
+      publicRecords: isInt(x.publicRecords) && x.publicRecords >= 0 && x.publicRecords < 1000 ? x.publicRecords : null
+    };
+  }
+
+  // The saved report from the same bureau just before this one, to compare with. Null when there is none.
+  function previousImport(imports, rep) {
+    let best = null;
+    for (const r of imports) {
+      if (r.bureau !== rep.bureau || r.id === rep.id || r.date > rep.date) continue;
+      if (r.date === rep.date && r.saved >= (rep.saved || "9999")) continue;
+      if (!best || r.date > best.date || (r.date === best.date && r.saved > best.saved)) best = r;
+    }
+    return best;
+  }
+
+  // A lender's name as a key: capital letters and digits only.
+  const lenderKey = name => String(name || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 40);
+
+  // The card a report's account belongs to: the one made from that lender, else one whose name is the lender's
+  // name or starts the same way (CAPITAL ONE and CAPITAL ONE BANK USA NA are one card). Null when none is.
+  function cardFor(cards, account) {
+    const k = lenderKey(account.name);
+    if (!k) return null;
+    const near = c => {
+      const n = lenderKey(c.name), f = c.from || "";
+      const same = (a, b) => a.length >= 6 && b.length >= 6 && (a.indexOf(b) === 0 || b.indexOf(a) === 0);
+      return f === k || same(f, k) || n === k || same(n, k);
+    };
+    const hits = cards.filter(near);
+    if (hits.length === 1) return hits[0];
+    return hits.find(c => c.limit === account.limit) || null;
+  }
+
+  // Open credit cards on a report with a limit: what they would do to the cards list. Returns the updated
+  // cards and words for each change; the list passed in is not changed.
+  function cardsFromReport(cards, rep) {
+    const next = cards.map(c => Object.assign({}, c));
+    const notes = [];
+    for (const a of rep.accounts) {
+      if (a.kind !== "card" || !a.open || !(a.limit > 0) || a.balance === null) continue;
+      const have = cardFor(next, a);
+      if (have) {
+        if (have.balance !== a.balance || have.limit !== a.limit) notes.push(have.name);
+        have.balance = Math.min(a.balance, MAX.dollars);
+        have.limit = Math.min(a.limit, MAX.dollars);
+        if (!have.from) have.from = lenderKey(a.name);
+      } else if (next.length < MAX.cards) {
+        const name = cleanText(a.name, MAX.cardName);
+        next.push({ id: newId(), name, balance: a.balance, limit: a.limit, from: lenderKey(a.name) });
+        notes.push(name);
+      }
+    }
+    return { cards: next, changed: notes };
   }
 
   function tidyList(raw, max, each) {
@@ -197,6 +287,7 @@
     s.scores = tidyList(raw.scores, MAX.scores, tidyScore).sort(byDate);
     s.pulls = tidyList(raw.pulls, MAX.pulls, tidyPull).sort(byDate);
     s.cards = tidyList(raw.cards, MAX.cards, tidyCard);
+    s.imports = tidyList(raw.imports, MAX.imports, tidyImport).sort(byDate);
     s.settings = tidySettings(raw.settings);
     return s;
   }
@@ -394,6 +485,7 @@
       scores: state.scores,
       pulls: state.pulls,
       cards: state.cards,
+      imports: state.imports,
       settings: { reminderMonths: state.settings.reminderMonths, range: state.settings.range }
     }, null, 2);
   }
@@ -428,7 +520,8 @@
     return {
       scores: pick(state.scores, incoming.scores, MAX.scores, true),
       pulls: pick(state.pulls, incoming.pulls, MAX.pulls, true),
-      cards: pick(state.cards, incoming.cards, MAX.cards, false)
+      cards: pick(state.cards, incoming.cards, MAX.cards, false),
+      imports: pick(state.imports, incoming.imports, MAX.imports, true)
     };
   }
 
@@ -438,6 +531,7 @@
     state.scores = state.scores.concat(fresh.scores).sort(byDate);
     state.pulls = state.pulls.concat(fresh.pulls).sort(byDate);
     state.cards = state.cards.concat(fresh.cards);
+    state.imports = state.imports.concat(fresh.imports).sort(byDate);
     if (backup.settings.reminderMonths) state.settings.reminderMonths = backup.settings.reminderMonths;
     if (backup.settings.range) state.settings.range = backup.settings.range;
     return fresh;
@@ -464,7 +558,7 @@
   // after the last one when something has changed since.
   function backupDue(state, day) {
     const st = state.settings;
-    if (!(state.scores.length + state.pulls.length + state.cards.length)) return null;
+    if (!(state.scores.length + state.pulls.length + state.cards.length + state.imports.length)) return null;
     if (!st.lastBackup) {
       if (!st.firstSaved || daysBetween(st.firstSaved, day) < BACKUP_FIRST_AFTER) return null;
       return { never: true, days: null };
@@ -475,13 +569,14 @@
 
   window.Credit = window.Credit || {};
   window.Credit.core = {
-    KEY, VERSION, BUREAUS, JOBS, REMINDER_CHOICES, REMINDER_DEFAULT, RANGES, MAX,
+    KEY, VERSION, BUREAUS, KINDS, JOBS, REMINDER_CHOICES, REMINDER_DEFAULT, RANGES, MAX,
     isObj, isInt, official, models, model, bureauName, modelLabel, bandsOf, bandFor, safeUrl,
     keyOf, today, dateOf, validDay, addDays, addMonths, daysBetween,
     blank, newId, validId, cleanText, tidy, load, save, erase, touch, byDate,
     seriesKey, seriesList, seriesLabel, latest, chartWindow,
     pullStatus, reminderStart, icsEscape, icsFold, icsText,
     cardMath, totals, percent, dollars, parseDollars,
-    backupText, readBackup, freshFrom, merge, csvCell, csvText, backupDue
+    backupText, readBackup, freshFrom, merge, csvCell, csvText, backupDue,
+    tidyImport, previousImport, lenderKey, cardFor, cardsFromReport
   };
 })();

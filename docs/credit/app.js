@@ -7,6 +7,7 @@
 
   const C = window.Credit.core;
   const D = window.Credit.draw;
+  const R = window.Credit.reports;
   const G = window.Credit.guide;
   const el = D.el;
 
@@ -17,8 +18,10 @@
 
   let state = C.load();
   let view = "scores";
-  const open = { score: null, pull: null, card: null };   // "new", or the id of the entry open for changing
-  const forms = { score: null, pull: null, card: null };  // the open form of each kind, kept so a redraw never empties it
+  const open = { score: null, pull: null, card: null, report: null };   // "new", or the id of the entry open for changing
+  const forms = { score: null, pull: null, card: null, report: null };
+  let reading = null;                          // a report just read from a file and not saved yet: { rep } or { error }
+  let updateCards = true;                      // whether saving that report also updates the cards on Utilization  // the open form of each kind, kept so a redraw never empties it
   let sourcesOpen = false;                     // the list of free places to see a score, on Scores
   let scoreFill = null;                        // what a new score form starts with when it opens from that list
   let historyShown = HISTORY_PAGE;
@@ -476,7 +479,203 @@
     return url ? { url, label: String(site.label || "") } : null;
   }
 
+  // ---------- reading a report file ----------
+
+  const KIND_WORDS = { card: "Credit card", loan: "Loan", mortgage: "Mortgage", collection: "Collection", other: "Account" };
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+
+  function readError(error, bureau) {
+    if (error === "big") return "That file is too big to be a credit report.";
+    if (error === "unknown") return "That doesn't look like a report from Equifax, Experian, or TransUnion.";
+    if (error === "unread") return "Credit can tell this is " + (bureau ? "a " + C.bureauName(bureau) + " report" : "a credit report") +
+      ", but it couldn't read the accounts in it. The bureau may have changed how its report looks.";
+    return "Credit couldn't find any words in that file. If it's a scan or a photo, save the report from the bureau's site as a PDF instead.";
+  }
+
+  // The file is read here, in this browser, and nothing in it is run or sent anywhere.
+  async function readReport(file) {
+    if (!file) return;
+    $("#report-reading").hidden = false;
+    $("#report-pick").disabled = true;
+    let result;
+    try {
+      if (file.size > C.MAX.reportBytes) result = { error: "big" };
+      else result = R.read(await window.Credit.pdfText(new Uint8Array(await file.arrayBuffer())));
+    } catch (e) {
+      result = { error: "empty" };
+    }
+    $("#report-reading").hidden = true;
+    $("#report-pick").disabled = false;
+    if (result.error) reading = { error: readError(result.error, result.bureau) };
+    else {
+      const day = C.today();
+      const date = C.validDay(result.date) && result.date <= day ? result.date : day;
+      const rep = C.tidyImport(Object.assign({}, result, { id: C.newId(), date, saved: day }));
+      reading = rep ? { rep } : { error: readError("unread", result.bureau) };
+    }
+    updateCards = true;
+    render();
+    const box = $("#report-result");
+    if (box.scrollIntoView) box.scrollIntoView({ block: "start" });
+  }
+
+  function summaryWords(rep) {
+    const openCount = rep.accounts.filter(a => a.open).length;
+    const late = rep.accounts.filter(a => a.late).length;
+    const collections = rep.accounts.filter(a => a.kind === "collection").length;
+    const parts = [
+      plural(rep.accounts.length, "account", "accounts") + " (" + openCount + " open)",
+      plural(rep.inquiries.length, "hard inquiry", "hard inquiries"),
+      late ? plural(late, "account shows", "accounts show") + " a late payment or worse" : "no late payments"
+    ];
+    if (collections) parts.push(plural(collections, "collection", "collections"));
+    if (rep.publicRecords !== null) parts.push(rep.publicRecords ? plural(rep.publicRecords, "public record", "public records") : "no public records");
+    return cap(listWords(parts)) + ".";
+  }
+
+  function accountRow(a) {
+    const sub = [KIND_WORDS[a.kind] || "Account", a.open ? "open" : "closed"];
+    if (a.opened) sub.push("opened " + D.mediumDay(a.opened));
+    let value = "";
+    if (a.balance !== null) value = C.dollars(a.balance) + (a.limit ? " of " + C.dollars(a.limit) : "");
+    else if (a.limit) value = C.dollars(a.limit) + " limit";
+    return el("li", { class: "row-item" }, el("div", { class: "row static" + (a.late ? " flagged" : "") },
+      el("span", { class: "row-main" },
+        el("span", { class: "row-title" }, a.name),
+        el("span", { class: "row-sub" }, sub.join(", ")),
+        a.status ? el("span", { class: "row-sub" + (a.late ? " over-text" : "") }, a.status) : null),
+      value ? el("span", { class: "row-value small" }, value) : null));
+  }
+
+  // What a report says and, when there is an older one from the same bureau, what changed since it.
+  function reportView(rep) {
+    const prev = C.previousImport(state.imports, rep);
+    const box = el("div", { class: "report-view" });
+    box.appendChild(el("p", { class: "date" }, C.bureauName(rep.bureau) + " report from " + D.mediumDay(rep.date)));
+    box.appendChild(el("p", { class: "report-summary" }, summaryWords(rep)));
+
+    box.appendChild(el("h4", null, prev ? "Since your report from " + D.mediumDay(prev.date) : "What changed"));
+    if (!prev) {
+      box.appendChild(el("p", { class: "note" }, "This is the first " + C.bureauName(rep.bureau) + " report saved here, so there's nothing to compare it with yet. The next one will show what changed."));
+    } else {
+      const list = R.changes(prev, rep);
+      if (!list.length) box.appendChild(el("p", { class: "note report-same" }, "Nothing changed."));
+      else box.appendChild(el("ul", { class: "changes" }, ...list.map(c => el("li", { class: "change-" + c.kind }, c.text))));
+    }
+
+    const flagged = rep.accounts.filter(a => a.late || a.kind === "collection");
+    if (flagged.length) {
+      box.appendChild(el("h4", null, "Look at these"));
+      box.appendChild(el("ul", { class: "changes" }, ...flagged.map(a => el("li", null, a.name + ": " + (a.status || KIND_WORDS[a.kind]) + "."))));
+    }
+    box.appendChild(el("p", { class: "note" }, "If anything here isn't yours or looks wrong, ", el("a", { href: "#fix" }, "Fix errors"), " has the steps and a letter to send."));
+
+    box.appendChild(el("h4", null, "Accounts"));
+    if (!rep.accounts.length) box.appendChild(el("p", { class: "note" }, "None."));
+    else box.appendChild(el("ul", { class: "rows plain report-accounts" }, ...rep.accounts.map(accountRow)));
+
+    box.appendChild(el("h4", null, "Hard inquiries"));
+    if (!rep.inquiries.length) box.appendChild(el("p", { class: "note" }, "None."));
+    else box.appendChild(el("ul", { class: "changes report-inquiries" }, ...rep.inquiries.map(q => el("li", null, q.name + ", " + D.mediumDay(q.date)))));
+    return box;
+  }
+
+  function renderReading() {
+    const slot = $("#report-result");
+    slot.textContent = "";
+    if (!reading) return;
+    if (reading.error) {
+      const close = el("button", { type: "button", class: "link" }, "Close");
+      close.addEventListener("click", () => { reading = null; render(); });
+      slot.appendChild(el("div", { class: "entry-form read-error" }, el("p", { class: "error", role: "alert" }, reading.error), el("div", { class: "buttons" }, close)));
+      return;
+    }
+    const rep = reading.rep;
+    const form = el("form", { class: "entry-form report-form", novalidate: true });
+    form.appendChild(reportView(rep));
+    const cardPlan = C.cardsFromReport(state.cards, rep);
+    if (cardPlan.changed.length) {
+      const box = el("input", { type: "checkbox", class: "f-cards" });
+      box.checked = updateCards;
+      box.addEventListener("change", () => { updateCards = box.checked; });
+      form.appendChild(el("label", { class: "check" }, box, el("span", null, "Also update " + listWords(cardPlan.changed) + " on Utilization with this report's balances and limits")));
+    }
+    form.appendChild(el("p", { class: "note" }, "Saving keeps this summary on this device and logs your " + C.bureauName(rep.bureau) + " report pull for " + D.mediumDay(rep.date) + "."));
+    const save = D.button("solid", "check", "Save", { type: "submit" });
+    const cancel = el("button", { type: "button", class: "link f-cancel" }, "Cancel");
+    cancel.addEventListener("click", () => { reading = null; render(); });
+    form.appendChild(el("div", { class: "buttons" }, save, cancel));
+    form.addEventListener("submit", ev => { ev.preventDefault(); saveReading(cardPlan.changed.length > 0 && updateCards); });
+    slot.appendChild(form);
+  }
+
+  function saveReading(withCards) {
+    const rep = reading && reading.rep;
+    if (!rep) return;
+    if (state.imports.length >= C.MAX.imports) return toast("That's the most reports Credit keeps. Remove an old one first.");
+    const before = { cards: state.cards, pulls: state.pulls };
+    state.imports = state.imports.concat([rep]).sort(C.byDate);
+    if (!state.pulls.some(p => p.bureau === rep.bureau && p.date === rep.date) && state.pulls.length < C.MAX.pulls) {
+      state.pulls = state.pulls.concat([{ id: C.newId(), date: rep.date, bureau: rep.bureau }]).sort(C.byDate);
+    }
+    let changed = [];
+    if (withCards) {
+      const plan = C.cardsFromReport(state.cards, rep);
+      state.cards = plan.cards;
+      changed = plan.changed;
+    }
+    reading = null;
+    commit();
+    render();
+    toast("Saved your " + C.bureauName(rep.bureau) + " report" + (changed.length ? " and updated " + listWords(changed) : "") + ".", () => {
+      state.imports = state.imports.filter(x => x.id !== rep.id);
+      state.cards = before.cards;
+      state.pulls = before.pulls;
+      commit();
+      render();
+    });
+  }
+
+  function importRow(r) {
+    const isOpen = open.report === r.id;
+    const prev = C.previousImport(state.imports, r);
+    const n = prev ? R.changes(prev, r).length : null;
+    const b = el("button", { type: "button", class: "row" + (isOpen ? " picked" : ""), "aria-expanded": String(isOpen) },
+      el("span", { class: "row-main" },
+        el("span", { class: "row-title" }, C.bureauName(r.bureau)),
+        el("span", { class: "row-sub" }, plural(r.accounts.length, "account", "accounts") + ", " + plural(r.inquiries.length, "hard inquiry", "hard inquiries"))),
+      el("span", { class: "row-value small" }, D.mediumDay(r.date), el("span", { class: "row-sub" }, n === null ? "First one" : n ? plural(n, "change", "changes") : "No changes")));
+    b.addEventListener("click", () => { setOpen("report", isOpen ? null : r.id); render(); });
+    const li = el("li", { class: "row-item" }, b);
+    if (isOpen) {
+      const remove = D.button("danger", "trash", "Remove", { class: "danger f-remove" });
+      remove.addEventListener("click", () => {
+        const i = state.imports.findIndex(x => x.id === r.id);
+        if (i < 0) return;
+        const gone = state.imports.splice(i, 1)[0];
+        setOpen("report", null);
+        commit();
+        render();
+        toast("Removed the " + C.bureauName(gone.bureau) + " report from " + D.shortDay(gone.date) + ".", () => {
+          state.imports.push(gone);
+          state.imports.sort(C.byDate);
+          commit();
+          render();
+        });
+      });
+      li.appendChild(el("div", { class: "entry-form" }, reportView(r), el("div", { class: "buttons" }, remove)));
+    }
+    return li;
+  }
+
   function renderReports(day) {
+    renderReading();
+    const imports = $("#import-list");
+    imports.textContent = "";
+    for (const r of state.imports.slice().reverse()) imports.appendChild(importRow(r));
+    $("#imports-empty").hidden = state.imports.length > 0;
+    $("#imports-help").hidden = !state.imports.length;
+
     const months = state.settings.reminderMonths;
     const status = C.pullStatus(state.pulls, months, day);
     const due = status.filter(s => s.due);
@@ -708,7 +907,7 @@
     const parts = listWords([
       plural(fresh.scores.length, "score", "scores"),
       plural(fresh.pulls.length, "report pull", "report pulls"),
-      plural(fresh.cards.length, "card", "cards")]);
+      plural(fresh.cards.length, "card", "cards")].concat(fresh.imports.length ? [plural(fresh.imports.length, "saved report", "saved reports")] : []));
     if (!window.confirm("Add " + parts + " from this backup" + (Object.keys(backup.settings).length ? " and use its settings" : "") + "?")) return;
     C.merge(state, backup);
     commit();
@@ -717,9 +916,10 @@
   }
 
   function eraseAll() {
-    if (!window.confirm("Erase every score, report pull, card, and setting from this device? This can't be undone.")) return;
+    if (!window.confirm("Erase every score, report pull, card, saved report, and setting from this device? This can't be undone.")) return;
     C.erase();
     state = C.blank();
+    reading = null;
     for (const kind in open) setOpen(kind, null);
     historyShown = HISTORY_PAGE;
     render();
@@ -781,6 +981,12 @@
     buildSources();
     $("#score-get").addEventListener("click", () => { sourcesOpen = true; render(); });
     $("#pull-add").addEventListener("click", () => { setOpen("pull", "new"); render(); });
+    $("#report-pick").addEventListener("click", () => $("#report-file").click());
+    $("#report-file").addEventListener("change", ev => {
+      const file = ev.target.files && ev.target.files[0];
+      ev.target.value = "";
+      readReport(file);
+    });
     $("#card-add").addEventListener("click", () => { setOpen("card", "new"); render(); $("#card-new .f-name").focus(); });
     $("#history-more").addEventListener("click", () => { historyShown += HISTORY_PAGE; render(); });
     $("#toast-undo").addEventListener("click", () => {

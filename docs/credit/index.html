@@ -148,9 +148,19 @@
     <div class="cols cols-reports">
       <div id="free-reports" class="guide area-top"></div>
       <div class="area-main">
+        <h3>Read a report</h3>
+        <p class="note">Save your report from the bureau's site as a PDF, then pick the file here. Credit reads it on this device and keeps the lenders, balances, limits, statuses, and hard inquiries. Nothing is uploaded, and account numbers, your Social Security number, birth date, and addresses are never kept.</p>
+        <input id="report-file" type="file" accept="application/pdf,.pdf" hidden>
+        <button id="report-pick" class="primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><span>Read a report file</span></button>
+        <p id="report-reading" class="note" role="status" hidden>Reading the file.</p>
+        <div id="report-result"></div>
+        <h3>Saved reports</h3>
+        <p id="imports-empty" class="note">No reports read yet.</p>
+        <p id="imports-help" class="note" hidden>Tap a report to see what it says and what changed since the one before it.</p>
+        <ul id="import-list" class="rows"></ul>
         <h3>Your reports</h3>
         <ul id="pull-status" class="rows plain"></ul>
-        <button id="pull-add" class="primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Log a report pull</span></button>
+        <button id="pull-add" class="tinted" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Log a report pull</span></button>
         <div id="pull-new"></div>
         <h3>Reminder</h3>
         <label class="field">Remind me every <select id="reminder-months"></select></label>
@@ -197,7 +207,7 @@
         <p>Everything you type stays on this device, in this browser's storage for this site. Nothing is sent anywhere and there's no account.</p>
         <p>If you clear this browser's website data, or delete the app from your Home Screen, what you typed may be gone. Save a backup now and then.</p>
         <h3>Backup</h3>
-        <p class="note">A backup is a file with your scores, report pulls, cards, and settings. Restoring one adds its entries to what's here and takes its settings. Export CSV saves the same entries as a table for a spreadsheet.</p>
+        <p class="note">A backup is a file with your scores, report pulls, cards, saved reports, and settings. Restoring one adds its entries to what's here and takes its settings. Export CSV saves the same entries as a table for a spreadsheet.</p>
         <p id="backup-status" class="note"></p>
         <div class="buttons">
           <button id="backup-save" type="button" class="tinted"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><span>Save a backup</span></button>
@@ -206,7 +216,7 @@
         </div>
         <input id="backup-file" type="file" accept="application/json,.json" hidden>
         <h3>Erase</h3>
-        <p class="note">This removes every score, report pull, card, and setting from this device. A backup file you saved stays where you put it.</p>
+        <p class="note">This removes every score, report pull, card, saved report, and setting from this device. A backup file you saved stays where you put it.</p>
         <div class="buttons">
           <button id="erase" type="button" class="danger"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg><span>Erase everything</span></button>
         </div>
@@ -237,6 +247,8 @@
 <script src="official.js"></script>
 <script src="guide.js"></script>
 <script src="core.js"></script>
+<script src="pdftext.js"></script>
+<script src="reports.js"></script>
 <script src="draw.js"></script>
 <script src="guide-view.js"></script>
 <script src="app.js"></script>
