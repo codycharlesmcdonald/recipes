@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-d="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Pants On My Head: design options</title>
+<!-- Design options for the pantsonmyhead.com home page, for Cody to pick from (Charles, Dec 7, 2026).
+     One page, the same words in each design; the bar at the top switches between them. System fonts only. -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  .extra { display: none; }
+
+  /* ---------- the switcher ---------- */
+  .pick {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    padding: 10px 14px; background: #f7f7f5; border-bottom: 1px solid #ddd;
+    font: 14px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; color: #333;
+  }
+  .pick span { margin-right: 6px; color: #666; }
+  .pick button {
+    font: inherit; padding: 6px 12px; border: 1px solid #bbb; background: #fff; color: #333; cursor: pointer;
+  }
+  .pick button[aria-pressed="true"] { background: #333; border-color: #333; color: #fff; }
+  .pick .about { flex-basis: 100%; color: #666; font-size: 13px; margin: 2px 0 0; }
+
+  /* ================= A: Now (the current page, for comparison) ================= */
+  [data-d="a"] body { background: #f4f2ef; color: #434343; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  [data-d="a"] main { max-width: 640px; margin: 0 auto; padding: 72px 24px 64px; }
+  [data-d="a"] h1 { font: 600 44px/1.05 "Iowan Old Style", Charter, Georgia, serif; color: #2f4a3d; margin: 0 0 12px; }
+  [data-d="a"] .intro { color: #666c68; margin: 0 0 48px; }
+  [data-d="a"] .things { list-style: none; margin: 0; padding: 0; border-top: 1px solid #e1d9cc; }
+  [data-d="a"] .things li { border-bottom: 1px solid #e1d9cc; }
+  [data-d="a"] .things a { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 26px 0; }
+  [data-d="a"] .num, [data-d="a"] .tag, [data-d="a"] footer { display: none; }
+  [data-d="a"] .name { font: 600 30px/1.15 "Iowan Old Style", Charter, Georgia, serif; color: #2f4a3d; }
+  [data-d="a"] .what { grid-column: 1; color: #666c68; }
+  [data-d="a"] .go { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: 26px; color: #3f6453; }
+
+  /* ================= B: Loud (big type on a bright yellow field) ================= */
+  [data-d="b"] body { background: #ffd23f; color: #1d2a6b; font: 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  [data-d="b"] main { max-width: 1100px; margin: 0 auto; padding: 56px 24px 72px; }
+  [data-d="b"] h1 { font: 900 clamp(64px, 15vw, 184px)/0.86 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; letter-spacing: -0.04em; margin: 0 0 24px; }
+  [data-d="b"] h1 .w3 { color: #ff4f2e; }
+  [data-d="b"] h1 .w { display: block; }
+  [data-d="b"] .intro { font-size: 24px; font-weight: 600; margin: 0 0 56px; max-width: 30ch; }
+  [data-d="b"] .things { list-style: none; margin: 0; padding: 0; }
+  [data-d="b"] .things li { border-top: 4px solid #1d2a6b; }
+  [data-d="b"] .things li:last-child { border-bottom: 4px solid #1d2a6b; }
+  [data-d="b"] .things a { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 20px; padding: 22px 0; transition: padding 0.15s ease, background 0.15s ease; }
+  [data-d="b"] .things a:hover, [data-d="b"] .things a:focus-visible { background: #1d2a6b; color: #ffd23f; padding-left: 16px; padding-right: 16px; outline: none; }
+  [data-d="b"] .num, [data-d="b"] .tag { display: none; }
+  [data-d="b"] .name { font: 800 clamp(36px, 6vw, 64px)/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; letter-spacing: -0.02em; }
+  [data-d="b"] .what { grid-column: 1; font-size: 18px; font-weight: 500; }
+  [data-d="b"] .go { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: 48px; font-weight: 800; }
+  [data-d="b"] footer { margin-top: 40px; font-weight: 600; }
+
+  /* ================= C: Index (Swiss grid, numbered, one red) ================= */
+  [data-d="c"] body { background: #ffffff; color: #1f1f1f; font: 16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  [data-d="c"] main { max-width: 1180px; margin: 0 auto; padding: 48px 32px 64px; display: grid; grid-template-columns: 1fr; gap: 0 48px; }
+  @media (min-width: 900px) { [data-d="c"] main { grid-template-columns: 5fr 7fr; } [data-d="c"] .mast { position: sticky; top: 90px; align-self: start; } }
+  [data-d="c"] h1 { font: 700 clamp(44px, 6vw, 72px)/0.95 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.03em; margin: 0 0 20px; }
+  [data-d="c"] h1::after { content: ""; display: block; width: 64px; height: 8px; background: #e8382c; margin-top: 24px; }
+  [data-d="c"] .intro { color: #555; margin: 0 0 40px; max-width: 28ch; font-size: 19px; }
+  [data-d="c"] .things { list-style: none; margin: 0; padding: 0; border-top: 2px solid #1f1f1f; }
+  [data-d="c"] .things li { border-bottom: 1px solid #cfcfcf; }
+  [data-d="c"] .things a { display: grid; grid-template-columns: 64px 1fr auto; gap: 4px 16px; padding: 28px 0; align-items: baseline; }
+  [data-d="c"] .num { font-size: 15px; color: #e8382c; font-weight: 700; grid-row: 1 / span 3; }
+  [data-d="c"] .name { font-size: 32px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+  [data-d="c"] .what { grid-column: 2; color: #555; max-width: 46ch; }
+  [data-d="c"] .tag { grid-column: 2; display: block; font-size: 14px; color: #888; }
+  [data-d="c"] .go { grid-column: 3; grid-row: 1; font-size: 24px; color: #e8382c; transition: transform 0.15s ease; }
+  [data-d="c"] .things a:hover .go, [data-d="c"] .things a:focus-visible .go { transform: translateX(6px); }
+  [data-d="c"] .things a:hover .name { color: #e8382c; }
+  [data-d="c"] footer { grid-column: 1 / -1; margin-top: 48px; padding-top: 16px; border-top: 1px solid #cfcfcf; color: #888; font-size: 14px; }
+
+  /* ================= D: Zine (newspaper masthead, columns, serif) ================= */
+  [data-d="d"] body { background: #efe9dc; color: #2a2622; font: 18px/1.55 "Iowan Old Style", Charter, Georgia, serif; }
+  [data-d="d"] main { max-width: 980px; margin: 0 auto; padding: 40px 24px 64px; }
+  [data-d="d"] .mast { text-align: center; border-bottom: 6px double #2a2622; padding-bottom: 18px; margin-bottom: 8px; }
+  [data-d="d"] .mast .dateline { display: flex; justify-content: space-between; font-size: 14px; font-style: italic; border-top: 1px solid #2a2622; border-bottom: 1px solid #2a2622; padding: 6px 0; margin-bottom: 18px; }
+  [data-d="d"] h1 { font: 700 clamp(48px, 9vw, 104px)/0.95 "Bodoni 72", Didot, "Iowan Old Style", Georgia, serif; margin: 0 0 10px; }
+  [data-d="d"] .intro { font-style: italic; margin: 0; font-size: 20px; }
+  [data-d="d"] .things { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { [data-d="d"] .things { grid-template-columns: 1fr 1fr; } [data-d="d"] .things li:nth-child(odd) { border-right: 1px solid #2a2622; padding-right: 24px; } [data-d="d"] .things li:nth-child(even) { padding-left: 24px; } }
+  [data-d="d"] .things li { border-bottom: 1px solid #2a2622; }
+  [data-d="d"] .things a { display: block; padding: 26px 0 24px; }
+  [data-d="d"] .num { display: none; }
+  [data-d="d"] .tag { display: block; font-size: 14px; font-style: italic; color: #8a3b24; margin-bottom: 4px; }
+  [data-d="d"] .name { display: block; font: 700 38px/1.05 "Bodoni 72", Didot, Georgia, serif; margin-bottom: 8px; }
+  [data-d="d"] .what { display: block; }
+  [data-d="d"] .what::first-letter { font-size: 2.2em; float: left; line-height: 0.9; padding: 4px 6px 0 0; font-weight: 700; }
+  [data-d="d"] .go { display: inline-block; margin-top: 10px; font-style: italic; color: #8a3b24; font-size: 16px; }
+  [data-d="d"] .go::before { content: "Read on "; }
+  [data-d="d"] .things a:hover .name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  [data-d="d"] footer { text-align: center; font-style: italic; font-size: 15px; margin-top: 28px; }
+
+  /* ================= E: Bands (one full-width color band per project) ================= */
+  [data-d="e"] body { background: #f6f1e7; color: #2b2b33; font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  [data-d="e"] .mast { max-width: 1100px; margin: 0 auto; padding: 64px 24px 40px; }
+  [data-d="e"] h1 { font: 800 clamp(48px, 8vw, 96px)/0.95 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; letter-spacing: -0.03em; margin: 0 0 14px; }
+  [data-d="e"] .intro { margin: 0; font-size: 20px; color: #5b5a62; }
+  [data-d="e"] .things { list-style: none; margin: 0; padding: 0; }
+  [data-d="e"] .things li:nth-child(1) { background: #e9573f; color: #fff7ee; }
+  [data-d="e"] .things li:nth-child(2) { background: #3b6e8f; color: #f2f7fb; }
+  [data-d="e"] .things li:nth-child(3) { background: #2f7d5b; color: #f1fbf5; }
+  [data-d="e"] .things li:nth-child(4) { background: #f2b134; color: #2b2b33; }
+  [data-d="e"] .things a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 24px; max-width: 1100px; margin: 0 auto; padding: 48px 24px; min-height: 30vh; }
+  [data-d="e"] .num { display: none; }
+  [data-d="e"] .tag { display: block; font-size: 15px; opacity: 0.85; }
+  [data-d="e"] .name { font: 800 clamp(40px, 7vw, 80px)/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; letter-spacing: -0.02em; }
+  [data-d="e"] .what { grid-column: 1; font-size: 19px; max-width: 40ch; }
+  [data-d="e"] .go { grid-row: 1 / span 3; grid-column: 2; font-size: 56px; transition: transform 0.2s ease; }
+  [data-d="e"] .things a:hover .go, [data-d="e"] .things a:focus-visible .go { transform: translateX(10px); }
+  [data-d="e"] footer { max-width: 1100px; margin: 0 auto; padding: 28px 24px 48px; color: #5b5a62; }
+
+  /* ================= F: Doodle (hand-drawn, playful, paper) ================= */
+  [data-d="f"] body { background: #fbf7ef; color: #33302b; font: 18px/1.6 "Chalkboard SE", "Marker Felt", "Comic Neue", -apple-system, sans-serif; }
+  [data-d="f"] main { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  [data-d="f"] .mast { text-align: center; }
+  [data-d="f"] .mast .doodle { display: block; width: 180px; height: auto; margin: 0 auto 8px; }
+  [data-d="f"] h1 { font: 700 clamp(44px, 9vw, 76px)/1 "Marker Felt", "Chalkboard SE", -apple-system, sans-serif; margin: 0 0 10px; color: #2d5b8a; transform: rotate(-2deg); }
+  [data-d="f"] .intro { margin: 0 0 40px; font-size: 20px; }
+  [data-d="f"] .things { list-style: none; margin: 0; padding: 0; }
+  [data-d="f"] .things li { margin: 0 0 18px; }
+  [data-d="f"] .things li:nth-child(odd) a { transform: rotate(-0.8deg); }
+  [data-d="f"] .things li:nth-child(even) a { transform: rotate(0.8deg); }
+  [data-d="f"] .things a { display: block; padding: 22px 26px; background: #fff; border: 2px solid #33302b; box-shadow: 6px 6px 0 #33302b; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  [data-d="f"] .things a:hover, [data-d="f"] .things a:focus-visible { transform: rotate(0deg) translate(-2px, -2px); box-shadow: 9px 9px 0 #e2603f; outline: none; }
+  [data-d="f"] .num, [data-d="f"] .tag { display: none; }
+  [data-d="f"] .name { display: inline; font: 700 32px/1.2 "Marker Felt", "Chalkboard SE", sans-serif; background: linear-gradient(transparent 62%, #ffd86b 62%); }
+  [data-d="f"] .what { display: block; margin-top: 6px; }
+  [data-d="f"] .go { display: none; }
+  [data-d="f"] footer { text-align: center; margin-top: 36px; font-size: 16px; }
+
+  /* ================= G: Night (dark, glowing, a little cinematic) ================= */
+  [data-d="g"] body { background: #14182b; color: #dfe3f3; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; min-height: 100vh;
+    background-image: radial-gradient(circle at 20% 10%, rgba(120, 90, 255, 0.28), transparent 45%), radial-gradient(circle at 85% 70%, rgba(255, 120, 90, 0.18), transparent 40%); background-attachment: fixed; }
+  [data-d="g"] main { max-width: 820px; margin: 0 auto; padding: 96px 24px 72px; }
+  [data-d="g"] h1 { font: 300 clamp(44px, 8vw, 88px)/1 "Iowan Old Style", Charter, Georgia, serif; font-style: italic; margin: 0 0 14px; color: #ffffff; }
+  [data-d="g"] .intro { color: #9aa1bf; margin: 0 0 64px; font-size: 19px; }
+  [data-d="g"] .things { list-style: none; margin: 0; padding: 0; }
+  [data-d="g"] .things a { display: grid; grid-template-columns: 56px 1fr auto; align-items: baseline; gap: 4px 18px; padding: 26px 0; border-bottom: 1px solid rgba(223, 227, 243, 0.14); }
+  [data-d="g"] .num { grid-row: 1 / span 2; color: #8f7bff; font-size: 15px; }
+  [data-d="g"] .tag { display: none; }
+  [data-d="g"] .name { font: 400 34px/1.15 "Iowan Old Style", Charter, Georgia, serif; color: #ffffff; transition: color 0.2s ease, text-shadow 0.2s ease; }
+  [data-d="g"] .what { grid-column: 2; color: #9aa1bf; }
+  [data-d="g"] .go { grid-column: 3; grid-row: 1; color: #8f7bff; font-size: 22px; }
+  [data-d="g"] .things a:hover .name, [data-d="g"] .things a:focus-visible .name { color: #ffb59e; text-shadow: 0 0 24px rgba(255, 140, 110, 0.55); }
+  [data-d="g"] footer { margin-top: 56px; color: #6d7393; font-size: 15px; }
+
+  a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+</style>
+</head>
+<body>
+<nav class="pick" aria-label="Design options">
+  <span>Design:</span>
+  <button type="button" data-pick="a">A. Now</button>
+  <button type="button" data-pick="b">B. Loud</button>
+  <button type="button" data-pick="c">C. Index</button>
+  <button type="button" data-pick="d">D. Zine</button>
+  <button type="button" data-pick="e">E. Bands</button>
+  <button type="button" data-pick="f">F. Doodle</button>
+  <button type="button" data-pick="g">G. Night</button>
+  <p class="about" id="about"></p>
+</nav>
+<main>
+  <header class="mast">
+    <div class="extra dateline"><span>Vol. 1, No. 4</span><span>Portland, Oregon</span><span>Free, always</span></div>
+    <svg class="extra doodle" viewBox="0 0 200 150" role="img" aria-label="A drawing of a pair of pants worn as a hat">
+      <g fill="none" stroke="#33302b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="100" cy="112" r="30" fill="#fff"/>
+        <circle cx="90" cy="108" r="2.5" fill="#33302b"/><circle cx="110" cy="108" r="2.5" fill="#33302b"/>
+        <path d="M88 122 q12 9 24 0"/>
+        <path d="M66 92 L74 30 L100 24 L126 30 L134 92 L110 90 L102 52 L98 52 L90 90 Z" fill="#7aa6d6"/>
+        <path d="M74 38 L126 38"/>
+        <path d="M100 24 L100 38"/>
+        <path d="M60 18 q-10 -6 -4 -14 M140 18 q10 -6 4 -14"/>
+      </g>
+    </svg>
+    <h1><span class="w">Pants</span> <span class="w">On My</span> <span class="w w3">Head</span></h1>
+    <p class="intro">A few small things I made.</p>
+  </header>
+  <ol class="things">
+    <li><a href="../wholefameats/">
+      <span class="num">01</span>
+      <span class="tag">Kitchen</span>
+      <span class="name">Whole Fam Eats</span>
+      <span class="what">Family recipes, a cooking journal, shopping lists and cook planning.</span>
+      <span class="go" aria-hidden="true">&rarr;</span>
+    </a></li>
+    <li><a href="../taper/">
+      <span class="num">02</span>
+      <span class="tag">Habits</span>
+      <span class="name">Taper</span>
+      <span class="what">A bad habit tracker for doing bad things less.</span>
+      <span class="go" aria-hidden="true">&rarr;</span>
+    </a></li>
+    <li><a href="../credit/">
+      <span class="num">03</span>
+      <span class="tag">Money</span>
+      <span class="name">Credit</span>
+      <span class="what">A credit score tracker and a plain guide. Your numbers stay on your device.</span>
+      <span class="go" aria-hidden="true">&rarr;</span>
+    </a></li>
+    <li><a href="../mostlymedia/">
+      <span class="num">04</span>
+      <span class="tag">Writing</span>
+      <span class="name">Mostly Media</span>
+      <span class="what">My Substack: film projects and thoughts on the state of media.</span>
+      <span class="go" aria-hidden="true">&rarr;</span>
+    </a></li>
+  </ol>
+  <footer>Made by Cody McDonald.</footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var NOTES = {
+    a: "The page as it is today: paper, sage and serif, a quiet list.",
+    b: "Loud: the name as a poster in huge type on yellow, thick navy rules, each row flips to navy on hover.",
+    c: "Index: a Swiss grid, the name pinned on the left on a computer, numbered projects, one red.",
+    d: "Zine: a newspaper masthead with a double rule, projects as two columns of stories, drop caps.",
+    e: "Bands: each project is its own full-width color band, so the page reads like a stack of posters.",
+    f: "Doodle: a drawing of pants worn as a hat, marker type, tilted paper slips with a hard shadow.",
+    g: "Night: dark blue with a soft purple and coral glow, light italic serif, names glow on hover."
+  };
+  var root = document.documentElement;
+  function show(d) {
+    if (!NOTES[d]) d = "a";
+    root.setAttribute("data-d", d);
+    document.querySelectorAll(".pick button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-pick") === d)); });
+    document.getElementById("about").textContent = NOTES[d];
+  }
+  document.querySelectorAll(".pick button").forEach(function (b) {
+    b.addEventListener("click", function () { location.hash = b.getAttribute("data-pick"); });
+  });
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); window.scrollTo(0, 0); });
+  show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
