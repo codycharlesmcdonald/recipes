@@ -12,6 +12,11 @@ import { emptyPlan, addToPlan, removeFromPlan, setPlanMinutes, usableMinutes, re
 import { makeStore, PREFIX } from "../js/store.js";
 import * as own from "../js/own.js";
 import { localOnly } from "./local-only.js";
+import * as install from "../js/install.js";
+import { home } from "../js/pages/home.js";
+import * as state from "../js/state.js";
+import { FORMAT } from "../js/state.js";
+import { store as deviceStore } from "../js/store.js";
 
 const lines = [];
 let failed = 0;
@@ -391,7 +396,8 @@ check("browse address and back, with awkward letters", (() => {
   return browseState(parseRoute(browseHash(picked)).query, chaptersNow);
 })(), { query: "jalapeño & lime?", chapter: "Drank", maxMinutes: 30, minDays: 0 });
 
-// the site is the same on every device: nothing in it asks which device or browser this is
+// the site is the same on every device: nothing in it depends on which device or browser this is. The one place
+// that asks is the home screen note (js/install.js), and only to say how to add the site on that device.
 check("no part of the logic tells one device or browser from another", ["isIosDevice", "storageCanLapse", "shortcutUrl", "SHORTCUT_NAME"].filter((name) => name in lib), []);
 
 // the tablet PDF link is only ever one of the site's own files
@@ -971,6 +977,167 @@ for (const name of site.files.filter((x) => x.endsWith(".js"))) {
   if ((await fetch("../" + name).then((x) => x.text())).includes("\"Yours\"")) markFiles.push(name);
 }
 check("the mark's word is written in one script only", markFiles, ["js/recipe-view.js"]);
+
+/* ---------- Dec 6: the site as an app on the home screen ---------- */
+
+const hint = (o) => lib.homeScreenHint({ standalone: false, touch: true, ios: false, android: true, canInstall: false, dismissed: false, ...o });
+check("home screen note: a browser with its own Install offer gets the button", [hint({ canInstall: true }), hint({ canInstall: true, android: false })], ["install", "install"]);
+check("home screen note: an iPhone or iPad gets Share, then Add to Home Screen", hint({ ios: true, android: false }), "ios");
+check("home screen note: any other Android browser gets its menu", hint({}), "menu");
+check("home screen note: none on a computer's touch screen with no Install offer (Firefox on a Windows tablet)", hint({ android: false }), null);
+check("home screen note: none once opened from the icon, after Not now, or on a computer (Install offer or not)",
+  [hint({ standalone: true }), hint({ standalone: true, canInstall: true }), hint({ dismissed: true, canInstall: true }), hint({ touch: false, ios: true }),
+    hint({ touch: false, canInstall: true })], [null, null, null, null, null]);
+
+// The worker keeps every file a page needs, so each page opens with no signal after the first visit. Its list is
+// read here and by tools/stamp_sw.py as the double-quoted names inside FILES, so the list may hold nothing else:
+// a comment or a name in other quotes would be read differently by the browser, and no new version would come in.
+const swText = await fetch("../sw.js").then((x) => (x.ok ? x.text() : ""));
+const swBlock = swText.match(/const FILES = \[([\s\S]*?)\];/);
+const swFiles = swBlock ? [...swBlock[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]) : [];
+check("the worker's list of files can be read", swFiles.length > 0, true);
+check("the worker's list holds only double-quoted names, no comments or other quotes",
+  swBlock ? swBlock[1].replace(/"[^"\\]+"|[\s,]/g, "") : "no list", "");
+const scripts = site.files.filter((name) => name.endsWith(".js") && name.startsWith("js/"));
+check("the worker keeps every script, the page, the styles and the icons in its set",
+  [...scripts, "./", "index.html", "manifest.webmanifest", "css/site.css", "icons/icon-180.png", "icons/icon-192.png",
+    "icons/icon-512.png", "icons/icon-maskable-512.png"].filter((name) => !swFiles.includes(name)), []);
+check("the recipes are not in the set (they come fresh from the network first), and the worker names them",
+  [swFiles.includes("data/recipes.json"), /const RECIPES = "data\/recipes\.json";/.test(swText)], [false, true]);
+const swMissing = [];
+for (const name of swFiles) if (!(await fetch("../" + name)).ok) swMissing.push(name);
+check("every file the worker keeps is there (one missing stops a new version from coming in)", swMissing, []);
+check("the worker's list has no file twice", swFiles.length, new Set(swFiles).size);
+
+// The set's version is worked out from its files (tools/stamp_sw.py, the same sum as here). Out of date, phones
+// that have the site would keep the version before.
+async function setVersion(names) {
+  const enc = new TextEncoder();
+  const parts = [];
+  for (const name of names) {
+    if (name === "./") continue;
+    const body = new Uint8Array(await fetch("../" + name, { cache: "no-store" }).then((x) => x.arrayBuffer()));
+    parts.push(enc.encode(name + "\n" + body.length + "\n"), body);
+  }
+  const all = new Uint8Array(parts.reduce((n, x) => n + x.length, 0));
+  let at = 0;
+  for (const x of parts) { all.set(x, at); at += x.length; }
+  const sum = new Uint8Array(await crypto.subtle.digest("SHA-256", all));
+  return [...sum].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 12);
+}
+const stamped = (swText.match(/^const VERSION = "([0-9a-f]*)";$/m) || [])[1] || "none";
+check("the worker's VERSION matches its files (if not: python3 -I -B tools/stamp_sw.py)", stamped, swFiles.length ? await setVersion(swFiles) : "no files");
+
+const manifest = await fetch("../manifest.webmanifest").then((x) => x.json()).catch(() => ({}));
+const iconsMissing = [];
+for (const icon of manifest.icons || []) if (!(await fetch("../" + icon.src)).ok) iconsMissing.push(icon.src);
+// no id: a browser then takes the start address, this folder, for the app's identity ("./" as an id would be the
+// whole domain's)
+check("the manifest opens the site on its own, from its own folder, with icons for any phone",
+  [manifest.display, manifest.start_url, manifest.scope, "id" in manifest, (manifest.icons || []).map((i) => i.sizes + " " + i.purpose), iconsMissing],
+  ["standalone", "./", "./", false, ["192x192 any", "512x512 any", "512x512 maskable"], []]);
+const pageText = await fetch("../index.html").then((x) => x.text());
+check("the page names the iPhone's home screen icon, and it is there",
+  [/<link rel="apple-touch-icon" href="icons\/icon-180.png">/.test(pageText), (await fetch("../icons/icon-180.png")).ok], [true, true]);
+check("nothing from another site is asked for in the page's head (it would hold up the site on a weak signal)",
+  [...pageText.matchAll(/<(?:link|script)\b[^>]*>/g)].map((m) => m[0]).filter((tag) => /(?:href|src)="https?:/.test(tag) && !/rel="preconnect"/.test(tag)), []);
+
+// The note itself, as a phone's browser shows it, on the home page and on its own. These write the site's own
+// storage ("Not now" is kept under grub.hint), so like the flows they run only on the local test server. The
+// touch screen of an Android phone is stood in for (the home page asks the real device), and what was kept is put
+// back afterwards.
+if (localOnly(location.hostname)) {
+  const realMatch = window.matchMedia;
+  const hintBefore = deviceStore.get("hint", FORMAT.hint, null);
+  const phone = { standalone: false, touch: true, ios: false, android: true };
+  const tick = () => new Promise((ok) => setTimeout(ok, 0));
+  const offerEvent = (outcome, seen) => {
+    const e = new Event("beforeinstallprompt", { cancelable: true });
+    e.prompt = async () => { seen.prompted += 1; };
+    e.userChoice = Promise.resolve({ outcome });
+    return e;
+  };
+  const buttons = (note) => (note ? [...note.querySelectorAll("button")].map((b) => b.textContent) : null);
+  window.matchMedia = (q) => ({ matches: q === "(pointer: coarse)", media: q, addEventListener() {}, removeEventListener() {} });
+  Object.defineProperty(navigator, "userAgent", { configurable: true, get: () => "Mozilla/5.0 (Linux; Android 14; Pixel 8) Mobile" });
+  const made = [];
+  try {
+    install.listen(); // what start-up does: the browser's two events reach the note from here on
+    deviceStore.set("hint", FORMAT.hint, false);
+
+    // on its own: each kind's words and buttons
+    check("note: an iPhone gets Share, the More button, Safari for in-app pages, and Done",
+      [/Tap Share, then Add to Home Screen/.test(install.hintNote(() => {}, null, { ...phone, ios: true }).textContent),
+        /open it from the icon once while you have a signal/.test(install.hintNote(() => {}, null, { ...phone, ios: true }).textContent),
+        buttons(install.hintNote(() => {}, null, { ...phone, ios: true }))],
+      [true, true, ["Done"]]);
+    check("note: another phone's browser gets its menu, its usual browser for in-app pages, and Not now",
+      [/browser's menu/.test(install.hintNote(() => {}, null, phone).textContent), /usual browser/.test(install.hintNote(() => {}, null, phone).textContent),
+        buttons(install.hintNote(() => {}, null, phone))], [true, true, ["Not now"]]);
+
+    // on the home page: a late offer, focus, leaving the page, installing from the button
+    const main1 = document.createElement("main");
+    made.push(main1);
+    document.body.append(main1);
+    const leave1 = home(main1, own.joinData(book, []));
+    const first = main1.querySelector(".home-hint");
+    check("home page: the note sits under the title, once", [Boolean(first && first.closest(".home-title")), main1.querySelectorAll(".home-hint").length], [true, 1]);
+    [...first.querySelectorAll("button")].find((b) => b.textContent === "Not now").focus();
+    const seen = { prompted: 0 };
+    window.dispatchEvent(offerEvent("accepted", seen));
+    const second = main1.querySelector(".home-hint");
+    check("home page: an Install offer that comes late brings the button, and focus that was in the note stays in it",
+      [second !== first, buttons(second), main1.querySelectorAll(".home-hint").length, document.activeElement === second], [true, ["Add to home screen", "Not now"], 1, true]);
+    leave1();
+    window.dispatchEvent(offerEvent("accepted", seen));
+    check("home page: once left, it is not drawn again", main1.querySelector(".home-hint") === second, true);
+
+    const main2 = document.createElement("main");
+    made.push(main2);
+    document.body.append(main2);
+    const leave2 = home(main2, own.joinData(book, []));
+    const button = main2.querySelector(".home-hint button.primary");
+    button.focus();
+    button.click();
+    await tick();
+    await tick();
+    check("home page: installed from the button, the note goes for good and focus moves on to the first door",
+      [seen.prompted, main2.querySelector(".home-hint"), state.hintDismissed(), document.activeElement === main2.querySelector("ol.doors a")], [1, null, true, true]);
+    leave2();
+
+    // installed from the browser's own menu: the browser says so, and the note never says to install again
+    deviceStore.set("hint", FORMAT.hint, false);
+    window.dispatchEvent(offerEvent("dismissed", seen));
+    check("note: the offer from the browser's event", buttons(install.hintNote(() => {}, null, phone)), ["Add to home screen", "Not now"]);
+    window.dispatchEvent(new Event("appinstalled"));
+    check("note: installed from the browser's own menu, it is done on this device", [state.hintDismissed(), install.hintNote(() => {}, null, phone)], [true, null]);
+
+    // Not now: taken away, kept away, focus to the next place
+    deviceStore.set("hint", FORMAT.hint, false);
+    const door = document.createElement("a");
+    door.href = "#/draft";
+    door.textContent = "Draft";
+    const area = document.createElement("div");
+    made.push(area);
+    document.body.append(area);
+    const note = install.hintNote(() => {}, () => door, phone);
+    area.append(note, door);
+    const notNow = [...note.querySelectorAll("button")].find((b) => b.textContent === "Not now");
+    notNow.focus();
+    notNow.click();
+    check("note: Not now takes it away, keeps it away on this device, and moves focus on to the next place",
+      [note.isConnected, state.hintDismissed(), document.activeElement === door], [false, true, true]);
+  } finally {
+    for (const el of made) el.remove();
+    window.matchMedia = realMatch;
+    delete navigator.userAgent; // the browser's own comes back
+    if (hintBefore === null) deviceStore.remove("hint");
+    else deviceStore.set("hint", FORMAT.hint, hintBefore);
+  }
+  check("after the note checks, the browser's own device is back", [/Pixel 8/.test(navigator.userAgent), window.matchMedia === realMatch], [false, true]);
+} else {
+  say("info the home screen note checks are left out here: they write the site's storage, so they run on the local test server only");
+}
 
 const passed = lines.filter((x) => x.startsWith("ok")).length;
 say("RESULT " + passed + " passed, " + failed + " failed");

@@ -10,7 +10,7 @@ import { cleanMine, withRecipe } from "./own.js";
 
 // mine is his own recipes: a list of recipe files, newest first (see own.js). A page that finds it in a later
 // format than this one leaves it alone and says to reload.
-export const FORMAT = { stars: 1, shopping: 1, plan: 1, drafts: 1, eatAt: 1, mine: 1, journal: 1, admin: 1 };
+export const FORMAT = { stars: 1, shopping: 1, plan: 1, drafts: 1, eatAt: 1, mine: 1, journal: 1, admin: 1, hint: 1 };
 
 const list = (x) => (Array.isArray(x) ? x : []);
 
@@ -65,6 +65,10 @@ export function deleteJournal(id) { return store.put("journal", FORMAT.journal, 
 // the admin switch on this device (pages/admin.js): true shows "Edit on GitHub" on cookbook recipes
 export function admin() { return store.get("admin", FORMAT.admin, false) === true; }
 export function setAdmin(on) { return store.put("admin", FORMAT.admin, on === true); }
+
+// "Not now" on the home page's home screen note (js/install.js): true keeps the note away on this device
+export function hintDismissed() { return store.get("hint", FORMAT.hint, false) === true; }
+export function dismissHint() { return store.set("hint", FORMAT.hint, true); }
 
 export function myRecipes() { return cleanMine(store.get("mine", FORMAT.mine, [])); }
 // true when the device itself holds this recipe, not only this visit (a browser that saves nothing holds his

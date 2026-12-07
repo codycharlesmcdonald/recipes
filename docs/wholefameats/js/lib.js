@@ -288,3 +288,16 @@ export function planFileName(titles, day) {
   if (titles.length === 1) return icsFileName(titles[0]);
   return ("Meal plan " + day).replace(/[^A-Za-z0-9 -]/g, "").replace(/\s+/g, " ").trim() + ".ics";
 }
+
+// Which "keep it on your home screen" note the home page shows, if any. Only on a touch screen (a phone or a
+// tablet), never once the site is open from its icon, and never after "Not now" on this device. "install": the
+// browser offers its own Install (Chrome, Edge and Samsung Internet on Android); "ios": an iPhone or iPad, where
+// it is Share, then Add to Home Screen; "menu": another browser on an Android phone or tablet (Firefox, an app's
+// own browser), where it is in the browser's menu. A computer's touch screen with no Install offer (Firefox on a
+// Windows tablet) gets no note: its browser has no such step to point to.
+export function homeScreenHint({ standalone, touch, ios, android, canInstall, dismissed }) {
+  if (standalone || dismissed || !touch) return null;
+  if (canInstall) return "install";
+  if (ios) return "ios";
+  return android ? "menu" : null;
+}

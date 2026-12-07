@@ -13,6 +13,9 @@ import { draft } from "./pages/draft.js";
 import { recipe } from "./pages/recipe.js";
 import { cookin } from "./pages/cookin.js";
 import { admin } from "./pages/admin.js";
+import { setUp as setUpInstall, updateLine, whenUpdate } from "./install.js";
+
+const FONT = "https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap";
 
 const app = document.getElementById("app");
 const PAGES = { home, browse, saved, shopping, prep, draft, recipe, cookin, admin };
@@ -49,6 +52,8 @@ function route() {
     app.prepend(h("p", { class: "newer", role: "status" },
       "Your recipes on this device were saved by a newer version of this site. Reload the page to see them."));
   }
+  const update = updateLine();
+  if (update) app.prepend(update);
   unstick = watchSticky(app);
 
   const section = r.name === "recipe" ? "browse" : r.name;
@@ -76,6 +81,17 @@ async function start() {
   document.getElementById("skip").addEventListener("click", (e) => { e.preventDefault(); app.focus(); });
   window.addEventListener("hashchange", route);
   route();
+  // The note cards' handwriting face, from Google Fonts. Asked for here, once the page is drawn, and not by a link
+  // in the page's head, which holds up the whole site while Google answers: on a weak signal, with every file of
+  // the site already on the phone, that would be the wait.
+  if (!document.querySelector('link[href="' + FONT + '"]')) document.head.append(h("link", { rel: "stylesheet", href: FONT }));
 }
 
+// a new version that comes in while a page is on show says so at the top of it
+whenUpdate(() => {
+  if (app.querySelector(":scope > .newer.update")) return;
+  const line = updateLine();
+  if (line) app.prepend(line);
+});
+setUpInstall();
 start();

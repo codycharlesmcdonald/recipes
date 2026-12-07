@@ -1,9 +1,15 @@
 {
   "name": "Whole Fam Eats",
   "short_name": "Fam Eats",
-  "start_url": ".",
-  "scope": ".",
+  "description": "Family recipes: browse, shop, plan the cooking, and keep a journal of what you made.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#ffffff"
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }

@@ -4,10 +4,23 @@ import { countText, chapterList, chapterOf, SITE_TITLE } from "../lib.js";
 import { counts } from "../shopping-list.js";
 import { ownMark } from "../recipe-view.js";
 import * as state from "../state.js";
+import { hintNote, whileShown } from "../install.js";
 
 export { SITE_TITLE };
 
 export function home(app, data) {
+  // the home screen note can change while the page is on show (a browser's Install offer comes late, or is used).
+  // Focus that was in the old note goes to the new one, or, with no note left, to the first door.
+  const firstDoor = () => app.querySelector("ol.doors a");
+  const drawn = () => {
+    const old = app.querySelector(".home-hint");
+    const had = Boolean(old) && old.contains(document.activeElement);
+    const note = hintNote(drawn, firstDoor);
+    if (old && note) old.replaceWith(note);
+    else if (old) old.remove();
+    else if (note) app.querySelector(".home-title")?.append(note);
+    if (had) (note || firstDoor())?.focus({ preventScroll: true });
+  };
   document.title = SITE_TITLE;
   const here = (id) => data.recipes.some((r) => r.id === id);
   const nDrafts = state.drafts().length;
@@ -45,9 +58,11 @@ export function home(app, data) {
       h("h1", { class: "hello" }, SITE_TITLE),
       // the cookbook's count, and his own beside it when he has any
       h("p", { class: "lede" }, countText(data.book.length, "recipe", "recipes") + " so far"
-        + (data.recipes.length > data.book.length ? ", and " + (data.recipes.length - data.book.length) + " of your own" : "") + ".")),
+        + (data.recipes.length > data.book.length ? ", and " + (data.recipes.length - data.book.length) + " of your own" : "") + "."),
+      hintNote(drawn, firstDoor)),
     h("ol", { class: "doors" }, doors.map(row)),
     h("div", { class: "home-chapters" },
       h("h2", { class: "chapters-title" }, "Chapters"),
       h("ul", { class: "chapters" }, chapterRows))));
+  return whileShown(drawn);
 }

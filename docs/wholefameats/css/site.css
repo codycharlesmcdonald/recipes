@@ -188,6 +188,11 @@ details.help[open] summary::before { transform: rotate(90deg); }
 main.home { padding-top: 72px; }
 .hello { font-size: clamp(48px, 5.2vw, 64px); line-height: 1.02; margin: 0 0 22px; text-wrap: balance; }
 .home-title .lede { margin: 0 0 8px; }
+/* the home screen note (js/install.js): phones and tablets only, until the site is opened from its icon */
+.home-hint { border-top: 1px solid var(--rule); margin-top: 20px; padding-top: 14px; max-width: 29rem; }
+.home-hint h2 { font-size: 19px; line-height: 1.25; margin: 0 0 4px; }
+.home-hint p { margin: 0 0 6px; text-wrap: pretty; }
+.home-hint .row { margin-top: 8px; }
 ol.doors, ul.chapters, ul.titles { list-style: none; margin: 0; padding: 0; }
 ol.doors { border-top: 2px solid var(--head); }
 ol.doors a, ul.chapters a.chapter {
