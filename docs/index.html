@@ -69,6 +69,22 @@
   a:hover .name, a:focus-visible .name { color: var(--accent); }
   a:hover .go, a:focus-visible .go { transform: translateX(4px); }
   a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  /* Mostly Media: the newest posts, filled in daily by tools/mostly_media.py */
+  .mm { margin-top: 72px; }
+  .mm h2 { font: 600 30px/1.15 var(--serif); color: var(--head); margin: 0 0 6px; }
+  .mm h2 a, .mm-all a { display: inline; padding: 0; color: inherit; }
+  .mm h2 a:hover { color: var(--accent); }
+  .mm-intro { color: var(--ink-soft); margin: 0 0 20px; }
+  .mm-posts a { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: start; padding: 20px 0; }
+  .mm-posts img { width: 96px; height: 96px; object-fit: cover; display: block; background: var(--line); }
+  .mm-posts a:hover .post-title { color: var(--accent); }
+  .post { display: block; }
+  .post time { display: block; color: var(--ink-soft); font-size: 15px; }
+  .post-title { display: block; font: 600 22px/1.2 var(--serif); color: var(--head); margin: 2px 0 4px; }
+  .post-sub { display: block; color: var(--ink-soft); font-size: 16px; }
+  .mm-all { margin: 16px 0 24px; }
+  .mm-all a { color: var(--accent); font-weight: 600; }
+  .mm-sub { display: block; width: 100%; max-width: 480px; height: 150px; border: 1px solid var(--line); background: #fff; }
 </style>
 </head>
 <body>
@@ -97,14 +113,47 @@
         <span class="go" aria-hidden="true">&rarr;</span>
       </a>
     </li>
-    <li>
-      <a href="mostlymedia/">
-        <span class="name">Mostly Media</span>
-        <span class="what">My Substack: film projects and thoughts on the state of media.</span>
-        <span class="go" aria-hidden="true">&rarr;</span>
-      </a>
-    </li>
   </ul>
+  <!-- mostly-media:start -->
+  <section class="mm" aria-labelledby="mm-head">
+    <h2 id="mm-head"><a href="mostlymedia/">Mostly Media</a></h2>
+    <p class="mm-intro">The latest from my Substack. Posts open on Substack.</p>
+    <ul class="mm-posts">
+      <li>
+        <a href="https://codystacks.substack.com/p/im-a-poser-apologist">
+        <img src="https://substackcdn.com/image/fetch/$s_!XWvl!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4784f3ae-e250-447e-87c2-deba0e2262c5_1280x1280.png" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <span class="post">
+          <time datetime="2026-06-05">June 5, 2026</time>
+          <span class="post-title">I’m a Poser Apologist</span>
+          <span class="post-sub">Doing something for vibes is still better than never doing it.</span>
+        </span>
+        </a>
+      </li>
+      <li>
+        <a href="https://codystacks.substack.com/p/new-scopes-spring-and-another-thing">
+        <img src="https://substackcdn.com/image/fetch/$s_!W22x!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc6581250-0a7b-4171-8bf4-907b438d7177_4284x5712.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <span class="post">
+          <time datetime="2026-04-13">April 13, 2026</time>
+          <span class="post-title">New Scopes, Spring, and Another Thing</span>
+          <span class="post-sub">an optimistic update and a new friend</span>
+        </span>
+        </a>
+      </li>
+      <li>
+        <a href="https://codystacks.substack.com/p/brands-arent-your-friends">
+        <img src="https://substackcdn.com/image/fetch/$s_!Vdku!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F77ef3445-74a3-4a71-957b-a80b229cc8d8_1170x419.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <span class="post">
+          <time datetime="2026-03-30">March 30, 2026</time>
+          <span class="post-title">Brands aren&#x27;t your friends.</span>
+          <span class="post-sub">A use case for cyber bullying the corporate class.</span>
+        </span>
+        </a>
+      </li>
+    </ul>
+    <p class="mm-all"><a href="mostlymedia/">All posts &rarr;</a></p>
+    <iframe class="mm-sub" src="https://codystacks.substack.com/embed" title="Subscribe to Mostly Media on Substack" loading="lazy"></iframe>
+  </section>
+  <!-- mostly-media:end -->
 </main>
 </body>
 </html>

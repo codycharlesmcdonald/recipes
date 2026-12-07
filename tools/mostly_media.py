@@ -22,6 +22,9 @@ FEED = "https://codystacks.substack.com/feed"
 HOME = "https://codystacks.substack.com"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "mostlymedia" / "index.html"
+HOME_PAGE = ROOT / "docs" / "index.html"
+START, END = "<!-- mostly-media:start -->", "<!-- mostly-media:end -->"
+LATEST = 3
 
 
 def load(arg):
@@ -41,7 +44,10 @@ def posts(raw):
         if not link.startswith(HOME + "/p/") or not title:
             continue
         when = parsedate_to_datetime(it.findtext("pubDate"))
+        enc = it.find("enclosure")
+        img = enc.get("url", "") if enc is not None else ""
         out.append({
+            "img": img if img.startswith("https://substackcdn.com/") else "",
             "title": title,
             "sub": (it.findtext("description") or "").strip(),
             "link": link,
@@ -66,6 +72,47 @@ def page(desc, items):
             '    </li>'
         )
     return TEMPLATE.format(desc=e(desc[:1].upper() + desc[1:]), rows="\n".join(rows), home=HOME)
+
+
+def home_block(items):
+    """The Mostly Media section of the site home page: the newest posts and Substack's own subscribe box."""
+    e = html.escape
+    rows = []
+    for p in items[:LATEST]:
+        d = p["date"]
+        img = (f'        <img src="{e(p["img"])}" alt="" loading="lazy" referrerpolicy="no-referrer">\n' if p["img"] else "")
+        rows.append(
+            '      <li>\n'
+            f'        <a href="{e(p["link"])}">\n'
+            + img
+            + '        <span class="post">\n'
+            f'          <time datetime="{d.date().isoformat()}">{d.strftime("%B")} {d.day}, {d.year}</time>\n'
+            f'          <span class="post-title">{e(p["title"])}</span>\n'
+            + (f'          <span class="post-sub">{e(p["sub"])}</span>\n' if p["sub"] else "")
+            + '        </span>\n'
+            '        </a>\n'
+            '      </li>'
+        )
+    return (
+        START + "\n"
+        '  <section class="mm" aria-labelledby="mm-head">\n'
+        '    <h2 id="mm-head"><a href="mostlymedia/">Mostly Media</a></h2>\n'
+        '    <p class="mm-intro">The latest from my Substack. Posts open on Substack.</p>\n'
+        '    <ul class="mm-posts">\n' + "\n".join(rows) + "\n    </ul>\n"
+        '    <p class="mm-all"><a href="mostlymedia/">All posts &rarr;</a></p>\n'
+        f'    <iframe class="mm-sub" src="{HOME}/embed" title="Subscribe to Mostly Media on Substack" loading="lazy"></iframe>\n'
+        "  </section>\n  " + END
+    )
+
+
+def write(path, new, what):
+    old = path.read_text() if path.exists() else ""
+    if new == old:
+        print(f"unchanged {what}")
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(new)
+    print(f"wrote {path.relative_to(ROOT)} ({what})")
 
 
 TEMPLATE = """<!doctype html>
@@ -125,15 +172,13 @@ TEMPLATE = """<!doctype html>
 def main():
     desc, items = posts(load(sys.argv[1] if len(sys.argv) > 1 else None))
     if not items:
-        sys.exit("feed had no posts; page left as it was")
-    new = page(desc, items)
-    old = OUT.read_text() if OUT.exists() else ""
-    if new == old:
-        print(f"unchanged ({len(items)} posts)")
-        return
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(new)
-    print(f"wrote {OUT.relative_to(ROOT)} ({len(items)} posts)")
+        sys.exit("feed had no posts; pages left as they were")
+    write(OUT, page(desc, items), f"{len(items)} posts")
+    home = HOME_PAGE.read_text()
+    a, b = home.find(START), home.find(END)
+    if a < 0 or b < a:
+        sys.exit("home page has no mostly-media markers; left as it was")
+    write(HOME_PAGE, home[:a] + home_block(items) + home[b + len(END):], f"latest {LATEST} on the home page")
 
 
 if __name__ == "__main__":
