@@ -1,0 +1,26 @@
+name: Mostly Media page
+
+# Rebuilds docs/mostlymedia/ from the Substack feed once a day,
+# committing only when a post was added or changed.
+on:
+  schedule:
+    - cron: "17 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I tools/mostly_media.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- docs/mostlymedia; then echo "no change"; exit 0; fi
+          git config user.name "Cody McDonald"
+          git config user.email "72685065+codycharlesmcdonald@users.noreply.github.com"
+          git add docs/mostlymedia
+          git commit -m "Mostly Media: new or changed posts from Substack"
+          git push
