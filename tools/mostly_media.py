@@ -183,7 +183,14 @@ TEMPLATE = """<!doctype html>
 
 
 def main():
-    desc, items = posts(load(sys.argv[1] if len(sys.argv) > 1 else None))
+    try:
+        raw = load(sys.argv[1] if len(sys.argv) > 1 else None)
+    except urllib.error.URLError as e:
+        # Substack has been refusing GitHub's runners since Dec 9. Leave the pages
+        # as they are and pass, so a blocked fetch is a warning, not a failure email.
+        print(f"::warning::Substack feed not reachable ({e}); pages left as they were")
+        return
+    desc, items = posts(raw)
     if not items:
         sys.exit("feed had no posts; pages left as they were")
     write(OUT, page(desc, items), f"{len(items)} posts")
