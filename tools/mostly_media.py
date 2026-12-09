@@ -14,6 +14,8 @@ only when the page changed.
 import html
 import pathlib
 import sys
+import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
@@ -30,9 +32,20 @@ LATEST = 3
 def load(arg):
     if arg:
         return pathlib.Path(arg).read_bytes()
-    req = urllib.request.Request(FEED, headers={"User-Agent": "pantsonmyhead-site-build"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read()
+    # Substack sometimes answers a cloud runner with 403 (Dec 9 run). Try a few
+    # times, with a plain feed-reader header set, before giving up.
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; pantsonmyhead-site-build; +https://pantsonmyhead.com)",
+               "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.8"}
+    last = None
+    for wait in (0, 20, 60, 120):
+        time.sleep(wait)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(FEED, headers=headers), timeout=30) as r:
+                return r.read()
+        except urllib.error.URLError as e:
+            last = e
+            print(f"feed fetch failed ({e}); retrying", file=sys.stderr)
+    raise last
 
 
 def posts(raw):
