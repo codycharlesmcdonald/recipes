@@ -1,10 +1,9 @@
 name: Mostly Media page
 
-# Rebuilds docs/mostlymedia/ and the home page's latest posts from the Substack feed once a day,
-# committing only when a post was added or changed.
+# Rebuilds docs/mostlymedia/ and the home page's latest posts from the Substack feed,
+# committing only when a post was added or changed. Manual only since Dec 9: Substack
+# refuses GitHub's runners, so the daily run is tools/mostly_media_studio.sh on the Mac Studio.
 on:
-  schedule:
-    - cron: "17 14 * * *"
   workflow_dispatch:
 
 permissions:
