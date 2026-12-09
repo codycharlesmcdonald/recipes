@@ -3,116 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow">
 <title>Pants On My Head</title>
 <style>
-  /* Same paper, ink and sage as Grub had (now wholefameats, black and white). System fonts only. */
+  /* Design H, Doodle in color (Cody's pick, Dec 8): the pants doodle, marker type,
+     each card filled with its band color. Home page only; the apps keep their own look. */
   :root {
-    --paper: #f4f2ef;
-    --line: #e1d9cc;
-    --ink: #434343;
-    --ink-soft: #666c68;
-    --head: #2f4a3d;
-    --accent: #3f6453;
-    --serif: "Iowan Old Style", Charter, Georgia, "Times New Roman", serif;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #25302b;
-      --line: #42514a;
-      --ink: #ece6db;
-      --ink-soft: #b3bdb6;
-      --head: #e1d9cc;
-      --accent: #a9c4b6;
-    }
+    --paper: #f6f1e7;
+    --ink: #2b2b33;
+    --soft: #5b5a62;
+    --eats: #e9573f;
+    --taper: #3b6e8f;
+    --credit: #2f7d5b;
+    --media: #f2b134;
+    --marker: "Marker Felt", "Chalkboard SE", "Comic Neue", -apple-system, sans-serif;
+    --hand: "Chalkboard SE", "Marker Felt", "Comic Neue", -apple-system, sans-serif;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 17px/1.6 var(--sans);
-  }
-  main {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: calc(env(safe-area-inset-top) + 72px) 24px calc(env(safe-area-inset-bottom) + 64px);
-  }
-  h1 {
-    font: 600 44px/1.05 var(--serif);
-    color: var(--head);
-    margin: 0 0 12px;
-  }
-  .intro { color: var(--ink-soft); margin: 0 0 48px; }
-  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  li { border-bottom: 1px solid var(--line); }
-  a {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 4px 16px;
-    padding: 26px 0;
-    color: inherit;
-    text-decoration: none;
-  }
-  .name { font: 600 30px/1.15 var(--serif); color: var(--head); }
-  .what { grid-column: 1; color: var(--ink-soft); }
-  .go {
-    grid-row: 1 / span 2;
-    grid-column: 2;
-    font-size: 26px;
-    color: var(--accent);
-    transition: transform 0.15s ease;
-  }
-  a:hover .name, a:focus-visible .name { color: var(--accent); }
-  a:hover .go, a:focus-visible .go { transform: translateX(4px); }
-  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 var(--hand); }
+  .bands { display: flex; height: 6px; }
+  .bands i { flex: 1; }
+  main { max-width: 760px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 32px) 20px calc(env(safe-area-inset-bottom) + 64px); }
+  a { color: inherit; text-decoration: none; }
+  .mast { text-align: center; }
+  .doodle { display: block; width: 170px; height: auto; margin: 0 auto 6px; }
+  h1 { font: 700 clamp(44px, 9vw, 72px)/1.05 var(--marker); color: var(--eats); margin: 0 0 10px; transform: rotate(-2deg); }
+  h1 .w3 { color: var(--taper); }
+  .intro { color: var(--soft); font-size: 20px; margin: 0 0 36px; }
+  .things { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+  .things li:nth-child(odd) a { transform: rotate(-0.8deg); }
+  .things li:nth-child(even) a { transform: rotate(0.8deg); }
+  .things a { display: block; padding: 22px 26px; background: var(--band); color: var(--on, #fff); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .things a:hover, .things a:focus-visible { transform: rotate(0deg) translate(-2px, -2px); box-shadow: 9px 9px 0 var(--ink); outline: none; }
+  .name { display: block; font: 700 30px/1.15 var(--marker); }
+  .what { display: block; margin-top: 6px; opacity: 0.92; }
+  .b-eats { --band: var(--eats); }
+  .b-taper { --band: var(--taper); }
+  .b-credit { --band: var(--credit); }
+  .b-media { --band: var(--media); --on: var(--ink); }
   /* Mostly Media: the newest posts, filled in daily by tools/mostly_media.py */
-  .mm { margin-top: 72px; }
-  .mm h2 { font: 600 30px/1.15 var(--serif); color: var(--head); margin: 0 0 6px; }
-  .mm h2 a, .mm-all a { display: inline; padding: 0; color: inherit; }
-  .mm h2 a:hover { color: var(--accent); }
-  .mm-intro { color: var(--ink-soft); margin: 0 0 20px; }
-  .mm-posts a { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: start; padding: 20px 0; }
-  .mm-posts img { width: 96px; height: 96px; object-fit: cover; display: block; background: var(--line); }
-  .mm-posts a:hover .post-title { color: var(--accent); }
+  .mm { margin-top: 64px; }
+  .mm h2 { font: 700 clamp(30px, 6vw, 40px)/1.15 var(--marker); color: var(--taper); margin: 0 0 6px; }
+  .mm h2 a:hover { color: var(--eats); }
+  .mm-intro { color: var(--soft); margin: 0 0 20px; }
+  .mm-posts { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .mm-posts li { border-bottom: 2px solid var(--ink); }
+  .mm-posts a { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: start; padding: 18px 0; }
+  .mm-posts img { width: 96px; height: 96px; object-fit: cover; display: block; background: #fff; border: 2px solid var(--ink); }
+  .mm-posts a:hover .post-title { color: var(--eats); }
   .post { display: block; }
-  .post time { display: block; color: var(--ink-soft); font-size: 15px; }
-  .post-title { display: block; font: 600 22px/1.2 var(--serif); color: var(--head); margin: 2px 0 4px; }
-  .post-sub { display: block; color: var(--ink-soft); font-size: 16px; }
+  .post time { display: block; color: var(--soft); font-size: 15px; }
+  .post-title { display: block; font: 700 22px/1.2 var(--marker); margin: 2px 0 4px; }
+  .post-sub { display: block; color: var(--soft); font-size: 16px; }
   .mm-all { margin: 16px 0 24px; }
-  .mm-all a { color: var(--accent); font-weight: 600; }
-  .mm-sub { display: block; width: 100%; max-width: 480px; height: 150px; border: 1px solid var(--line); background: #fff; }
+  .mm-all a { color: var(--taper); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .mm-sub { display: block; width: 100%; max-width: 480px; height: 150px; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: #fff; }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  @media (max-width: 600px) { .name { font-size: 26px; } .mm-posts a { grid-template-columns: 72px 1fr; } .mm-posts img { width: 72px; height: 72px; } }
 </style>
 </head>
 <body>
+<div class="bands" aria-hidden="true"><i style="background:var(--eats)"></i><i style="background:var(--taper)"></i><i style="background:var(--credit)"></i><i style="background:var(--media)"></i></div>
 <main>
-  <h1>Pants On My Head</h1>
-  <p class="intro">A few small things I made.</p>
-  <ul>
-    <li>
-      <a href="wholefameats/">
-        <span class="name">Whole Fam Eats</span>
-        <span class="what">Family recipes, a cooking journal, shopping lists and cook planning.</span>
-        <span class="go" aria-hidden="true">&rarr;</span>
-      </a>
-    </li>
-    <li>
-      <a href="taper/">
-        <span class="name">Taper</span>
-        <span class="what">A bad habit tracker for doing bad things less.</span>
-        <span class="go" aria-hidden="true">&rarr;</span>
-      </a>
-    </li>
-    <li>
-      <a href="credit/">
-        <span class="name">Credit</span>
-        <span class="what">A credit score tracker and a plain guide. Your numbers stay on your device.</span>
-        <span class="go" aria-hidden="true">&rarr;</span>
-      </a>
-    </li>
+  <header class="mast">
+    <svg class="doodle" viewBox="0 0 200 150" role="img" aria-label="A drawing of a pair of pants worn as a hat">
+      <g fill="none" stroke="#33302b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="100" cy="112" r="30" fill="#fff"/>
+        <circle cx="90" cy="108" r="2.5" fill="#33302b"/><circle cx="110" cy="108" r="2.5" fill="#33302b"/>
+        <path d="M88 122 q12 9 24 0"/>
+        <path d="M66 92 L74 30 L100 24 L126 30 L134 92 L110 90 L102 52 L98 52 L90 90 Z" fill="#7aa6d6"/>
+        <path d="M74 38 L126 38"/><path d="M100 24 L100 38"/>
+        <path d="M60 18 q-10 -6 -4 -14 M140 18 q10 -6 4 -14"/>
+      </g>
+    </svg>
+    <h1>Pants On My <span class="w3">Head</span></h1>
+    <p class="intro">A few small things I made.</p>
+  </header>
+  <ul class="things">
+    <li class="b-eats"><a href="wholefameats/"><span class="name">Whole Fam Eats</span><span class="what">Family recipes, a cooking journal, shopping lists and cook planning.</span></a></li>
+    <li class="b-taper"><a href="taper/"><span class="name">Taper</span><span class="what">A bad habit tracker for doing bad things less.</span></a></li>
+    <li class="b-credit"><a href="credit/"><span class="name">Credit</span><span class="what">A credit score tracker and a plain guide. Your numbers stay on your device.</span></a></li>
+    <li class="b-media"><a href="mostlymedia/"><span class="name">Mostly Media</span><span class="what">My Substack: film projects and thoughts on the state of media.</span></a></li>
   </ul>
   <!-- mostly-media:start -->
   <section class="mm" aria-labelledby="mm-head">
