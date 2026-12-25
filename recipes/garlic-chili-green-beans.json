@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "garlic-chili-green-beans",
+  "version": 1,
+  "created": "2026-12-25T21:32:00Z",
+  "updated": "2026-12-25T21:32:00Z",
+  "title": "Garlic Chili Green Beans",
+  "section": "Veggies & Sides",
+  "total_minutes": 30,
+  "total_minutes_estimated": true,
+  "active_minutes": 30,
+  "tags": [
+    "green beans",
+    "gochujang",
+    "garlic",
+    "spicy"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1/2",
+          "unit": "pound",
+          "name": "green beans",
+          "note": "trimmed"
+        },
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "fry oil",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "tablespoons",
+          "name": "minced garlic in oil",
+          "note": ""
+        },
+        {
+          "qty": "3",
+          "unit": "tablespoons",
+          "name": "honey gochujang seasoning",
+          "note": ""
+        },
+        {
+          "qty": "3",
+          "unit": "splashes",
+          "name": "Worcestershire",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "teaspoon",
+          "name": "salt",
+          "note": "plus more to taste"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Fry the beans in the fry oil until browned evenly",
+        "Let cool, then strain",
+        "Brown the garlic on low",
+        "Return the beans and mix in the honey gochujang seasoning, Worcestershire and salt",
+        "Kill the heat and toss",
+        "Serve warm, or re-toss before serving"
+      ]
+    }
+  ]
+}
