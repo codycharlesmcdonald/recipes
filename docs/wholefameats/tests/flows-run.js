@@ -170,6 +170,18 @@ try {
       [allChapters.flatMap((c) => data.recipes.filter((r) => chapterOf(r) === c).map((r) => [r.title.toLowerCase(), r.title])
         .concat(data.coming.filter((x) => x.section === c).map((x) => [x.title.toLowerCase(), x.title + " (coming soon)"]))
         .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map((x) => x[1])), data.coming.length, 0]);
+    const chaptersShown = () => $$("ul.chapters > li").filter((x) => !x.hidden).map((x) => text(x.querySelector(".chapter-name")));
+    check("home: a tab for every chapter, and the first chapter on show", [$$(".tabs button").map(text), chaptersShown()], [allChapters, [allChapters[0]]]);
+    $$(".tabs button").find((b) => text(b) === "Grub").click();
+    check("home: a tab shows its chapter and no other", [chaptersShown(), $$(".tabs button[aria-pressed=true]").map(text)], [["Grub"], ["Grub"]]);
+    await go("#/saved", "saved");
+    await go("#/", "home");
+    check("home: coming back shows the same chapter", chaptersShown(), ["Grub"]);
+    type($("#home-search"), "peanut");
+    $(".home-search").requestSubmit();
+    await until("Browse", () => $("#search"));
+    check("home: the search box opens Browse with what was typed", $("#search").value, "peanut");
+    await go("#/", "home");
     check("home: in a computer window the doors are the way in, so the top row does not repeat them", win().getComputedStyle($(".top")).display, "none");
     audit("home");
   });
