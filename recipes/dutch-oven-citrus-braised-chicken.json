@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "dutch-oven-citrus-braised-chicken",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-25T21:20:00Z",
-  "updated": "2026-12-25T21:20:00Z",
+  "updated": "2026-12-25T21:25:00Z",
   "title": "Dutch Oven Citrus Braised Chicken",
   "section": "Proteins",
   "total_minutes": 60,
@@ -82,7 +82,7 @@
         {
           "qty": "1",
           "unit": "pound",
-          "name": "chicken breast",
+          "name": "bone-in chicken thighs",
           "note": "trimmed"
         },
         {
@@ -120,7 +120,7 @@
         "Pat the chicken dry and nestle it in the sauce",
         "Baste the chicken, then nestle in the shallot and tomatoes",
         "Cover and cook on low for 35 minutes",
-        "Pull the shallot and shred the chicken with a fork",
+        "Pull the shallot, then pull the bones and shred the chicken with a fork",
         "Return to the heat and cook over medium, uncovered, stirring until it reaches the moisture you want, then pull it",
         "Stir in the vinegar evenly, then salt and pepper as needed"
       ]
@@ -128,6 +128,6 @@
   ],
   "notes": [
     "Have a few over cheap tortillas ASAP and save some for later.",
-    "The notebook left the cook time blank, so 35 minutes is a best guess."
+    "The original note uses chicken breast and leaves the cook time blank. 35 minutes is a best guess for bone-in thighs."
   ]
 }
