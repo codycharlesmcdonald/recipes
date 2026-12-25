@@ -42,17 +42,21 @@ export function home(app, data) {
     h("span", { class: "door-what" }, what)));
 
   // the contents: each chapter leads into Browse narrowed to it, and each recipe under it leads to its page. The
-  // dishes with no recipe yet (coming-soon.json) come after them, greyed out, and lead nowhere.
+  // dishes with no recipe yet (coming-soon.json) stand among the cookbook's by title, in a lighter grey, and lead
+  // nowhere. His own recipes come last, as they do everywhere.
+  const byTitle = (a, b) => { const x = a.title.toLowerCase(), y = b.title.toLowerCase(); return x < y ? -1 : x > y ? 1 : 0; };
   const chapterRows = chapterList(data.sections, data.recipes).map((c) => {
     const list = data.recipes.filter((r) => chapterOf(r) === c);
     const coming = data.coming.filter((x) => x.section === c);
+    const titles = list.filter((r) => !r.own).concat(coming).sort(byTitle).concat(list.filter((r) => r.own));
     return h("li", {},
       h("a", { class: "chapter", href: "#/browse?chapter=" + encodeURIComponent(c) },
         h("span", { class: "chapter-name" }, c), h("span", { class: "leader", "aria-hidden": "true" }),
         h("span", { class: "door-count" }, list.length ? countText(list.length, "recipe", "recipes") : "Nothing yet")),
-      list.length ? h("ul", { class: "titles" }, list.map((r) => h("li", {}, h("a", { href: "#/r/" + r.id }, r.title,
-        ownMark(r) ? [h("span", { class: "offscreen" }, ", "), ownMark(r)] : null)))) : null,
-      coming.length ? h("ul", { class: "titles coming" }, coming.map((x) => h("li", {}, h("span", {}, x.title), " ", h("span", { class: "soon" }, "Coming soon")))) : null);
+      titles.length ? h("ul", { class: "titles" }, titles.map((r) => coming.includes(r)
+        ? h("li", {}, h("span", { class: "coming" }, r.title + " (coming soon)"))
+        : h("li", {}, h("a", { href: "#/r/" + r.id }, r.title,
+          ownMark(r) ? [h("span", { class: "offscreen" }, ", "), ownMark(r)] : null)))) : null);
   });
 
   app.className = "home";
