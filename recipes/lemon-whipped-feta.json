@@ -1,18 +1,17 @@
 {
   "schema": 1,
-  "id": "walnut-whipped-feta",
+  "id": "lemon-whipped-feta",
   "version": 1,
   "created": "2026-12-25T05:30:00Z",
   "updated": "2026-12-25T05:30:00Z",
-  "title": "Walnut Whipped Feta",
+  "title": "Lemon Whipped Feta",
   "section": "Basics",
-  "total_minutes": 20,
+  "total_minutes": 10,
   "total_minutes_estimated": true,
-  "active_minutes": 20,
+  "active_minutes": 10,
   "tags": [
     "feta",
-    "walnut",
-    "boursin",
+    "lemon",
     "dip",
     "holiday"
   ],
@@ -55,24 +54,6 @@
           "unit": "",
           "name": "water",
           "note": "a spoonful as needed for texture"
-        },
-        {
-          "qty": "6",
-          "unit": "tablespoons",
-          "name": "walnuts",
-          "note": ""
-        },
-        {
-          "qty": "1",
-          "unit": "puck",
-          "name": "boursin",
-          "note": ""
-        },
-        {
-          "qty": "1/3",
-          "unit": "cup",
-          "name": "cream",
-          "note": ""
         }
       ]
     }
@@ -81,13 +62,9 @@
     {
       "section": "",
       "items": [
-        "Blend feta, yogurt, lemon juice, olive oil, garlic, and walnuts until smooth, adding a spoonful of water as needed for texture",
-        "Move to a stand mixer and mix in the Boursin until smooth",
-        "Add cream and whisk until fluffy"
+        "Blend feta, yogurt, lemon juice, olive oil, and garlic until smooth",
+        "Add a spoonful of water as needed for texture"
       ]
     }
-  ],
-  "notes": [
-    "Contains walnuts. Tell your guests."
   ]
 }

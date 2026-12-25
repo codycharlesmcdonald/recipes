@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "roasted-carrots",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-25T05:30:00Z",
-  "updated": "2026-12-25T05:30:00Z",
+  "updated": "2026-12-25T05:41:00Z",
   "title": "Roasted Carrots",
   "section": "Grub",
   "total_minutes": 45,
@@ -88,6 +88,6 @@
     }
   ],
   "notes": [
-    "Serve over Walnut Whipped Feta."
+    "Serve over Lemon Whipped Feta."
   ]
 }
