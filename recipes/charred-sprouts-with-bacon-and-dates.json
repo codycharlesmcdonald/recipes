@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "charred-sprouts-with-bacon-and-dates",
-  "version": 2,
+  "version": 3,
   "created": "2026-11-23T02:00:00Z",
-  "updated": "2026-12-25T21:14:00Z",
+  "updated": "2026-12-25T21:16:00Z",
   "title": "Charred Sprouts with Bacon & Dates",
   "section": "Veggies & Sides",
   "total_minutes": 35,
@@ -35,7 +35,7 @@
         {
           "qty": "1",
           "unit": "lb",
-          "name": "brussel sprouts",
+          "name": "brussels sprouts",
           "note": "halved through stem"
         },
         {

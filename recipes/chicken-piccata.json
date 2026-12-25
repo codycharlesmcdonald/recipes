@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "chicken-piccata",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-25T19:30:00Z",
-  "updated": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T21:16:00Z",
   "title": "Chicken Piccata",
   "section": "Proteins",
   "total_minutes": 40,
@@ -105,7 +105,7 @@
     {
       "section": "",
       "items": [
-        "Flatten the chicken breasts in a gallon ziplock bag. Butterfly them first if they’re huge",
+        "Flatten the chicken breasts in a gallon ziploc bag. Butterfly them first if they’re huge",
         "Dress ’em in the flour, salt and pepper",
         "In a stainless steel pan, sauté in the oil on high till you have a fond, then pull to a wire rack",
         "Sauté the shallot and garlic till fragrant",
