@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "moscow-mule",
+  "version": 1,
+  "created": "2026-12-25T20:56:00Z",
+  "updated": "2026-12-25T20:56:00Z",
+  "title": "Moscow Mule",
+  "section": "Drinks",
+  "total_minutes": 5,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "cocktail",
+    "vodka",
+    "lime",
+    "ginger beer"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "oz",
+          "name": "vodka",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "oz",
+          "name": "lime juice",
+          "note": ""
+        },
+        {
+          "qty": "4",
+          "unit": "oz",
+          "name": "ginger beer",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Fill a glass with ice",
+        "Pour in the vodka and lime juice",
+        "Top with the ginger beer and stir gently"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "cattle-coffee",
+  "version": 1,
+  "created": "2026-12-25T20:56:00Z",
+  "updated": "2026-12-25T20:56:00Z",
+  "title": "Cattle Coffee",
+  "section": "Drinks",
+  "total_minutes": 5,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "cocktail",
+    "coffee",
+    "whiskey",
+    "rye"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "parts",
+          "name": "Mr Black coffee liqueur",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "part",
+          "name": "High West Double Rye",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Pour both over ice",
+        "Stir until cold"
+      ]
+    }
+  ]
+}

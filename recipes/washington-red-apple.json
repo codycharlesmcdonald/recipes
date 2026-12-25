@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "washington-red-apple",
+  "version": 1,
+  "created": "2026-12-25T20:56:00Z",
+  "updated": "2026-12-25T20:56:00Z",
+  "title": "Washington Red Apple",
+  "section": "Drinks",
+  "total_minutes": 5,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "cocktail",
+    "whisky",
+    "apple",
+    "cranberry"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "oz",
+          "name": "Crown Royal",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "oz",
+          "name": "sour apple liqueur",
+          "note": ""
+        },
+        {
+          "qty": "4",
+          "unit": "oz",
+          "name": "cranberry juice",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Shake everything with ice",
+        "Strain into a glass over fresh ice"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "negroni",
+  "version": 1,
+  "created": "2026-12-25T20:56:00Z",
+  "updated": "2026-12-25T20:56:00Z",
+  "title": "Negroni",
+  "section": "Drinks",
+  "total_minutes": 5,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "cocktail",
+    "gin",
+    "vermouth",
+    "campari"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "oz",
+          "name": "Carpano Bianco sweet vermouth",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "oz",
+          "name": "Campari",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "oz",
+          "name": "dry gin",
+          "note": "Beefeater or a London dry"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "orange peel",
+          "note": "to garnish"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Stir the vermouth, Campari and gin with ice",
+        "Strain into a glass over fresh ice",
+        "Garnish with the orange peel"
+      ]
+    }
+  ],
+  "notes": [
+    "This makes a double."
+  ]
+}
