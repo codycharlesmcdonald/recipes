@@ -2,6 +2,7 @@
 // recipe-format.js, own.js, shopping-list.js and plan.js; what is kept on the device goes through store.js.
 import { h, watchSticky, takeWord } from "./dom.js";
 import { haystack, parseRoute } from "./lib.js";
+import { wear } from "./art.js";
 import { joinData } from "./own.js";
 import { myRecipes, myRecipesNewer } from "./state.js";
 import { home, SITE_TITLE } from "./pages/home.js";
@@ -19,6 +20,8 @@ const FONT = "https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap
 
 const app = document.getElementById("app");
 const PAGES = { home, browse, saved, shopping, prep, draft, recipe, cookin, admin };
+// each page's own tone; Home and a recipe put on the tone of the dish they show
+const TONES = { browse: "butter", shopping: "mint", prep: "sky", cookin: "chili", saved: "bubblegum", draft: "lilac" };
 let data = null;
 let leave = null; // what the page on show wants done when it is left (the recipe page lets go of the screen lock)
 let unstick = null;
@@ -35,6 +38,7 @@ function route() {
   if (unstick) { unstick(); unstick = null; }
   const r = parseRoute(location.hash);
   const page = PAGES[r.name];
+  wear(TONES[r.name]);
   try {
     // Every page gets the cookbook and his own recipes as one list, read fresh from the device each time, so a
     // recipe added in another tab shows on the next page. joinData is the one place they meet: a shared store

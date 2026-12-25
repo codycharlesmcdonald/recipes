@@ -15,7 +15,7 @@
 
    The site is never shown inside a frame. The tests show it in one, and the tests pages themselves, and both must
    see the files as they are on the server, so neither is answered from here. */
-const VERSION = "dcab1252f385";
+const VERSION = "2683f724df6b";
 const SHELL = "wholefameats-shell-" + VERSION;
 const DATA = "wholefameats-data";
 const WAIT_MS = 3000;
@@ -28,7 +28,9 @@ const FILES = [
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/icon-maskable-512.png",
+  "fonts/caprasimo.woff2",
   "js/app.js",
+  "js/art.js",
   "js/dom.js",
   "js/install.js",
   "js/lib.js",

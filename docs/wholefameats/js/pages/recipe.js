@@ -1,7 +1,8 @@
 // A recipe: ticking ingredients, numbered steps, and the things to do with it. One of his own recipes also
 // has its recipe file to copy or download, and can be deleted from the device.
 import { h, put, statusLine, ask, copyWithFallback, download, takeWord } from "../dom.js";
-import { ingredientText, countText, pdfHref } from "../lib.js";
+import { chapterOf, ingredientText, countText, pdfHref } from "../lib.js";
+import { art, toneOf, wear } from "../art.js";
 import { addFromRecipe, realIngredients } from "../shopping-list.js";
 import { addToPlan } from "../plan.js";
 import { recipeFileText, recipeFileName } from "../recipe-format.js";
@@ -214,8 +215,10 @@ export function recipe(app, data, route) {
 
   status.textContent = takeWord() || ""; // "Added to your recipes", left by Draft
   app.className = "recipe";
+  const tone = toneOf(chapterOf(r));
+  wear(tone);
   put(app,
-    h("div", { class: "recipe-top" }, h("header", { class: "recipe-head" }, recipeHead(r), ownLines(r, data, askDelete)), actions, file ? said : null),
+    h("div", { class: "recipe-top bleed", "data-tone": tone }, art(chapterOf(r)), h("header", { class: "recipe-head" }, recipeHead(r), ownLines(r, data, askDelete)), actions, file ? said : null),
     extra,
     cols);
   return () => wake.stop();

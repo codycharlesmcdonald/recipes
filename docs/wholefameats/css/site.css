@@ -1,48 +1,77 @@
-/* Black and white (Cody, Dec 2, 2026: "black & white colours"). --line and --rule are hairlines between things.
-   --control is the edge of anything that is pressed or typed into, dark enough against the page to be seen.
-   System fonts for the site; --hand is the handwriting face of the note cards. */
+/* Colour (Cody, Dec 24, 2026: "We can add some color"; before that the site was black and white). The words stay
+   near black on white, or near white on near black; the colour comes in fields: a tone for each chapter (below), and
+   one red, --accent, for what is pressed. --line and --rule are hairlines between things. --control is the edge of
+   anything that is pressed or typed into, dark enough against the page to be seen. --display is the face of the
+   titles (Caprasimo, kept on the site itself, fonts/OFL.txt); it has one weight, so nothing sets it bold. The rest is
+   the system's own font, and --hand is the handwriting face of the note cards. */
+@font-face { font-family: Caprasimo; src: url("../fonts/caprasimo.woff2") format("woff2"); font-display: swap; }
 :root {
   --paper: #ffffff;
   --surface: #ffffff;
-  --line: #e4e4e4;
-  --rule: #c8c8c8;
-  --control: #767676;
-  --ink: #000000;
-  --ink-soft: #555555;
-  --faint: #949494;
-  --head: #000000;
-  --accent: #000000;
-  --accent-fill: #000000;
-  --tint: #f2f2f2;
+  --line: #ece5e0;
+  --rule: #d3c9c2;
+  --control: #85776f;
+  --ink: #1d1512;
+  --ink-soft: #5f524b;
+  --faint: #94877f;
+  --head: #1d1512;
+  --accent: #cf2f17;
+  --accent-fill: #cf2f17;
+  --tint: #f6f1ed;
   --on-accent: #ffffff;
-  --warn: #000000;
+  --warn: #1d1512;
   --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5.6 11.4l3.7 3.7 7.1-8.2' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --serif: "Iowan Old Style", Charter, Georgia, "Times New Roman", serif;
+  --display: Caprasimo, "Cooper Black", "Iowan Old Style", Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --hand: "Patrick Hand", Noteworthy, "Bradley Hand", "Segoe Print", cursive;
   --bar: 54px;
   --gutter: 40px;
   --nav-pad: 14px;
+  font-synthesis: none;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #000000;
-    --surface: #000000;
-    --line: #333333;
-    --rule: #4d4d4d;
-    --control: #8c8c8c;
-    --ink: #ffffff;
-    --ink-soft: #b3b3b3;
-    --faint: #767676;
-    --head: #ffffff;
-    --accent: #ffffff;
-    --accent-fill: #ffffff;
-    --tint: #262626;
-    --on-accent: #000000;
-    --warn: #ffffff;
-    --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5.6 11.4l3.7 3.7 7.1-8.2' fill='none' stroke='%23000000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --paper: #15100e;
+    --surface: #15100e;
+    --line: #372d29;
+    --rule: #54473f;
+    --control: #9a8b82;
+    --ink: #fff8f3;
+    --ink-soft: #c9bbb2;
+    --faint: #8f8179;
+    --head: #fff8f3;
+    --accent: #ff7a5c;
+    --accent-fill: #ff7a5c;
+    --tint: #2a211d;
+    --on-accent: #1d1512;
+    --warn: #fff8f3;
+    --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5.6 11.4l3.7 3.7 7.1-8.2' fill='none' stroke='%231d1512' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
 }
+/* The tones: js/art.js says which chapter wears which. The same in light and dark, always with dark words on them. */
+[data-tone="yolk"] { --tone: #ffc72e; }
+[data-tone="shrimp"] { --tone: #ff9d84; }
+[data-tone="leaf"] { --tone: #a9d957; }
+[data-tone="sky"] { --tone: #86d3f7; }
+[data-tone="chili"] { --tone: #ff7556; }
+[data-tone="lilac"] { --tone: #cdb7f8; }
+[data-tone="ocean"] { --tone: #6db8f2; }
+[data-tone="mint"] { --tone: #88dea5; }
+[data-tone="butter"] { --tone: #ffe08a; }
+[data-tone="pickle"] { --tone: #cfdf50; }
+[data-tone="garlic"] { --tone: #bba2f3; }
+[data-tone="lagoon"] { --tone: #57d5c7; }
+[data-tone="latte"] { --tone: #e3b98f; }
+[data-tone="bubblegum"] { --tone: #ffa6cf; }
+[data-tone="plain"] { --tone: #ddd5ce; }
+/* A field of tone from one side of the screen to the other. Everything in it is ink, buttons too. */
+.bleed { background: var(--tone); box-shadow: 0 0 0 100vmax var(--tone); clip-path: inset(0 -100vmax 1px); }
+.bleed, button.chapter, .thumb {
+  --paper: var(--tone); --surface: #ffffff; --ink: #1d1512; --ink-soft: #3b2c25; --head: #1d1512; --line: rgba(29, 21, 18, 0.2); --rule: rgba(29, 21, 18, 0.35);
+  --control: #1d1512; --accent: #1d1512; --accent-fill: #1d1512; --on-accent: #ffffff; --tint: rgba(255, 255, 255, 0.45); --warn: #1d1512;
+  color: var(--ink);
+}
+.art { display: block; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -68,7 +97,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* ---------- the top row; on a phone the five names become a bar at the bottom ---------- */
 .top { border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
 .top-in { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; max-width: 78rem; margin: 0 auto; padding: 14px var(--gutter) 12px; }
-.brand { font: 700 22px/1.2 var(--serif); color: var(--head); text-decoration: none; white-space: nowrap; }
+.brand { font: 400 22px/1.2 var(--display); color: var(--accent); text-decoration: none; white-space: nowrap; }
 .brand-icon { display: none; width: 22px; height: 22px; margin-right: 8px; vertical-align: -3px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .brand:hover { color: var(--accent); }
 .nav { display: flex; gap: 6px; margin-right: calc(0px - var(--nav-pad)); }
@@ -83,19 +112,24 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .nav a[aria-current="page"] { color: var(--head); font-weight: 650; background-image: linear-gradient(var(--accent-fill), var(--accent-fill)); background-size: calc(100% - 2 * var(--nav-pad)) 2px; }
 
 /* Every page hangs from the same left edge as the site title. */
-main { max-width: 78rem; margin: 0 auto; padding: 44px var(--gutter) 96px; outline: none; }
+main { max-width: 78rem; margin: 0 auto; padding: 0 var(--gutter) 96px; outline: none; }
+main > h1 { padding: 44px 0 20px; margin-bottom: 24px; }
+body:not([data-tone="none"]) .top { background: var(--tone); border-color: transparent; --ink: #1d1512; --ink-soft: #3b2c25; --head: #1d1512; --accent: #1d1512; --accent-fill: #1d1512; --rule: rgba(29, 21, 18, 0.35); }
+main > .newer { margin: 0; padding: 14px 0; }
+/* the name of a page on its own tone (js/app.js), from one side of the screen to the other */
+body:not([data-tone="none"]) main > h1 { color: #1d1512; background: var(--tone); box-shadow: 0 0 0 100vmax var(--tone); clip-path: inset(0 -100vmax 1px); }
 .narrow { max-width: 46rem; }
 
 /* ---------- type. .t1 to .t3 give a heading the look of another level (the Draft preview sits one level down) ---------- */
-h1, .t1 { font: 700 48px/1.08 var(--serif); color: var(--head); margin: 0 0 14px; text-wrap: balance; overflow-wrap: anywhere; }
-h2, .t2 { font: 700 26px/1.2 var(--serif); color: var(--head); margin: 40px 0 10px; overflow-wrap: anywhere; }
-h3, h4, .t3 { font: 600 20px/1.3 var(--serif); color: var(--head); margin: 24px 0 6px; overflow-wrap: anywhere; }
+h1, .t1 { font: 400 50px/52px var(--display); color: var(--head); margin: 0 0 14px; text-wrap: balance; overflow-wrap: anywhere; }
+h2, .t2 { font: 400 28px/1.15 var(--display); color: var(--head); margin: 40px 0 10px; overflow-wrap: anywhere; }
+h3, h4, .t3 { font: 400 20px/1.3 var(--display); color: var(--head); margin: 24px 0 6px; overflow-wrap: anywhere; }
 p { margin: 0 0 12px; }
 .quiet { color: var(--ink-soft); }
 .small, small { font-size: 15px; max-width: 29rem; }
 .lede { font-size: 19px; color: var(--ink-soft); max-width: 40rem; margin-bottom: 8px; text-wrap: pretty; }
-.empty { font: italic 19px/1.5 var(--serif); color: var(--ink-soft); background: var(--tint); border-radius: 18px; padding: 18px 20px; margin: 14px 0 18px; max-width: 34rem; }
-.warn { color: var(--warn); font-weight: 650; } /* black and white: a warning is told apart by its weight */
+.empty { font: 400 17px/1.5 var(--sans); color: var(--ink-soft); background: var(--tint); border-radius: 18px; padding: 18px 20px; margin: 14px 0 18px; max-width: 34rem; }
+.warn { color: var(--warn); font-weight: 650; } /* told apart by its weight, so it never rests on a colour */
 .count { margin: 0 0 4px; }
 .kicker { margin: 0 0 10px; font-size: 15px; color: var(--ink-soft); }
 .kicker a { color: inherit; display: inline-block; padding: 13px 0; margin: -13px 0; }
@@ -104,7 +138,7 @@ p { margin: 0 0 12px; }
 
 /* ---------- controls: everything pressed or typed into is 44px tall with the same edge ---------- */
 button {
-  font: 600 16px/1.2 var(--sans); color: var(--head); background: transparent; border: 1px solid var(--control); border-radius: 12px;
+  font: 600 16px/1.2 var(--sans); color: var(--head); background: transparent; border: 1px solid var(--control); border-radius: 14px;
   padding: 0 16px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   cursor: pointer; text-decoration: none;
 }
@@ -187,76 +221,86 @@ details.help[open] summary::before { transform: rotate(90deg); }
 .switch input:checked { border-color: var(--accent); background-color: var(--accent); background-image: radial-gradient(circle at 10.5px 10.5px, var(--on-accent) 0 7px, transparent 7.6px); background-position: 18px 0; }
 @media (prefers-reduced-motion: reduce) { .switch input { transition: none; } }
 
-/* ---------- home, set like an app's first screen: search, the six doors as tiles, and every chapter ---------- */
-main.home { padding-top: 56px; }
-.hello { font-size: clamp(44px, 4.6vw, 58px); line-height: 1.02; margin: 0 0 10px; text-wrap: balance; }
-.home-title .lede { margin: 0; }
+/* ---------- home: the name on a field of colour with the pick, then every chapter as a tile, then the six doors ---------- */
 .line-icon { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 40px 48px; padding: 24px 0 44px; min-height: 380px; }
+.hero > :not(.art) { position: relative; z-index: 1; }
+.hero > .art { position: absolute; width: 400px; height: 400px; right: 0; bottom: -34px; animation: land 0.35s cubic-bezier(0.2, 1.3, 0.4, 1); }
+@keyframes land { from { opacity: 0; transform: translateY(24px) rotate(-6deg); } }
+.hello { font-size: clamp(64px, 8.4vw, 112px); line-height: 0.92; letter-spacing: -0.015em; margin: 0 0 14px; max-width: 5.2em; }
+.home-title { grid-row: 1; align-self: start; }
+.home-title .lede { margin: 0; }
 /* the home screen note (js/install.js): phones and tablets only, until the site is opened from its icon */
-.home-hint { border: 1px solid var(--line); border-radius: 16px; margin-top: 16px; padding: 14px 16px; max-width: 29rem; }
+.home-hint { background: var(--surface); border-radius: 18px; margin-top: 16px; padding: 14px 16px; max-width: 29rem; }
 .home-hint h2 { font-size: 19px; line-height: 1.25; margin: 0 0 4px; }
 .home-hint p { margin: 0 0 6px; text-wrap: pretty; }
 .home-hint .row { margin-top: 8px; }
-.home-search { position: relative; margin: 24px 0 16px; }
-.home-search .line-icon { position: absolute; left: 14px; top: 13px; width: 22px; height: 22px; color: var(--ink-soft); pointer-events: none; }
-.home-search input[type="search"] { height: 48px; padding: 0 16px 0 46px; border-radius: 14px; }
-ol.doors, ul.chapters, ul.titles { list-style: none; margin: 0; padding: 0; }
-ol.doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-ol.doors a { display: flex; flex-direction: column; height: 100%; padding: 18px; border-radius: 18px; background: var(--tint); color: inherit; text-decoration: none; }
-ol.doors a:active { opacity: 0.7; }
-ol.doors a:hover .door-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-ol.doors .line-icon { width: 28px; height: 28px; margin-bottom: 14px; }
-.door-words { display: flex; flex-direction: column; min-width: 0; }
-.door-name { font: 650 19px/1.25 var(--sans); color: var(--head); }
-.door-count { color: var(--ink-soft); font-size: 15px; font-variant-numeric: tabular-nums; }
-.door-what { color: var(--ink-soft); font-size: 15px; line-height: 1.45; margin-top: 8px; }
-.chapters-title { font-size: 26px; margin: 0 0 12px; }
-/* Every chapter is a tile: its name, how many recipes, how many to come, its drawing and an arrow. The open one is
-   black, and its list takes the full width under its row: the tile and the list are both cells of the grid, and
-   "dense" lets the tile beside it keep its place. */
-ul.chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 10px; }
-ul.chapters > li { display: contents; }
-ul.chapters h3 { margin: 0; }
-button.chapter {
-  display: grid; grid-template-columns: minmax(0, 1fr) 24px; grid-template-rows: auto 1fr; align-items: start; justify-content: stretch; gap: 0 8px;
-  width: 100%; height: 100%; min-height: 92px; padding: 14px; border: 1px solid transparent; border-radius: 18px; background: var(--tint); text-align: left; font-weight: 400;
-}
-button.chapter:hover { border-color: transparent; }
-@media (hover: hover) { button.chapter:hover { border-color: var(--control); } } /* on a touch screen it would stay after the tap */
-.chapter-words { grid-row: 1 / span 2; align-self: center; display: flex; flex-direction: column; min-width: 0; }
-.chapter-name { font: 650 16px/1.25 var(--sans); color: var(--head); }
-.chapter-count { font-size: 15px; line-height: 1.35; font-weight: 600; margin-top: 4px; color: var(--head); }
-.chapter-soon { font-size: 13px; line-height: 1.35; color: var(--ink-soft); }
-button.chapter::after { content: ""; grid-column: 2; justify-self: center; align-self: end; width: 9px; height: 9px; margin-bottom: 5px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.2s; }
-button.chapter[aria-expanded="true"] { background: var(--accent); }
-button.chapter[aria-expanded="true"], button.chapter[aria-expanded="true"] span { color: var(--on-accent); }
-button.chapter[aria-expanded="true"]::after { margin-bottom: 0; transform: rotate(225deg); }
-ul.titles { grid-column: 1 / -1; padding: 0 16px; border: 1px solid var(--line); border-radius: 18px; animation: drop 0.22s ease-out; }
-@keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
-ul.titles li:first-child > * { border-top: 0; }
-/* the pick */
-.pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; margin: 0 0 12px; padding: 12px 12px 16px 18px; border-radius: 18px; background: var(--accent); color: var(--on-accent); }
-.pick > div { grid-column: 1 / -1; grid-row: 2; }
-.pick h2 { margin: 0; font: 600 14px/1.3 var(--sans); color: inherit; }
-.pick-name { display: flex; align-items: center; min-height: 44px; font: 700 27px/1.15 var(--serif); color: inherit; text-decoration: none; overflow-wrap: anywhere; }
-@media (hover: hover) { .pick-name:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; } }
-.pick a:focus-visible, .pick button:focus-visible { outline-color: var(--on-accent); }
-.pick-about { margin: 0; font-size: 15px; line-height: 1.4; }
-.pick button { background: var(--on-accent); border-color: var(--on-accent); color: var(--accent); padding: 0 14px; font-size: 15px; }
+.pick { grid-row: 2; max-width: 30rem; }
+.pick h2 { margin: 0 0 4px; font: 600 16px/1.3 var(--sans); }
+.pick-name { font: 400 38px/1.04 var(--display); margin: 0 0 6px; overflow-wrap: anywhere; text-wrap: balance; }
+.pick-about { margin: 0; }
+.pick .row { margin-top: 16px; }
+.pick .row > * { border-radius: 999px; min-height: 48px; padding: 0 20px; }
+.pick button { background: var(--tint); border-color: transparent; }
+.pick button:hover { background: var(--surface); }
 .pick button .line-icon { width: 20px; height: 20px; }
-@media (prefers-reduced-motion: reduce) { ul.titles { animation: none; } button.chapter::after { transition: none; } }
-ul.titles a, ul.titles .coming { display: flex; align-items: center; column-gap: 10px; min-height: 48px; padding: 9px 0; line-height: 1.4; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
-ul.titles a { color: var(--ink); text-decoration: none; }
-ul.titles a::after { content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px 0 auto; border: solid var(--control); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.home-search { position: relative; margin: 28px 0 0; }
+.home-search .line-icon { position: absolute; left: 18px; top: 16px; width: 22px; height: 22px; color: var(--ink-soft); pointer-events: none; }
+.home-search input[type="search"] { height: 54px; padding: 0 20px 0 52px; border-radius: 999px; background: var(--tint); border-color: transparent; }
+.home-search input[type="search"]:hover { border-color: var(--control); }
+.home-chapters h2, .home-doors h2 { font-size: 34px; margin: 40px 0 16px; }
+ol.doors, ul.chapters, ul.titles { list-style: none; margin: 0; padding: 0; }
+/* Every chapter is a tile in its own tone: its name, how many recipes, how many to come, an arrow and its drawing.
+   The open one turns its arrow up, and its list, edged in the same tone, takes the full width under its row: the
+   tile and the list are both cells of the grid, and "dense" lets the tiles beside it keep their place. */
+ul.chapters { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 12px; }
+ul.chapters > li { display: contents; }
+ul.chapters h3 { margin: 0; display: grid; }
+button.chapter {
+  position: relative; display: flex; align-items: flex-start; justify-content: flex-start; width: 100%; min-height: 188px; padding: 14px 14px 52px; border: 0; border-radius: 22px; overflow: hidden;
+  background: var(--tone); text-align: left; font-weight: 400; transition: transform 0.15s;
+}
+button.chapter:hover { background: var(--tone); }
+@media (hover: hover) { button.chapter:hover .art { transform: rotate(-5deg) scale(1.06); } }
+button.chapter:active { transform: scale(0.97); }
+button.chapter:focus-visible { outline: 3px solid #1d1512; outline-offset: -6px; }
+button.chapter .art { position: absolute; right: -8px; bottom: -8px; width: 92px; height: 92px; transition: transform 0.2s; }
+.chapter-words { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.chapter-name { font: 400 19px/1.08 var(--display); }
+.chapter-count { font-size: 15px; line-height: 1.3; font-weight: 700; margin-top: 7px; }
+.chapter-soon { font-size: 13px; line-height: 1.35; }
+.chapter-down { position: absolute; z-index: 1; left: 14px; bottom: 14px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--tone); transition: transform 0.2s; }
+.chapter-down .line-icon { width: 20px; height: 20px; stroke-width: 2.6; }
+button.chapter[aria-expanded="true"] .chapter-down { transform: rotate(180deg); }
+ul.titles { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); column-gap: 36px; padding: 2px 18px; border: 4px solid var(--tone); border-radius: 22px; overflow: hidden; animation: drop 0.22s ease-out; }
+@keyframes drop { from { opacity: 0; transform: translateY(-10px); } }
+ul.titles li { margin-top: -1px; }
+ul.titles a, ul.titles .coming { display: flex; align-items: center; column-gap: 10px; min-height: 50px; padding: 9px 0; line-height: 1.4; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+ul.titles a { color: var(--ink); font-weight: 600; text-decoration: none; }
+ul.titles a::after { content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px 0 auto; border: solid var(--accent); border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
 ul.titles a:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* a dish with no recipe yet: a line like the others, in a lighter grey, and not a link */
 ul.titles .coming { color: var(--faint); }
+/* the doors */
+ol.doors { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+ol.doors a { display: flex; flex-direction: column; height: 100%; padding: 16px; border-radius: 22px; background: var(--tint); color: inherit; text-decoration: none; }
+ol.doors a:active { opacity: 0.7; }
+ol.doors a:hover .door-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.door-icon { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 14px; border-radius: 50%; background: var(--tone); color: #1d1512; }
+.door-words { display: flex; flex-direction: column; min-width: 0; }
+.door-name { font: 650 17px/1.25 var(--sans); color: var(--head); }
+.door-count { color: var(--ink-soft); font-size: 15px; font-variant-numeric: tabular-nums; }
+.door-what { color: var(--ink-soft); font-size: 14px; line-height: 1.45; margin-top: 8px; }
+.leader { border-bottom: 2px dotted var(--rule); }
+@media (prefers-reduced-motion: reduce) { .hero > .art, ul.titles { animation: none; } button.chapter, button.chapter .art, .chapter-down { transition: none; } }
 
 /* ---------- lists of recipes: a chapter is a heavy rule and a large name, a recipe is a row under it ---------- */
 .filter { margin: 0 0 18px; }
 .filter-name { display: block; font-weight: 600; color: var(--head); margin-bottom: 8px; }
-.results h2 .chapter-icon { width: 26px; height: 26px; margin-right: 10px; vertical-align: -3px; }
-.results h2 { font-size: 30px; line-height: 1.15; border-top: 2px solid var(--head); padding-top: 14px; margin: 48px 0 4px; }
+.results h2 { display: flex; align-items: center; gap: 12px; min-height: 60px; margin: 40px 0 6px; padding: 6px 18px 6px 10px; font-size: 26px; border-radius: 18px; background: var(--tone); color: #1d1512; }
+.results h2 .art { width: 48px; height: 48px; flex: none; }
+.thumb { flex: none; width: 52px; height: 52px; margin: 8px 14px 8px 0; border-radius: 14px; background: var(--tone); overflow: hidden; }
+.thumb .art { width: 100%; height: 100%; }
 .results h2:first-child { margin-top: 0; }
 ul.rows { list-style: none; margin: 0; padding: 0; }
 ul.rows li { display: flex; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--line); }
@@ -264,7 +308,7 @@ ul.rows li { display: flex; flex-wrap: wrap; align-items: center; border-bottom:
    title always keeps half the row: what is on the right has its full width until that would take more, and
    then the tag goes under the time before a long title is squeezed into a sliver. */
 a.row-link { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(50%, 1fr) auto; align-items: baseline; gap: 4px 16px; padding: 13px 0; text-decoration: none; color: inherit; }
-.row-link .t { font: 600 20px/1.3 var(--serif); color: var(--head); min-width: 0; overflow-wrap: anywhere; }
+.row-link .t { font: 600 18px/1.35 var(--sans); color: var(--head); min-width: 0; overflow-wrap: anywhere; }
 .row-link:hover .t { color: var(--accent); text-decoration: underline; }
 .row-link .m { min-width: 0; justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 2px 10px; color: var(--ink-soft); font-size: 15px; text-align: right; }
 /* Where the times stand in a column on the right, every time ends on the same edge: the tag sits to the left
@@ -293,9 +337,16 @@ button.star[aria-pressed="true"] .star-icon { fill: var(--accent-fill); stroke: 
 .ask-host { flex-basis: 100%; }
 .ask-host:empty { display: none; }
 
-/* ---------- a recipe ---------- */
+/* ---------- a recipe: its top is a field of its chapter's tone, with the chapter's drawing ---------- */
+.recipe-top { position: relative; padding: 36px 0 26px; }
+.recipe-top > .art { position: absolute; right: 0; top: 24px; width: 168px; height: 168px; }
+.recipe-top > :not(.art) { position: relative; }
+.recipe-top .recipe-head { padding-right: 190px; }
+.recipe-top .actions .row.main button { background: var(--surface); border-color: transparent; }
+.recipe-top .actions .row.main button:hover, .recipe-top .actions .row.main button[aria-expanded="true"], .recipe-top .actions .row.main button[aria-pressed="true"] { border-color: var(--ink); }
+.recipe > .cols { margin-top: 34px; }
 .recipe-head { max-width: 48rem; }
-.headnote { font: italic 21px/1.5 var(--serif); margin: 0 0 16px; max-width: 36rem; overflow-wrap: anywhere; }
+.headnote { font: 400 19px/1.5 var(--sans); margin: 0 0 16px; max-width: 36rem; overflow-wrap: anywhere; }
 .meta { color: var(--ink-soft); margin: 0 0 6px; max-width: 40rem; text-wrap: pretty; overflow-wrap: anywhere; }
 .meta .tag-gap { word-spacing: 6px; } /* the space on each side of the tag: wider than a word space, and gone at the start or end of a line */
 .guess { margin: 0 0 6px; text-wrap: pretty; }
@@ -333,7 +384,7 @@ ul.ing li.aside { padding: 11px 0 11px 34px; font-style: italic; color: var(--in
 .ingredients { margin-bottom: 40px; }
 ol.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
 ol.steps li { counter-increment: step; position: relative; padding-left: 46px; margin: 0 0 18px; font-size: 18px; line-height: 1.62; max-width: 38rem; overflow-wrap: anywhere; }
-ol.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 650 15px/30px var(--sans); text-align: center; }
+ol.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--tone, var(--accent)); color: #1d1512; font: 700 15px/30px var(--sans); text-align: center; }
 ul.tips { margin: 0; padding-left: 1.2em; max-width: 33rem; overflow-wrap: anywhere; }
 ul.tips li { margin-bottom: 10px; }
 
@@ -363,7 +414,7 @@ ul.cooking p { margin: 0; }
 /* The tag sits beside the name, or under it where there is no room. Under it, it has air above and below:
    the gap between the two lines, and the padding, which a name on one line never fills (the line is 44px tall). */
 .cook-name { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 4px 0; }
-.cook-line .t { font: 600 20px/1.3 var(--serif); color: var(--head); text-decoration: none; min-width: 0; overflow-wrap: anywhere; }
+.cook-line .t { font: 600 18px/1.35 var(--sans); color: var(--head); text-decoration: none; min-width: 0; overflow-wrap: anywhere; }
 .cook-line .t:hover { color: var(--accent); text-decoration: underline; }
 .guess-line .time-boxes { margin: 10px 0 0; }
 .guess-line .warn { margin-top: 8px; }
@@ -372,7 +423,7 @@ ul.cooking p { margin: 0; }
 .pick-row .field { margin: 0; flex: 1; min-width: 12rem; }
 .pick-row select { width: 100%; }
 .when-boxes { display: flex; flex-wrap: wrap; gap: 0 20px; }
-.plan-day { font: 600 21px/1.3 var(--serif); color: var(--head); margin: 0 0 18px; text-wrap: balance; }
+.plan-day { font: 400 22px/1.3 var(--display); color: var(--head); margin: 0 0 18px; text-wrap: balance; }
 /* Each stop on the timeline: when, in the plain face, then what, in the title face. */
 ol.timeline { list-style: none; margin: 0 0 4px; padding: 0 0 0 7px; }
 ol.timeline li { position: relative; padding: 0 0 24px 28px; border-left: 2px solid var(--line); }
@@ -380,7 +431,7 @@ ol.timeline li::before { content: ""; position: absolute; left: -8px; top: 5px; 
 ol.timeline li.eat { border-left-color: transparent; padding-bottom: 6px; }
 ol.timeline li.eat::before { background: var(--accent); border-color: var(--accent); }
 ol.timeline .when { display: block; font: 600 16px/1.45 var(--sans); color: var(--ink); }
-ol.timeline .what { display: block; font: 400 21px/1.35 var(--serif); color: var(--head); overflow-wrap: anywhere; }
+ol.timeline .what { display: block; font: 400 19px/1.4 var(--sans); color: var(--head); overflow-wrap: anywhere; }
 ol.timeline .what strong { font-weight: 600; }
 ol.timeline .eat .what { font-weight: 700; }
 ol.timeline .sub { display: block; }
@@ -436,9 +487,6 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .preview .sticky { position: static; }
   .ingredients, .panel { margin-bottom: 0; }
   .steps-head .switch { margin: -7px 0; }
-  .home-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 56px; align-items: start; }
-  .home-title, .home-search, .pick, ol.doors { grid-column: 1; }
-  .home-chapters { grid-column: 2; grid-row: 1 / span 4; margin-top: 10px; }
   /* Browse: in the rail the filters are a plain list of names, the picked one underlined. */
   .cols.rail .chips { flex-direction: column; gap: 0; align-items: flex-start; }
   .cols.rail button.chip { border: 0; background: none; padding: 0; min-height: 36px; border-radius: 4px; font-size: 16px; justify-content: flex-start; }
@@ -448,24 +496,31 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
 
 /* A wide window: the things to do with a recipe sit beside its title, so the ingredients start high on the page. */
 @media (min-width: 1200px) {
-  .recipe-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 56px; align-items: end; }
-  .recipe-head { max-width: none; }
+  .recipe-top { display: grid; grid-template-columns: minmax(0, 1fr) 140px 29rem; column-gap: 36px; align-items: end; padding: 18px 0 22px; }
+  .recipe-top > .art { position: static; grid-column: 2; grid-row: 1; width: 140px; height: 140px; }
+  .recipe-top .actions .row.minor { justify-content: flex-end; }
+  .recipe-top .recipe-head { grid-column: 1; grid-row: 1; padding-right: 0; max-width: none; }
+  .recipe-top .actions { grid-column: 3; grid-row: 1; }
   .actions { flex-direction: column; align-items: flex-end; gap: 0; margin: 0; }
   /* what Download, Copy and Delete say, and Delete's question, open in that same column, under the links that
      were pressed. Its width is the column's: the zero width keeps its words from widening the column. */
-  .recipe-top > .own-said { grid-column: 2; width: 0; min-width: 100%; }
+  .recipe-top > .own-said { grid-column: 3; width: 0; min-width: 100%; }
 }
 
-/* On the home page the five doors are the way in, so a computer window does not repeat them in a top row. */
+/* Home in a computer window: the site's name is the hero's, so the top row leaves it out and keeps its place. */
 @media (min-width: 700px) {
-  body[data-page="home"] .top { display: none; }
+  body[data-page="home"] .brand { visibility: hidden; }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+  ul.chapters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  ol.doors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero > .art { width: 300px; height: 300px; bottom: -24px; }
 }
 
 /* ---------- a narrow window or a tablet: one column ---------- */
 @media (max-width: 899px) {
   :root { --gutter: 32px; --nav-pad: 10px; }
   .brand { font-size: 20px; }
-  .home-chapters { margin-top: 36px; }
   .cols > .right { margin-top: 32px; }
   .recipe > .cols > .right { margin-top: 0; }
   .cols.rail > .right { margin-top: 26px; }
@@ -479,7 +534,9 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   :root { --gutter: 16px; --bar: 60px; }
   .top { position: sticky; top: 0; z-index: 9; background: var(--paper); }
   .top-in { padding-top: 12px; padding-bottom: 10px; }
+  /* On Home the name is in the hero, so all that is left of the top row is the strip behind the phone's own clock. */
   body[data-page="home"] .top { border-bottom: 0; }
+  body[data-page="home"] .top-in { padding: 0; }
   body[data-page="home"] .brand { display: none; }
   .brand-icon { display: inline-block; }
   .nav {
@@ -491,18 +548,35 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .nav a, .nav a:hover, .nav a[aria-current="page"] { background-image: none; }
   .nav a[aria-current="page"] .nav-icon { background: var(--accent); color: var(--on-accent); }
   .nav a:focus-visible { outline-offset: -3px; }
-  main, main.home { padding: 22px var(--gutter) calc(var(--bar) + env(safe-area-inset-bottom) + 48px); }
-  h1, .t1 { font-size: 34px; }
-  h2, .t2 { font-size: 23px; margin-top: 32px; }
-  main.home { padding-top: 6px; }
-  .hello { font-size: 36px; margin-bottom: 4px; }
+  main { padding: 0 var(--gutter) calc(var(--bar) + env(safe-area-inset-bottom) + 48px); }
+  h1, .t1 { font-size: 38px; line-height: 40px; }
+  h2, .t2 { font-size: 24px; margin-top: 32px; }
+  main > h1 { padding: 22px 0 16px; margin-bottom: 20px; }
+  .hero { display: block; min-height: 0; padding: 22px 0 24px; }
+  .hello { font-size: clamp(58px, 18.4vw, 76px); margin-bottom: 8px; }
   .home-title .lede { font-size: 17px; }
-  .home-search { margin: 20px 0 14px; }
+  .home-title .lede { max-width: 9em; }
+  .hero > .art { width: 184px; height: 184px; right: -10px; bottom: 90px; }
+  .pick { display: flex; flex-direction: column; justify-content: flex-end; min-height: 214px; margin-top: 4px; }
+  .pick > :not(.row) { max-width: calc(100% - 172px); }
+  .pick h2 { font-size: 15px; }
+  .pick-name { font-size: 27px; line-height: 28px; }
+  .pick-about { font-size: 15px; line-height: 1.35; }
+  .home-search { margin-top: 18px; }
+  .home-chapters h2, .home-doors h2 { font-size: 28px; margin: 26px 0 12px; }
+  ul.chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  button.chapter { min-height: 158px; }
+  button.chapter .art { width: 94px; height: 94px; }
   ol.doors { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  ol.doors a { align-items: center; gap: 6px; padding: 12px 4px 10px; text-align: center; }
-  ol.doors .line-icon { width: 24px; height: 24px; margin: 0; }
+  ol.doors a { align-items: center; padding: 14px 4px 12px; text-align: center; }
+  .door-icon { width: 42px; height: 42px; margin-bottom: 8px; }
   .door-name { font-size: 13.5px; letter-spacing: -0.01em; }
   ol.doors .door-count { font-size: 12.5px; line-height: 1.35; }
+  .recipe-top { padding: 18px 0 20px; }
+  .recipe-top > .art { width: 112px; height: 112px; right: -8px; top: 10px; }
+  .recipe-top .recipe-head { padding-right: 0; }
+  .recipe-top .kicker, .recipe-top .recipe-title { padding-right: 100px; }
+  .recipe-top .recipe-title { min-height: 72px; font-size: 36px; }
   /* Browse: the names are one row that slides sideways, out to the edges of the screen, so the recipes start high */
   .filter { margin-bottom: 12px; }
   .filter .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(0px - var(--gutter)); padding: 4px var(--gutter); }
@@ -512,9 +586,8 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   /* what else to do with a recipe: small filled buttons, easier to hit than a line of links */
   .actions .row.minor { gap: 8px; margin-top: 6px; }
   .actions .row.minor a, .actions .row.minor button.linklike { padding: 0 14px; border-radius: 999px; background: var(--tint); color: var(--ink); font-size: 14px; text-decoration: none; }
-  .door-what { display: none; } /* the tiles stay small, so the chapters start on the first screen */
-  .home-chapters { margin-top: 28px; }
-  .results h2 { font-size: 26px; margin-top: 36px; }
+  .door-what { display: none; }
+  .results h2 { font-size: 23px; margin-top: 28px; }
   .headnote { font-size: 19px; }
   a.row-link { grid-template-columns: minmax(0, 1fr); padding: 11px 0; }
   .row-link .m { justify-self: start; justify-content: flex-start; text-align: left; } /* under the title, from the left; a long time and the tag go onto two lines before anything is cut off */
@@ -532,6 +605,11 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .row .push, .row .push.quiet-btn { margin-left: 0; margin-right: 0; }
   .row .push.quiet-btn { padding-left: 0; } /* on a row of its own, its words start on the page's left edge */
 }
+@media (max-width: 379px) {
+  .hero > .art { width: 134px; height: 134px; }
+  .pick > :not(.row) { max-width: calc(100% - 122px); }
+  .pick-name { font-size: 24px; line-height: 25px; }
+}
 @media (max-width: 359px) {
   .actions .row.main { flex-wrap: wrap; }
 }
@@ -540,6 +618,11 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
 @page { margin: 0.6in; }
 @media print {
   :root { --paper: #fff; --surface: #fff; --ink: #000; --ink-soft: #222; --head: #000; --line: #999; --rule: #999; --control: #444; --accent: #000; --accent-fill: #666; --warn: #000; }
+  .bleed, body:not([data-tone="none"]) main > h1 { --ink: #000; --ink-soft: #222; --head: #000; background: none; box-shadow: none; clip-path: none; color: #000; }
+  .art, .thumb { display: none !important; }
+  .recipe-top, main > h1 { display: block; padding: 0; }
+  .recipe-top .recipe-head, .recipe-top .recipe-title { padding: 0; min-height: 0; }
+  .results h2 { background: none; padding: 0; min-height: 0; }
   body { font-size: 11pt; padding: 0; }
   .top, .skip, .actions, .panel, .kicker, .star, .status, .filter, .field, .row, .stack, details.help, .add-own, .remove, .pick-row, .when-boxes,
   .finish, .form, .drafts, .new-title, .preview-label, .keep-on, .guess, .guess-line, .count, .lede, .plan-note, .warn, .no-print,
@@ -548,8 +631,15 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .print-only { display: block; }
   .recipe .ingredients[hidden] { display: block !important; } /* the shopping picker was open: the paper still gets the ingredients */
   .book-line { font: 600 10pt/1.3 var(--sans); margin: 0 0 5pt; }
-  main, main.home { max-width: none; padding: 0; }
-  .home-search, .pick { display: none !important; }
+  main { max-width: none; padding: 0; }
+  .home-search, .pick, .chapter-down { display: none !important; }
+  .hero { display: block; min-height: 0; padding: 0; }
+  ul.chapters, ul.chapters > li, ul.titles { display: block; }
+  button.chapter { display: block; min-height: 0; padding: 0; margin: 14pt 0 2pt; background: none; border-radius: 0; color: #000; }
+  .chapter-words { flex-direction: row; align-items: baseline; gap: 8pt; }
+  ul.titles { border: 0; padding: 0; border-radius: 0; break-inside: avoid; }
+  ul.titles a, ul.titles .coming { min-height: 0; padding: 3pt 0; }
+  ul.titles a::after { display: none; }
   ul.titles[hidden] { display: block !important; } /* the paper gets every chapter */
   .cols, .cols.even, .cols.rail, .cols.side { display: block; margin-top: 12pt; }
   .cols > .right { margin-top: 0; }
@@ -570,7 +660,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   ul.ing input, ul.ing .box { margin-top: 2.5pt; }
   .ingredients ul.ing input:checked + span { text-decoration: none; color: inherit; } /* the paper is a clean copy */
   ol.steps li { font-size: 11pt; line-height: 1.4; margin-bottom: 6pt; padding-left: 22pt; break-inside: avoid; }
-  ol.steps li::before { font: 700 13pt/1.4 var(--serif); top: -1.5pt; width: auto; height: auto; background: none; color: #000; }
+  ol.steps li::before { font: 700 13pt/1.4 var(--sans); top: -1.5pt; width: auto; height: auto; background: none; color: #000; }
   ul.tips li { margin-bottom: 4pt; break-inside: avoid; }
   .shop-group h2 { font-size: 13pt; margin: 10pt 0 2pt; }
   ul.shop .thing { display: block; }
@@ -591,7 +681,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
 .note-card li, .note-card p { margin: 0; line-height: 32px; }
 .suggest-panel textarea { width: 100%; min-height: 9rem; font: 16px/1.5 var(--sans); padding: 10px 12px; border: 1px solid var(--control); border-radius: 8px; background: var(--surface); color: var(--ink); }
 .suggest-panel select, .journal-form select { min-height: 44px; }
-a.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 8px; font: 600 16px/1.2 var(--sans); text-decoration: none; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); }
+a.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 14px; font: 600 16px/1.2 var(--sans); text-decoration: none; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); }
 a.button:hover { background: var(--head); }
 
 /* ---------- What's cookin'? the journal ---------- */
@@ -603,6 +693,6 @@ a.button:hover { background: var(--head); }
 ol.journal { list-style: none; margin: 24px 0 0; padding: 0; border-top: 2px solid var(--head); max-width: 40rem; }
 ol.journal > li { border-bottom: 1px solid var(--line); padding: 14px 0; }
 .journal-when { font-size: 15px; color: var(--ink-soft); margin: 0 0 2px; }
-.journal-dish { font: 600 21px/1.3 var(--serif); margin: 0 0 4px; }
+.journal-dish { font: 600 19px/1.3 var(--sans); margin: 0 0 4px; }
 .journal-notes { white-space: pre-wrap; margin: 0 0 6px; font: 20px/1.4 var(--hand); }
 .admin-line { margin-top: 10px; }

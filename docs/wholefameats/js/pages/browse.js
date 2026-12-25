@@ -4,7 +4,8 @@
 // plain Browse link always shows every recipe.
 import { h, put } from "../dom.js";
 import { narrow, chapterList, chapterOf, countText, browseState, browseHash, timePicked, timeChoice, BROWSE_TIMES } from "../lib.js";
-import { chapterIcon, recipeRows } from "../lists.js";
+import { recipeRows } from "../lists.js";
+import { art, toneOf } from "../art.js";
 import { SITE_TITLE } from "./home.js";
 
 export function browse(app, data, route) {
@@ -48,7 +49,7 @@ export function browse(app, data, route) {
     }
     for (const c of chapters) {
       const list = found.filter((r) => chapterOf(r) === c);
-      if (list.length) results.append(h("h2", {}, chapterIcon(c), c), recipeRows(list));
+      if (list.length) results.append(h("h2", { "data-tone": toneOf(c) }, art(c), c), recipeRows(list));
     }
   }
 

@@ -1,10 +1,11 @@
-// Home, set like an app's first screen: a search box, the six doors as tiles with what is waiting behind each, and
-// the cookbook's contents, every chapter at once, each opening in place.
+// Home: the site's name on a field of colour with one recipe out of the hat, whose chapter gives the field its tone and
+// its drawing; then search, the cookbook's contents, every chapter at once, each a tile that opens in place; then the
+// six doors with what is waiting behind each.
 import { h, put, lineIcon } from "../dom.js";
 import { browseHash, countText, chapterList, chapterOf, shortTime, SITE_TITLE } from "../lib.js";
 import { counts } from "../shopping-list.js";
 import { ownMark } from "../recipe-view.js";
-import { chapterIcon } from "../lists.js";
+import { art, toneOf, wear } from "../art.js";
 import * as state from "../state.js";
 import { hintNote, whileShown } from "../install.js";
 
@@ -19,6 +20,9 @@ const ICONS = {
   "#/saved": "M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z",
   "#/browse": "M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z",
 };
+// and the same tones as the pages they open (js/app.js)
+const DOOR_TONES = { "#/draft": "lilac", "#/shopping": "mint", "#/prep": "sky", "#/cookin": "chili", "#/saved": "bubblegum", "#/browse": "butter" };
+const DOWN = "M6 9.5l6 6 6-6";
 const SEARCH = "M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z M15.5 15.5L20 20";
 const SHUFFLE = "M4 7h3.5c5 0 5 10 10 10H20 M17 14l3 3-3 3 M4 17h3.5c1.7 0 2.8-1.2 3.7-2.7 M13.3 9.3C14.2 8 15.2 7 17.5 7H20 M17 4l3 3-3 3";
 // what the pick never lands on: these go with a meal and are not one
@@ -55,7 +59,7 @@ export function home(app, data) {
     ["Saved", "#/saved", "The recipes you starred.", saved ? saved + " saved" : "None saved"],
     ["Browse", "#/browse", "Every recipe, by chapter, with search.", countText(data.recipes.length, "recipe", "recipes")],
   ];
-  const row = ([name, href, what, count]) => h("li", {}, h("a", { href }, lineIcon(ICONS[href]),
+  const row = ([name, href, what, count]) => h("li", {}, h("a", { href }, h("span", { class: "door-icon", "data-tone": DOOR_TONES[href] }, lineIcon(ICONS[href])),
     h("span", { class: "door-words" }, h("span", { class: "door-name" }, name), " ", h("span", { class: "door-count" }, count), " ", h("span", { class: "door-what" }, what))));
 
   // the search box is Browse's: what is typed here opens Browse with it
@@ -67,7 +71,9 @@ export function home(app, data) {
   // the pick: one recipe out of the hat, and another at a press
   const meals = data.recipes.filter((r) => !NOT_A_MEAL.has(chapterOf(r)));
   const hat = meals.length ? meals : data.recipes;
-  const pickName = h("a", { class: "pick-name" }), pickAbout = h("p", { class: "pick-about" });
+  const pickName = h("p", { class: "pick-name" }), pickAbout = h("p", { class: "pick-about" });
+  const pickGo = h("a", { class: "button pick-go" }, "Make it");
+  const hero = h("div", { class: "hero bleed", "data-tone": "yolk" });
   const drawPick = (another) => {
     let r = hat.find((x) => x.id === picked);
     if (!r || another) {
@@ -77,14 +83,19 @@ export function home(app, data) {
     if (!r) return;
     picked = r.id;
     pickName.textContent = r.title;
-    pickName.href = "#/r/" + r.id;
+    pickGo.href = "#/r/" + r.id;
+    pickGo.setAttribute("aria-label", "Make it: " + r.title);
     pickAbout.textContent = chapterOf(r) + ", " + shortTime(r);
+    const tone = toneOf(chapterOf(r));
+    hero.dataset.tone = tone;
+    hero.querySelector(".art")?.remove();
+    hero.prepend(art(chapterOf(r)));
+    wear(tone);
   };
-  drawPick(false);
   const pick = hat.length ? h("section", { class: "pick", "aria-labelledby": "pick-title" },
     h("h2", { id: "pick-title" }, "Can't decide?"),
     h("div", { role: "status" }, pickName, pickAbout),
-    h("button", { type: "button", onclick: () => drawPick(true) }, lineIcon(SHUFFLE), "Another one")) : null;
+    h("div", { class: "row" }, pickGo, h("button", { type: "button", onclick: () => drawPick(true) }, lineIcon(SHUFFLE), "Another one"))) : null;
 
   // the contents: every chapter at once, each a tile that drops open under its row onto what is in it. One is open
   // at a time, so it is plain which tile the list belongs to. A recipe leads to its page. The dishes with no recipe yet (coming-soon.json) stand among the cookbook's by title, in a lighter grey,
@@ -94,11 +105,11 @@ export function home(app, data) {
     const list = data.recipes.filter((r) => chapterOf(r) === c);
     const coming = data.coming.filter((x) => x.section === c);
     const titles = list.filter((r) => !r.own).concat(coming).sort(byTitle).concat(list.filter((r) => r.own));
-    const inside = h("ul", { class: "titles", id: "chapter-" + i, hidden: opened !== c }, titles.map((r) => coming.includes(r)
+    const inside = h("ul", { class: "titles", id: "chapter-" + i, "data-tone": toneOf(c), hidden: opened !== c }, titles.map((r) => coming.includes(r)
       ? h("li", {}, h("span", { class: "coming" }, r.title + " (coming soon)"))
       : h("li", {}, h("a", { href: "#/r/" + r.id }, r.title,
         ownMark(r) ? [h("span", { class: "offscreen" }, ", "), ownMark(r)] : null))));
-    const head = h("button", { type: "button", class: "chapter", "aria-expanded": String(opened === c), "aria-controls": "chapter-" + i, onclick: () => {
+    const head = h("button", { type: "button", class: "chapter", "data-tone": toneOf(c), "aria-expanded": String(opened === c), "aria-controls": "chapter-" + i, onclick: () => {
       const was = head.getBoundingClientRect().top;
       opened = opened === c ? "" : c;
       for (const li of chapterRows) {
@@ -112,25 +123,28 @@ export function home(app, data) {
       list.length || !coming.length ? h("span", { class: "chapter-count" }, list.length ? countText(list.length, "recipe", "recipes") : "Nothing yet") : null,
       list.length && coming.length ? h("span", { class: "offscreen" }, ", ") : null,
       coming.length ? h("span", { class: "chapter-soon" }, coming.length + " coming soon") : null),
-    chapterIcon(c));
+    h("span", { class: "chapter-down" }, lineIcon(DOWN)), art(c));
     const li = h("li", {}, h("h3", {}, head), inside);
     li._chapter = c;
     return li;
   });
 
   app.className = "home";
-  put(app, h("div", { class: "home-grid" },
+  drawPick(false);
+  hero.append(
     h("div", { class: "home-title" },
       h("h1", { class: "hello" }, SITE_TITLE),
       // the cookbook's count, and his own beside it when he has any
       h("p", { class: "lede" }, countText(data.book.length, "recipe", "recipes") + " so far"
         + (data.recipes.length > data.book.length ? ", and " + (data.recipes.length - data.book.length) + " of your own" : "") + "."),
       hintNote(drawn, firstDoor)),
-    search,
-    pick,
-    h("ol", { class: "doors" }, doors.map(row)),
-    h("div", { class: "home-chapters" },
-      h("h2", { class: "chapters-title" }, "Recipes"),
-      h("ul", { class: "chapters" }, chapterRows))));
+    ...(pick ? [pick] : []));
+  put(app, hero, search,
+    h("section", { class: "home-chapters" },
+      h("h2", {}, "Recipes"),
+      h("ul", { class: "chapters" }, chapterRows)),
+    h("section", { class: "home-doors" },
+      h("h2", {}, "Your kitchen"),
+      h("ol", { class: "doors" }, doors.map(row))));
   return whileShown(drawn);
 }

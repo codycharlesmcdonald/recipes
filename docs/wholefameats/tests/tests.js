@@ -5,7 +5,7 @@ import { fold, slug, haystack, matches, minutesText, countText, chapterList, nar
 import * as lib from "../js/lib.js";
 import { parseIngredientLine, ingredientLine, parseIngredients, parseSteps, parseTips, emptyFields, fieldsFromRecipe, totalMinutes, timeProblem, fieldsBlank,
   draftFromRecipe, draftChanged, nothingToKeep, recipeFromDraft, draftProblems, recipeFileText, recipeFileName, cleanDraft,
-  daysFromField, daysField, daysWords, daysProblem } from "../js/recipe-format.js";
+  daysFromField, daysField, daysWords, daysProblem, CHAPTERS } from "../js/recipe-format.js";
 import { addFromRecipe, addOwn, setGot, removeItem, clearTicked, counts, groups, copyLines, realIngredients, cleanList, OWN_TITLE } from "../js/shopping-list.js";
 import { emptyPlan, addToPlan, removeFromPlan, setPlanMinutes, usableMinutes, realTime, cleanPlan, planEntries, longestMinutes, planLines, startWhen,
   mealMsOf, dateValue, defaultDay, planDay } from "../js/plan.js";
@@ -14,6 +14,7 @@ import * as own from "../js/own.js";
 import { localOnly } from "./local-only.js";
 import * as install from "../js/install.js";
 import { home } from "../js/pages/home.js";
+import { toneOf } from "../js/art.js";
 import * as state from "../js/state.js";
 import { FORMAT } from "../js/state.js";
 import { store as deviceStore } from "../js/store.js";
@@ -992,6 +993,10 @@ check("home screen note: none once opened from the icon, after Not now, or on a 
 // The worker keeps every file a page needs, so each page opens with no signal after the first visit. Its list is
 // read here and by tools/stamp_sw.py as the double-quoted names inside FILES, so the list may hold nothing else:
 // a comment or a name in other quotes would be read differently by the browser, and no new version would come in.
+// A chapter that js/art.js does not know gets the plain plate, so a rename that forgets it would lose its colour.
+check("every chapter has a drawing and a tone of its own", [CHAPTERS.filter((c) => toneOf(c) === "plain"), new Set(CHAPTERS.map(toneOf)).size], [[], CHAPTERS.length]);
+const siteCss = await fetch("../css/site.css").then((x) => x.text());
+check("and the styles know every one of those tones", CHAPTERS.map(toneOf).filter((tone) => !siteCss.includes('[data-tone="' + tone + '"] { --tone:')), []);
 const swText = await fetch("../sw.js").then((x) => (x.ok ? x.text() : ""));
 const swBlock = swText.match(/const FILES = \[([\s\S]*?)\];/);
 const swFiles = swBlock ? [...swBlock[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]) : [];

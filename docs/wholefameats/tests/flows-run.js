@@ -175,7 +175,7 @@ try {
     check("home: each tile says how many recipes it holds and how many are to come", $$("button.chapter").map((b) => [text(b.querySelector(".chapter-count")), text(b.querySelector(".chapter-soon"))]),
       allChapters.map(tallies).map(([n, soon]) => [n + (n === 1 ? " recipe" : " recipes"), soon + " coming soon"]));
     const firstPick = text($(".pick-name"));
-    check("home: the pick is a recipe, and leads to it", data.recipes.some((r) => r.title === firstPick && "#/r/" + r.id === $(".pick-name").getAttribute("href")), true);
+    check("home: the pick is a recipe, and leads to it", data.recipes.some((r) => r.title === firstPick && "#/r/" + r.id === $(".pick-go").getAttribute("href")), true);
     button("Another one").click();
     const secondPick = text($(".pick-name"));
     check("home: Another one lands on a different recipe", secondPick !== firstPick && data.recipes.some((r) => r.title === secondPick), true);
@@ -194,7 +194,8 @@ try {
     await until("Browse", () => $("#search"));
     check("home: the search box opens Browse with what was typed", $("#search").value, "peanut");
     await go("#/", "home");
-    check("home: in a computer window the doors are the way in, so the top row does not repeat them", win().getComputedStyle($(".top")).display, "none");
+    check("home: in a computer window the top row is there, on the hero's own colour",
+      [win().getComputedStyle($(".top")).display === "none", win().getComputedStyle($(".top")).backgroundColor === win().getComputedStyle($(".hero")).backgroundColor], [false, true]);
     audit("home");
   });
 

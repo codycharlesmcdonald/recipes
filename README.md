@@ -19,7 +19,7 @@ After changing a recipe: raise its `version` by one, then run `make_pdf.py` on i
 
 ## Added Dec 2, 2026 (Whole Fam Eats)
 
-- Black and white throughout (the tokens at the top of `css/site.css`); a warning is told apart by its weight. On a phone the top row stays in view and the six places are a bar at the bottom, each with an icon.
+- Colour (Cody, Dec 24, 2026): each chapter has a tone and a drawing, both named in `js/art.js`, with the tones themselves at the top of `css/site.css`. They fill its tile on Home, its heading in Browse and the top of its recipes, and every other page has a tone too (`js/app.js`). Words stay near black on white, or near white on near black. The titles are in Caprasimo, which is kept on the site (`fonts/`, with its licence). A renamed chapter needs its new name in `js/art.js`, and a test says so if it is missed. A warning is told apart by its weight. On a phone the top row stays in view and the six places are a bar at the bottom, each with an icon.
 - What's cookin'? (`#/cookin`, `js/pages/cookin.js`): a journal of what was cooked, the day, the dish (a recipe or any words) and notes, kept on the device under `grub.journal`. "We cooked this" on a recipe opens it with the dish filled in.
 - Note card (`js/notecard.js`): a recipe as a handwritten index card in Patrick Hand (Google Fonts, the only outside address the page allows: `fonts.googleapis.com` and `fonts.gstatic.com` in the CSP). Save as image draws it on a canvas and hands it to the phone's share sheet, or downloads it.
 - Suggest a change (`js/suggest.js`): anyone picks a part (title, ingredients, steps, tips), edits it, and Send opens an email to cody@pantsonmyhead.com. Nothing is sent from the site.

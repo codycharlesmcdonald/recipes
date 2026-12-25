@@ -20,16 +20,16 @@ export function h(tag, attrs, ...kids) {
   return el;
 }
 
-const SVG = "http://www.w3.org/2000/svg";
+export const SVG_NS = "http://www.w3.org/2000/svg";
 
 export function starIcon() {
   // drawn here so it looks the same on every device; filled or hollow by the button's aria-pressed, in the CSS
-  const svg = document.createElementNS(SVG, "svg");
+  const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("class", "star-icon");
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("focusable", "false");
-  const path = document.createElementNS(SVG, "path");
+  const path = document.createElementNS(SVG_NS, "path");
   path.setAttribute("d", "M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z");
   svg.append(path);
   return svg;
@@ -37,24 +37,24 @@ export function starIcon() {
 
 export function lineIcon(d, cls) {
   // a line drawing in the ink colour, from one path
-  const svg = document.createElementNS(SVG, "svg");
+  const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("class", "line-icon" + (cls ? " " + cls : ""));
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("focusable", "false");
-  const path = document.createElementNS(SVG, "path");
+  const path = document.createElementNS(SVG_NS, "path");
   path.setAttribute("d", d);
   svg.append(path);
   return svg;
 }
 
 export function crossIcon() {
-  const svg = document.createElementNS(SVG, "svg");
+  const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("class", "cross-icon");
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("focusable", "false");
-  const path = document.createElementNS(SVG, "path");
+  const path = document.createElementNS(SVG_NS, "path");
   path.setAttribute("d", "M7 7l10 10M17 7L7 17");
   svg.append(path);
   return svg;
