@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "id": "tangzhong-dinner-rolls",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-25T05:30:00Z",
-  "updated": "2026-12-25T05:30:00Z",
+  "updated": "2026-12-25T19:41:00Z",
   "title": "Tangzhong Dinner Rolls",
   "section": "Bread & Dough",
   "yield": "12 rolls",
-  "total_minutes": 220,
+  "total_minutes": 250,
   "total_minutes_estimated": true,
   "active_minutes": 50,
   "tags": [
@@ -57,10 +57,10 @@
           "note": ""
         },
         {
-          "qty": "1 1/2",
+          "qty": "2",
           "unit": "teaspoons",
-          "name": "instant yeast",
-          "note": ""
+          "name": "active dry yeast",
+          "note": "about 6 g"
         },
         {
           "qty": "2",
@@ -107,7 +107,7 @@
         "Add sugar and salt, mix on medium-low 5 min",
         "While running, add butter in 1 tablespoon increments. Mix 5 more min, scraping",
         "Transfer to a very lightly floured counter and knead to a ball",
-        "Place in a large greased bowl, grease with spray, and proof about 1 hr, till doubled"
+        "Place in a large greased bowl, grease with spray, and proof till doubled, 60-90 min"
       ]
     },
     {
@@ -117,11 +117,14 @@
         "Transfer dough to the counter and press to expel air, into an 8\" x 9\" rectangle",
         "Cut into 4 strips, then each strip into 3, for 12 pieces",
         "Stretch a piece into an 8\" x 2\" strip, roll into a cylinder, and place seam side down in the pan. Repeat with each",
-        "Proof till doubled, about 45 min. Preheat oven to 375°",
+        "Proof till doubled, 45-70 min. Preheat oven to 375°",
         "Bake 25-30 min on the middle rack till golden",
         "Cool in pan 3 min on a wire rack, invert to release, and reinvert to right them",
         "Brush tops and sides with melted butter; cool 20 min"
       ]
     }
+  ],
+  "notes": [
+    "To use instant yeast, use 1 1/2 teaspoons. The rises are shorter: about 1 hr for the first and about 45 min for the second."
   ]
 }
