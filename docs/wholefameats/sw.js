@@ -15,7 +15,7 @@
 
    The site is never shown inside a frame. The tests show it in one, and the tests pages themselves, and both must
    see the files as they are on the server, so neither is answered from here. */
-const VERSION = "2073c7c3a229";
+const VERSION = "dcab1252f385";
 const SHELL = "wholefameats-shell-" + VERSION;
 const DATA = "wholefameats-data";
 const WAIT_MS = 3000;
@@ -76,7 +76,11 @@ async function fillSet() {
   const index = got.find((g) => g.name === "index.html").body;
   if (page.length !== index.length || page.some((b, i) => b !== index[i])) throw new Error("./ is not index.html");
   const cache = await caches.open(SHELL);
-  await Promise.all(got.map((g) => cache.put(g.name, g.res)));
+  // Kept with "no-cache" in place of the server's own label (GitHub Pages says ten minutes). With that label a
+  // browser may use its own copy of a script again without asking this worker, and in the ten minutes after a
+  // release show an old script under the new styles (seen on an iPhone, Dec 24, 2026).
+  await Promise.all(got.map((g) => cache.put(g.name, new Response(g.body, {
+    headers: { "Content-Type": g.res.headers.get("Content-Type") || "application/octet-stream", "Cache-Control": "no-cache" } }))));
 }
 
 self.addEventListener("install", (ev) => {
