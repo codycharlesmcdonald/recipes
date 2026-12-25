@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "horseradish-cream-sauce-hot",
+  "version": 1,
+  "created": "2026-12-25T05:30:00Z",
+  "updated": "2026-12-25T05:30:00Z",
+  "title": "Horseradish Cream Sauce (Hot)",
+  "section": "Basics",
+  "total_minutes": 65,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "horseradish",
+    "sauce",
+    "beef",
+    "holiday"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "heavy cream",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "prepared horseradish",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "table salt",
+          "note": ""
+        },
+        {
+          "qty": "1/8",
+          "unit": "teaspoon",
+          "name": "ground black pepper",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Whisk cream until thick, but before peaks, 1-2 min",
+        "Fold in the rest; cool 30-60 min"
+      ]
+    }
+  ]
+}

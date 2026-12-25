@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "walnut-whipped-feta",
+  "version": 1,
+  "created": "2026-12-25T05:30:00Z",
+  "updated": "2026-12-25T05:30:00Z",
+  "title": "Walnut Whipped Feta",
+  "section": "Basics",
+  "total_minutes": 20,
+  "total_minutes_estimated": true,
+  "active_minutes": 20,
+  "tags": [
+    "feta",
+    "walnut",
+    "boursin",
+    "dip",
+    "holiday"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "8",
+          "unit": "oz",
+          "name": "block feta in brine",
+          "note": ""
+        },
+        {
+          "qty": "8",
+          "unit": "oz",
+          "name": "greek yogurt",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "lemon",
+          "note": "juiced"
+        },
+        {
+          "qty": "3",
+          "unit": "tablespoons",
+          "name": "olive oil",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "cloves",
+          "name": "garlic",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "water",
+          "note": "a spoonful as needed for texture"
+        },
+        {
+          "qty": "6",
+          "unit": "tablespoons",
+          "name": "walnuts",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "puck",
+          "name": "boursin",
+          "note": ""
+        },
+        {
+          "qty": "1/3",
+          "unit": "cup",
+          "name": "cream",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Blend feta, yogurt, lemon juice, olive oil, garlic, and walnuts until smooth, adding a spoonful of water as needed for texture",
+        "Move to a stand mixer and mix in the Boursin until smooth",
+        "Add cream and whisk until fluffy"
+      ]
+    }
+  ],
+  "notes": [
+    "Contains walnuts. Tell your guests."
+  ]
+}

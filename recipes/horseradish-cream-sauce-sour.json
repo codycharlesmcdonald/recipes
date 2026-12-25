@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "id": "horseradish-cream-sauce-sour",
+  "version": 1,
+  "created": "2026-12-25T05:30:00Z",
+  "updated": "2026-12-25T05:30:00Z",
+  "title": "Horseradish Cream Sauce (Sour)",
+  "section": "Basics",
+  "total_minutes": 65,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "horseradish",
+    "sauce",
+    "beef",
+    "sour cream"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "heavy cream",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "prepared horseradish",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "1/8",
+          "unit": "teaspoon",
+          "name": "ground black pepper",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "worcestershire",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "sour cream",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Whisk cream 1-2 min until thickened",
+        "Gently fold in horseradish, salt, pepper, worcestershire, and sour cream",
+        "Refrigerate 30-60 min before serving"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "roasted-carrots",
+  "version": 1,
+  "created": "2026-12-25T05:30:00Z",
+  "updated": "2026-12-25T05:30:00Z",
+  "title": "Roasted Carrots",
+  "section": "Grub",
+  "total_minutes": 45,
+  "total_minutes_estimated": true,
+  "active_minutes": 15,
+  "tags": [
+    "carrots",
+    "honey",
+    "side",
+    "holiday"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "6-8",
+          "unit": "",
+          "name": "carrots",
+          "note": "whole, peeled"
+        },
+        {
+          "qty": "3",
+          "unit": "tablespoons",
+          "name": "olive oil",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "tablespoons",
+          "name": "honey",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "teaspoon",
+          "name": "aleppo pepper",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "ground cumin",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "teaspoon",
+          "name": "ground cinnamon",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "teaspoon",
+          "name": "paprika",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "sea salt",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "ground black pepper",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Place carrots in a large mixing bowl and preheat oven to 400°",
+        "Add oil, honey, and seasonings to bowl and toss with hands until evenly coated",
+        "Spread over a baking sheet on parchment paper in 1 layer",
+        "Roast until soft, 20-25 min, rotating halfway"
+      ]
+    }
+  ],
+  "notes": [
+    "Serve over Walnut Whipped Feta."
+  ]
+}

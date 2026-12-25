@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "chicken-gravy",
+  "version": 1,
+  "created": "2026-12-25T05:30:00Z",
+  "updated": "2026-12-25T05:30:00Z",
+  "title": "Chicken Gravy",
+  "section": "Basics",
+  "total_minutes": 15,
+  "total_minutes_estimated": true,
+  "active_minutes": 15,
+  "tags": [
+    "gravy",
+    "chicken",
+    "sauce",
+    "holiday"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "4",
+          "unit": "tablespoons",
+          "name": "flour",
+          "note": ""
+        },
+        {
+          "qty": "3",
+          "unit": "tablespoons",
+          "name": "water",
+          "note": "for the flour"
+        },
+        {
+          "qty": "3/4",
+          "unit": "cup",
+          "name": "water",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "roast chicken drippings",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "pepper",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Place flour and 3 tablespoons water in a mixing bowl and whisk until thick",
+        "Stir mixture and 3/4 cup water into drippings",
+        "Heat on medium, stirring constantly, until gravy thickens",
+        "Season to taste"
+      ]
+    }
+  ]
+}
