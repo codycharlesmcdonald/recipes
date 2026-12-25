@@ -15,7 +15,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-SECTION_ORDER = ["Brekky", "Bites", "Soups & Salads", "Sammies & Burgs", "Noods & Rice", "Chicken", "Meat, Seafood & Tofu", "Veggies & Sides", "Bread & Dough", "Sauces & Dips", "Staples", "Cocktails", "Coffee & Soft Drinks", "Sweets"]
+SECTION_ORDER = ["Brekky", "Bites", "Soups & Salads", "Sammies & Burgs", "Noods & Rice", "Proteins", "Veggies & Sides", "Bread & Dough", "Sauce", "Staples", "Drinks", "Treats"]
 MAX_MINUTES = 20160  # two weeks
 MAX_DAYS = 14        # js/lib.js holds the same number
 

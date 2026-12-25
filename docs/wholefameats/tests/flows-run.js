@@ -183,15 +183,15 @@ try {
     for (let i = 0; i < 80; i++) { button("Another one").click(); picks.add(text($(".pick-name"))); }
     check("home: the pick is never something that takes more than six hours", data.recipes.filter((r) => picks.has(r.title) && r.total_minutes > 360).map((r) => r.title), []);
     const chapterButton = (c) => $$("button.chapter").find((b) => text(b.querySelector(".chapter-name")) === c);
-    chapterButton("Chicken").click();
-    chapterButton("Sweets").click();
-    check("home: a chapter opens in place, and the one open before it closes", [chaptersOpen(), chapterButton("Sweets").getAttribute("aria-expanded"), chapterButton("Chicken").getAttribute("aria-expanded")], [["Sweets"], "true", "false"]);
-    chapterButton("Sweets").click();
+    chapterButton("Proteins").click();
+    chapterButton("Treats").click();
+    check("home: a chapter opens in place, and the one open before it closes", [chaptersOpen(), chapterButton("Treats").getAttribute("aria-expanded"), chapterButton("Proteins").getAttribute("aria-expanded")], [["Treats"], "true", "false"]);
+    chapterButton("Treats").click();
     check("home: pressed again it closes", chaptersOpen(), []);
-    chapterButton("Chicken").click();
+    chapterButton("Proteins").click();
     await go("#/saved", "saved");
     await go("#/", "home");
-    check("home: coming back finds the same chapter open", chaptersOpen(), ["Chicken"]);
+    check("home: coming back finds the same chapter open", chaptersOpen(), ["Proteins"]);
     type($("#home-search"), "peanut");
     $(".home-search").requestSubmit();
     await until("Browse", () => $("#search"));
@@ -217,15 +217,15 @@ try {
     type($("#search"), "zzzz");
     check("browse: nothing found is said plainly", [rowTitles(), text($(".results .empty"))], [[], "Nothing matches that. Try one word, like an ingredient, or take a filter off."]);
     type($("#search"), "");
-    button("Cocktails").click();
-    check("browse: narrow by chapter", [rowTitles(), button("Cocktails").getAttribute("aria-pressed"), button("All").getAttribute("aria-pressed")],
-      [narrow(data.recipes, { chapter: "Cocktails" }).map((r) => r.title), "true", "false"]);
+    button("Drinks").click();
+    check("browse: narrow by chapter", [rowTitles(), button("Drinks").getAttribute("aria-pressed"), button("All").getAttribute("aria-pressed")],
+      [narrow(data.recipes, { chapter: "Drinks" }).map((r) => r.title), "true", "false"]);
     button("30 minutes or less").click();
-    check("browse: narrow by chapter and time", rowTitles(), narrow(data.recipes, { chapter: "Cocktails", maxMinutes: 30 }).map((r) => r.title));
-    check("browse: the address follows the filters", win().location.hash, "#/browse?chapter=Cocktails&time=30");
+    check("browse: narrow by chapter and time", rowTitles(), narrow(data.recipes, { chapter: "Drinks", maxMinutes: 30 }).map((r) => r.title));
+    check("browse: the address follows the filters", win().location.hash, "#/browse?chapter=Drinks&time=30");
     await reload();
-    check("browse: a reload comes back to the same list", [rowTitles(), button("Cocktails").getAttribute("aria-pressed"), button("30 minutes or less").getAttribute("aria-pressed")],
-      [narrow(data.recipes, { chapter: "Cocktails", maxMinutes: 30 }).map((r) => r.title), "true", "true"]);
+    check("browse: a reload comes back to the same list", [rowTitles(), button("Drinks").getAttribute("aria-pressed"), button("30 minutes or less").getAttribute("aria-pressed")],
+      [narrow(data.recipes, { chapter: "Drinks", maxMinutes: 30 }).map((r) => r.title), "true", "true"]);
     button("All").click();
     check("browse: narrow by time", rowTitles(), narrow(data.recipes, { maxMinutes: 30 }).map((r) => r.title));
     button("An hour or less").click();
@@ -256,7 +256,7 @@ try {
     win().history.back();
     await until("Browse again", () => app().dataset.page === "browse");
     check("browse: a chapter taken off stays off after Back", [rowTitles().length, button("All").getAttribute("aria-pressed"), win().location.hash], [data.recipes.length, "true", "#/browse"]);
-    button("Cocktails").click();
+    button("Drinks").click();
     type($("#search"), "rum");
     await go("#/", "home");
     $("ol.doors a[href='#/browse']").click();

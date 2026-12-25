@@ -29,16 +29,14 @@
     "Shrimp Risotto",
     "White Bolognese"
   ],
-  "Chicken": [
+  "Proteins": [
     "Chicken & Peaches with Pan Sauce",
     "Chicken Parm",
     "Chicken Piccata",
     "Chipotle Chicken",
     "Coq au Vin",
     "Dutch Oven Citrus Braised Chicken",
-    "Herb Roasted Chicken"
-  ],
-  "Meat, Seafood & Tofu": [
+    "Herb Roasted Chicken",
     "Picadillo",
     "Pork Larb",
     "Reverse & Cold Sears",
@@ -57,7 +55,7 @@
     "Pizza Dough",
     "Tortillas"
   ],
-  "Sauces & Dips": [
+  "Sauce": [
     "Balsamic Glaze",
     "Basil Mayo",
     "Bordelaise",
@@ -73,15 +71,17 @@
     "Sour Cream",
     "Spicy Corn Relish"
   ],
-  "Cocktails": [
+  "Drinks": [
     "Apple Cider Spritz",
     "Beach Foam",
     "Bianco Negroni",
     "Burt’s Beach",
     "Cattle Coffee",
     "Encanto",
+    "Hot Cocoa",
     "Hot Toddy (Ginger)",
     "Lemon Drop",
+    "Lemonade",
     "Maple Old Fashioned",
     "Mojito",
     "Moscow Mule",
@@ -95,11 +95,7 @@
     "Washington Red Apple",
     "Whiskey Sour"
   ],
-  "Coffee & Soft Drinks": [
-    "Hot Cocoa",
-    "Lemonade"
-  ],
-  "Sweets": [
+  "Treats": [
     "Berry Cobbler",
     "Chocolate Chip Cookies",
     "Glazed Donuts",
