@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "id": "egg-salad",
+  "version": 1,
+  "created": "2026-12-25T21:31:00Z",
+  "updated": "2026-12-25T21:31:00Z",
+  "title": "Egg Salad",
+  "section": "Sammies & Burgs",
+  "total_minutes": 35,
+  "total_minutes_estimated": true,
+  "active_minutes": 20,
+  "tags": [
+    "eggs",
+    "sandwich",
+    "mayo"
+  ],
+  "ingredients": [
+    {
+      "section": "Eggs",
+      "items": [
+        {
+          "qty": "12",
+          "unit": "",
+          "name": "eggs",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "teaspoons",
+          "name": "vinegar",
+          "note": "for the water"
+        },
+        {
+          "qty": "1",
+          "unit": "generous pinch",
+          "name": "salt",
+          "note": "for the water"
+        }
+      ]
+    },
+    {
+      "section": "Salad",
+      "items": [
+        {
+          "qty": "4",
+          "unit": "ounces",
+          "name": "mayo",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "ounce",
+          "name": "mustard",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "kosher salt",
+          "note": "plus more to taste"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "paprika",
+          "note": "for topping"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Hard boil the eggs in a 6-quart pot with the vinegar and the pinch of salt, about 12 minutes",
+        "Rinse, then peel counterclockwise under running water",
+        "Chop the eggs and mix in the mayo, mustard and salt",
+        "Taste for salt and top with paprika"
+      ]
+    }
+  ]
+}
