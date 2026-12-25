@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "roasted-carrots",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-25T05:30:00Z",
-  "updated": "2026-12-25T05:41:00Z",
+  "updated": "2026-12-25T20:42:00Z",
   "title": "Roasted Carrots",
   "section": "Veggies & Sides",
   "total_minutes": 45,
@@ -88,6 +88,7 @@
     }
   ],
   "notes": [
-    "Serve over Lemon Whipped Feta."
+    "Serve over Lemon Whipped Feta.",
+    "Out of cumin and aleppo pepper? For a double batch, use 1 1/2 teaspoons chili powder, 1/2 teaspoon red pepper flakes, 1 teaspoon cinnamon, and 1 heaped teaspoon paprika."
   ]
 }

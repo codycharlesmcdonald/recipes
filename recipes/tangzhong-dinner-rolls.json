@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "id": "tangzhong-dinner-rolls",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-25T05:30:00Z",
-  "updated": "2026-12-25T19:41:00Z",
+  "updated": "2026-12-25T20:42:00Z",
   "title": "Tangzhong Dinner Rolls",
   "section": "Bread & Dough",
-  "yield": "12 rolls",
+  "yield": "Makes 12 rolls",
   "total_minutes": 250,
   "total_minutes_estimated": true,
   "active_minutes": 50,
@@ -22,16 +22,16 @@
       "section": "Tangzhong",
       "items": [
         {
-          "qty": "1/2",
-          "unit": "cup",
+          "qty": "118",
+          "unit": "g",
           "name": "water",
-          "note": ""
+          "note": "1/2 cup, cold"
         },
         {
-          "qty": "3",
-          "unit": "tablespoons",
+          "qty": "24",
+          "unit": "g",
           "name": "bread flour",
-          "note": ""
+          "note": "3 tablespoons"
         }
       ]
     },
@@ -39,10 +39,10 @@
       "section": "Dough",
       "items": [
         {
-          "qty": "1/2",
-          "unit": "cup",
-          "name": "milk",
-          "note": ""
+          "qty": "120",
+          "unit": "g",
+          "name": "whole milk",
+          "note": "1/2 cup, cold"
         },
         {
           "qty": "1",
@@ -51,40 +51,40 @@
           "note": ""
         },
         {
-          "qty": "11",
-          "unit": "oz",
+          "qty": "312",
+          "unit": "g",
           "name": "bread flour",
-          "note": ""
+          "note": "11 oz"
         },
         {
-          "qty": "2",
-          "unit": "teaspoons",
+          "qty": "6",
+          "unit": "g",
           "name": "active dry yeast",
-          "note": "about 6 g"
+          "note": "2 teaspoons"
         },
         {
-          "qty": "2",
-          "unit": "tablespoons",
+          "qty": "25",
+          "unit": "g",
           "name": "sugar",
-          "note": ""
+          "note": "2 tablespoons"
         },
         {
-          "qty": "1",
-          "unit": "teaspoon",
-          "name": "table salt",
-          "note": ""
+          "qty": "6",
+          "unit": "g",
+          "name": "kosher salt",
+          "note": "by weight"
         },
         {
-          "qty": "4",
-          "unit": "tablespoons",
-          "name": "butter",
-          "note": ""
-        },
-        {
-          "qty": "1/2",
-          "unit": "tablespoon",
+          "qty": "56",
+          "unit": "g",
           "name": "unsalted butter",
-          "note": "melted, to finish"
+          "note": "4 tablespoons, softened"
+        },
+        {
+          "qty": "7",
+          "unit": "g",
+          "name": "unsalted butter",
+          "note": "1/2 tablespoon, melted, to finish"
         }
       ]
     }
@@ -93,21 +93,21 @@
     {
       "section": "Tangzhong",
       "items": [
-        "Whisk water and 3 tablespoons bread flour until no clumps remain",
-        "Cook on medium on the stove until it thickens to a pudding that holds mounds"
+        "Whisk the water and 24 g bread flour in a small saucepan until no clumps remain",
+        "Cook on medium on the stove, whisking, until it thickens to a pudding that holds mounds"
       ]
     },
     {
       "section": "Dough",
       "items": [
-        "In the stand mixer bowl, whisk paste and milk, then egg",
+        "Take the pan off the heat and pour in the cold milk right away, to cool the paste. Whisk, scrape into the stand mixer bowl, then whisk in the egg",
         "Add flour and yeast, fit on dough hook",
         "Mix on low until all flour is moistened, 1-2 min",
-        "Rest 15 min",
+        "Cover and rest 15 min",
         "Add sugar and salt, mix on medium-low 5 min",
-        "While running, add butter in 1 tablespoon increments. Mix 5 more min, scraping",
+        "While running, add softened butter in 1 tablespoon increments. Mix 5 more min, scraping",
         "Transfer to a very lightly floured counter and knead to a ball",
-        "Place in a large greased bowl, grease with spray, and proof till doubled, 60-90 min"
+        "Place in a large greased bowl, grease with spray, cover with a damp towel, and proof till doubled, 60-90 min"
       ]
     },
     {
@@ -125,6 +125,8 @@
     }
   ],
   "notes": [
+    "Soften the butter before you start. Cold butter slides around the bowl and will not mix in.",
+    "The dough is mixed when a stretched piece lets light through without tearing. If it tears, mix 2-3 min more.",
     "To use instant yeast, use 1 1/2 teaspoons. The rises are shorter: about 1 hr for the first and about 45 min for the second."
   ]
 }
