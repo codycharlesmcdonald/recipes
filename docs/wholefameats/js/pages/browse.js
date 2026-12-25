@@ -4,7 +4,7 @@
 // plain Browse link always shows every recipe.
 import { h, put } from "../dom.js";
 import { narrow, chapterList, chapterOf, countText, browseState, browseHash, timePicked, timeChoice, BROWSE_TIMES } from "../lib.js";
-import { recipeRows } from "../lists.js";
+import { chapterIcon, recipeRows } from "../lists.js";
 import { SITE_TITLE } from "./home.js";
 
 export function browse(app, data, route) {
@@ -48,7 +48,7 @@ export function browse(app, data, route) {
     }
     for (const c of chapters) {
       const list = found.filter((r) => chapterOf(r) === c);
-      if (list.length) results.append(h("h2", {}, c), recipeRows(list));
+      if (list.length) results.append(h("h2", {}, chapterIcon(c), c), recipeRows(list));
     }
   }
 
@@ -63,4 +63,8 @@ export function browse(app, data, route) {
         count),
       h("div", { class: "right" }, results)));
   draw();
+  // on a phone the names are one row that slides sideways: the picked one starts in view
+  for (const b of app.querySelectorAll(".chips [aria-pressed='true']")) {
+    b.parentElement.scrollLeft = b.offsetLeft - b.parentElement.offsetLeft - (b.parentElement.clientWidth - b.offsetWidth) / 2;
+  }
 }

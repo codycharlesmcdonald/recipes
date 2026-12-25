@@ -171,6 +171,14 @@ try {
         .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map((x) => x[1])), data.coming.length, 0]);
     const chaptersOpen = () => $$("ul.chapters > li").filter((x) => !x.querySelector("ul.titles").hidden).map((x) => text(x.querySelector(".chapter-name")));
     check("home: every chapter is on show, closed", [$$("button.chapter").every((b) => b.offsetHeight >= 44 && b.getAttribute("aria-expanded") === "false"), chaptersOpen()], [true, []]);
+    const tallies = (c) => [data.recipes.filter((r) => chapterOf(r) === c).length, data.coming.filter((x) => x.section === c).length];
+    check("home: each tile says how many recipes it holds and how many are to come", $$("button.chapter").map((b) => [text(b.querySelector(".chapter-count")), text(b.querySelector(".chapter-soon"))]),
+      allChapters.map(tallies).map(([n, soon]) => [n + (n === 1 ? " recipe" : " recipes"), soon + " coming soon"]));
+    const firstPick = text($(".pick-name"));
+    check("home: the pick is a recipe, and leads to it", data.recipes.some((r) => r.title === firstPick && "#/r/" + r.id === $(".pick-name").getAttribute("href")), true);
+    button("Another one").click();
+    const secondPick = text($(".pick-name"));
+    check("home: Another one lands on a different recipe", secondPick !== firstPick && data.recipes.some((r) => r.title === secondPick), true);
     const chapterButton = (c) => $$("button.chapter").find((b) => text(b.querySelector(".chapter-name")) === c);
     chapterButton("Chicken").click();
     chapterButton("Sweets").click();

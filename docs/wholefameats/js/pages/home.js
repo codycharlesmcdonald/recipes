@@ -1,9 +1,10 @@
 // Home, set like an app's first screen: a search box, the six doors as tiles with what is waiting behind each, and
 // the cookbook's contents, every chapter at once, each opening in place.
 import { h, put, lineIcon } from "../dom.js";
-import { browseHash, countText, chapterList, chapterOf, SITE_TITLE } from "../lib.js";
+import { browseHash, countText, chapterList, chapterOf, shortTime, SITE_TITLE } from "../lib.js";
 import { counts } from "../shopping-list.js";
 import { ownMark } from "../recipe-view.js";
+import { chapterIcon } from "../lists.js";
 import * as state from "../state.js";
 import { hintNote, whileShown } from "../install.js";
 
@@ -19,6 +20,10 @@ const ICONS = {
   "#/browse": "M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z",
 };
 const SEARCH = "M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z M15.5 15.5L20 20";
+const SHUFFLE = "M4 7h3.5c5 0 5 10 10 10H20 M17 14l3 3-3 3 M4 17h3.5c1.7 0 2.8-1.2 3.7-2.7 M13.3 9.3C14.2 8 15.2 7 17.5 7H20 M17 4l3 3-3 3";
+// what the pick never lands on: these go with a meal and are not one
+const NOT_A_MEAL = new Set(["Bread & Dough", "Sauces & Dips", "Staples", "Cocktails", "Coffee & Soft Drinks", "Sweets"]);
+let picked = ""; // the recipe the pick landed on, kept so that coming back to Home shows it again
 let opened = ""; // the chapter that is open
 
 export function home(app, data) {
@@ -59,6 +64,28 @@ export function home(app, data) {
   const search = h("form", { class: "home-search", role: "search", onsubmit: (e) => { e.preventDefault(); location.hash = browseHash({ query: query.value }); } },
     lineIcon(SEARCH), query);
 
+  // the pick: one recipe out of the hat, and another at a press
+  const meals = data.recipes.filter((r) => !NOT_A_MEAL.has(chapterOf(r)));
+  const hat = meals.length ? meals : data.recipes;
+  const pickName = h("a", { class: "pick-name" }), pickAbout = h("p", { class: "pick-about" });
+  const drawPick = (another) => {
+    let r = hat.find((x) => x.id === picked);
+    if (!r || another) {
+      const others = hat.filter((x) => x !== r);
+      r = others.length ? others[Math.floor(Math.random() * others.length)] : r;
+    }
+    if (!r) return;
+    picked = r.id;
+    pickName.textContent = r.title;
+    pickName.href = "#/r/" + r.id;
+    pickAbout.textContent = chapterOf(r) + ", " + shortTime(r);
+  };
+  drawPick(false);
+  const pick = hat.length ? h("section", { class: "pick", "aria-labelledby": "pick-title" },
+    h("h2", { id: "pick-title" }, "Can't decide?"),
+    h("div", { role: "status" }, pickName, pickAbout),
+    h("button", { type: "button", onclick: () => drawPick(true) }, lineIcon(SHUFFLE), "Another one")) : null;
+
   // the contents: every chapter at once, each a tile that drops open under its row onto what is in it. One is open
   // at a time, so it is plain which tile the list belongs to. A recipe leads to its page. The dishes with no recipe yet (coming-soon.json) stand among the cookbook's by title, in a lighter grey,
   // and lead nowhere. His own recipes come last, as they do everywhere. Coming back to Home finds the same one open.
@@ -81,8 +108,11 @@ export function home(app, data) {
       }
       // a longer list closing further up must not carry the pressed tile away from the finger
       window.scrollBy(0, head.getBoundingClientRect().top - was);
-    } }, h("span", { class: "chapter-name" }, c), " ",
-      h("span", { class: "door-count" }, list.length ? countText(list.length, "recipe", "recipes") : coming.length ? coming.length + " coming soon" : "Nothing yet"));
+    } }, h("span", { class: "chapter-words" }, h("span", { class: "chapter-name" }, c), " ",
+      list.length || !coming.length ? h("span", { class: "chapter-count" }, list.length ? countText(list.length, "recipe", "recipes") : "Nothing yet") : null,
+      list.length && coming.length ? h("span", { class: "offscreen" }, ", ") : null,
+      coming.length ? h("span", { class: "chapter-soon" }, coming.length + " coming soon") : null),
+    chapterIcon(c));
     const li = h("li", {}, h("h3", {}, head), inside);
     li._chapter = c;
     return li;
@@ -97,6 +127,7 @@ export function home(app, data) {
         + (data.recipes.length > data.book.length ? ", and " + (data.recipes.length - data.book.length) + " of your own" : "") + "."),
       hintNote(drawn, firstDoor)),
     search,
+    pick,
     h("ol", { class: "doors" }, doors.map(row)),
     h("div", { class: "home-chapters" },
       h("h2", { class: "chapters-title" }, "Recipes"),

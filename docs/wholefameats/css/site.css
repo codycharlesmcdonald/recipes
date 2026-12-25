@@ -69,6 +69,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .top { border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
 .top-in { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; max-width: 78rem; margin: 0 auto; padding: 14px var(--gutter) 12px; }
 .brand { font: 700 22px/1.2 var(--serif); color: var(--head); text-decoration: none; white-space: nowrap; }
+.brand-icon { display: none; width: 22px; height: 22px; margin-right: 8px; vertical-align: -3px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .brand:hover { color: var(--accent); }
 .nav { display: flex; gap: 6px; margin-right: calc(0px - var(--nav-pad)); }
 /* The line under a name is as wide as the word, so the last one ends on the page's right edge. */
@@ -93,7 +94,7 @@ p { margin: 0 0 12px; }
 .quiet { color: var(--ink-soft); }
 .small, small { font-size: 15px; max-width: 29rem; }
 .lede { font-size: 19px; color: var(--ink-soft); max-width: 40rem; margin-bottom: 8px; text-wrap: pretty; }
-.empty { font: italic 20px/1.5 var(--serif); color: var(--ink-soft); margin: 14px 0 18px; max-width: 34rem; }
+.empty { font: italic 19px/1.5 var(--serif); color: var(--ink-soft); background: var(--tint); border-radius: 18px; padding: 18px 20px; margin: 14px 0 18px; max-width: 34rem; }
 .warn { color: var(--warn); font-weight: 650; } /* black and white: a warning is told apart by its weight */
 .count { margin: 0 0 4px; }
 .kicker { margin: 0 0 10px; font-size: 15px; color: var(--ink-soft); }
@@ -103,7 +104,7 @@ p { margin: 0 0 12px; }
 
 /* ---------- controls: everything pressed or typed into is 44px tall with the same edge ---------- */
 button {
-  font: 600 16px/1.2 var(--sans); color: var(--head); background: transparent; border: 1px solid var(--control); border-radius: 8px;
+  font: 600 16px/1.2 var(--sans); color: var(--head); background: transparent; border: 1px solid var(--control); border-radius: 12px;
   padding: 0 16px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   cursor: pointer; text-decoration: none;
 }
@@ -125,8 +126,8 @@ button.quiet-btn:hover { border-color: var(--control); }
 button.icon-btn { width: 44px; padding: 0; border-color: transparent; color: var(--ink-soft); flex: none; }
 button.icon-btn:hover { color: var(--warn); background: none; border-color: transparent; }
 .cross-icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
-button.chip { font-weight: 500; font-size: 15px; padding: 0 14px; color: var(--ink); }
-button.chip[aria-pressed="true"] { color: var(--head); font-weight: 650; }
+button.chip { font-weight: 500; font-size: 15px; padding: 0 16px; border-radius: 999px; color: var(--ink); }
+button.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 650; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
 .row.end { margin-top: 28px; }
@@ -146,7 +147,7 @@ button.chip[aria-pressed="true"] { color: var(--head); font-weight: 650; }
 .field > span { display: block; font-weight: 600; color: var(--head); margin-bottom: 6px; }
 .field small { display: block; color: var(--ink-soft); font-size: 14px; line-height: 1.45; margin-top: 6px; }
 input[type="text"], input[type="search"], input[type="number"], input[type="date"], input[type="time"], select, textarea {
-  font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--control); border-radius: 8px;
+  font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--control); border-radius: 12px;
   width: 100%; max-width: 100%;
 }
 input[type="text"], input[type="search"], input[type="number"], input[type="date"], input[type="time"], select { height: 44px; padding: 0 12px; line-height: normal; }
@@ -210,24 +211,39 @@ ol.doors .line-icon { width: 28px; height: 28px; margin-bottom: 14px; }
 .door-count { color: var(--ink-soft); font-size: 15px; font-variant-numeric: tabular-nums; }
 .door-what { color: var(--ink-soft); font-size: 15px; line-height: 1.45; margin-top: 8px; }
 .chapters-title { font-size: 26px; margin: 0 0 12px; }
-/* Every chapter is a tile with an arrow. The open one is black, and its list takes the full width under its row:
-   the tile and the list are both cells of the grid, and "dense" lets the tile beside it keep its place. */
+/* Every chapter is a tile: its name, how many recipes, how many to come, its drawing and an arrow. The open one is
+   black, and its list takes the full width under its row: the tile and the list are both cells of the grid, and
+   "dense" lets the tile beside it keep its place. */
 ul.chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 10px; }
 ul.chapters > li { display: contents; }
 ul.chapters h3 { margin: 0; }
 button.chapter {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; justify-content: stretch; gap: 2px 10px;
-  width: 100%; height: 100%; min-height: 72px; padding: 12px 14px; border: 0; border-radius: 16px; background: var(--tint); text-align: left; font-weight: 400;
+  display: grid; grid-template-columns: minmax(0, 1fr) 24px; grid-template-rows: auto 1fr; align-items: start; justify-content: stretch; gap: 0 8px;
+  width: 100%; height: 100%; min-height: 92px; padding: 14px; border: 1px solid transparent; border-radius: 18px; background: var(--tint); text-align: left; font-weight: 400;
 }
-button.chapter:active { opacity: 0.7; }
+button.chapter:hover { border-color: var(--control); }
+.chapter-words { grid-row: 1 / span 2; align-self: center; display: flex; flex-direction: column; min-width: 0; }
 .chapter-name { font: 650 16px/1.25 var(--sans); color: var(--head); }
-button.chapter .door-count { font-size: 14px; grid-column: 1; }
-button.chapter::after { content: ""; grid-column: 2; grid-row: 1 / span 2; width: 9px; height: 9px; margin: -5px 3px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-button.chapter[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); }
-button.chapter[aria-expanded="true"] > * { color: inherit; }
-button.chapter[aria-expanded="true"]::after { margin-top: 5px; transform: rotate(225deg); }
-ul.titles { grid-column: 1 / -1; padding: 0 16px; border: 1px solid var(--line); border-radius: 16px; }
+.chapter-count { font-size: 15px; line-height: 1.35; font-weight: 600; margin-top: 4px; color: var(--head); }
+.chapter-soon { font-size: 13px; line-height: 1.35; color: var(--ink-soft); }
+button.chapter::after { content: ""; grid-column: 2; justify-self: center; align-self: end; width: 9px; height: 9px; margin-bottom: 5px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.2s; }
+button.chapter[aria-expanded="true"] { background: var(--accent); }
+button.chapter[aria-expanded="true"], button.chapter[aria-expanded="true"] span { color: var(--on-accent); }
+button.chapter[aria-expanded="true"]::after { margin-bottom: 0; transform: rotate(225deg); }
+ul.titles { grid-column: 1 / -1; padding: 0 16px; border: 1px solid var(--line); border-radius: 18px; animation: drop 0.22s ease-out; }
+@keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
 ul.titles li:first-child > * { border-top: 0; }
+/* the pick */
+.pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; margin: 0 0 12px; padding: 12px 12px 16px 18px; border-radius: 18px; background: var(--accent); color: var(--on-accent); }
+.pick > div { grid-column: 1 / -1; grid-row: 2; }
+.pick h2 { margin: 0; font: 600 14px/1.3 var(--sans); color: inherit; }
+.pick-name { display: flex; align-items: center; min-height: 44px; font: 700 27px/1.15 var(--serif); color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+@media (hover: hover) { .pick-name:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; } }
+.pick a:focus-visible, .pick button:focus-visible { outline-color: var(--on-accent); }
+.pick-about { margin: 0; font-size: 15px; line-height: 1.4; }
+.pick button { background: var(--on-accent); border-color: var(--on-accent); color: var(--accent); padding: 0 14px; font-size: 15px; }
+.pick button .line-icon { width: 20px; height: 20px; }
+@media (prefers-reduced-motion: reduce) { ul.titles { animation: none; } button.chapter::after { transition: none; } }
 ul.titles a, ul.titles .coming { display: flex; align-items: center; column-gap: 10px; min-height: 48px; padding: 9px 0; line-height: 1.4; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 ul.titles a { color: var(--ink); text-decoration: none; }
 ul.titles a::after { content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px 0 auto; border: solid var(--control); border-width: 2px 2px 0 0; transform: rotate(45deg); }
@@ -238,6 +254,7 @@ ul.titles .coming { color: var(--faint); }
 /* ---------- lists of recipes: a chapter is a heavy rule and a large name, a recipe is a row under it ---------- */
 .filter { margin: 0 0 18px; }
 .filter-name { display: block; font-weight: 600; color: var(--head); margin-bottom: 8px; }
+.results h2 .chapter-icon { width: 26px; height: 26px; margin-right: 10px; vertical-align: -3px; }
 .results h2 { font-size: 30px; line-height: 1.15; border-top: 2px solid var(--head); padding-top: 14px; margin: 48px 0 4px; }
 .results h2:first-child { margin-top: 0; }
 ul.rows { list-style: none; margin: 0; padding: 0; }
@@ -315,7 +332,7 @@ ul.ing li.aside { padding: 11px 0 11px 34px; font-style: italic; color: var(--in
 .ingredients { margin-bottom: 40px; }
 ol.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
 ol.steps li { counter-increment: step; position: relative; padding-left: 46px; margin: 0 0 18px; font-size: 18px; line-height: 1.62; max-width: 38rem; overflow-wrap: anywhere; }
-ol.steps li::before { content: counter(step); position: absolute; left: 0; top: -3px; font: 700 26px/1.4 var(--serif); color: var(--accent); }
+ol.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 650 15px/30px var(--sans); text-align: center; }
 ul.tips { margin: 0; padding-left: 1.2em; max-width: 33rem; overflow-wrap: anywhere; }
 ul.tips li { margin-bottom: 10px; }
 
@@ -418,14 +435,14 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .preview .sticky { position: static; }
   .ingredients, .panel { margin-bottom: 0; }
   .steps-head .switch { margin: -7px 0; }
-  .home-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 56px; align-items: start; }
-  .home-title, .home-search, ol.doors { grid-column: 1; }
-  .home-chapters { grid-column: 2; grid-row: 1 / span 3; margin-top: 10px; }
+  .home-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 56px; align-items: start; }
+  .home-title, .home-search, .pick, ol.doors { grid-column: 1; }
+  .home-chapters { grid-column: 2; grid-row: 1 / span 4; margin-top: 10px; }
   /* Browse: in the rail the filters are a plain list of names, the picked one underlined. */
   .cols.rail .chips { flex-direction: column; gap: 0; align-items: flex-start; }
   .cols.rail button.chip { border: 0; background: none; padding: 0; min-height: 36px; border-radius: 4px; font-size: 16px; justify-content: flex-start; }
   .cols.rail button.chip:hover { color: var(--accent); }
-  .cols.rail button.chip[aria-pressed="true"] { text-decoration: underline; text-decoration-color: var(--accent-fill); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .cols.rail button.chip[aria-pressed="true"] { color: var(--head); text-decoration: underline; text-decoration-color: var(--accent-fill); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 }
 
 /* A wide window: the things to do with a recipe sit beside its title, so the ingredients start high on the page. */
@@ -463,14 +480,15 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .top-in { padding-top: 12px; padding-bottom: 10px; }
   body[data-page="home"] .top { border-bottom: 0; }
   body[data-page="home"] .brand { display: none; }
+  .brand-icon { display: inline-block; }
   .nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; gap: 0; margin: 0; background: var(--surface); border-top: 1px solid var(--rule);
     padding: 0 max(2px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(2px, env(safe-area-inset-left));
   }
-  .nav a { flex: 1; min-width: 0; min-height: var(--bar); padding: 0; display: flex; flex-direction: column; gap: 3px; align-items: center; justify-content: center; font-size: 12px; border-radius: 0; border-top: 2px solid transparent; white-space: nowrap; }
-  .nav-icon { display: block; }
+  .nav a { flex: 1; min-width: 0; min-height: var(--bar); padding: 0; display: flex; flex-direction: column; gap: 3px; align-items: center; justify-content: center; font-size: 12px; border-radius: 0; white-space: nowrap; }
+  .nav-icon { display: block; box-sizing: content-box; padding: 3px 15px; border-radius: 999px; }
   .nav a, .nav a:hover, .nav a[aria-current="page"] { background-image: none; }
-  .nav a[aria-current="page"] { border-top-color: var(--accent); }
+  .nav a[aria-current="page"] .nav-icon { background: var(--accent); color: var(--on-accent); }
   .nav a:focus-visible { outline-offset: -3px; }
   main, main.home { padding: 22px var(--gutter) calc(var(--bar) + env(safe-area-inset-bottom) + 48px); }
   h1, .t1 { font-size: 34px; }
@@ -479,11 +497,20 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .hello { font-size: 36px; margin-bottom: 4px; }
   .home-title .lede { font-size: 17px; }
   .home-search { margin: 20px 0 14px; }
-  ol.doors { gap: 10px; }
-  ol.doors a { flex-direction: row; align-items: center; gap: 10px; padding: 10px 12px; }
+  ol.doors { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  ol.doors a { align-items: center; gap: 6px; padding: 12px 4px 10px; text-align: center; }
   ol.doors .line-icon { width: 24px; height: 24px; margin: 0; }
-  .door-name { font-size: 16px; }
-  ol.doors .door-count { font-size: 14px; }
+  .door-name { font-size: 13.5px; letter-spacing: -0.01em; }
+  ol.doors .door-count { font-size: 12.5px; line-height: 1.35; }
+  /* Browse: the names are one row that slides sideways, out to the edges of the screen, so the recipes start high */
+  .filter { margin-bottom: 12px; }
+  .filter .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(0px - var(--gutter)); padding: 4px var(--gutter); }
+  .filter .chips::-webkit-scrollbar { display: none; }
+  .filter button.chip { flex: none; }
+  .filter-name { margin-bottom: 4px; }
+  /* what else to do with a recipe: small filled buttons, easier to hit than a line of links */
+  .actions .row.minor { gap: 8px; margin-top: 6px; }
+  .actions .row.minor a, .actions .row.minor button.linklike { padding: 0 14px; border-radius: 999px; background: var(--tint); color: var(--ink); font-size: 14px; text-decoration: none; }
   .door-what { display: none; } /* the tiles stay small, so the chapters start on the first screen */
   .home-chapters { margin-top: 28px; }
   .results h2 { font-size: 26px; margin-top: 36px; }
@@ -500,7 +527,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   /* the star is a star alone here, as it is in the lists; its word stays for a screen reader */
   .actions button.star.with-text { width: 44px; padding: 0; flex: none; }
   .actions button.star.with-text > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .row.minor { gap: 0 20px; }
+  .row.minor:not(.actions *) { gap: 0 20px; }
   .row .push, .row .push.quiet-btn { margin-left: 0; margin-right: 0; }
   .row .push.quiet-btn { padding-left: 0; } /* on a row of its own, its words start on the page's left edge */
 }
@@ -521,7 +548,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .recipe .ingredients[hidden] { display: block !important; } /* the shopping picker was open: the paper still gets the ingredients */
   .book-line { font: 600 10pt/1.3 var(--sans); margin: 0 0 5pt; }
   main, main.home { max-width: none; padding: 0; }
-  .home-search { display: none !important; }
+  .home-search, .pick { display: none !important; }
   ul.titles[hidden] { display: block !important; } /* the paper gets every chapter */
   .cols, .cols.even, .cols.rail, .cols.side { display: block; margin-top: 12pt; }
   .cols > .right { margin-top: 0; }
@@ -542,7 +569,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   ul.ing input, ul.ing .box { margin-top: 2.5pt; }
   .ingredients ul.ing input:checked + span { text-decoration: none; color: inherit; } /* the paper is a clean copy */
   ol.steps li { font-size: 11pt; line-height: 1.4; margin-bottom: 6pt; padding-left: 22pt; break-inside: avoid; }
-  ol.steps li::before { font-size: 13pt; top: -1.5pt; }
+  ol.steps li::before { font: 700 13pt/1.4 var(--serif); top: -1.5pt; width: auto; height: auto; background: none; color: #000; }
   ul.tips li { margin-bottom: 4pt; break-inside: avoid; }
   .shop-group h2 { font-size: 13pt; margin: 10pt 0 2pt; }
   ul.shop .thing { display: block; }
