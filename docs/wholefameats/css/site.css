@@ -628,7 +628,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   body { font-size: 11pt; padding: 0; }
   .top, .skip, .actions, .panel, .kicker, .star, .status, .filter, .no-alcohol, .field, .row, .stack, details.help, .add-own, .remove, .pick-row, .when-boxes,
   .finish, .form, .drafts, .new-title, .preview-label, .keep-on, .guess, .guess-line, .count, .lede, .plan-note, .warn, .no-print,
-  .own-line, .own-said, .own-ask, .mine-list, .newer, .note-panel, .suggest-panel, .admin-line, .journal-form,
+  .own-line, .own-said, .own-ask, .mine-list, .newer, .original, .note-panel, .suggest-panel, .admin-line, .journal-form,
   main[data-page="draft"] > h1 { display: none !important; }
   .print-only { display: block; }
   .recipe .ingredients[hidden] { display: block !important; } /* the shopping picker was open: the paper still gets the ingredients */
@@ -685,6 +685,12 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
 .suggest-panel select, .journal-form select { min-height: 44px; }
 a.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 14px; font: 600 16px/1.2 var(--sans); text-decoration: none; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); }
 a.button:hover { background: var(--head); }
+
+/* ---------- the handwritten page a recipe came from, at the foot of it ---------- */
+.original { margin: 32px 0 8px; scroll-margin-top: 76px; }
+.original-pages { display: grid; gap: 16px; max-width: 40rem; margin-top: 16px; }
+.original-pages[hidden] { display: none; }
+.original-pages img { display: block; width: 100%; height: auto; border-radius: 10px; background: #fff; }
 
 /* ---------- What's cookin'? the journal ---------- */
 .journal-form { max-width: 40rem; }

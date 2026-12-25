@@ -1,6 +1,6 @@
 import { fold, slug, haystack, matches, minutesText, countText, chapterList, narrow, timeFacts, shortTime, ingredientText, amountText,
   mergedLines, shoppingLine, isoStamp, buildIcs, buildPlanIcs, icsFileName, planFileName,
-  parseRoute, nameKey, browseState, browseHash, pdfHref, MAX_MINUTES,
+  parseRoute, nameKey, browseState, browseHash, pdfHref, scanHrefs, MAX_MINUTES,
   daysOf, daysLabel, minDays, timePicked, timeChoice, BROWSE_TIMES, MAX_DAYS, totalText, DRINKS, isNoAlcohol } from "../js/lib.js";
 import * as lib from "../js/lib.js";
 import { parseIngredientLine, ingredientLine, parseIngredients, parseSteps, parseTips, emptyFields, fieldsFromRecipe, totalMinutes, timeProblem, fieldsBlank,
@@ -181,7 +181,7 @@ check("an untouched line keeps the item it came from", parseIngredients("2 forkf
   [{ section: "", items: [kept, I("2", "", "forkfuls Mama Lil’s peppers")] }]);
 
 // the draft form: a recipe into the boxes and back, on every recipe the site has
-const clean = (x) => { const c = JSON.parse(JSON.stringify(x)); delete c.pdf; delete c._words; return c; };
+const clean = (x) => { const c = JSON.parse(JSON.stringify(x)); delete c.pdf; delete c.scans; delete c._words; return c; };
 const NOW = "2030-01-02T03:04:05Z";
 check("round trip: every recipe comes back the same, key for key",
   data.recipes.filter((x) => JSON.stringify(recipeFromDraft(draftFromRecipe(x, "d1", 0), NOW)) !== JSON.stringify(clean(x))).map((x) => x.id), []);
@@ -413,6 +413,10 @@ check("no part of the logic tells one device or browser from another", ["isIosDe
 check("pdf link: the site's own file", data.recipes.every((x) => pdfHref(x) === x.pdf && x.pdf), true);
 check("pdf link: anything else is no link", [{ pdf: "javascript:alert(1)" }, { pdf: "https://example.com/a.pdf" }, { pdf: "pdf/../x.pdf" }, { pdf: "/pdf/a-v1.pdf" }, { pdf: 5 }, {}].map(pdfHref),
   [null, null, null, null, null, null]);
+
+check("scans: only the site's own files in notes/, in the order given", [scanHrefs({ scans: ["notes/a-b-1.webp", "https://example.com/a-1.webp", "notes/../x-1.webp", "/notes/a-1.webp", "notes/a.webp", 5, "notes/a-b-2.webp"] }),
+  scanHrefs({}), scanHrefs({ scans: "notes/a-1.webp" })], [["notes/a-b-1.webp", "notes/a-b-2.webp"], [], []]);
+check("scans: every one the data lists is a file of that recipe's", data.recipes.filter((x) => x.scans).map((x) => [x.id, scanHrefs(x).length === x.scans.length && x.scans.every((s) => s.replace(/-\d+\.webp$/, "") === "notes/" + x.id)]).filter(([, ok]) => !ok), []);
 
 // the time boxes: a decimal counts, anything that is not a plain number is said, never counted as zero
 const T = (hours, minutes) => totalMinutes({ hours, minutes });
@@ -731,6 +735,8 @@ if (site.how === "every file in the folder") {
   const pdfs = site.files.filter((x) => x.startsWith("pdf/") && x.endsWith(".pdf")).sort();
   check("the pdf folder holds nothing left over from an earlier version (first list), and every recipe has its own PDF there (second list names any that needs tools/make_pdf.py run on it)",
     [pdfs.filter((x) => !data.recipes.some((r) => r.pdf === x)), data.recipes.filter((r) => !pdfs.includes(r.pdf)).map((r) => r.id)], [[], []]);
+  const notes = site.files.filter((x) => x.startsWith("notes/")).sort();
+  check("the notes folder holds the scans the recipes list, and nothing else", notes, data.recipes.flatMap((r) => r.scans || []).sort());
 } else {
   say("info the pdf folder was not listed (this page was not opened through tools/run_tests.py), so left-over PDFs were not looked for");
 }
@@ -856,8 +862,8 @@ check("twin: the cookbook recipe it stands beside, by its base, else by its plai
   ["pad-thai-baby", "pad-thai-baby", null]);
 
 // the recipe file of one of his: what tools/build.py takes into recipes/ as it is
-const fileOf = own.recipeFileOf({ ...asMine, own: true, _words: ["x"], pdf: "pdf/x-v1.pdf" });
-check("recipe file: the id is its base, else the plain part of its address; base, own, _words and pdf stay out; the key order is the files'",
+const fileOf = own.recipeFileOf({ ...asMine, own: true, _words: ["x"], pdf: "pdf/x-v1.pdf", scans: ["notes/x-1.webp"] });
+check("recipe file: the id is its base, else the plain part of its address; base, own, _words, pdf and scans stay out; the key order is the files'",
   [fileOf.id, Object.keys(fileOf).join(","), own.recipeFileOf(mine1()).id, recipeFileName(own.recipeFileOf(mine1()))],
   ["pad-thai-baby", Object.keys(clean(padThai)).join(","), "toast", "toast.json"]);
 check("recipe file: read back, it is the same recipe", own.sameWords(own.readRecipeFile(recipeFileText(fileOf), NOW).recipe, padThai), true);

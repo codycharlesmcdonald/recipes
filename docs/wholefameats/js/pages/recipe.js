@@ -1,7 +1,7 @@
 // A recipe: ticking ingredients, numbered steps, and the things to do with it. One of his own recipes also
 // has its recipe file to copy or download, and can be deleted from the device.
 import { h, put, statusLine, ask, copyWithFallback, download, takeWord } from "../dom.js";
-import { chapterOf, ingredientText, countText, pdfHref } from "../lib.js";
+import { chapterOf, ingredientText, countText, pdfHref, scanHrefs } from "../lib.js";
 import { art, toneOf, wear } from "../art.js";
 import { addFromRecipe, realIngredients } from "../shopping-list.js";
 import { addToPlan } from "../plan.js";
@@ -93,6 +93,30 @@ function wakeSwitch() {
     el: h("div", { class: "keep-on" }, h("label", { class: "switch", for: "keep-on" }, box, h("span", {}, "Keep screen on")), status),
     stop() { document.removeEventListener("visibilitychange", seen); box.checked = false; letGo(); },
   };
+}
+
+// The handwritten page or pages the recipe came from, behind a button at the foot of it. The pictures are only asked
+// for once it is pressed.
+function originalNote(r) {
+  const scans = scanHrefs(r);
+  if (!scans.length) return null;
+  const pages = h("div", { class: "original-pages", hidden: true });
+  const page = (src, i) => {
+    const img = h("img", { src, width: "1100", height: "1525", alt: "The handwritten recipe for " + r.title + (scans.length > 1 ? ", page " + (i + 1) + " of " + scans.length : "") });
+    img.addEventListener("error", () => img.replaceWith(h("p", { class: "quiet" }, "This page did not load. Close the note and open it again when there is a signal.")));
+    return img;
+  };
+  const btn = h("button", { type: "button", "aria-expanded": "false" }, "See the original note");
+  const box = h("section", { class: "original" }, btn, pages);
+  btn.addEventListener("click", () => {
+    const open = pages.hidden;
+    pages.hidden = !open;
+    pages.replaceChildren(...(open ? scans.map(page) : []));
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "Close the original note" : "See the original note";
+    if (open) box.scrollIntoView({ block: "start" });
+  });
+  return box;
 }
 
 export function recipe(app, data, route) {
@@ -220,6 +244,7 @@ export function recipe(app, data, route) {
   put(app,
     h("div", { class: "recipe-top bleed", "data-tone": tone }, art(chapterOf(r)), h("header", { class: "recipe-head" }, recipeHead(r), ownLines(r, data, askDelete)), actions, file ? said : null),
     extra,
-    cols);
+    cols,
+    originalNote(r));
   return () => wake.stop();
 }

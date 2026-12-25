@@ -175,7 +175,7 @@ class OwnRecipeAddresses(unittest.TestCase):
 class WholeBuild(unittest.TestCase):
     """The build run from start to finish on a throwaway folder shaped like the project."""
 
-    def run_build(self, recipes, pdfs=()):
+    def run_build(self, recipes, pdfs=(), notes=()):
         with tempfile.TemporaryDirectory(prefix="recipe-build-test-") as root:
             os.makedirs(os.path.join(root, "recipes"))
             for r in recipes:
@@ -186,6 +186,11 @@ class WholeBuild(unittest.TestCase):
             for name in pdfs:       # stand-ins: the build only looks at which files are there
                 with open(os.path.join(root, "docs", "wholefameats", "pdf", name), "wb") as fh:
                     fh.write(b"%PDF-1.4\n")
+            if notes:
+                os.makedirs(os.path.join(root, "docs", "wholefameats", "notes"))
+            for name in notes:
+                with open(os.path.join(root, "docs", "wholefameats", "notes", name), "wb") as fh:
+                    fh.write(b"RIFF")
             said, stopped = io.StringIO(), None
             with contextlib.redirect_stdout(said):
                 try:
@@ -258,6 +263,22 @@ class WholeBuild(unittest.TestCase):
         said, stopped, _data = self.run_build([beans])          # no pdf folder at all
         self.assertIsNone(stopped, said)
         self.assertNotIn("Note:", said)
+
+    def test_a_recipe_lists_the_scans_of_its_own_pages_in_page_order(self):
+        beans, more = recipe(id="soaked-beans", title="Soaked Beans"), recipe(id="soaked-beans-2", title="Soaked Beans Again")
+        plain = recipe(id="quick-beans", title="Quick Beans")
+        said, stopped, data = self.run_build([beans, more, plain], notes=["soaked-beans-10.webp", "soaked-beans-2.webp", "soaked-beans-1.webp",
+                                                                          "soaked-beans-2-1.webp", "old-stew-1.webp", "readme.txt"])
+        self.assertIsNone(stopped, said)
+        by_id = {r["id"]: r for r in data["recipes"]}
+        self.assertEqual(by_id["soaked-beans"]["scans"], ["notes/soaked-beans-1.webp", "notes/soaked-beans-2.webp", "notes/soaked-beans-10.webp"])
+        self.assertEqual(by_id["soaked-beans-2"]["scans"], ["notes/soaked-beans-2-1.webp"])
+        self.assertNotIn("scans", by_id["quick-beans"])
+        self.assertIn("Note: scans in docs/wholefameats/notes belong to no recipe: old-stew.", said)
+
+    def test_every_real_scan_belongs_to_a_recipe(self):
+        ids = {os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, "recipes", "*.json"))}
+        self.assertEqual(sorted(set(build.scans(ROOT)) - ids), [])
 
     def test_the_real_pdf_folder_holds_only_pdfs_a_recipe_links_to(self):
         recipes = []

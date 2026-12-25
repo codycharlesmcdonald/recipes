@@ -1751,6 +1751,26 @@ try {
       ["fixed", 844, 390, ["Draft", "Shopping", "Prep", "Cookin'", "Saved", "Browse"]]);
   });
 
+  await flow("the original note at the foot of a recipe", async () => {
+    wipe();
+    const r = data.recipes.find((x) => (x.scans || []).length > 1);
+    await open("#/r/" + r.id);
+    const pics = () => $$(".original-pages img");
+    const all = $$(".recipe > *");
+    check("original note: a button at the very foot of the recipe, closed, with no picture asked for", [all[all.length - 1].className, button("See the original note").getAttribute("aria-expanded"), pics().length], ["original", "false", 0]);
+    button("See the original note").click();
+    await until("the scans", () => pics().length === r.scans.length && pics().every((i) => i.complete && i.naturalWidth > 0), 8000);
+    check("original note: opens every page in order, each at its real shape", [pics().map((i) => i.getAttribute("src")), pics().every((i) => i.naturalWidth === 1100 && i.naturalHeight === 1525), pics()[1].alt],
+      [r.scans, true, "The handwritten recipe for " + r.title + ", page 2 of " + r.scans.length]);
+    check("original note: the pages fit the screen", app().scrollWidth <= app().clientWidth, true);
+    audit("original note open");
+    button("Close the original note").click();
+    check("original note: the same button puts it away", [pics().length, styleOf($(".original-pages")).display, button("See the original note").getAttribute("aria-expanded")], [0, "none", "false"]);
+    const none = data.recipes.find((x) => !x.scans);
+    await go("#/r/" + none.id, "recipe");
+    check("original note: a recipe with no scan has no button", $(".original"), null);
+  });
+
   await flow("note card, suggestions, the journal and admin", async () => {
     wipe();
     await open("#/r/aioli");

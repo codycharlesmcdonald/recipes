@@ -93,7 +93,7 @@ export function cleanRecipe(x, nowIso) {
   // The one gate. A new recipe built from a fixed list of field names, each read as x's own property and each
   // checked for its kind, in the files' key order; or null, with the reasons in plain sentences. Something
   // wrong that can be put right without changing what the recipe says is put right without a word. Anything
-  // over a limit is refused, never cut short. pdf, own, _words and any other key are never copied.
+  // over a limit is refused, never cut short. pdf, scans, own, _words and any other key are never copied.
   if (!isObject(x)) return { recipe: null, problems: [NOT_A_FILE] };
   const problems = [];
   const said = new Set();
@@ -214,9 +214,9 @@ export function twinOf(r, book) {
 
 export function recipeFileOf(r) {
   // The recipe file of one of the visitor's recipes: the id is its base, else the plain part of its address,
-  // and base, own, _words and pdf are left out. It is a file tools/build.py takes into recipes/ as it is.
+  // and base, own, _words, pdf and scans are left out. It is a file tools/build.py takes into recipes/ as it is.
   const out = {};
-  for (const [k, v] of Object.entries(r)) if (!["base", "own", "_words", "pdf"].includes(k)) out[k] = v;
+  for (const [k, v] of Object.entries(r)) if (!["base", "own", "_words", "pdf", "scans"].includes(k)) out[k] = v;
   out.id = r.base || plainId(r.id);
   return out;
 }

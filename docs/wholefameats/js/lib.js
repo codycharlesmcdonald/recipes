@@ -157,6 +157,11 @@ export function browseHash({ query = "", chapter = "", noAlcohol = false, maxMin
   return "#/browse" + (text ? "?" + text : "");
 }
 
+export function scanHrefs(r) {
+  // the scans of the handwritten pages a recipe came from, only the site's own files in notes/
+  return Array.isArray(r.scans) ? r.scans.filter((x) => typeof x === "string" && /^notes\/[a-z0-9-]+-\d+\.webp$/.test(x)) : [];
+}
+
 export function pdfHref(r) {
   // the tablet PDF link, only when it is one of the site's own files in pdf/
   return typeof r.pdf === "string" && /^pdf\/[a-z0-9-]+-v\d+\.pdf$/.test(r.pdf) ? r.pdf : null;

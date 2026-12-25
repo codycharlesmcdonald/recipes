@@ -88,6 +88,18 @@ def unlinked_pdfs(root, recipes):
     return sorted("pdf/" + n for n in names if n.lower().endswith(".pdf") and "pdf/" + n not in linked)
 
 
+def scans(root):
+    """The scans of handwritten pages in <root>/docs/wholefameats/notes, by the recipe they belong to: <id>-<page>.webp,
+    in page order, as the site's own addresses."""
+    folder = os.path.join(root, "docs", "wholefameats", "notes")
+    found = {}
+    for name in os.listdir(folder) if os.path.isdir(folder) else []:
+        m = re.match(r"^(.+)-(\d+)\.webp$", name)
+        if m:
+            found.setdefault(m.group(1), []).append((int(m.group(2)), "notes/" + name))
+    return {i: [path for _n, path in sorted(pages)] for i, pages in found.items()}
+
+
 def coming_soon(root, recipes):
     """The dishes named in <root>/coming-soon.json (chapter: [titles]) that have no recipe yet, as a list of
     {"title", "section"}. A dish written as {"title", "tags"} keeps its tags ("non-alcoholic" is the one Home reads). Home shows them greyed out. One whose recipe has since been added, by the same title, is left
@@ -109,7 +121,7 @@ def coming_soon(root, recipes):
 def main(root=ROOT):
     """Check the recipes in <root>/recipes and write <root>/docs/wholefameats/data/recipes.json. root is this project,
     except in tools/test_build.py, which builds a throwaway folder."""
-    recipes, bad = [], 0
+    recipes, bad, pages = [], 0, scans(root)
     for path in sorted(glob.glob(os.path.join(root, "recipes", "*.json"))):
         name = os.path.basename(path)[:-5]
         shown = "recipes/%s.json" % name       # every message names the file it is about
@@ -128,6 +140,8 @@ def main(root=ROOT):
             pdf = "pdf/%s-v%s.pdf" % (r["id"], r["version"])
             if os.path.exists(os.path.join(root, "docs", "wholefameats", pdf)):
                 r["pdf"] = pdf
+            if r["id"] in pages:
+                r["scans"] = pages[r["id"]]
             recipes.append(r)
     if bad:
         sys.exit("%d recipe file(s) failed; nothing written" % bad)
@@ -146,6 +160,10 @@ def main(root=ROOT):
         print("Note: no recipe links to %s in docs/wholefameats: %s. %s still published with the site. tools/make_pdf.py "
               "takes out a recipe's earlier PDFs when it makes the new one; a file left over can be deleted."
               % ("this PDF" if one else "these %d PDFs" % len(spare), ", ".join(spare), "It is" if one else "They are"))
+
+    lost = sorted(set(pages) - {r["id"] for r in recipes})
+    if lost:
+        print("Note: scans in docs/wholefameats/notes belong to no recipe: %s. They are still published with the site." % ", ".join(lost))
 
 
 if __name__ == "__main__":
