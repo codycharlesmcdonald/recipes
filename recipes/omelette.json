@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "omelette",
+  "version": 1,
+  "created": "2026-12-25T21:23:00Z",
+  "updated": "2026-12-25T21:23:00Z",
+  "title": "Omelette",
+  "section": "Brekky",
+  "headnote": "Almost French.",
+  "total_minutes": 10,
+  "total_minutes_estimated": true,
+  "active_minutes": 10,
+  "tags": [
+    "eggs",
+    "omelette",
+    "french",
+    "boursin"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "3",
+          "unit": "",
+          "name": "large eggs",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "heavy pinch",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "3",
+          "unit": "tablespoons",
+          "name": "butter",
+          "note": "plus a pat for the top"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "Boursin",
+          "note": "enough for a long bead"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "chives",
+          "note": "thinly sliced"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "With a fork, whisk the eggs until no strings hold when you lift the fork",
+        "Beat in the salt",
+        "Heat a 10-inch carbon-steel pan to medium and drop the butter in when it’s hot. When the butter is hot and sizzly, the eggs are ready to drop",
+        "Pour in the eggs and beat consistently with a heat-resistant spatula until curds form evenly",
+        "Cut the heat. With your thumb pointed away from the pan, grasp the handle and tilt away 45° onto the plate",
+        "Roll the eggs off the pan into a long oval, over a long bead of Boursin on the plate, and tuck the corners",
+        "Rub the top with a pat of butter and top with the chives"
+      ]
+    }
+  ],
+  "notes": [
+    "Prep everything first.",
+    "The eggs should be unbrowned with a custard filling."
+  ]
+}

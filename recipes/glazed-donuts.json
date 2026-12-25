@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "id": "glazed-donuts",
+  "version": 1,
+  "created": "2026-12-25T21:23:00Z",
+  "updated": "2026-12-25T21:23:00Z",
+  "title": "Glazed Donuts",
+  "section": "Treats",
+  "total_minutes": 120,
+  "total_minutes_estimated": true,
+  "active_minutes": 60,
+  "tags": [
+    "donuts",
+    "fried",
+    "yeast",
+    "breakfast"
+  ],
+  "ingredients": [
+    {
+      "section": "Egg mix",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "",
+          "name": "eggs",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "canola oil",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "kosher salt",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "teaspoon",
+          "name": "vanilla",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "granulated sugar",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "water",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Yeast mix",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "whole milk",
+          "note": ""
+        },
+        {
+          "qty": "5",
+          "unit": "teaspoons",
+          "name": "dry active yeast",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "teaspoons",
+          "name": "sugar",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Dough",
+      "items": [
+        {
+          "qty": "5 1/2",
+          "unit": "cups",
+          "name": "AP flour",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "canola oil",
+          "note": "for the bowl"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "neutral oil",
+          "note": "for frying"
+        }
+      ]
+    },
+    {
+      "section": "Icing",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "cups",
+          "name": "confectioners sugar",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "whole milk",
+          "note": "up to 1 cup"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Whisk the eggs, oil, salt and vanilla in a stand mixer with the whisk until uniform",
+        "Slowly mix in the sugar and water until it reaches icing consistency",
+        "In a medium saucepan, bring the milk, yeast and sugar to blood temperature and mix well. If it’s too hot to touch, it’s too hot for the yeast",
+        "For the icing, whisk the milk into the confectioners sugar a little at a time until it really reaches icing consistency",
+        "Slowly mix the yeast mix into the egg mix in the stand mixer",
+        "Switch to the dough hook and slowly add the flour until it turns into a big ball",
+        "Rub oil all over a large mixing bowl and place the dough inside",
+        "Cling wrap the top and proof for an hour or so, until the dough springs back halfway when poked",
+        "Heat the frying oil to 350° in a cast iron pot",
+        "Roll the dough flat over parchment paper and cut shapes",
+        "Fry until golden and place on a rack",
+        "Glaze em"
+      ]
+    }
+  ]
+}
