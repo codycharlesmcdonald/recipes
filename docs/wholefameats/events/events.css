@@ -1,0 +1,62 @@
+/* The pages under events/: one dinner each, a menu with its drawings. They stand apart from the recipe site: one look
+   by day and by night, their own styles, no script. The titles are in the site's own face (Caprasimo). */
+@font-face { font-family: Caprasimo; src: url("../fonts/caprasimo.woff2") format("woff2"); font-display: swap; }
+:root {
+  --ground: #0e3b2c;
+  --deep: #0a2d21;
+  --cream: #fff3dc;
+  --soft: #c9dccb;
+  --gold: #ffcf57;
+  --berry: #ff8a72;
+  --display: Caprasimo, "Cooper Black", "Iowan Old Style", Georgia, serif;
+  --gutter: clamp(20px, 5vw, 48px);
+  color-scheme: dark;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--ground); }
+body { margin: 0; background: var(--ground); color: var(--cream); font: 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; overflow-wrap: break-word; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+svg { display: block; }
+a { color: var(--gold); text-underline-offset: 4px; }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+.hero { max-width: 1120px; margin: 0 auto; padding: calc(40px + env(safe-area-inset-top)) var(--gutter) 0; }
+h1 { font-size: clamp(2.6rem, 15.6vw, 7rem); line-height: 0.96; letter-spacing: -0.01em; overflow-wrap: normal; }
+.when { margin-top: 20px; font-size: 1.2rem; line-height: 1.4; color: var(--gold); }
+.roast { width: 100%; max-width: 600px; margin: 20px auto 0; }
+/* the edge of the tablecloth the platter stands on */
+.cloth { height: 34px; margin-top: -8px; background: radial-gradient(circle at 17px 12px, var(--cream) 16.5px, transparent 17px) 0 0 / 34px 34px repeat-x, linear-gradient(var(--cream) 13px, transparent 13px); }
+
+main { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
+section { padding-top: 52px; }
+h2 { font-size: 1.35rem; line-height: 1.2; color: var(--gold); }
+.star { font-size: clamp(2.5rem, 11vw, 4.5rem); line-height: 1; color: var(--cream); }
+.star-line { margin-top: 12px; color: var(--soft); }
+.dishes { margin-top: 28px; display: grid; gap: 40px; }
+.dish { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; align-items: start; }
+.dish-art { width: 104px; height: 104px; overflow: visible; }
+.dish h3 { font-size: 1.6rem; line-height: 1.12; }
+.dish-words > p { margin-top: 8px; color: var(--soft); }
+.dish-words > .note { color: var(--berry); font-weight: 600; }
+.links { margin-top: 4px; display: flex; flex-wrap: wrap; column-gap: 22px; }
+.links a { display: inline-block; padding: 10px 0; }
+footer { max-width: 1120px; margin: 64px auto 0; padding: 28px var(--gutter) calc(48px + env(safe-area-inset-bottom)); color: var(--soft); }
+footer a { display: inline-block; padding: 10px 0; }
+
+@media (min-width: 760px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: end; padding-top: 64px; }
+  .hero-words { padding-bottom: 72px; }
+  h1 { font-size: clamp(3.4rem, 7.4vw, 5.7rem); }
+  .dishes { grid-template-columns: 1fr 1fr; gap: 56px 48px; }
+  .dish { grid-template-columns: 136px minmax(0, 1fr); gap: 26px; }
+  .dish-art { width: 136px; height: 136px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flame 2.6s ease-in-out infinite alternate; }
+  .flame:nth-of-type(2n) { animation-duration: 3.3s; animation-delay: -1.2s; }
+  @keyframes flame { 0% { transform: scale(1, 1) rotate(-2deg); } 40% { transform: scale(0.95, 1.07) rotate(1.5deg); } 100% { transform: scale(1.04, 0.95) rotate(2.5deg); } }
+}
+@media print { :root { --ground: #ffffff; --cream: #1d1512; --soft: #3b2c25; --gold: #0e3b2c; --berry: #a82513; } .cloth { display: none; } }

@@ -374,5 +374,17 @@ class TabletPdfWords(unittest.TestCase):
         self.assertNotIn("day recipe", page)
 
 
+
+class EventPages(unittest.TestCase):
+    def test_every_recipe_an_event_links_to_is_on_the_site(self):
+        pages = glob.glob(os.path.join(ROOT, "docs", "wholefameats", "events", "*", "index.html"))
+        self.assertTrue(pages)
+        for page in pages:
+            with open(page, encoding="utf-8") as fh:
+                ids = re.findall(r'href="\.\./\.\./#/r/([^"]+)"', fh.read())
+            self.assertTrue(ids, page)
+            self.assertEqual([i for i in ids if not os.path.exists(os.path.join(ROOT, "recipes", i + ".json"))], [], page)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
