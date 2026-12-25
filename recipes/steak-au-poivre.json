@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "id": "steak-au-poivre",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Steak au Poivre",
+  "section": "Meat, Seafood & Tofu",
+  "total_minutes": 180,
+  "total_minutes_estimated": true,
+  "active_minutes": 30,
+  "tags": [
+    "steak",
+    "beef",
+    "peppercorn",
+    "cognac",
+    "french"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "tablespoons",
+          "name": "peppercorn mignonette",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "",
+          "name": "steaks",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "butter",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "EVOO",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "tablespoons",
+          "name": "shallot",
+          "note": "minced"
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "beef stock",
+          "note": ""
+        },
+        {
+          "qty": "1/3",
+          "unit": "cup",
+          "name": "cognac",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "tablespoons",
+          "name": "butter",
+          "note": "softened"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Crush the peppercorns to a finer texture",
+        "Dry the steaks with a paper towel and rub generously with the peppercorn. Let stand 2 to 3 hours",
+        "In a cast iron that fits 2 steaks comfortably, sauté with the oil and butter, with the heat just below the smoke point",
+        "Move the steaks to a rack over a sheet pan to drip, and pour the excess fat into a jar to cool",
+        "Sauté the shallots until translucent, pour in the stock, and reduce to a thin syrup",
+        "Add the cognac and reduce about 2 minutes to burn off the alcohol",
+        "Kill the heat, fortify with the softened butter, and pour over the plated steak"
+      ]
+    }
+  ],
+  "notes": [
+    "Gear: large cast iron pan, sheet pan with a drying rack, a jar for hot oil."
+  ]
+}

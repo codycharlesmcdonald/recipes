@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "id": "caesar-salad",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Caesar Salad",
+  "section": "Soups & Salads",
+  "total_minutes": 40,
+  "total_minutes_estimated": true,
+  "active_minutes": 30,
+  "tags": [
+    "salad",
+    "caesar",
+    "anchovy",
+    "romaine",
+    "parmesan"
+  ],
+  "ingredients": [
+    {
+      "section": "Croutons",
+      "items": [
+        {
+          "qty": "1/2",
+          "unit": "",
+          "name": "stale baguette",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "tablespoons",
+          "name": "EVOO",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "Maldon salt",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Salad",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "large romaine head",
+          "note": "or 2 small"
+        }
+      ]
+    },
+    {
+      "section": "Dressing",
+      "items": [
+        {
+          "qty": "3",
+          "unit": "cloves",
+          "name": "garlic",
+          "note": ""
+        },
+        {
+          "qty": "6",
+          "unit": "",
+          "name": "anchovies",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "big pinch",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "egg yolk",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "dijon",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "lemon",
+          "note": "juice"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "EVOO",
+          "note": "have a bottle ready"
+        },
+        {
+          "qty": "3",
+          "unit": "tablespoons",
+          "name": "parmigiano reggiano",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Dice the bread small and toss with the EVOO and Maldon salt",
+        "Bake at 350° for 15 minutes",
+        "Chop and rinse the romaine",
+        "Plane the garlic right into a mortar, add the anchovies, top with the salt, and mash",
+        "In a mixing bowl, whisk the yolk, dijon and lemon juice until a little foamy",
+        "While mixing, drop the EVOO into the dressing until emulsified. Don’t break the sauce",
+        "Mix in the parm and the anchovy mixture"
+      ]
+    }
+  ]
+}

@@ -173,7 +173,7 @@ try {
     check("home: every chapter is on show, closed", [$$("button.chapter").every((b) => b.offsetHeight >= 44 && b.getAttribute("aria-expanded") === "false"), chaptersOpen()], [true, []]);
     const tallies = (c) => [data.recipes.filter((r) => chapterOf(r) === c).length, data.coming.filter((x) => x.section === c).length];
     check("home: each tile says how many recipes it holds and how many are to come", $$("button.chapter").map((b) => [text(b.querySelector(".chapter-count")), text(b.querySelector(".chapter-soon"))]),
-      allChapters.map(tallies).map(([n, soon]) => [n + (n === 1 ? " recipe" : " recipes"), soon + " coming soon"]));
+      allChapters.map(tallies).map(([n, soon]) => [n + (n === 1 ? " recipe" : " recipes"), soon ? soon + " coming soon" : null]));  // a finished chapter says nothing about what is to come
     const firstPick = text($(".pick-name"));
     check("home: the pick is a recipe, and leads to it", data.recipes.some((r) => r.title === firstPick && "#/r/" + r.id === $(".pick-go").getAttribute("href")), true);
     button("Another one").click();

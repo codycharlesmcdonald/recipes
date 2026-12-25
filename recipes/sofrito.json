@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "id": "sofrito",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Sofrito",
+  "section": "Staples",
+  "total_minutes": 20,
+  "total_minutes_estimated": true,
+  "active_minutes": 20,
+  "tags": [
+    "puerto rican",
+    "cilantro",
+    "culantro",
+    "peppers",
+    "garlic"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "bunch",
+          "name": "culantro",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "bunch",
+          "name": "cilantro",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "white onion",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "green bell pepper",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "red bell pepper",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "cubanelle pepper",
+          "note": ""
+        },
+        {
+          "qty": "15",
+          "unit": "cloves",
+          "name": "garlic",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "ají dulce pepper",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "EVOO",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "tablespoon",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "tablespoon",
+          "name": "oregano",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Run it all in a food processor until smooth",
+        "Freeze it in portions. You’ll only use a bit at a time"
+      ]
+    }
+  ]
+}

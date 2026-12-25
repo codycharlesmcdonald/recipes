@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "whipped-cream",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Whipped Cream",
+  "section": "Sweets",
+  "source": "Grayson",
+  "total_minutes": 10,
+  "total_minutes_estimated": true,
+  "active_minutes": 10,
+  "tags": [
+    "cream",
+    "topping",
+    "vanilla",
+    "lemon"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "cups",
+          "name": "heavy whipping cream",
+          "note": ""
+        },
+        {
+          "qty": "3",
+          "unit": "teaspoons",
+          "name": "granulated sugar",
+          "note": ""
+        },
+        {
+          "qty": "1 1/2",
+          "unit": "teaspoons",
+          "name": "vanilla extract",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "lemon zest",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Beat to peaks"
+      ]
+    }
+  ]
+}

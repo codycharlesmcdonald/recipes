@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "id": "picadillo",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Picadillo",
+  "section": "Meat, Seafood & Tofu",
+  "yield": "Makes enough for 10 empanadas",
+  "total_minutes": 35,
+  "total_minutes_estimated": true,
+  "active_minutes": 30,
+  "tags": [
+    "beef",
+    "puerto rican",
+    "olives",
+    "sofrito"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "lb",
+          "name": "ground beef",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "tablespoons",
+          "name": "sofrito",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "onion",
+          "note": "diced"
+        },
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "bell pepper",
+          "note": "diced"
+        },
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "green olives",
+          "note": "with juice"
+        },
+        {
+          "qty": "1/2",
+          "unit": "tablespoon",
+          "name": "adobo",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "tablespoon",
+          "name": "sazón",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "teaspoon",
+          "name": "oregano",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "teaspoon",
+          "name": "onion powder",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "teaspoon",
+          "name": "black pepper",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "teaspoon",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "beef stock",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "tablespoons",
+          "name": "tomato paste",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Cook the ground beef on medium heat until browned",
+        "Add the sofrito, onion and bell pepper, and cook until softened",
+        "Stir in the olives and all the seasonings",
+        "Add the stock and tomato paste, and simmer 8 to 10 minutes until saucy, but not wet",
+        "Remove from the heat and let cool till warm"
+      ]
+    }
+  ]
+}

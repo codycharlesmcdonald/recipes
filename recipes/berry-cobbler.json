@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "id": "berry-cobbler",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Berry Cobbler",
+  "section": "Sweets",
+  "total_minutes": 60,
+  "total_minutes_estimated": true,
+  "active_minutes": 20,
+  "tags": [
+    "berries",
+    "dessert",
+    "oats",
+    "crisp"
+  ],
+  "ingredients": [
+    {
+      "section": "Crumble",
+      "items": [
+        {
+          "qty": "3/4",
+          "unit": "cup",
+          "name": "all-purpose flour",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "rolled oats",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "brown sugar",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "granulated sugar",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "teaspoon",
+          "name": "cinnamon",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "teaspoon",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "unsalted butter",
+          "note": "in tabs or cubes"
+        }
+      ]
+    },
+    {
+      "section": "Berries",
+      "items": [
+        {
+          "qty": "30",
+          "unit": "oz",
+          "name": "berries",
+          "note": "fresh"
+        },
+        {
+          "qty": "1/3",
+          "unit": "cup",
+          "name": "granulated sugar",
+          "note": ""
+        },
+        {
+          "qty": "1 1/2",
+          "unit": "tablespoons",
+          "name": "corn starch",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Preheat the oven to 375° and butter a 9x9 or 11x7 dish",
+        "Whisk the flour, oats, both sugars, cinnamon and salt in a mixing bowl",
+        "Toss in the butter and mix with a fork until you get coarse crumbs",
+        "Rinse and drain the berries, and transfer them to the dish still wet",
+        "In a small bowl, whisk the 1/3 cup sugar and the corn starch",
+        "Pour it over the berries evenly and toss to coat",
+        "Cover the berries with the crumbs",
+        "Bake 30 to 35 minutes, till the filling is bubbling"
+      ]
+    }
+  ]
+}

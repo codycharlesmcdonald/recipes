@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "id": "garlic-dressing",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Garlic Dressing",
+  "section": "Sauces & Dips",
+  "source": "Chris",
+  "total_minutes": 15,
+  "total_minutes_estimated": true,
+  "active_minutes": 15,
+  "tags": [
+    "dressing",
+    "garlic",
+    "lemon",
+    "salad",
+    "parmesan"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "3",
+          "unit": "cloves",
+          "name": "garlic confit",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "lemon",
+          "note": "zest and juice"
+        },
+        {
+          "qty": "2 to 3",
+          "unit": "tablespoons",
+          "name": "garlic oil",
+          "note": "from the confit"
+        },
+        {
+          "qty": "2",
+          "unit": "teaspoons",
+          "name": "soy sauce",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "parmesan",
+          "note": "to taste"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "salt and pepper",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Mash the garlic into a paste with a pestle and mortar",
+        "Add the lemon zest, lemon juice, garlic oil and soy sauce, and whisk well",
+        "Plane in the parm and mix to your preferred consistency",
+        "Salt and pepper to correct"
+      ]
+    }
+  ],
+  "notes": [
+    "Uses the garlic and oil from Garlic Confit."
+  ]
+}

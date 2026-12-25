@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "balsamic-glaze",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Balsamic Glaze",
+  "section": "Sauces & Dips",
+  "total_minutes": 25,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "balsamic",
+    "sauce",
+    "glaze",
+    "honey"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "balsamic vinegar",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "brown sugar",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "teaspoons",
+          "name": "honey",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "pinch",
+          "name": "salt",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Combine everything in a saucepan",
+        "Bring to a boil, then kick it down to low",
+        "Simmer to reduce until it coats the back of a spoon",
+        "Cool to thicken"
+      ]
+    }
+  ]
+}

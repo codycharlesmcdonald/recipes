@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "whiskey-sour",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Whiskey Sour",
+  "section": "Cocktails",
+  "total_minutes": 5,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "cocktail",
+    "whiskey",
+    "bourbon",
+    "lemon",
+    "egg white"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "oz",
+          "name": "Maker’s Mark",
+          "note": ""
+        },
+        {
+          "qty": "3/4",
+          "unit": "oz",
+          "name": "lemon juice",
+          "note": ""
+        },
+        {
+          "qty": "3/4",
+          "unit": "oz",
+          "name": "simple syrup",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "oz",
+          "name": "egg white",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Dry shake everything without ice",
+        "Add ice and shake"
+      ]
+    }
+  ]
+}

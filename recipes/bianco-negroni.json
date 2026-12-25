@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "bianco-negroni",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Bianco Negroni",
+  "section": "Cocktails",
+  "total_minutes": 5,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "cocktail",
+    "gin",
+    "vermouth",
+    "lillet"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "oz",
+          "name": "Carpano Bianco",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "oz",
+          "name": "Beefeater gin",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "oz",
+          "name": "Lillet Blanc",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "dashes",
+          "name": "orange bitters",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "lemon peel",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Mix in a glass with ice, and strain",
+        "Express the lemon peel and garnish"
+      ]
+    }
+  ]
+}

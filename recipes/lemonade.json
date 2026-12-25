@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "lemonade",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Lemonade",
+  "section": "Coffee & Soft Drinks",
+  "headnote": "This bangs.",
+  "total_minutes": 20,
+  "total_minutes_estimated": true,
+  "active_minutes": 10,
+  "tags": [
+    "lemon",
+    "drink",
+    "summer"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "granulated sugar",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "water",
+          "note": "for the syrup"
+        },
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "lemon juice",
+          "note": "fresh"
+        },
+        {
+          "qty": "5",
+          "unit": "cups",
+          "name": "water",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Combine the sugar and 1 cup water, and heat until dissolved",
+        "Cool the syrup 10 minutes",
+        "Combine the syrup and lemon juice in a pitcher",
+        "Mix in the remaining water",
+        "Serve over ice"
+      ]
+    }
+  ]
+}

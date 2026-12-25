@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "id": "shrimp-risotto",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Shrimp Risotto",
+  "section": "Noods & Rice",
+  "total_minutes": 60,
+  "total_minutes_estimated": true,
+  "active_minutes": 60,
+  "tags": [
+    "shrimp",
+    "rice",
+    "risotto",
+    "mushroom",
+    "lemon"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "shallot",
+          "note": "minced"
+        },
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "arborio rice",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "lb",
+          "name": "mushrooms",
+          "note": "sliced"
+        },
+        {
+          "qty": "1",
+          "unit": "lb",
+          "name": "shrimp",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "quart",
+          "name": "vegetable stock",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "sprig",
+          "name": "thyme",
+          "note": "chopped fine"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "EVOO",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "pepper",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "lemon",
+          "note": "zest"
+        },
+        {
+          "qty": "2",
+          "unit": "tablespoons",
+          "name": "lemon juice",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "green onion",
+          "note": "sliced"
+        },
+        {
+          "qty": "4",
+          "unit": "cloves",
+          "name": "roasted garlic",
+          "note": "chopped"
+        },
+        {
+          "qty": "2",
+          "unit": "teaspoons",
+          "name": "parmesan",
+          "note": "grated"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Sauté dem boys (the shrooms) with the thyme and EVOO",
+        "When brown, put them aside and use the same pan to sauté the shallot until translucent",
+        "Put the stock in a saucepot on low to get a start on heating",
+        "When the shallots are clear, add the garlic and rice. Toast till all are golden",
+        "Scoop in the stock by 1/2 cup increments, stirring constantly",
+        "When tender and creamy, toss in the zest and parm, and finish with lemon juice by the drop, to taste",
+        "Shrimp last. Sear them and toss on top with the shrooms"
+      ]
+    }
+  ],
+  "notes": [
+    "Gear: cast iron pan, 2 quart pot."
+  ]
+}

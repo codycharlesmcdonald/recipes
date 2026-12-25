@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "pickletini",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Pickletini",
+  "section": "Cocktails",
+  "total_minutes": 5,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "cocktail",
+    "vodka",
+    "pickle",
+    "martini"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "parts",
+          "name": "Grillo’s pickle juice",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "part",
+          "name": "Tito’s",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "dash",
+          "name": "garlic olive juice",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Shake like fuck",
+        "Strain and garnish"
+      ]
+    }
+  ]
+}

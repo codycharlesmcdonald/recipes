@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "id": "mayo",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Mayo",
+  "section": "Sauces & Dips",
+  "total_minutes": 10,
+  "total_minutes_estimated": true,
+  "active_minutes": 10,
+  "tags": [
+    "mayo",
+    "eggs",
+    "sauce",
+    "dijon"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "egg yolk",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "",
+          "name": "eggs",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "tablespoons",
+          "name": "dijon",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "pinch",
+          "name": "fine salt",
+          "note": ""
+        },
+        {
+          "qty": "8",
+          "unit": "drops",
+          "name": "lemon juice",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "oil",
+          "note": "till whipped"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Mix the yolk, eggs, dijon, salt and lemon juice in a warm mise cup, and emulsify with an immersion blender",
+        "Add the oil a drop at a time until whipped"
+      ]
+    }
+  ]
+}

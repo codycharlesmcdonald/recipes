@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "beach-foam",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Beach Foam",
+  "section": "Cocktails",
+  "total_minutes": 5,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "cocktail",
+    "vodka",
+    "passionfruit",
+    "pineapple",
+    "coconut"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "shot",
+          "name": "vodka",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "shot",
+          "name": "passionfruit liqueur",
+          "note": ""
+        },
+        {
+          "qty": "3",
+          "unit": "shots",
+          "name": "pineapple juice",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "shot",
+          "name": "coconut cream",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Shake like hell and serve up"
+      ]
+    }
+  ]
+}

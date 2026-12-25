@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "id": "feta-arugula-prosciutto-wraps",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Feta Arugula Prosciutto Wraps",
+  "section": "Sammies & Burgs",
+  "total_minutes": 30,
+  "total_minutes_estimated": true,
+  "active_minutes": 30,
+  "tags": [
+    "feta",
+    "prosciutto",
+    "arugula",
+    "hot honey",
+    "fried"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "",
+          "unit": "",
+          "name": "feta",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "corn starch",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "neutral oil",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "arugula",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "EVOO",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "prosciutto",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "hot honey",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Cut the feta into finger-length blocks and dip in corn starch",
+        "Fry on medium until golden brown on each side and crispy",
+        "Set on a cooling rack",
+        "Toss and massage the arugula with EVOO in a large bowl",
+        "When the feta is cool, lay out the prosciutto with the firm part down. Add the feta, a drizzle of hot honey, and a pinch of arugula, about 1 tablespoon, then wrap the fatty parts around tight",
+        "Slice in half and present open side up"
+      ]
+    }
+  ]
+}

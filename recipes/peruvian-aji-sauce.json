@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "peruvian-aji-sauce",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Peruvian Aji Sauce",
+  "section": "Sauces & Dips",
+  "total_minutes": 10,
+  "total_minutes_estimated": true,
+  "active_minutes": 10,
+  "tags": [
+    "sauce",
+    "peruvian",
+    "spicy",
+    "cilantro",
+    "lime"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "10",
+          "unit": "",
+          "name": "green onions",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "bunch",
+          "name": "cilantro",
+          "note": "stemmed"
+        },
+        {
+          "qty": "2 to 3",
+          "unit": "tablespoons",
+          "name": "Peruvian aji paste",
+          "note": ""
+        },
+        {
+          "qty": "1/3",
+          "unit": "cup",
+          "name": "sour cream",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "mayo",
+          "note": ""
+        },
+        {
+          "qty": "1 to 2",
+          "unit": "",
+          "name": "limes",
+          "note": "juice"
+        },
+        {
+          "qty": "1/3",
+          "unit": "cup",
+          "name": "neutral oil",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "garlic powder",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "jalapeño",
+          "note": "seeded"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Blend it up"
+      ]
+    }
+  ]
+}

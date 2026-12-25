@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "id": "empanadas-pastelillos",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Empanadas (Pastelillos)",
+  "section": "Bites",
+  "yield": "Makes 10",
+  "total_minutes": 45,
+  "total_minutes_estimated": true,
+  "active_minutes": 45,
+  "tags": [
+    "puerto rican",
+    "beef",
+    "plantain",
+    "fried"
+  ],
+  "ingredients": [
+    {
+      "section": "Sauce",
+      "items": [
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "mayo",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "ketchup",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "lime",
+          "note": "juice"
+        },
+        {
+          "qty": "3",
+          "unit": "cloves",
+          "name": "garlic",
+          "note": "minced"
+        }
+      ]
+    },
+    {
+      "section": "Empanadas",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "batch",
+          "name": "picadillo",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "plantain",
+          "note": "peeled and sliced"
+        },
+        {
+          "qty": "1",
+          "unit": "pack",
+          "name": "Kikuet Puerto Rican style plantillas",
+          "note": ""
+        },
+        {
+          "qty": "3",
+          "unit": "cups",
+          "name": "neutral oil",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Mix the sauce ingredients",
+        "Lay the disks on a clean surface, add 2 to 3 tablespoons of picadillo to the center of each, and top with plantain",
+        "Fold and crimp with a fork",
+        "Heat the oil to 350°",
+        "Fry in batches, 3 to 4 minutes, until golden brown. Pull and set on a rack to drain",
+        "Serve with a saucer of sauce"
+      ]
+    }
+  ]
+}

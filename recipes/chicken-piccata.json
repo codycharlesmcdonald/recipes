@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "id": "chicken-piccata",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Chicken Piccata",
+  "section": "Chicken",
+  "total_minutes": 40,
+  "total_minutes_estimated": true,
+  "active_minutes": 40,
+  "tags": [
+    "chicken",
+    "lemon",
+    "capers",
+    "italian",
+    "white wine"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "",
+          "name": "large chicken breasts",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "flour",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "tablespoons",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "pepper",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "tablespoons",
+          "name": "oil",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "shallot",
+          "note": "minced"
+        },
+        {
+          "qty": "2",
+          "unit": "cloves",
+          "name": "garlic",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "dry white wine",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "chicken stock",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "lemon",
+          "note": "juice and zest"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "capers",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "butter",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Flatten the chicken breasts in a gallon ziplock bag. Butterfly them first if they’re huge",
+        "Dress ’em in the flour, salt and pepper",
+        "In a stainless steel pan, sauté in the oil on high till you have a fond, then pull to a wire rack",
+        "Sauté the shallot and garlic till fragrant",
+        "Deglaze with the wine, cook down, and deglaze with the stock",
+        "Correct with salt, lemon juice, capers and zest, then fortify with butter"
+      ]
+    }
+  ],
+  "notes": [
+    "The notebook gives no amounts for the stock, capers or butter, so go by taste."
+  ]
+}

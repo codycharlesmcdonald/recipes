@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "garlic-confit",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Garlic Confit",
+  "section": "Staples",
+  "source": "Chris",
+  "total_minutes": 180,
+  "total_minutes_estimated": true,
+  "active_minutes": 15,
+  "tags": [
+    "garlic",
+    "oil",
+    "confit",
+    "spread"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "heads",
+          "name": "garlic",
+          "note": "peeled and trimmed"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "oil",
+          "note": "to cover"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "In your narrowest saucepan, cover the garlic with enough oil to submerge it",
+        "Over medium, bring to the barest simmer, then lower the heat to maintain it. You should see tiny bubbles on the garlic but no frying",
+        "Cook, adjusting the heat, until soft and golden, 1 to 3 hours, all pending",
+        "Jar and refrigerate"
+      ]
+    }
+  ]
+}

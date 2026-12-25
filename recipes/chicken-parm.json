@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "chicken-parm",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Chicken Parm",
+  "section": "Chicken",
+  "total_minutes": 60,
+  "total_minutes_estimated": true,
+  "active_minutes": 40,
+  "tags": [
+    "chicken",
+    "italian",
+    "cheese",
+    "tomato"
+  ],
+  "ingredients": [
+    {
+      "section": "Chicken",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "",
+          "name": "chicken breasts",
+          "note": "butterflied"
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "egg",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "bread crumbs",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "EVOO",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Top",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "cups",
+          "name": "pomodoro",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "mozzarella",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "parmesan",
+          "note": "grated"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Remove the skin and butterfly the breasts to about 1 inch thick or less",
+        "Crack the egg into a mixing bowl and whisk with a fork",
+        "Lay foil over a baking sheet and cover it with the crumbs",
+        "Dredge the bird through the egg, then the crumbs, and pass it to a second baking sheet",
+        "Refrigerate 20 minutes",
+        "Sear the bird on each side in a skillet and set it on a drying rack. This keeps the bottom crispy",
+        "Pour the pomodoro into the skillet and simmer on medium for 2 minutes",
+        "Correct the sauce to taste",
+        "Spoon the sauce conservatively onto the chicken, and top with parm and mozzarella",
+        "Broil the chicken on the rack until the mozz gets browned but before the crumbs get burnt. The last 90 seconds require all your attention",
+        "Scoop ’n plate"
+      ]
+    }
+  ],
+  "notes": [
+    "Gear: two baking sheets, foil, mixing bowl, skillet, drying rack, large spoon."
+  ]
+}

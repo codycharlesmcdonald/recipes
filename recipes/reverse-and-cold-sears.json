@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "reverse-and-cold-sears",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Reverse & Cold Sears",
+  "section": "Meat, Seafood & Tofu",
+  "source": "Kenji López-Alt",
+  "total_minutes": 40,
+  "total_minutes_estimated": true,
+  "active_minutes": 20,
+  "tags": [
+    "steak",
+    "beef",
+    "technique",
+    "sear"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "",
+          "unit": "",
+          "name": "steaks",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "pepper",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "Reverse sear",
+      "items": [
+        "Set the steaks on a cooling rack",
+        "Cook in the oven at 275° for 20 to 25 minutes, to 95° inside",
+        "Hard sear up to serving temp"
+      ]
+    },
+    {
+      "section": "Cold sear",
+      "items": [
+        "Pepper the steaks",
+        "Cook on high heat, with no smoke, flipping every 4 minutes, then every 2 minutes",
+        "Pull at 125° and rest 5 minutes"
+      ]
+    }
+  ]
+}

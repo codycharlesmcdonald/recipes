@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "id": "solstice-spritz",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Solstice Spritz",
+  "section": "Cocktails",
+  "total_minutes": 5,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "spritz",
+    "blood orange",
+    "lemon",
+    "honey",
+    "basil"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1/2",
+          "unit": "oz",
+          "name": "lemon juice",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "oz",
+          "name": "blood orange juice",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "oz",
+          "name": "honey",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "ice",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "TCD social formula",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "lemon wedge",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "sprig",
+          "name": "basil",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Add the juices to a tall glass, then drop in and mix the honey",
+        "Add ice and fill 3/4 full with the social formula",
+        "Roll the basil sprig to express it, and garnish beside the lemon"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "id": "bordelaise",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Bordelaise",
+  "section": "Sauces & Dips",
+  "total_minutes": 40,
+  "total_minutes_estimated": true,
+  "active_minutes": 30,
+  "tags": [
+    "sauce",
+    "red wine",
+    "steak",
+    "french",
+    "shallot"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "red wine",
+          "note": "Côtes du Rhône"
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "shallot",
+          "note": "finely minced"
+        },
+        {
+          "qty": "1",
+          "unit": "sprig",
+          "name": "thyme",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "bay leaf",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "peppercorns",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "water",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "tablespoons",
+          "name": "demi-glace",
+          "note": ""
+        },
+        {
+          "qty": "5",
+          "unit": "drops",
+          "name": "lemon juice",
+          "note": ""
+        },
+        {
+          "qty": "3",
+          "unit": "tablespoons",
+          "name": "butter",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "steak pan fond",
+          "note": "optional"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Reduce the wine, shallot, thyme, bay leaf and peppercorns by 3/4, but not so much that it’s sticky",
+        "Strain and return to the saucepan",
+        "Mix in the water and demi-glace",
+        "Reduce until it coats the back of a spoon",
+        "Cut the heat. When ready to serve, reheat and finish with the lemon, butter and steak pan drippings"
+      ]
+    }
+  ]
+}

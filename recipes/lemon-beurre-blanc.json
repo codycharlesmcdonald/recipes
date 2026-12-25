@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "lemon-beurre-blanc",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Lemon Beurre Blanc",
+  "section": "Sauces & Dips",
+  "total_minutes": 30,
+  "total_minutes_estimated": true,
+  "active_minutes": 30,
+  "tags": [
+    "sauce",
+    "lemon",
+    "butter",
+    "fish"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "",
+          "name": "medium lemons",
+          "note": "fresh"
+        },
+        {
+          "qty": "1/4",
+          "unit": "teaspoon",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "heavy pinch",
+          "name": "white pepper",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "fish fond",
+          "note": "optional"
+        },
+        {
+          "qty": "2",
+          "unit": "sticks",
+          "name": "butter",
+          "note": "chilled and chopped, 8 oz"
+        },
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "vegetable stock",
+          "note": "hot"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Juice the lemons well through a sieve into a medium saucepan, and add the salt and pepper",
+        "Reduce to about 1/4 cup, patiently",
+        "Pull the pan from the heat and beat in a few ounces of the chilled butter until the temperature comes down",
+        "Return to low heat and beat in the rest of the butter until you see a thick, creamy sauce. Pull from the heat immediately",
+        "Just before serving, beat in the hot stock by drops to warm the sauce",
+        "Taste, correct, and serve"
+      ]
+    }
+  ]
+}

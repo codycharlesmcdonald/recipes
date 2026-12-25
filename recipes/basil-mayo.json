@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "id": "basil-mayo",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Basil Mayo",
+  "section": "Sauces & Dips",
+  "total_minutes": 15,
+  "total_minutes_estimated": true,
+  "active_minutes": 15,
+  "tags": [
+    "mayo",
+    "basil",
+    "sauce",
+    "sandwich"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "egg yolk",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "neutral oil",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "lemon juice",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "dijon",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "clove",
+          "name": "garlic",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "basil leaves",
+          "note": "blanched, iced and drained"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "salt",
+          "note": "to taste"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Combine the yolk, lemon juice, dijon, garlic, salt and basil in a mise cup and top with the oil",
+        "Place an immersion blender on the bottom and run it",
+        "Once it thickens to an emulsion, slowly tilt and pull the blender up until all the oil is incorporated"
+      ]
+    }
+  ]
+}

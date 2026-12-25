@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "encanto",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Encanto",
+  "section": "Cocktails",
+  "total_minutes": 5,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "cocktail",
+    "rum",
+    "kiwi",
+    "lime",
+    "coconut"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "oz",
+          "name": "Ron del Barrilito 3 Star rum",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "oz",
+          "name": "kiwi purée",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "oz",
+          "name": "lime juice",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "coconut foam",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Add the rum, kiwi purée and lime juice to a shaker and shake hard, about 3 seconds",
+        "Strain into an iced glass",
+        "Top with the foam"
+      ]
+    }
+  ]
+}

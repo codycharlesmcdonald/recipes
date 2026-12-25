@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "id": "chipotle-chicken",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Chipotle Chicken",
+  "section": "Chicken",
+  "total_minutes": 720,
+  "total_minutes_estimated": true,
+  "active_minutes": 15,
+  "days": 2,
+  "tags": [
+    "chicken",
+    "chipotle",
+    "marinade",
+    "spicy"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "can",
+          "name": "chipotle peppers in adobo",
+          "note": "7 oz, the sauce without the peppers"
+        },
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "avocado oil",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "garlic powder",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "oregano",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "tablespoon",
+          "name": "chili powder",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "cumin",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "pepper",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "lb",
+          "name": "chicken thighs",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Mix everything but the chicken into a marinade",
+        "Marinate the chicken 12 to 24 hours"
+      ]
+    }
+  ],
+  "notes": [
+    "This is the marinade. The notebook page stops here, so cooking the thighs is up to you."
+  ]
+}

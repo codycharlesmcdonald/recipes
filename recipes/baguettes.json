@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "id": "baguettes",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Baguettes",
+  "section": "Bread & Dough",
+  "yield": "Makes 4 loaves",
+  "total_minutes": 960,
+  "total_minutes_estimated": true,
+  "active_minutes": 60,
+  "days": 2,
+  "tags": [
+    "bread",
+    "baguette",
+    "french",
+    "yeast"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "500",
+          "unit": "g",
+          "name": "bread flour",
+          "note": ""
+        },
+        {
+          "qty": "5",
+          "unit": "g",
+          "name": "instant yeast",
+          "note": ""
+        },
+        {
+          "qty": "350",
+          "unit": "ml",
+          "name": "warm water",
+          "note": ""
+        },
+        {
+          "qty": "5",
+          "unit": "g",
+          "name": "salt",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "Day 1",
+      "items": [
+        "Mix the flour, yeast and tepid water aggressively in a large bowl for 5 minutes",
+        "Add the salt, wet your hands, and knead until it’s incorporated and stretchy",
+        "Fold the 4 corners over, flip, and paddle it around in a circle until you have a big ball",
+        "Flour a bowl, drop the dough in, cover, and proof about 1 hour",
+        "Refrigerate overnight"
+      ]
+    },
+    {
+      "section": "Day 2",
+      "items": [
+        "Divide the dough into 4",
+        "Roll each piece flat, then roll it from one edge into a tight cylinder, tucking in the edges at the end",
+        "Pinch the seams shut and roll smooth",
+        "Dust a tea towel with flour and pinch up 3 lines to divide the 4 loaves. Proof 30 minutes",
+        "Preheat the oven to 425° with the bread pan inside",
+        "With a razor, score overlapping, parallel diagonal lines",
+        "Bake 15 minutes with steam, rotate, and bake another 10 to 15"
+      ]
+    }
+  ]
+}

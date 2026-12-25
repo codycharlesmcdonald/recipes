@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "happy-camp-chili-rice",
+  "version": 1,
+  "created": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T19:30:00Z",
+  "title": "Happy Camp Chili Rice",
+  "section": "Noods & Rice",
+  "total_minutes": 35,
+  "total_minutes_estimated": true,
+  "active_minutes": 10,
+  "tags": [
+    "rice",
+    "cheese",
+    "green chili",
+    "casserole"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "3",
+          "unit": "cups",
+          "name": "rice",
+          "note": "cooked"
+        },
+        {
+          "qty": "3",
+          "unit": "cups",
+          "name": "sour cream",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "can",
+          "name": "Ortega chilis",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "lb",
+          "name": "jack cheese",
+          "note": "shredded"
+        },
+        {
+          "qty": "1/4",
+          "unit": "lb",
+          "name": "jack cheese",
+          "note": "shredded, for the top"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Mix everything but the topping cheese thoroughly in a big casserole pan",
+        "Top with the rest of the cheese and bake at 350° for about 25 minutes"
+      ]
+    }
+  ]
+}
