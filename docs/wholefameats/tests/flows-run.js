@@ -291,6 +291,15 @@ try {
     check("recipe: the address #/r/<id> still works", [text($("h1")), doc().title], ["Pad Thai, Baby", "Pad Thai, Baby | Whole Fam Eats"]);
     check("recipe: ticking ingredients and numbered steps", [$$(".ingredients ul.ing input[type=checkbox]").length, $$(".ingredients li.aside").length, $$(".method ol.steps li").length],
       [realIngredients(padThai).length, 3, padThai.steps.reduce((n, g) => n + g.items.length, 0)]);
+    {
+      const steps = $$(".method ol.steps li"), style = (el, part) => win().getComputedStyle(el, part);
+      const struck = () => steps.slice(0, 3).map((li) => style(li.querySelector("span")).textDecorationLine);
+      steps[1].querySelector("input").click();
+      check("recipe: a step checks off, and only that one", [steps.every((li) => li.querySelector("label input[type=checkbox]")), struck()], [true, ["none", "line-through", "none"]]);
+      check("recipe: and it keeps its number", [style(steps[1], "::before").content, text(steps[1])], ["counter(step)", padThai.steps.flatMap((g) => g.items)[1]]);
+      steps[1].querySelector("input").click();
+      check("recipe: and the check comes off again", struck(), ["none", "none", "none"]);
+    }
     check("recipe: the things to do with it", ["Add to shopping list", "Plan a meal", "Print", "Edit a copy as a draft"].map((x) => Boolean(button(x))), [true, true, true, true]);
     check("recipe: the tablet PDF link", $$(".actions a").filter((a) => text(a) === "Tablet PDF").map((a) => a.getAttribute("href")), [padThai.pdf]);
     check("recipe: his time is not called a guess", $(".guess"), null);

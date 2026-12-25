@@ -1,6 +1,7 @@
 // How a recipe is drawn. The recipe page and the Draft preview both use this, so a draft looks like its page will.
 // In the preview (preview: true) the same things are drawn one heading level down, because the Draft page has its
-// own top heading, and the tick boxes are pictures of boxes, not controls, so Tab does not stop on them.
+// own top heading, and the tick boxes are pictures of boxes, not controls, so Tab does not stop on them. A step's
+// number stays when it is checked off (Cody, Dec 25, 2026); the box is at the end of its line, on the page only.
 import { h } from "./dom.js";
 import { timeFacts, daysLabel, SITE_TITLE } from "./lib.js";
 
@@ -71,7 +72,8 @@ export function recipeColumns(r, { preview = false, besideSteps = null } = {}) {
     r.steps.length ? null : h("p", { class: "quiet" }, "No steps yet."),
     r.steps.map((g) => [
       g.section ? h(group, { class: "t3" }, g.section) : null,
-      h("ol", { class: "steps" }, g.items.map((s) => h("li", {}, s))),
+      h("ol", { class: "steps" }, g.items.map((s) => h("li", {}, preview ? s
+        : h("label", { class: "step-line" }, h("span", {}, s), h("input", { type: "checkbox" }))))),
     ]),
     r.notes && r.notes.length ? [h(head, { class: "t2" }, "Tips"), h("ul", { class: "tips" }, r.notes.map((n) => h("li", {}, n)))] : null);
 

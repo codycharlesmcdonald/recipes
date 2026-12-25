@@ -386,6 +386,13 @@ ul.ing li.aside { padding: 11px 0 11px 34px; font-style: italic; color: var(--in
 .ingredients { margin-bottom: 40px; }
 ol.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
 ol.steps li { counter-increment: step; position: relative; padding-left: 46px; margin: 0 0 18px; font-size: 18px; line-height: 1.62; max-width: 38rem; overflow-wrap: anywhere; }
+/* the whole line checks a step off; the space above and below it is part of what can be pressed */
+ol.steps li { display: flow-root; } /* holds the line's outer space in, so the number stays level with the words */
+ol.steps .step-line { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; margin: -8px 0; padding: 8px 0; cursor: pointer; }
+ol.steps .step-line > span { min-width: 0; }
+ol.steps .step-line input { margin-top: 4px; }
+ol.steps li:has(input:checked)::before { opacity: 0.55; }
+ol.steps .step-line > span:has(+ input:checked) { text-decoration: line-through; color: var(--ink-soft); }
 ol.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--tone, var(--accent)); color: #1d1512; font: 700 15px/30px var(--sans); text-align: center; }
 ul.tips { margin: 0; padding-left: 1.2em; max-width: 33rem; overflow-wrap: anywhere; }
 ul.tips li { margin-bottom: 10px; }
@@ -662,6 +669,10 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   ul.ing input, ul.ing .box { margin-top: 2.5pt; }
   .ingredients ul.ing input:checked + span { text-decoration: none; color: inherit; } /* the paper is a clean copy */
   ol.steps li { font-size: 11pt; line-height: 1.4; margin-bottom: 6pt; padding-left: 22pt; break-inside: avoid; }
+  ol.steps .step-line { display: block; margin: 0; padding: 0; }
+  ol.steps .step-line input { display: none; }
+  ol.steps .step-line > span:has(+ input:checked) { text-decoration: none; color: inherit; }
+  ol.steps li:has(input:checked)::before { opacity: 1; }
   ol.steps li::before { font: 700 13pt/1.4 var(--sans); top: -1.5pt; width: auto; height: auto; background: none; color: #000; }
   ul.tips li { margin-bottom: 4pt; break-inside: avoid; }
   .shop-group h2 { font-size: 13pt; margin: 10pt 0 2pt; }

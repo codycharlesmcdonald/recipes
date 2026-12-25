@@ -1,4 +1,4 @@
-// A recipe: ticking ingredients, numbered steps, and the things to do with it. One of his own recipes also
+// A recipe: ticking ingredients, numbered steps to check off, and the things to do with it. One of his own recipes also
 // has its recipe file to copy or download, and can be deleted from the device.
 import { h, put, statusLine, ask, copyWithFallback, download, takeWord } from "../dom.js";
 import { chapterOf, ingredientText, countText, pdfHref, scanHrefs } from "../lib.js";
