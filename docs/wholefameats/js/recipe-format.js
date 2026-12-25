@@ -1,7 +1,7 @@
 // The recipe format as text boxes, and back. Pure: no page, no clock, no storage. Tested in tests/index.html.
 import { slug, ingredientText, minDays, MAX_MINUTES, MAX_DAYS } from "./lib.js";
 
-export const CHAPTERS = ["Brekky", "Bites", "Soups & Salads", "Sandwiches & Burgers", "Noodles, Pasta & Rice", "Chicken", "Meat, Seafood & Tofu", "Veggies & Sides", "Bread & Dough", "Sauces & Dips", "Staples", "Cocktails", "Coffee & Soft Drinks", "Sweets"];
+export const CHAPTERS = ["Brekky", "Bites", "Soups & Salads", "Sammies & Burgs", "Noods & Rice", "Chicken", "Meat, Seafood & Tofu", "Veggies & Sides", "Bread & Dough", "Sauces & Dips", "Staples", "Cocktails", "Coffee & Soft Drinks", "Sweets"];
 export const JOKE = "Joke:";
 // "1. ", "2) ", "- ": what a pasted list puts in front of each line. A list number is one or two digits. A
 // longer number with a full stop after it is part of the sentence ("1985. The year nana wrote this down.",
