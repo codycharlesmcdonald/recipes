@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "id": "burts-beach",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Burt’s Beach",
+  "section": "Drinks",
+  "total_minutes": 5,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "cocktail",
+    "vodka",
+    "coconut",
+    "passionfruit"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "shot",
+          "name": "coconut cream",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "shot",
+          "name": "vodka",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "shot",
+          "name": "lemon juice",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "shot",
+          "name": "passionfruit liqueur",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "nutmeg",
+          "note": "to garnish"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Shake it like hell",
+        "Pour and top with ice",
+        "Garnish with nutmeg"
+      ]
+    }
+  ]
+}

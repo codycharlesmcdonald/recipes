@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "paper-plane",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Paper Plane",
+  "section": "Drinks",
+  "total_minutes": 5,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "cocktail",
+    "bourbon",
+    "aperol",
+    "amaro"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "3/4",
+          "unit": "oz",
+          "name": "bourbon",
+          "note": ""
+        },
+        {
+          "qty": "3/4",
+          "unit": "oz",
+          "name": "Aperol",
+          "note": ""
+        },
+        {
+          "qty": "3/4",
+          "unit": "oz",
+          "name": "Amaro Nonino",
+          "note": ""
+        },
+        {
+          "qty": "3/4",
+          "unit": "oz",
+          "name": "fresh lemon juice",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "lemon twist",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Add everything but the twist to a cocktail shaker with ice, and rip for 10 to 15 seconds until well chilled",
+        "Strain into a coupe and garnish with the twist"
+      ]
+    }
+  ],
+  "notes": [
+    "It needs the twist."
+  ]
+}

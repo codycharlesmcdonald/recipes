@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "id": "turkish-eggs",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Turkish Eggs",
+  "section": "Brekky",
+  "yield": "Serves 2",
+  "total_minutes": 30,
+  "total_minutes_estimated": true,
+  "active_minutes": 30,
+  "tags": [
+    "eggs",
+    "yogurt",
+    "dill",
+    "tomato"
+  ],
+  "ingredients": [
+    {
+      "section": "Yogurt",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "cups",
+          "name": "Greek yogurt",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "clove",
+          "name": "garlic",
+          "note": "mashed to a paste"
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "baguette or ciabatta",
+          "note": "warmed"
+        }
+      ]
+    },
+    {
+      "section": "Eggs",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "quart",
+          "name": "water",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "large pinch",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "6",
+          "unit": "",
+          "name": "eggs",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "distilled white vinegar",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Top",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "tablespoons",
+          "name": "butter",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "Sonoran red dust",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "garden cherry tomatoes",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "chili crisp",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "paprika",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "salt and pepper",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "dill",
+          "note": "stemmed"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Mix the yogurt, garlic and salt in a medium mixing bowl, then divide between 2 saucers large enough to hold 3 poached eggs each. Let them rest and warm",
+        "Warm up the baguette or ciabatta",
+        "Bring the water to a boil in a medium saucepan with a large pinch of salt",
+        "Crack the eggs into a large, fine colander to strain over the sink, then transfer them to a Pyrex measuring cup with a spout",
+        "When the water is boiling, add the vinegar and kill the heat",
+        "Slide the eggs in with the lip of the Pyrex at the surface. Cover and let them set until done, 3 to 5 minutes",
+        "Melt the butter in a small saucepan, stir in the Sonoran red dust (it will foam), and kill the heat",
+        "Lift the eggs out with a slotted spoon, pat the bottoms dry, and set them on the yogurt",
+        "Place the tomatoes, drizzle on the butter foam, and top with chili crisp, the spices, then dill"
+      ]
+    }
+  ]
+}

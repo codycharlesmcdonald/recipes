@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "id": "fondue-natensons",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Fondue (Natensons’)",
+  "section": "Bites",
+  "total_minutes": 25,
+  "total_minutes_estimated": true,
+  "active_minutes": 25,
+  "tags": [
+    "cheese",
+    "wine",
+    "gruyere",
+    "emmentaler"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "3/4",
+          "unit": "cup",
+          "name": "dry white wine",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "lemon juice",
+          "note": ""
+        },
+        {
+          "qty": "3/4",
+          "unit": "pound",
+          "name": "Emmentaler",
+          "note": ""
+        },
+        {
+          "qty": "3/4",
+          "unit": "pound",
+          "name": "Gruyère",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "teaspoons",
+          "name": "corn starch",
+          "note": ""
+        },
+        {
+          "qty": "3",
+          "unit": "tablespoons",
+          "name": "kirsch",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "teaspoon",
+          "name": "white pepper",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "cayenne",
+          "note": "to taste"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "ground nutmeg",
+          "note": "to taste"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "paprika",
+          "note": "to taste"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Bring the wine and lemon juice to a boil",
+        "Add the cheese by the handful, stirring constantly",
+        "When the cheese bubbles, mix in the corn starch and kirsch, about 3 minutes",
+        "Spice to taste"
+      ]
+    }
+  ]
+}

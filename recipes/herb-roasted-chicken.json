@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "id": "herb-roasted-chicken",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Herb Roasted Chicken",
+  "section": "Proteins",
+  "total_minutes": 165,
+  "total_minutes_estimated": true,
+  "active_minutes": 60,
+  "tags": [
+    "chicken",
+    "roast",
+    "tarragon",
+    "butter"
+  ],
+  "ingredients": [
+    {
+      "section": "Chicken",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "whole chicken",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "quarts",
+          "name": "cold water",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "pinch",
+          "name": "pepper",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "vegetable oil",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Herb butter",
+      "items": [
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "fresh tarragon",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "fresh thyme",
+          "note": ""
+        },
+        {
+          "qty": "6",
+          "unit": "medium",
+          "name": "scallion greens",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "medium clove",
+          "name": "garlic",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "teaspoon",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "teaspoon",
+          "name": "black pepper",
+          "note": ""
+        },
+        {
+          "qty": "6",
+          "unit": "tablespoons",
+          "name": "unsalted butter",
+          "note": "softened"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "Brine",
+      "items": [
+        "Butterfly the chicken and flatten the breastbone",
+        "Tuck the wings and score the thighs with a sharp knife 3/4 inch apart",
+        "Dissolve the salt in the cold water in a large container",
+        "Brine the bird, covered, in the fridge for 1 hour. Preheat the oven to 450°"
+      ]
+    },
+    {
+      "section": "Herb butter",
+      "items": [
+        "Mince the tarragon, thyme, scallion greens, garlic, salt and pepper into a paste and transfer to a medium bowl",
+        "Work in the butter with a spatula and mix into a spread",
+        "Set aside two 1 tablespoon quenelles in the fridge, and leave the rest out"
+      ]
+    },
+    {
+      "section": "Roast",
+      "items": [
+        "Pull and rinse the bird, and pat dry",
+        "Separate the skin from the breast to form a pocket, slip in the cold butter quenelles, and spread them all around beneath the skin",
+        "Season lightly with the pepper",
+        "Heat the oil in an ovensafe 12 inch pan on medium-high until it’s smoking a little",
+        "Place the bird skin-down and reduce the heat to medium",
+        "Cook until lightly browned, about 5 minutes",
+        "Transfer to the oven and roast 25 minutes",
+        "Flip skin-up and spread on the rest of the butter",
+        "Return and roast until the breast reads 160°, about 15 to 20 minutes",
+        "Pull and rest about 20 minutes, uncovered"
+      ]
+    }
+  ]
+}

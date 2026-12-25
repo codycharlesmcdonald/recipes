@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "id": "lemon-drop",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Lemon Drop",
+  "section": "Drinks",
+  "total_minutes": 5,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "cocktail",
+    "vodka",
+    "lemon",
+    "cointreau"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "lemon wedge",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "oz",
+          "name": "vodka",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "oz",
+          "name": "lemon juice",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "oz",
+          "name": "Cointreau",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "oz",
+          "name": "simple syrup",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Rub the lemon wedge along the rim of a martini glass",
+        "Add everything else to a shaker with ice and go crazy till it’s cold as hell",
+        "Strain and garnish"
+      ]
+    }
+  ]
+}

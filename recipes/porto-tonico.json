@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "porto-tonico",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Porto Tonico",
+  "section": "Drinks",
+  "total_minutes": 5,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "cocktail",
+    "port",
+    "tonic"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "oz",
+          "name": "dry white port",
+          "note": ""
+        },
+        {
+          "qty": "4",
+          "unit": "oz",
+          "name": "Fever-Tree tonic water",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "lemon",
+          "note": "to garnish"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Pour the port and tonic over ice",
+        "Garnish with the lemon"
+      ]
+    }
+  ]
+}

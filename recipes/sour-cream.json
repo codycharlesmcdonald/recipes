@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "sour-cream",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Sour Cream",
+  "section": "Staples",
+  "total_minutes": 1445,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "days": 2,
+  "tags": [
+    "cream",
+    "lemon",
+    "cultured"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "heavy cream",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "lemon juice",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Mix in a glass jar",
+        "Cover with a towel and a rubber band, and let it sit out 24 hours at 72° to 78°",
+        "Stir well, cover, and refrigerate"
+      ]
+    }
+  ]
+}

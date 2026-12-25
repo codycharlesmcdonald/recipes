@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "id": "fondue",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Fondue",
+  "section": "Bites",
+  "total_minutes": 25,
+  "total_minutes_estimated": true,
+  "active_minutes": 25,
+  "tags": [
+    "cheese",
+    "wine",
+    "gruyere",
+    "emmentaler"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1 1/2",
+          "unit": "cups",
+          "name": "dry white wine",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "clove",
+          "name": "garlic",
+          "note": "halved"
+        },
+        {
+          "qty": "8",
+          "unit": "oz",
+          "name": "Emmentaler",
+          "note": "shredded"
+        },
+        {
+          "qty": "8",
+          "unit": "oz",
+          "name": "Gruyère",
+          "note": "shredded"
+        },
+        {
+          "qty": "2",
+          "unit": "tablespoons",
+          "name": "corn starch",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "pinch",
+          "name": "ground nutmeg",
+          "note": ""
+        },
+        {
+          "qty": "1/8",
+          "unit": "teaspoon",
+          "name": "kirsch",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "teaspoon",
+          "name": "pepper",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Bring the wine and garlic to a boil in a medium saucepan",
+        "Discard the garlic",
+        "Combine the cheeses, corn starch and nutmeg in a bowl",
+        "Reduce the heat to medium-low and whisk in the cheese 1 handful at a time, then the kirsch, whisking constantly until warm but not bubbling",
+        "Stir in the pepper and transfer to a fondue pot"
+      ]
+    }
+  ]
+}

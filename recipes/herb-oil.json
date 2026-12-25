@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "herb-oil",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Herb Oil",
+  "section": "Staples",
+  "total_minutes": 80,
+  "total_minutes_estimated": true,
+  "active_minutes": 20,
+  "tags": [
+    "oil",
+    "herbs",
+    "garnish"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "4",
+          "unit": "cups",
+          "name": "herbs",
+          "note": "loosely packed, leaves only"
+        },
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "canola or neutral oil",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Blanch the herbs about 20 seconds, and ice them when they darken",
+        "Squeeze all of the water out",
+        "Transfer the herbs to a food processor",
+        "Add the oil and blend on the highest setting 2 to 3 minutes. It should feel warm, and steam when opened",
+        "Line a fine strainer with cheesecloth and set it over a large mixing bowl",
+        "Let the oil drip and drain naturally, about 60 minutes"
+      ]
+    }
+  ],
+  "notes": [
+    "Stores a few months."
+  ]
+}

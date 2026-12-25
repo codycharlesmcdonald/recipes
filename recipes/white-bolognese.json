@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "id": "white-bolognese",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "White Bolognese",
+  "section": "Noods & Rice",
+  "total_minutes": 150,
+  "total_minutes_estimated": true,
+  "active_minutes": 60,
+  "tags": [
+    "pasta",
+    "beef",
+    "sausage",
+    "mushrooms"
+  ],
+  "ingredients": [
+    {
+      "section": "Mirepoix",
+      "items": [
+        {
+          "qty": "1/2",
+          "unit": "",
+          "name": "Walla Walla onion",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "",
+          "name": "carrots",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "stalk",
+          "name": "celery",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Sauce",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "pound",
+          "name": "ground beef",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "pound",
+          "name": "Italian sausage",
+          "note": ""
+        },
+        {
+          "qty": "1 1/2",
+          "unit": "cups",
+          "name": "dry Italian white wine",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "beef bouillon",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "cups",
+          "name": "boiling water",
+          "note": "for the stock"
+        },
+        {
+          "qty": "1 1/2",
+          "unit": "oz",
+          "name": "dried chanterelles",
+          "note": ""
+        },
+        {
+          "qty": "3",
+          "unit": "cups",
+          "name": "water",
+          "note": "for hydrating"
+        },
+        {
+          "qty": "1/3",
+          "unit": "cup",
+          "name": "heavy cream",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Serve",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "pound",
+          "name": "tortiglioni",
+          "note": ""
+        },
+        {
+          "qty": "3/4",
+          "unit": "cup",
+          "name": "parmesan",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Hydrate the chanterelles in the 3 cups of water for 90 minutes, and keep the water",
+        "Stir the bouillon into the boiling water to make a stock",
+        "Sweat the mirepoix on medium",
+        "Mix the beef and sausage, add them, and brown on high",
+        "Add the wine and reduce until almost dry",
+        "Do the same with the stock",
+        "Add the chanterelles and fill with their liquid to cover the meat halfway, about 1 cup",
+        "Simmer until the sauce is loose but not soupy, fold in the cream, kill the heat, and cover",
+        "Make the pasta, using the remaining mushroom water in the pot",
+        "Fold the pasta into the sauce with some of its water, and serve topped with parmesan"
+      ]
+    }
+  ]
+}

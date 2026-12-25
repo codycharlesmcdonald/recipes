@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "id": "chicken-and-dumplings",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Chicken & Dumplings",
+  "section": "Soups & Salads",
+  "total_minutes": 150,
+  "total_minutes_estimated": true,
+  "active_minutes": 75,
+  "tags": [
+    "chicken",
+    "dumplings",
+    "stew",
+    "comfort"
+  ],
+  "ingredients": [
+    {
+      "section": "Stew",
+      "items": [
+        {
+          "qty": "5",
+          "unit": "pounds",
+          "name": "chicken",
+          "note": "bone-in, skin-on, patted dry"
+        },
+        {
+          "qty": "4",
+          "unit": "tablespoons",
+          "name": "vegetable oil",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "stick",
+          "name": "butter",
+          "note": ""
+        },
+        {
+          "qty": "4",
+          "unit": "",
+          "name": "carrots",
+          "note": "cut 1/4 inch"
+        },
+        {
+          "qty": "2",
+          "unit": "ribs",
+          "name": "celery",
+          "note": "cut 1/4 inch"
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "onion",
+          "note": "minced"
+        },
+        {
+          "qty": "1/4",
+          "unit": "teaspoon",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "6",
+          "unit": "tablespoons",
+          "name": "flour",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "dry sherry",
+          "note": ""
+        },
+        {
+          "qty": "4 1/2",
+          "unit": "cups",
+          "name": "low-sodium chicken broth",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "heavy cream",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "fresh thyme",
+          "note": "minced"
+        },
+        {
+          "qty": "2",
+          "unit": "",
+          "name": "bay leaves",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "frozen peas",
+          "note": ""
+        },
+        {
+          "qty": "3",
+          "unit": "tablespoons",
+          "name": "parsley",
+          "note": "minced"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "salt and pepper",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Dumplings",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "cups",
+          "name": "unbleached flour",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "baking powder",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "reserved chicken fat",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "whole milk",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "Stew",
+      "items": [
+        "In a big Dutch oven, brown the chicken in the oil over medium-high in 2 batches, 3 minutes on the skin and 2 minutes on the meat. Save your fat",
+        "Melt the butter, then add the carrots, celery, onion and salt. Cook over medium-high about 7 minutes",
+        "Stir in the flour",
+        "Whisk in the sherry and scrape up the bottom",
+        "Add the broth, cream, thyme, bay leaves and chicken",
+        "Cover and simmer until the chicken is fully cooked, about 1 hour",
+        "Transfer the chicken and discard the bay leaves",
+        "Let the sauce settle and skim the fat out",
+        "Shred the chicken, pull the bones, and add it back in"
+      ]
+    },
+    {
+      "section": "Dumplings",
+      "items": [
+        "Stir the flour, baking powder and salt together",
+        "Microwave the fat and milk until warm to the touch",
+        "Stir the milk into the flour with a wooden spoon until smooth",
+        "Bring the stew to a simmer, stir in the peas and parsley, and season",
+        "Drop in golf balls of dough 1/4 inch apart, cover, and cook on low 15 to 18 minutes until doubled"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "id": "halibut-crudo",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Halibut Crudo",
+  "section": "Bites",
+  "total_minutes": 30,
+  "total_minutes_estimated": true,
+  "active_minutes": 15,
+  "tags": [
+    "fish",
+    "halibut",
+    "raw",
+    "furikake"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1/2",
+          "unit": "pound",
+          "name": "halibut",
+          "note": ""
+        },
+        {
+          "qty": "1 1/2",
+          "unit": "tablespoons",
+          "name": "EVOO",
+          "note": "the nice one"
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "lemon juice",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "soy sauce",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "herb oil",
+          "note": "a few drops"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "yuzu furikake",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "habanero",
+          "note": "sliced into hairlike strands"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Freeze the halibut 15 minutes to firm it up for slicing",
+        "Cut lengthwise into 2 to 3 inch strips, then slice crosswise on the bias into 1/8 inch slices",
+        "Arrange attractively",
+        "Whisk the oil, lemon juice and soy sauce in a small bowl",
+        "Spoon over the slices, drop on the herb oil, sprinkle with furikake, and garnish with the habanero"
+      ]
+    }
+  ],
+  "notes": [
+    "Freeze it longer if necessary.",
+    "Next time, double the lemon and use 1/4 habanero.",
+    "Swap the furikake for fried capers.",
+    "Tuna belly works in place of the halibut.",
+    "Ceviche the end cuts."
+  ]
+}

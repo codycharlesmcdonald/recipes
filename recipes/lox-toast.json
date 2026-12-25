@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "id": "lox-toast",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Lox Toast",
+  "section": "Brekky",
+  "total_minutes": 10,
+  "total_minutes_estimated": true,
+  "active_minutes": 10,
+  "tags": [
+    "salmon",
+    "toast",
+    "cream cheese",
+    "dill"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "slice",
+          "name": "rustic bread",
+          "note": "1 inch thick"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "cream cheese",
+          "note": "a heavy smear"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "lox",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "tomatoes",
+          "note": "diced"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "red onion",
+          "note": "minced"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "capers",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "dill",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Toast the bread",
+        "Spread on a heavy smear of cream cheese",
+        "Top with the lox, tomatoes, red onion, capers and dill"
+      ]
+    }
+  ]
+}

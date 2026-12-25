@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "id": "pumpkin-cheesecake-cookies",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Pumpkin Cheesecake Cookies",
+  "section": "Treats",
+  "yield": "Makes 16",
+  "total_minutes": 120,
+  "total_minutes_estimated": true,
+  "active_minutes": 75,
+  "tags": [
+    "cookies",
+    "pumpkin",
+    "cream cheese",
+    "fall"
+  ],
+  "ingredients": [
+    {
+      "section": "Cheesecake",
+      "items": [
+        {
+          "qty": "170",
+          "unit": "g",
+          "name": "cream cheese",
+          "note": "cold"
+        },
+        {
+          "qty": "38",
+          "unit": "g",
+          "name": "granulated sugar",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "teaspoon",
+          "name": "vanilla",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Spiced sugar",
+      "items": [
+        {
+          "qty": "50",
+          "unit": "g",
+          "name": "granulated sugar",
+          "note": "1/4 cup"
+        },
+        {
+          "qty": "1/2",
+          "unit": "teaspoon",
+          "name": "pumpkin pie spice",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Cookies",
+      "items": [
+        {
+          "qty": "122",
+          "unit": "g",
+          "name": "canned pumpkin puree",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "pumpkin pie spice",
+          "note": ""
+        },
+        {
+          "qty": "219",
+          "unit": "g",
+          "name": "AP flour",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "teaspoon",
+          "name": "baking powder",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "teaspoon",
+          "name": "baking soda",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "teaspoon",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "168",
+          "unit": "g",
+          "name": "unsalted butter",
+          "note": "softened"
+        },
+        {
+          "qty": "220",
+          "unit": "g",
+          "name": "light brown sugar",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "",
+          "name": "egg yolks",
+          "note": "room temperature"
+        },
+        {
+          "qty": "2",
+          "unit": "teaspoons",
+          "name": "vanilla",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "Cheesecake",
+      "items": [
+        "Line a cookie sheet with parchment paper",
+        "Mix the cream cheese, sugar and vanilla on medium-high in a stand mixer until fluffy and the sugar is dissolved, about 2 minutes",
+        "Scoop into 16 portions of 2 teaspoons each (there will be some left over) and pop into the freezer until very firm"
+      ]
+    },
+    {
+      "section": "Spiced sugar",
+      "items": [
+        "Shake the sugar and pie spice together in a mise cup and set aside"
+      ]
+    },
+    {
+      "section": "Cookies",
+      "items": [
+        "Preheat the oven to 350° and line 2 sheets with parchment paper",
+        "Spread the pumpkin puree over a third sheet and blot dry with a paper towel. Repeat 5 times, or until dry",
+        "Whisk the pie spice, flour, baking powder, baking soda and salt together. Clean the mixer",
+        "Cream the butter and brown sugar in the stand mixer on high until fluffy, about 2 minutes",
+        "Add the yolks and vanilla and mix about 1 minute until pale and fluffy",
+        "Mix in the dried pumpkin and combine on medium",
+        "Mix in the dry ingredients on low",
+        "Scoop into 16 portions of 2 tablespoons each, roll into balls, then flatten a little",
+        "Place a cheesecake ball in the center of each and wrap the cookie around it",
+        "Roll into rounds again",
+        "Transfer 6 to each prepped baking sheet and freeze the rest",
+        "Bake 12 to 13 minutes, pull, and let cool 10 minutes before moving to a wire rack to finish cooling"
+      ]
+    }
+  ],
+  "notes": [
+    "The notebook doesn’t say when to use the spiced sugar."
+  ]
+}

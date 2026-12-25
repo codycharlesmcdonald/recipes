@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "id": "gambas-al-ajillo",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Gambas al Ajillo",
+  "section": "Bites",
+  "total_minutes": 75,
+  "total_minutes_estimated": true,
+  "active_minutes": 60,
+  "tags": [
+    "shrimp",
+    "garlic",
+    "spanish",
+    "lemon"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "pounds",
+          "name": "shrimp",
+          "note": "20-25 count"
+        },
+        {
+          "qty": "1",
+          "unit": "stick",
+          "name": "salted butter",
+          "note": "divided"
+        },
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "good EVOO",
+          "note": ""
+        },
+        {
+          "qty": "5",
+          "unit": "cloves",
+          "name": "garlic",
+          "note": "sliced thin"
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "red pepper flakes",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "smoked paprika",
+          "note": "several heavy shakes"
+        },
+        {
+          "qty": "3",
+          "unit": "tablespoons",
+          "name": "kosher salt",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "lemon",
+          "note": "sliced thin"
+        },
+        {
+          "qty": "1",
+          "unit": "bunch",
+          "name": "parsley",
+          "note": "chopped"
+        },
+        {
+          "qty": "1",
+          "unit": "bunch",
+          "name": "cilantro",
+          "note": "chopped"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "Dress head-on shrimp",
+      "items": [
+        "If frozen, soak about 45 minutes in a large container",
+        "Drain, and place the shrimp in an iced bowl",
+        "Using crab shears, take the head horn off without clipping the eyes and antennae",
+        "Slide the hook under the spine on the head side of the shell, and clip along the spine until you pass the last segment with legs",
+        "Gently separate the tail and head ends of the shell first so the tail and head don’t fall off. The rest of the shell will come off easily",
+        "Pull out the digestive tract along the tail end, and the head end will follow",
+        "Place on a bowl of ice, and top off the ice as you work"
+      ]
+    },
+    {
+      "section": "Cook",
+      "items": [
+        "In a carbon steel pan, warm the EVOO on medium-low",
+        "Add the garlic and cook about 30 seconds",
+        "Add the red pepper flakes and the smoked paprika",
+        "Add the shrimp, season generously with kosher salt, and cook 2 minutes per side",
+        "Add the lemon slices and baste with a spoon",
+        "Kill the heat and finish with the parsley and cilantro. Swirl, don’t toss"
+      ]
+    }
+  ],
+  "notes": [
+    "Pull each shrimp as it turns into a C shape.",
+    "It’s better to reuse 1 pan than run 2 at a time. It moves quick.",
+    "Bigger shrimp are easier to dress, and there are fewer of them. Try 20-25s instead of 40-45s.",
+    "The notebook lists the butter but doesn’t say when it goes in."
+  ]
+}

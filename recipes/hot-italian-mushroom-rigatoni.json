@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "hot-italian-mushroom-rigatoni",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Hot Italian Mushroom Rigatoni",
+  "section": "Noods & Rice",
+  "total_minutes": 45,
+  "total_minutes_estimated": true,
+  "active_minutes": 45,
+  "tags": [
+    "pasta",
+    "sausage",
+    "mushrooms",
+    "cream"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "pound",
+          "name": "mushrooms",
+          "note": "sliced"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "EVOO",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "shallot",
+          "note": "minced"
+        },
+        {
+          "qty": "1 1/4",
+          "unit": "pounds",
+          "name": "spicy Italian sausage",
+          "note": ""
+        },
+        {
+          "qty": "3/4",
+          "unit": "pint",
+          "name": "heavy whipping cream",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "glob",
+          "name": "tomato paste",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "splash",
+          "name": "red wine",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "pound",
+          "name": "rigatoni",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "pint",
+          "name": "parmesan",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Sauté the mushrooms in EVOO",
+        "When they’re translucent, add the shallot and sauté until lightly browned",
+        "Add the sausage and cook until browned",
+        "Pour in the cream, tomato paste and red wine",
+        "Boil the rigatoni",
+        "Add the parmesan to the sauce and spoon in some pasta water",
+        "Stir until smooth and it coats a spoon",
+        "Serve over the rigatoni"
+      ]
+    }
+  ]
+}

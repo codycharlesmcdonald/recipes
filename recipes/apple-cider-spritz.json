@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "apple-cider-spritz",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Apple Cider Spritz",
+  "section": "Drinks",
+  "total_minutes": 5,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "cocktail",
+    "cointreau",
+    "champagne",
+    "apple"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "part",
+          "name": "Cointreau",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "part",
+          "name": "champagne",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "part",
+          "name": "apple cider",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Fill a tall glass with ice",
+        "Pour in the Cointreau, then the cider, then the champagne",
+        "Top with ice to the rim"
+      ]
+    }
+  ]
+}

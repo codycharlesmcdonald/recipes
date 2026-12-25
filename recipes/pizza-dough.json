@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "pizza-dough",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Pizza Dough",
+  "section": "Bread & Dough",
+  "total_minutes": 105,
+  "total_minutes_estimated": true,
+  "active_minutes": 20,
+  "tags": [
+    "pizza",
+    "dough",
+    "bread",
+    "yeast"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "329",
+          "unit": "g",
+          "name": "bread flour",
+          "note": ""
+        },
+        {
+          "qty": "1 1/8",
+          "unit": "teaspoons",
+          "name": "instant yeast",
+          "note": ""
+        },
+        {
+          "qty": "3/4",
+          "unit": "teaspoon",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "EVOO",
+          "note": ""
+        },
+        {
+          "qty": "3/4",
+          "unit": "cup",
+          "name": "warm water",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Mix the flour, yeast and salt in a stand mixer",
+        "While it’s running, add the oil and water and run until dough forms. Rest 2 minutes, then run another 30 seconds or so",
+        "If the dough is sticky, add flour as needed",
+        "Transfer to a floured counter and knead by hand about 1 minute",
+        "Place in a large, greased bowl and cover tight with plastic wrap",
+        "Rise until doubled, 1 to 1 1/2 hours, or refrigerate 8 to 16 hours"
+      ]
+    }
+  ]
+}

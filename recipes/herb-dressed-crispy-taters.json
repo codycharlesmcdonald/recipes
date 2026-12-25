@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "id": "herb-dressed-crispy-taters",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Herb Dressed Crispy Taters",
+  "section": "Veggies & Sides",
+  "total_minutes": 75,
+  "total_minutes_estimated": true,
+  "active_minutes": 25,
+  "tags": [
+    "potatoes",
+    "crispy",
+    "herbs",
+    "side"
+  ],
+  "ingredients": [
+    {
+      "section": "Taters",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "pounds",
+          "name": "cute taters",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "tablespoons",
+          "name": "avocado oil",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "salt",
+          "note": "a few pinches"
+        }
+      ]
+    },
+    {
+      "section": "Dressing",
+      "items": [
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "mayo",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "Greek yogurt",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "soy sauce",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "whole grain mustard",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "fresh lemon juice",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "rice vinegar",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "tablespoon",
+          "name": "honey",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "small shallot",
+          "note": "minced"
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "parsley",
+          "note": "minced"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "red pepper flakes",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "Taters",
+      "items": [
+        "Preheat the oven to 425°",
+        "Boil the taters until easily pierced with a fork",
+        "Strain, dry them out, and smash onto a baking sheet",
+        "Drizzle with the avocado oil and salt",
+        "Roast until golden and crispy, 25 to 35 minutes"
+      ]
+    },
+    {
+      "section": "Dressing",
+      "items": [
+        "Whisk the mayo, yogurt, soy sauce, mustard, lemon juice, vinegar and honey",
+        "Stir in the shallot, parsley and red pepper flakes",
+        "Toss with the taters"
+      ]
+    }
+  ]
+}

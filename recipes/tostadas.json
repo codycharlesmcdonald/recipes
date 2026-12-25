@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "tostadas",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Tostadas",
+  "section": "Proteins",
+  "yield": "Makes 12",
+  "total_minutes": 30,
+  "total_minutes_estimated": true,
+  "active_minutes": 10,
+  "tags": [
+    "tortillas",
+    "corn",
+    "mexican",
+    "crispy"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "12",
+          "unit": "",
+          "name": "corn tortillas",
+          "note": "6 inch"
+        },
+        {
+          "qty": "4",
+          "unit": "tablespoons",
+          "name": "vegetable oil",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Adjust the oven racks to upper and lower middle, and preheat to 350°",
+        "Arrange the tortillas in a single layer on baking sheets and brush both sides with the oil",
+        "Add an inverted wire rack on top to flatten",
+        "Bake until crisp and brown, 15 to 20 minutes. Rotate and switch the pans"
+      ]
+    }
+  ]
+}

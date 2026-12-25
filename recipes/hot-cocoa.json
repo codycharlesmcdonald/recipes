@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "hot-cocoa",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Hot Cocoa",
+  "section": "Drinks",
+  "total_minutes": 30,
+  "total_minutes_estimated": true,
+  "active_minutes": 10,
+  "tags": [
+    "non-alcoholic",
+    "chocolate",
+    "milk",
+    "coffee"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "8",
+          "unit": "cups",
+          "name": "milk",
+          "note": "1/2 gallon"
+        },
+        {
+          "qty": "7",
+          "unit": "oz",
+          "name": "sweetened condensed milk",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "semisweet chocolate",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "coffee",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Combine everything in a pot and warm on the stovetop on the lowest possible setting",
+        "Mix with a balloon whisk until the chocolate is melted in"
+      ]
+    }
+  ]
+}

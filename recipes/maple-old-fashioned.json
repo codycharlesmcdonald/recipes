@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "maple-old-fashioned",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Maple Old Fashioned",
+  "section": "Drinks",
+  "total_minutes": 5,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "cocktail",
+    "bourbon",
+    "maple",
+    "bitters"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "oz",
+          "name": "bourbon",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "maple syrup",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "dash",
+          "name": "Angostura bitters",
+          "note": "1/8 teaspoon"
+        },
+        {
+          "qty": "1",
+          "unit": "dash",
+          "name": "citrus bitters",
+          "note": "1/8 teaspoon"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Stir everything with ice",
+        "Strain over a big rock"
+      ]
+    }
+  ]
+}

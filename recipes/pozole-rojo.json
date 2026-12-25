@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "id": "pozole-rojo",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Pozole Rojo",
+  "section": "Soups & Salads",
+  "total_minutes": 165,
+  "total_minutes_estimated": true,
+  "active_minutes": 60,
+  "tags": [
+    "pork",
+    "mexican",
+    "chilis",
+    "hominy"
+  ],
+  "ingredients": [
+    {
+      "section": "Pork",
+      "items": [
+        {
+          "qty": "1/2",
+          "unit": "",
+          "name": "white onion",
+          "note": "quartered"
+        },
+        {
+          "qty": "10",
+          "unit": "cloves",
+          "name": "garlic",
+          "note": "peeled"
+        },
+        {
+          "qty": "2",
+          "unit": "",
+          "name": "bay leaves",
+          "note": ""
+        },
+        {
+          "qty": "3 1/2",
+          "unit": "pounds",
+          "name": "Boston butt",
+          "note": "trimmed and cut into 2 inch pieces"
+        },
+        {
+          "qty": "1 1/2",
+          "unit": "tablespoons",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "10",
+          "unit": "cups",
+          "name": "water",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Chilis",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "oz",
+          "name": "dried guajillo chilis",
+          "note": "seeded, stemmed, in 1 inch pieces"
+        },
+        {
+          "qty": "1",
+          "unit": "oz",
+          "name": "dried ancho chilis",
+          "note": "seeded, stemmed, in 1 inch pieces"
+        },
+        {
+          "qty": "2",
+          "unit": "cups",
+          "name": "hot water",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "teaspoon",
+          "name": "oregano",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "salt",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Finish",
+      "items": [
+        {
+          "qty": "3",
+          "unit": "cans",
+          "name": "hominy",
+          "note": "45 oz total, rinsed"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "salt",
+          "note": "to taste"
+        }
+      ]
+    },
+    {
+      "section": "Garnish",
+      "items": [
+        {
+          "qty": "",
+          "unit": "",
+          "name": "cabbage",
+          "note": "sliced thin"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "radish",
+          "note": "sliced thin"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "onion",
+          "note": "minced"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "cotija",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "lime wedges",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "tostadas",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Bundle the onion, garlic and bay leaves in cheesecloth tied with twine",
+        "Combine the bundle, pork, salt and water in a large Dutch oven",
+        "Bring to a boil on high",
+        "Adjust to a simmer, covered, until the pork is tender, about 90 minutes, skimming occasionally",
+        "Submerge the chilis in the hot water to soften, about 20 minutes, then transfer to a blender",
+        "When the pork is tender, pull the bundle and add the garlic cloves and onion to the blender",
+        "Add the oregano, salt and 1 cup of the pork broth and blend, scraping down the sides and adding more broth until smooth",
+        "Strain through a fine mesh strainer back into the Dutch oven, pressing with a spatula to extract all the puree",
+        "Add the hominy and return to a simmer about 20 minutes, salting to taste",
+        "Serve with the garnishes"
+      ]
+    }
+  ]
+}

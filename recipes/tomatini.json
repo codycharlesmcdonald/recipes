@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "id": "tomatini",
+  "version": 1,
+  "created": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-25T21:07:00Z",
+  "title": "Tomatini",
+  "section": "Drinks",
+  "total_minutes": 5,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "cocktail",
+    "gin",
+    "tomato",
+    "basil"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "2 to 3",
+          "unit": "",
+          "name": "basil leaves",
+          "note": "plus 1 to garnish"
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "cherry tomatoes",
+          "note": "about 5, halved, plus 1 to garnish"
+        },
+        {
+          "qty": "1",
+          "unit": "pinch",
+          "name": "kosher salt",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "pinch",
+          "name": "sugar",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "oz",
+          "name": "gin",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "oz",
+          "name": "dry vermouth",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "ice",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Muddle the basil, tomatoes, salt and sugar",
+        "Add the gin, vermouth and ice, and stir until frosty",
+        "Strain into a glass",
+        "Garnish with a cherry tomato and a basil leaf"
+      ]
+    }
+  ]
+}
