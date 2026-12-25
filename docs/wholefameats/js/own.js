@@ -278,5 +278,5 @@ export function joinData(book, mine) {
   const own = (Array.isArray(mine) ? mine : []).filter((r) => r && isOwnId(r.id) && !seen.has(r.id) && seen.add(r.id))
     .map((r) => ({ ...r, own: true, _words: haystack(r).concat("yours") }))
     .sort((a, b) => { const x = a.title.toLowerCase(), y = b.title.toLowerCase(); return x < y ? -1 : x > y ? 1 : a.id < b.id ? -1 : 1; });
-  return { sections: book.sections, book: cookbook, recipes: cookbook.concat(own) };
+  return { sections: book.sections, book: cookbook, recipes: cookbook.concat(own), coming: Array.isArray(book.coming) ? book.coming : [] };
 }

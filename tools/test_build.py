@@ -221,6 +221,18 @@ class WholeBuild(unittest.TestCase):
         self.assertTrue(stopped)
         self.assertIsNone(data)
 
+    def test_coming_soon_leaves_out_a_dish_whose_recipe_is_in(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.assertEqual(build.coming_soon(root, []), [])
+            with open(os.path.join(root, "coming-soon.json"), "w", encoding="utf-8") as fh:
+                json.dump({"Grub": ["Tostadas", "test beans", "Fondue"]}, fh)
+            self.assertEqual(build.coming_soon(root, [recipe()]),
+                             [{"title": "Fondue", "section": "Grub"}, {"title": "Tostadas", "section": "Grub"}])
+            with open(os.path.join(root, "coming-soon.json"), "w", encoding="utf-8") as fh:
+                json.dump({"Lunch": ["Soup"]}, fh)
+            with self.assertRaises(SystemExit):
+                build.coming_soon(root, [])
+
     def test_a_pdf_no_recipe_links_to_is_named_by_the_build(self):
         # version 2 of the beans has its PDF; version 1's file was left behind, and so was one of a recipe that is gone
         beans = recipe(id="soaked-beans", title="Soaked Beans", version=2)

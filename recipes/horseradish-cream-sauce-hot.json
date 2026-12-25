@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "horseradish-cream-sauce-hot",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-25T05:30:00Z",
-  "updated": "2026-12-25T05:30:00Z",
+  "updated": "2026-12-25T05:52:00Z",
   "title": "Horseradish Cream Sauce (Hot)",
   "section": "Basics",
   "total_minutes": 65,
@@ -20,28 +20,28 @@
       "section": "",
       "items": [
         {
-          "qty": "1/2",
-          "unit": "cup",
+          "qty": "125",
+          "unit": "g",
           "name": "heavy cream",
-          "note": ""
+          "note": "about 1/2 cup, cold"
         },
         {
-          "qty": "1/2",
-          "unit": "cup",
-          "name": "prepared horseradish",
-          "note": ""
+          "qty": "125",
+          "unit": "g",
+          "name": "creamy horseradish sauce",
+          "note": "about 1/2 cup, cold"
         },
         {
-          "qty": "1",
-          "unit": "teaspoon",
-          "name": "table salt",
-          "note": ""
-        },
-        {
-          "qty": "1/8",
+          "qty": "1/4",
           "unit": "teaspoon",
           "name": "ground black pepper",
           "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "salt",
+          "note": "only if it needs it"
         }
       ]
     }
@@ -50,9 +50,14 @@
     {
       "section": "",
       "items": [
-        "Whisk cream until thick, but before peaks, 1-2 min",
-        "Fold in the rest; cool 30-60 min"
+        "Whisk cream to soft peaks in a cold bowl",
+        "Gently fold in cold horseradish sauce and pepper",
+        "Taste, and add salt only if it needs it",
+        "Cool 30-60 min"
       ]
     }
+  ],
+  "notes": [
+    "With plain prepared horseradish instead of the creamy sauce: 1/2 cup prepared horseradish, 1 teaspoon table salt, and 1/8 teaspoon pepper. Whisk the cream until thick, but before peaks."
   ]
 }

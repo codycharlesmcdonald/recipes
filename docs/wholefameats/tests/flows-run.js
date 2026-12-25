@@ -165,6 +165,9 @@ try {
     check("home: a chapter leads to Browse, narrowed to it", $$("ul.chapters a")[0].getAttribute("href"), "#/browse?chapter=" + encodeURIComponent(data.sections[0]));
     check("home: the contents name every recipe under its chapter, each a link to its page", $$("ul.titles a").map((a) => [text(a), a.getAttribute("href")]),
       allChapters.flatMap((c) => data.recipes.filter((r) => chapterOf(r) === c)).map((r) => [r.title, "#/r/" + r.id]));
+    check("home: a dish with no recipe yet is named after its chapter's recipes, marked, and is not a link",
+      [$$("ul.titles.coming li").map((x) => [text(x.firstChild), text(x.querySelector(".soon"))]), $$("ul.titles.coming a").length],
+      [allChapters.flatMap((c) => data.coming.filter((x) => x.section === c)).map((x) => [x.title, "Coming soon"]), 0]);
     check("home: in a computer window the doors are the way in, so the top row does not repeat them", win().getComputedStyle($(".top")).display, "none");
     audit("home");
   });

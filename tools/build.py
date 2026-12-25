@@ -88,6 +88,23 @@ def unlinked_pdfs(root, recipes):
     return sorted("pdf/" + n for n in names if n.lower().endswith(".pdf") and "pdf/" + n not in linked)
 
 
+def coming_soon(root, recipes):
+    """The dishes named in <root>/coming-soon.json (chapter: [titles]) that have no recipe yet, as a list of
+    {"title", "section"}. Home shows them greyed out. One whose recipe has since been added, by the same title, is left
+    out. No file means none."""
+    path = os.path.join(root, "coming-soon.json")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        chapters = json.load(fh)
+    have = {r["title"].strip().lower() for r in recipes}
+    for section in chapters:
+        if section not in SECTION_ORDER:
+            sys.exit("coming-soon.json: %s is not a chapter; nothing written" % section)
+    return [{"title": t, "section": s} for s in SECTION_ORDER for t in sorted(chapters.get(s, []), key=str.lower)
+            if t.strip().lower() not in have]
+
+
 def main(root=ROOT):
     """Check the recipes in <root>/recipes and write <root>/docs/wholefameats/data/recipes.json. root is this project,
     except in tools/test_build.py, which builds a throwaway folder."""
@@ -115,10 +132,11 @@ def main(root=ROOT):
         sys.exit("%d recipe file(s) failed; nothing written" % bad)
     recipes.sort(key=lambda r: (SECTION_ORDER.index(r.get("section")) if r.get("section") in SECTION_ORDER else len(SECTION_ORDER),
                                 r["title"].lower()))
+    coming = coming_soon(root, recipes)
     out = os.path.join(root, "docs", "wholefameats", "data", "recipes.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
-        json.dump({"sections": SECTION_ORDER, "recipes": recipes}, fh, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"sections": SECTION_ORDER, "recipes": recipes, "coming": coming}, fh, ensure_ascii=False, separators=(",", ":"))
         fh.write("\n")
     print("%d recipes -> %s (%d with a PDF)" % (len(recipes), out, sum(1 for r in recipes if r.get("pdf"))))
     spare = unlinked_pdfs(root, recipes)

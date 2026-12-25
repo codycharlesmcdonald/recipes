@@ -13,6 +13,8 @@ A family recipe site, at pantsonmyhead.com/wholefameats (the old /grub addresses
 - `tools/run_tests.py docs/wholefameats` runs the logic tests in `docs/wholefameats/tests/` in headless Chrome, and `tools/run_tests.py docs/wholefameats tests/flows.html` runs the page-by-page checks. It waits for the test page to say it has finished: two minutes at most, or the number of seconds given as a third argument (`tools/run_tests.py docs/wholefameats tests/flows.html 300`). When the time runs out it prints how far the page had got. `tools/test_run_tests.py` tests the tool.
 - `tools/shot.py` takes a screenshot of a page at a phone or desktop size.
 
+Dishes with no recipe yet are named in `coming-soon.json`, by chapter. `build.py` adds them to the data file and Home lists them greyed out, marked "Coming soon". One drops off by itself once a recipe with the same title is in `recipes/`.
+
 After changing a recipe: raise its `version` by one, then run `make_pdf.py` on it, then `build.py`. The PDF of the version before is removed by `make_pdf.py`, so the site only ever holds the PDF it links to. A new recipe takes the same two steps, `make_pdf.py` then `build.py`, and the tests name any recipe that has no PDF yet.
 
 ## Added Dec 2, 2026 (Whole Fam Eats)

@@ -213,6 +213,9 @@ ul.chapters a.chapter { padding: 12px 0 6px; min-height: 44px; }
 ul.titles { margin: 0 0 6px; }
 ul.titles a { display: flex; align-items: center; column-gap: 10px; min-height: 34px; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
 ul.titles a:hover { color: var(--accent); text-decoration: underline; }
+/* dishes with no recipe yet: greyed out, and not links */
+ul.titles.coming li { display: flex; justify-content: space-between; align-items: baseline; column-gap: 16px; padding: 4px 0; color: var(--control); overflow-wrap: anywhere; }
+.soon { flex: none; font-size: 14px; font-style: italic; }
 
 /* ---------- lists of recipes: a chapter is a heavy rule and a large name, a recipe is a row under it ---------- */
 .filter { margin: 0 0 18px; }

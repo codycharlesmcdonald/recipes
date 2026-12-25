@@ -41,15 +41,18 @@ export function home(app, data) {
     h("span", { class: "door-name" }, name), h("span", { class: "leader", "aria-hidden": "true" }), h("span", { class: "door-count" }, count),
     h("span", { class: "door-what" }, what)));
 
-  // the contents: each chapter leads into Browse narrowed to it, and each recipe under it leads to its page
+  // the contents: each chapter leads into Browse narrowed to it, and each recipe under it leads to its page. The
+  // dishes with no recipe yet (coming-soon.json) come after them, greyed out, and lead nowhere.
   const chapterRows = chapterList(data.sections, data.recipes).map((c) => {
     const list = data.recipes.filter((r) => chapterOf(r) === c);
+    const coming = data.coming.filter((x) => x.section === c);
     return h("li", {},
       h("a", { class: "chapter", href: "#/browse?chapter=" + encodeURIComponent(c) },
         h("span", { class: "chapter-name" }, c), h("span", { class: "leader", "aria-hidden": "true" }),
         h("span", { class: "door-count" }, list.length ? countText(list.length, "recipe", "recipes") : "Nothing yet")),
       list.length ? h("ul", { class: "titles" }, list.map((r) => h("li", {}, h("a", { href: "#/r/" + r.id }, r.title,
-        ownMark(r) ? [h("span", { class: "offscreen" }, ", "), ownMark(r)] : null)))) : null);
+        ownMark(r) ? [h("span", { class: "offscreen" }, ", "), ownMark(r)] : null)))) : null,
+      coming.length ? h("ul", { class: "titles coming" }, coming.map((x) => h("li", {}, h("span", {}, x.title), " ", h("span", { class: "soon" }, "Coming soon")))) : null);
   });
 
   app.className = "home";
