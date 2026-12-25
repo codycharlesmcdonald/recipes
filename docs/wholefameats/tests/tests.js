@@ -1,7 +1,7 @@
 import { fold, slug, haystack, matches, minutesText, countText, chapterList, narrow, timeFacts, shortTime, ingredientText, amountText,
   mergedLines, shoppingLine, isoStamp, buildIcs, buildPlanIcs, icsFileName, planFileName,
   parseRoute, nameKey, browseState, browseHash, pdfHref, MAX_MINUTES,
-  daysOf, daysLabel, minDays, timePicked, timeChoice, BROWSE_TIMES, MAX_DAYS, totalText } from "../js/lib.js";
+  daysOf, daysLabel, minDays, timePicked, timeChoice, BROWSE_TIMES, MAX_DAYS, totalText, DRINKS, isNoAlcohol } from "../js/lib.js";
 import * as lib from "../js/lib.js";
 import { parseIngredientLine, ingredientLine, parseIngredients, parseSteps, parseTips, emptyFields, fieldsFromRecipe, totalMinutes, timeProblem, fieldsBlank,
   draftFromRecipe, draftChanged, nothingToKeep, recipeFromDraft, draftProblems, recipeFileText, recipeFileName, cleanDraft,
@@ -308,6 +308,9 @@ check("narrow by time", narrow(three, { maxMinutes: 30 }).map((x) => x.id), ["a"
 check("narrow by chapter", narrow(three, { chapter: "Drank" }).map((x) => x.id), ["b"]);
 check("narrow: no chapter is Other", narrow(three, { chapter: "Other" }).map((x) => x.id), ["c"]);
 check("narrow by words and time", narrow(three, { query: "sou", maxMinutes: 60 }).map((x) => x.id), []);
+const bar = [{ id: "soda", title: "Soda", section: DRINKS, tags: ["Non-Alcoholic"] }, { id: "punch", title: "Punch", section: DRINKS, tags: ["rum"] }, { id: "beer", title: "Beer", section: DRINKS }, { id: "pie", title: "Pie", section: "Treats" }].map((x) => ({ ingredients: [], ...x }));
+check("narrow: Drinks with no alcohol is the drinks tagged so, and the switch counts nowhere else", [narrow(bar, { chapter: DRINKS, noAlcohol: true }).map((x) => x.id), narrow(bar, { noAlcohol: true }).length], [["soda"], 4]);
+check("the cookbook's drinks chapter is there, with some that have no alcohol and some that do", [CHAPTERS.includes(DRINKS), new Set(data.recipes.filter((x) => x.section === DRINKS).map(isNoAlcohol)).size], [true, 2]);
 check("narrow by nothing", narrow(three).length, 3);
 check("chapter list", chapterList(["Brekky", "Grub"], three), ["Brekky", "Grub", "Drank", "Other"]);
 check("count text", [countText(1, "recipe", "recipes"), countText(0, "recipe", "recipes")], ["1 recipe", "0 recipes"]);
@@ -392,6 +395,11 @@ check("browse state: read from the address", stateOf("chapter=Grub&q=pea+nut&tim
 check("browse state: an unknown chapter or time is off", stateOf("chapter=Nope&time=31"), { query: "", chapter: "", maxMinutes: 0, minDays: 0 });
 check("browse address: nothing picked is the plain address", browseHash({ query: "  ", chapter: "", maxMinutes: 0 }), "#/browse");
 check("browse address: what is picked", browseHash({ query: "pea nut", chapter: "Grub", maxMinutes: 60 }), "#/browse?chapter=Grub&q=pea+nut&time=60");
+check("browse address and back: Drinks with no alcohol, and only in Drinks", [
+  browseHash({ chapter: DRINKS, noAlcohol: true }), browseHash({ chapter: "Brekky", noAlcohol: true }),
+  browseState(new URLSearchParams("chapter=Drinks&alcohol=no"), [DRINKS]), browseState(new URLSearchParams("alcohol=no"), [DRINKS])],
+["#/browse?chapter=Drinks&alcohol=no", "#/browse?chapter=Brekky",
+  { query: "", chapter: DRINKS, noAlcohol: true, maxMinutes: 0, minDays: 0 }, { query: "", chapter: "", maxMinutes: 0, minDays: 0 }]);
 check("browse address and back, with awkward letters", (() => {
   const picked = { query: "jalapeño & lime?", chapter: "Drank", maxMinutes: 30 };
   return browseState(parseRoute(browseHash(picked)).query, chaptersNow);

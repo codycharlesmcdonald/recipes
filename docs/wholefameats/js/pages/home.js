@@ -2,7 +2,7 @@
 // its drawing; then search, the cookbook's contents, every chapter at once, each a tile that opens in place; then the
 // six doors with what is waiting behind each.
 import { h, put, lineIcon } from "../dom.js";
-import { browseHash, countText, chapterList, chapterOf, shortTime, SITE_TITLE } from "../lib.js";
+import { browseHash, countText, chapterList, chapterOf, shortTime, SITE_TITLE, DRINKS, isNoAlcohol } from "../lib.js";
 import { counts } from "../shopping-list.js";
 import { ownMark } from "../recipe-view.js";
 import { art, toneOf, wear } from "../art.js";
@@ -30,6 +30,7 @@ const NOT_A_MEAL = new Set(["Bread & Dough", "Sauce", "Staples", "Drinks", "Trea
 const PICK_MINUTES = 6 * 60;
 let picked = ""; // the recipe the pick landed on, kept so that coming back to Home shows it again
 let opened = ""; // the chapter that is open
+let dry = false; // the switch in Drinks: only the ones with no alcohol
 
 export function home(app, data) {
   // the home screen note can change while the page is on show (a browser's Install offer comes late, or is used).
@@ -106,10 +107,21 @@ export function home(app, data) {
     const list = data.recipes.filter((r) => chapterOf(r) === c);
     const coming = data.coming.filter((x) => x.section === c);
     const titles = list.filter((r) => !r.own).concat(coming).sort(byTitle).concat(list.filter((r) => r.own));
-    const inside = h("ul", { class: "titles", id: "chapter-" + i, "data-tone": toneOf(c), hidden: opened !== c }, titles.map((r) => coming.includes(r)
-      ? h("li", {}, h("span", { class: "coming" }, r.title + " (coming soon)"))
-      : h("li", {}, h("a", { href: "#/r/" + r.id }, r.title,
-        ownMark(r) ? [h("span", { class: "offscreen" }, ", "), ownMark(r)] : null))));
+    const inside = h("ul", { class: "titles", id: "chapter-" + i, "data-tone": toneOf(c), hidden: opened !== c }, titles.map((r) => {
+      const li = h("li", {}, coming.includes(r)
+        ? h("span", { class: "coming" }, r.title + " (coming soon)")
+        : h("a", { href: "#/r/" + r.id }, r.title,
+          ownMark(r) ? [h("span", { class: "offscreen" }, ", "), ownMark(r)] : null));
+      li._alcohol = !isNoAlcohol(r);
+      return li;
+    }));
+    if (c === DRINKS) {
+      const drinks = [...inside.children];
+      const pour = () => { for (const li of drinks) li.hidden = dry && li._alcohol; };
+      const box = h("input", { type: "checkbox", role: "switch", id: "no-alcohol", checked: dry, onchange: () => { dry = box.checked; pour(); } });
+      inside.prepend(h("li", { class: "no-alcohol" }, h("label", { class: "switch", for: "no-alcohol" }, box, h("span", {}, "Non-alcoholic only"))));
+      pour();
+    }
     const head = h("button", { type: "button", class: "chapter", "data-tone": toneOf(c), "aria-expanded": String(opened === c), "aria-controls": "chapter-" + i, onclick: () => {
       const was = head.getBoundingClientRect().top;
       opened = opened === c ? "" : c;

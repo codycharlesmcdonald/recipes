@@ -1,9 +1,10 @@
 // Browse: every recipe by chapter, with the search box and two ways to narrow (chapter, time).
+// Drinks has a switch as well, for only the ones with no alcohol.
 // What is picked lives in the address (#/browse?chapter=Grub&q=peanut&time=30, or time=days for the recipes
 // that need more than one day) and nowhere else, so Back and a reload come back to the same list, and the
 // plain Browse link always shows every recipe.
 import { h, put } from "../dom.js";
-import { narrow, chapterList, chapterOf, countText, browseState, browseHash, timePicked, timeChoice, BROWSE_TIMES } from "../lib.js";
+import { narrow, chapterList, chapterOf, countText, browseState, browseHash, timePicked, timeChoice, BROWSE_TIMES, DRINKS } from "../lib.js";
 import { recipeRows } from "../lists.js";
 import { art, toneOf } from "../art.js";
 import { SITE_TITLE } from "./home.js";
@@ -29,7 +30,11 @@ export function browse(app, data, route) {
   // one Time choice at a time; pressing the one that is on takes it off again
   const timeChips = BROWSE_TIMES.map(([v, label]) => chip(label, () => timeChoice(picked) === v, () => { Object.assign(picked, timePicked(timeChoice(picked) === v ? 0 : v)); }));
 
+  const dryBox = h("input", { type: "checkbox", role: "switch", id: "no-alcohol", onchange: () => { picked.noAlcohol = dryBox.checked; changed(); } });
+  const dry = h("div", { class: "filter no-alcohol" }, h("label", { class: "switch", for: "no-alcohol" }, dryBox, h("span", {}, "Non-alcoholic only")));
+
   function changed() {
+    if (picked.chapter !== DRINKS) picked.noAlcohol = false;
     // the address follows what is picked, without adding a step to Back for every letter typed
     try { history.replaceState(null, "", browseHash(picked)); app.dataset.hash = location.hash; } catch { /* the list still narrows */ }
     draw();
@@ -37,12 +42,14 @@ export function browse(app, data, route) {
 
   function draw() {
     for (const b of chapterChips.concat(timeChips)) b.setAttribute("aria-pressed", String(b._isOn()));
+    dry.hidden = picked.chapter !== DRINKS;
+    dryBox.checked = Boolean(picked.noAlcohol);
     const found = narrow(data.recipes, picked);
     const narrowed = Boolean(picked.query.trim() || picked.chapter || timeChoice(picked));
     count.textContent = countText(found.length, "recipe", "recipes") + (narrowed ? " of " + data.recipes.length : "");
     results.replaceChildren();
     if (!found.length) {
-      const onlyChapter = picked.chapter && !picked.query.trim() && !timeChoice(picked);
+      const onlyChapter = picked.chapter && !picked.query.trim() && !timeChoice(picked) && !picked.noAlcohol;
       results.append(h("p", { class: "empty" }, onlyChapter ? "Nothing in " + picked.chapter + " yet."
         : "Nothing matches that. Try one word, like an ingredient, or take a filter off."));
       return;
@@ -60,6 +67,7 @@ export function browse(app, data, route) {
       h("div", { class: "left sticky" },
         h("label", { class: "field", for: "search" }, h("span", {}, "Search"), input),
         h("div", { class: "filter", role: "group", "aria-label": "Chapter" }, h("span", { class: "filter-name" }, "Chapter"), h("div", { class: "chips" }, chapterChips)),
+        dry,
         h("div", { class: "filter", role: "group", "aria-label": "Time" }, h("span", { class: "filter-name" }, "Time"), h("div", { class: "chips" }, timeChips)),
         count),
       h("div", { class: "right" }, results)));

@@ -1,7 +1,7 @@
 // Drives the real pages: loads ../index.html in a frame on the same origin, goes to an address, clicks, types
 // and reads what the page shows. Loaded only by flows.js, and only on this computer (see local-only.js),
 // because it empties and fills the site's own storage. Run with tools/run_tests.py <site> tests/flows.html
-import { browseHash, haystack, narrow, chapterList, chapterOf, mergedLines, daysLabel, shortTime, totalText, timeFacts, slug } from "../js/lib.js";
+import { browseHash, haystack, narrow, chapterList, chapterOf, mergedLines, daysLabel, shortTime, totalText, timeFacts, slug, isNoAlcohol } from "../js/lib.js";
 import { realIngredients } from "../js/shopping-list.js";
 import { draftFromRecipe, recipeFromDraft, recipeFileText } from "../js/recipe-format.js";
 import { dateValue, defaultDay } from "../js/plan.js";
@@ -165,7 +165,7 @@ try {
     check("home: the contents name every recipe under its chapter, each a link to its page", $$("ul.titles a").map((a) => [text(a), a.getAttribute("href")]),
       allChapters.flatMap((c) => data.recipes.filter((r) => chapterOf(r) === c)).map((r) => [r.title, "#/r/" + r.id]));
     check("home: a dish with no recipe yet stands among its chapter's recipes by title, marked, and is not a link",
-      [$$("ul.titles li").map(text), $$("ul.titles .coming").length, $$("ul.titles .coming a, a .coming").length],
+      [$$("ul.titles li:not(.no-alcohol)").map(text), $$("ul.titles .coming").length, $$("ul.titles .coming a, a .coming").length],
       [allChapters.flatMap((c) => data.recipes.filter((r) => chapterOf(r) === c).map((r) => [r.title.toLowerCase(), r.title])
         .concat(data.coming.filter((x) => x.section === c).map((x) => [x.title.toLowerCase(), x.title + " (coming soon)"]))
         .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map((x) => x[1])), data.coming.length, 0]);
@@ -192,6 +192,21 @@ try {
     await go("#/saved", "saved");
     await go("#/", "home");
     check("home: coming back finds the same chapter open", chaptersOpen(), ["Proteins"]);
+    chapterButton("Drinks").click();
+    const pouring = () => $$("ul.titles").find((u) => !u.hidden);
+    const poured = () => [...pouring().querySelectorAll("li:not(.no-alcohol)")].filter((x) => !x.hidden).map(text);
+    const everyDrink = poured();
+    const softDrinks = data.recipes.filter((r) => r.section === "Drinks" && isNoAlcohol(r)).map((r) => r.title)
+      .concat(data.coming.filter((x) => x.section === "Drinks" && isNoAlcohol(x)).map((x) => x.title + " (coming soon)")).sort();
+    $("#no-alcohol").click();
+    check("home: the switch in Drinks leaves the ones with no alcohol", [[...poured()].sort(), softDrinks.length > 0 && softDrinks.length < everyDrink.length], [softDrinks, true]);
+    await go("#/saved", "saved");
+    await go("#/", "home");
+    check("home: coming back finds the switch as it was", [$("#no-alcohol").checked, [...poured()].sort()], [true, softDrinks]);
+    audit("home, with the drinks open");
+    $("#no-alcohol").click();
+    check("home: switched off, every drink is back", poured(), everyDrink);
+    check("home: only Drinks has the switch", $$("#no-alcohol, li.no-alcohol input").length, 1);
     type($("#home-search"), "peanut");
     $(".home-search").requestSubmit();
     await until("Browse", () => $("#search"));
@@ -220,6 +235,15 @@ try {
     button("Drinks").click();
     check("browse: narrow by chapter", [rowTitles(), button("Drinks").getAttribute("aria-pressed"), button("All").getAttribute("aria-pressed")],
       [narrow(data.recipes, { chapter: "Drinks" }).map((r) => r.title), "true", "false"]);
+    $("#no-alcohol").click();
+    check("browse: the switch in Drinks leaves the ones with no alcohol", [rowTitles(), win().location.hash],
+      [narrow(data.recipes, { chapter: "Drinks", noAlcohol: true }).map((r) => r.title), "#/browse?chapter=Drinks&alcohol=no"]);
+    await reload();
+    check("browse: and a reload keeps it", [rowTitles(), $("#no-alcohol").checked], [narrow(data.recipes, { chapter: "Drinks", noAlcohol: true }).map((r) => r.title), true]);
+    button("Treats").click();
+    check("browse: another chapter puts the switch away, and off", [$(".no-alcohol").hidden, win().location.hash], [true, "#/browse?chapter=Treats"]);
+    button("Drinks").click();
+    check("browse: back in Drinks it is off", [$(".no-alcohol").hidden, $("#no-alcohol").checked, rowTitles().length], [false, false, narrow(data.recipes, { chapter: "Drinks" }).length]);
     button("30 minutes or less").click();
     check("browse: narrow by chapter and time", rowTitles(), narrow(data.recipes, { chapter: "Drinks", maxMinutes: 30 }).map((r) => r.title));
     check("browse: the address follows the filters", win().location.hash, "#/browse?chapter=Drinks&time=30");

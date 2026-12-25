@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "perfect-cup",
-  "version": 1,
+  "version": 2,
   "created": "2026-11-23T02:00:00Z",
-  "updated": "2026-11-23T02:00:00Z",
+  "updated": "2026-12-25T20:50:00Z",
   "title": "Perfect Cup",
   "section": "Drinks",
   "total_minutes": 15,
@@ -12,7 +12,8 @@
   "tags": [
     "coffee",
     "pour over",
-    "chemex"
+    "chemex",
+    "non-alcoholic"
   ],
   "ingredients": [
     {

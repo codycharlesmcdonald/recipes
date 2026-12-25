@@ -276,6 +276,7 @@ button.chapter[aria-expanded="true"] .chapter-down { transform: rotate(180deg); 
 ul.titles { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); column-gap: 36px; padding: 2px 18px; border: 4px solid var(--tone); border-radius: 22px; overflow: hidden; animation: drop 0.22s ease-out; }
 @keyframes drop { from { opacity: 0; transform: translateY(-10px); } }
 ul.titles li { margin-top: -1px; }
+ul.titles li.no-alcohol { grid-column: 1 / -1; padding: 4px 0; }
 ul.titles a, ul.titles .coming { display: flex; align-items: center; column-gap: 10px; min-height: 50px; padding: 9px 0; line-height: 1.4; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 ul.titles a { color: var(--ink); font-weight: 600; text-decoration: none; }
 ul.titles a::after { content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px 0 auto; border: solid var(--accent); border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
@@ -625,7 +626,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .recipe-top .recipe-head, .recipe-top .recipe-title { padding: 0; min-height: 0; }
   .results h2 { background: none; padding: 0; min-height: 0; }
   body { font-size: 11pt; padding: 0; }
-  .top, .skip, .actions, .panel, .kicker, .star, .status, .filter, .field, .row, .stack, details.help, .add-own, .remove, .pick-row, .when-boxes,
+  .top, .skip, .actions, .panel, .kicker, .star, .status, .filter, .no-alcohol, .field, .row, .stack, details.help, .add-own, .remove, .pick-row, .when-boxes,
   .finish, .form, .drafts, .new-title, .preview-label, .keep-on, .guess, .guess-line, .count, .lede, .plan-note, .warn, .no-print,
   .own-line, .own-said, .own-ask, .mine-list, .newer, .note-panel, .suggest-panel, .admin-line, .journal-form,
   main[data-page="draft"] > h1 { display: none !important; }

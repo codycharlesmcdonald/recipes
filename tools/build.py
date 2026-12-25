@@ -90,7 +90,7 @@ def unlinked_pdfs(root, recipes):
 
 def coming_soon(root, recipes):
     """The dishes named in <root>/coming-soon.json (chapter: [titles]) that have no recipe yet, as a list of
-    {"title", "section"}. Home shows them greyed out. One whose recipe has since been added, by the same title, is left
+    {"title", "section"}. A dish written as {"title", "tags"} keeps its tags ("non-alcoholic" is the one Home reads). Home shows them greyed out. One whose recipe has since been added, by the same title, is left
     out. No file means none."""
     path = os.path.join(root, "coming-soon.json")
     if not os.path.exists(path):
@@ -101,8 +101,9 @@ def coming_soon(root, recipes):
     for section in chapters:
         if section not in SECTION_ORDER:
             sys.exit("coming-soon.json: %s is not a chapter; nothing written" % section)
-    return [{"title": t, "section": s} for s in SECTION_ORDER for t in sorted(chapters.get(s, []), key=str.lower)
-            if t.strip().lower() not in have]
+    dishes = [dict({"title": d} if isinstance(d, str) else d, section=s) for s in SECTION_ORDER for d in chapters.get(s, [])]
+    dishes.sort(key=lambda d: (SECTION_ORDER.index(d["section"]), d["title"].lower()))
+    return [d for d in dishes if d["title"].strip().lower() not in have]
 
 
 def main(root=ROOT):

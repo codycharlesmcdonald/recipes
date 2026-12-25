@@ -78,7 +78,7 @@
     "Burt’s Beach",
     "Cattle Coffee",
     "Encanto",
-    "Hot Cocoa",
+    { "title": "Hot Cocoa", "tags": ["non-alcoholic"] },
     "Hot Toddy (Ginger)",
     "Lemon Drop",
     "Lemonade",

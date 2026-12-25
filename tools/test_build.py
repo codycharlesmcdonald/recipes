@@ -229,6 +229,10 @@ class WholeBuild(unittest.TestCase):
             self.assertEqual(build.coming_soon(root, [recipe()]),
                              [{"title": "Fondue", "section": "Proteins"}, {"title": "Tostadas", "section": "Proteins"}])
             with open(os.path.join(root, "coming-soon.json"), "w", encoding="utf-8") as fh:
+                json.dump({"Drinks": ["Mojito", {"title": "Hot Cocoa", "tags": ["non-alcoholic"]}, {"title": "test beans", "tags": []}]}, fh)
+            self.assertEqual(build.coming_soon(root, [recipe()]),
+                             [{"title": "Hot Cocoa", "tags": ["non-alcoholic"], "section": "Drinks"}, {"title": "Mojito", "section": "Drinks"}])
+            with open(os.path.join(root, "coming-soon.json"), "w", encoding="utf-8") as fh:
                 json.dump({"Lunch": ["Soup"]}, fh)
             with self.assertRaises(SystemExit):
                 build.coming_soon(root, [])

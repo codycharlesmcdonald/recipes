@@ -104,6 +104,13 @@ export function chapterOf(r) {
   return r.section || "Other";
 }
 
+// The chapter with a switch for the drinks that have no alcohol in them, and the tag that says a drink is one
+export const DRINKS = "Drinks";
+export const NO_ALCOHOL = "non-alcoholic";
+export function isNoAlcohol(r) {
+  return (r.tags || []).some((t) => t.toLowerCase() === NO_ALCOHOL);
+}
+
 export function chapterList(sections, recipes) {
   // his chapters in his order, then any chapter a recipe uses that is not among them
   const out = [...sections];
@@ -120,9 +127,11 @@ export function nameKey(name) {
 export function browseState(query, chapters) {
   // the Browse filters as the address has them; anything the address does not name is off
   const time = query.get("time");
+  const chapter = chapters.includes(query.get("chapter")) ? query.get("chapter") : "";
   return {
     query: query.get("q") || "",
-    chapter: chapters.includes(query.get("chapter")) ? query.get("chapter") : "",
+    chapter,
+    ...(chapter === DRINKS && query.get("alcohol") === "no" ? { noAlcohol: true } : {}),
     ...timePicked(BROWSE_TIMES.some(([v]) => v && String(v) === time) ? (time === "days" ? "days" : Number(time)) : 0),
   };
 }
@@ -137,10 +146,11 @@ export function timeChoice({ maxMinutes = 0, minDays: least = 0 } = {}) {
   return least ? "days" : maxMinutes;
 }
 
-export function browseHash({ query = "", chapter = "", maxMinutes = 0, minDays: least = 0 } = {}) {
+export function browseHash({ query = "", chapter = "", noAlcohol = false, maxMinutes = 0, minDays: least = 0 } = {}) {
   // the address that shows this Browse list again, so Back and a reload come back to it
   const q = new URLSearchParams();
   if (chapter) q.set("chapter", chapter);
+  if (chapter === DRINKS && noAlcohol) q.set("alcohol", "no");
   if (query.trim()) q.set("q", query);
   if (least) q.set("time", "days"); else if (maxMinutes) q.set("time", String(maxMinutes));
   const text = q.toString();
@@ -152,12 +162,13 @@ export function pdfHref(r) {
   return typeof r.pdf === "string" && /^pdf\/[a-z0-9-]+-v\d+\.pdf$/.test(r.pdf) ? r.pdf : null;
 }
 
-export function narrow(recipes, { query = "", chapter = "", maxMinutes = 0, minDays: least = 0 } = {}) {
-  // The Browse filters: search words, one chapter, and a time choice. "30 minutes or less" is 30 or less and
+export function narrow(recipes, { query = "", chapter = "", noAlcohol = false, maxMinutes = 0, minDays: least = 0 } = {}) {
+  // The Browse filters: search words, one chapter (Drinks can be only the non-alcoholic ones), and a time choice. "30 minutes or less" is 30 or less and
   // never a recipe that needs more than one day, however short its own total reads. "Two days or more" is
   // the recipes whose days say so.
   return recipes.filter((r) => matches(r._words || haystack(r), query)
     && (!chapter || chapterOf(r) === chapter)
+    && (!(noAlcohol && chapter === DRINKS) || isNoAlcohol(r))
     && (!maxMinutes || (r.total_minutes <= maxMinutes && daysOf(r) === 1))
     && (!least || daysOf(r) >= least));
 }
