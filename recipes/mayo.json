@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "mayo",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-25T19:30:00Z",
-  "updated": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-25T21:07:00Z",
   "title": "Mayo",
   "section": "Sauce",
   "total_minutes": 10,
@@ -22,38 +22,38 @@
         {
           "qty": "1",
           "unit": "",
-          "name": "egg yolk",
+          "name": "egg",
           "note": ""
         },
         {
-          "qty": "2",
-          "unit": "",
-          "name": "eggs",
+          "qty": "4",
+          "unit": "teaspoons",
+          "name": "white wine vinegar",
           "note": ""
         },
         {
-          "qty": "2",
-          "unit": "tablespoons",
-          "name": "dijon",
+          "qty": "1/2",
+          "unit": "teaspoon",
+          "name": "dijon mustard",
           "note": ""
         },
         {
-          "qty": "1",
-          "unit": "pinch",
-          "name": "fine salt",
+          "qty": "3/4",
+          "unit": "teaspoon",
+          "name": "kosher salt",
           "note": ""
         },
         {
-          "qty": "8",
-          "unit": "drops",
-          "name": "lemon juice",
+          "qty": "1/4",
+          "unit": "teaspoon",
+          "name": "sugar",
           "note": ""
         },
         {
-          "qty": "",
-          "unit": "",
-          "name": "oil",
-          "note": "till whipped"
+          "qty": "1 1/2",
+          "unit": "cups",
+          "name": "vegetable oil",
+          "note": "very neutral"
         }
       ]
     }
@@ -62,8 +62,8 @@
     {
       "section": "",
       "items": [
-        "Mix the yolk, eggs, dijon, salt and lemon juice in a warm mise cup, and emulsify with an immersion blender",
-        "Add the oil a drop at a time until whipped"
+        "In a 1 pint mise cup, use an immersion blender to mix everything but the oil",
+        "Starting drop by drop, pour in the oil and blend"
       ]
     }
   ]
