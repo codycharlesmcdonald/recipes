@@ -1,5 +1,5 @@
-"""Draw the Whole Fam Eats home screen icon (a white bowl with three lines of steam on black, in the site's black
-and white) and save it at the sizes the site uses.
+"""Draw the Whole Fam Eats home screen icon (a white bowl with a blue band and three lines of steam, on the site's
+red, the tone called chili in css/site.css) and save it at the sizes the site uses.
 
     python3 -B tools/make_icons.py
 
@@ -17,7 +17,9 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "docs", "wholefameats", "icons")
 BIG = 2048
-GROUND = (0, 0, 0, 255)
+GROUND = (255, 117, 86, 255)
+BAND = (43, 95, 168, 255)
+SHADE = (42, 23, 18, 34)
 INK = (255, 255, 255, 255)
 STROKE = BIG * 0.038
 
@@ -58,9 +60,18 @@ def steam(d):
 
 def draw():
     img = Image.new("RGBA", (BIG, BIG), GROUND)
-    d = ImageDraw.Draw(img)
-    bowl(d)
-    steam(d)
+    # the bowl on a sheet of its own, so that the band and the shade are cut to its shape
+    sheet = Image.new("RGBA", (BIG, BIG), (0, 0, 0, 0))
+    bowl(ImageDraw.Draw(sheet))
+    shape = sheet.getchannel("A")
+    band = Image.new("RGBA", (BIG, BIG), (0, 0, 0, 0))
+    ImageDraw.Draw(band).rectangle([0, BIG * 0.575, BIG, BIG * 0.635], fill=BAND)
+    sheet.alpha_composite(band)
+    dark = Image.new("RGBA", (BIG, BIG), (0, 0, 0, 0))
+    ImageDraw.Draw(dark).polygon([(BIG * 0.68, 0), (BIG, 0), (BIG, BIG), (BIG * 0.52, BIG), (BIG * 0.64, BIG * 0.68)], fill=SHADE)
+    sheet.alpha_composite(dark)
+    img.paste(sheet, (0, 0), shape)
+    steam(ImageDraw.Draw(img))
     return img.convert("RGB")
 
 

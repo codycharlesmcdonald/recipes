@@ -65,7 +65,7 @@
 [data-tone="bubblegum"] { --tone: #ffa6cf; }
 [data-tone="plain"] { --tone: #ddd5ce; }
 /* A field of tone from one side of the screen to the other. Everything in it is ink, buttons too. */
-.bleed { background: var(--tone); box-shadow: 0 0 0 100vmax var(--tone); clip-path: inset(0 -100vmax 1px); }
+.bleed { background: var(--tone); box-shadow: 0 0 0 100vmax var(--tone); clip-path: inset(0 -100vmax 2px); }
 .bleed, button.chapter, .thumb {
   --paper: var(--tone); --surface: #ffffff; --ink: #1d1512; --ink-soft: #3b2c25; --head: #1d1512; --line: rgba(29, 21, 18, 0.2); --rule: rgba(29, 21, 18, 0.35);
   --control: #1d1512; --accent: #1d1512; --accent-fill: #1d1512; --on-accent: #ffffff; --tint: rgba(255, 255, 255, 0.45); --warn: #1d1512;
@@ -114,10 +114,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* Every page hangs from the same left edge as the site title. */
 main { max-width: 78rem; margin: 0 auto; padding: 0 var(--gutter) 96px; outline: none; }
 main > h1 { padding: 44px 0 20px; margin-bottom: 24px; }
-body:not([data-tone="none"]) .top { background: var(--tone); border-color: transparent; --ink: #1d1512; --ink-soft: #3b2c25; --head: #1d1512; --accent: #1d1512; --accent-fill: #1d1512; --rule: rgba(29, 21, 18, 0.35); }
+body:not([data-tone="none"]) .top { background: var(--tone); border-color: transparent; }
+/* what lies on that tone is ink; on a phone the six names are not on it but on the bar at the foot, in the page's own colours */
+body:not([data-tone="none"]) .brand { --ink: #1d1512; --ink-soft: #3b2c25; --head: #1d1512; --accent: #1d1512; --accent-fill: #1d1512; --rule: rgba(29, 21, 18, 0.35); }
+@media (min-width: 900px) { body:not([data-tone="none"]) .nav { --ink: #1d1512; --ink-soft: #3b2c25; --head: #1d1512; --accent: #1d1512; --accent-fill: #1d1512; --rule: rgba(29, 21, 18, 0.35); } }
 main > .newer { margin: 0; padding: 14px 0; }
 /* the name of a page on its own tone (js/app.js), from one side of the screen to the other */
-body:not([data-tone="none"]) main > h1 { color: #1d1512; background: var(--tone); box-shadow: 0 0 0 100vmax var(--tone); clip-path: inset(0 -100vmax 1px); }
+body:not([data-tone="none"]) main > h1 { color: #1d1512; background: var(--tone); box-shadow: 0 0 0 100vmax var(--tone); clip-path: inset(0 -100vmax 2px); }
 .narrow { max-width: 46rem; }
 
 /* ---------- type. .t1 to .t3 give a heading the look of another level (the Draft preview sits one level down) ---------- */

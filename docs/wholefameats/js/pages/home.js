@@ -25,8 +25,9 @@ const DOOR_TONES = { "#/draft": "lilac", "#/shopping": "mint", "#/prep": "sky", 
 const DOWN = "M6 9.5l6 6 6-6";
 const SEARCH = "M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z M15.5 15.5L20 20";
 const SHUFFLE = "M4 7h3.5c5 0 5 10 10 10H20 M17 14l3 3-3 3 M4 17h3.5c1.7 0 2.8-1.2 3.7-2.7 M13.3 9.3C14.2 8 15.2 7 17.5 7H20 M17 4l3 3-3 3";
-// what the pick never lands on: these go with a meal and are not one
+// what the pick never lands on: these go with a meal and are not one, and nothing that has to be started the day before
 const NOT_A_MEAL = new Set(["Bread & Dough", "Sauces & Dips", "Staples", "Cocktails", "Coffee & Soft Drinks", "Sweets"]);
+const PICK_MINUTES = 6 * 60;
 let picked = ""; // the recipe the pick landed on, kept so that coming back to Home shows it again
 let opened = ""; // the chapter that is open
 
@@ -69,7 +70,7 @@ export function home(app, data) {
     lineIcon(SEARCH), query);
 
   // the pick: one recipe out of the hat, and another at a press
-  const meals = data.recipes.filter((r) => !NOT_A_MEAL.has(chapterOf(r)));
+  const meals = data.recipes.filter((r) => !NOT_A_MEAL.has(chapterOf(r)) && r.total_minutes <= PICK_MINUTES);
   const hat = meals.length ? meals : data.recipes;
   const pickName = h("p", { class: "pick-name" }), pickAbout = h("p", { class: "pick-about" });
   const pickGo = h("a", { class: "button pick-go" }, "Make it");

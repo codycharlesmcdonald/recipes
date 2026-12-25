@@ -179,6 +179,9 @@ try {
     button("Another one").click();
     const secondPick = text($(".pick-name"));
     check("home: Another one lands on a different recipe", secondPick !== firstPick && data.recipes.some((r) => r.title === secondPick), true);
+    const picks = new Set();
+    for (let i = 0; i < 80; i++) { button("Another one").click(); picks.add(text($(".pick-name"))); }
+    check("home: the pick is never something that takes more than six hours", data.recipes.filter((r) => picks.has(r.title) && r.total_minutes > 360).map((r) => r.title), []);
     const chapterButton = (c) => $$("button.chapter").find((b) => text(b.querySelector(".chapter-name")) === c);
     chapterButton("Chicken").click();
     chapterButton("Sweets").click();
@@ -1717,6 +1720,9 @@ try {
         box(nameBox).bottom - box(planLine.querySelector(".days")).bottom >= 3.5, box(planLine.querySelector(".t")).top - box(nameBox).top >= 3.5],
       [true, true, true, true]);
     const bar = $("#nav").getBoundingClientRect();
+    // The bar is inside the top row, which wears the page's tone and dark words. In dark mode that once left dark words on a dark bar.
+    const own = (el, name) => win().getComputedStyle(el).getPropertyValue(name).trim();
+    check("phone: the bar's words are in the page's own colours, not the top row's", ["--ink", "--ink-soft", "--accent"].map((x) => own($("#nav"), x) === own(doc().documentElement, x)), [true, true, true]);
     check("phone: the six names are a bar at the bottom", [win().getComputedStyle($("#nav")).position, Math.round(bar.bottom), Math.round(bar.width), $$("#nav a").map(text)],
       ["fixed", 844, 390, ["Draft", "Shopping", "Prep", "Cookin'", "Saved", "Browse"]]);
   });
