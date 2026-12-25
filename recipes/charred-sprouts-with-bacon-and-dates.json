@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "charred-sprouts-with-bacon-and-dates",
-  "version": 1,
+  "version": 2,
   "created": "2026-11-23T02:00:00Z",
-  "updated": "2026-11-23T02:00:00Z",
+  "updated": "2026-12-25T21:14:00Z",
   "title": "Charred Sprouts with Bacon & Dates",
   "section": "Veggies & Sides",
   "total_minutes": 35,
@@ -51,10 +51,10 @@
           "note": ""
         },
         {
-          "qty": "1/2",
+          "qty": "1/4",
           "unit": "cup",
           "name": "pitted dates",
-          "note": ""
+          "note": "about 35 g"
         },
         {
           "qty": "1",

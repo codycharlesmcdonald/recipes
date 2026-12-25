@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "id": "tortillas",
+  "version": 1,
+  "created": "2026-12-25T21:14:00Z",
+  "updated": "2026-12-25T21:14:00Z",
+  "title": "Tortillas",
+  "section": "Bread & Dough",
+  "yield": "Makes 10",
+  "total_minutes": 50,
+  "total_minutes_estimated": true,
+  "active_minutes": 30,
+  "tags": [
+    "tortillas",
+    "flour",
+    "lard",
+    "flatbread"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "cups",
+          "name": "AP flour",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "baking powder",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "pinches",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "pork lard",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "hot tap water",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Mix the flour, baking powder and salt",
+        "Work the lard into the dough with your fingers",
+        "Add the hot water in splashes, mixing with a wooden spoon",
+        "Rest 10 minutes",
+        "Divide into 10 balls",
+        "Roll the balls around on a floured surface",
+        "Wait 10 minutes",
+        "Roll them flat in a gallon ziploc",
+        "Toast on medium-low until spotted, flipping often"
+      ]
+    }
+  ]
+}
