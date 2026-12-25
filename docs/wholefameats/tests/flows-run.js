@@ -1,7 +1,7 @@
 // Drives the real pages: loads ../index.html in a frame on the same origin, goes to an address, clicks, types
 // and reads what the page shows. Loaded only by flows.js, and only on this computer (see local-only.js),
 // because it empties and fills the site's own storage. Run with tools/run_tests.py <site> tests/flows.html
-import { haystack, narrow, chapterList, chapterOf, mergedLines, daysLabel, shortTime, totalText, timeFacts, slug } from "../js/lib.js";
+import { browseHash, haystack, narrow, chapterList, chapterOf, mergedLines, daysLabel, shortTime, totalText, timeFacts, slug } from "../js/lib.js";
 import { realIngredients } from "../js/shopping-list.js";
 import { draftFromRecipe, recipeFromDraft, recipeFileText } from "../js/recipe-format.js";
 import { dateValue, defaultDay } from "../js/plan.js";
@@ -162,7 +162,6 @@ try {
       [["Draft", "#/draft"], ["Shopping", "#/shopping"], ["Prep", "#/prep"], ["Cookin'", "#/cookin"], ["Saved", "#/saved"], ["Browse", "#/browse"]]);
     check("home: the site title links home", $(".brand").getAttribute("href"), "#/");
     check("home: the chapters", $$("ul.chapters .chapter-name").map(text), allChapters);
-    check("home: a chapter leads to Browse, narrowed to it", $$("ul.chapters a")[0].getAttribute("href"), "#/browse?chapter=" + encodeURIComponent(data.sections[0]));
     check("home: the contents name every recipe under its chapter, each a link to its page", $$("ul.titles a").map((a) => [text(a), a.getAttribute("href")]),
       allChapters.flatMap((c) => data.recipes.filter((r) => chapterOf(r) === c)).map((r) => [r.title, "#/r/" + r.id]));
     check("home: a dish with no recipe yet stands among its chapter's recipes by title, marked, and is not a link",
@@ -170,13 +169,18 @@ try {
       [allChapters.flatMap((c) => data.recipes.filter((r) => chapterOf(r) === c).map((r) => [r.title.toLowerCase(), r.title])
         .concat(data.coming.filter((x) => x.section === c).map((x) => [x.title.toLowerCase(), x.title + " (coming soon)"]))
         .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map((x) => x[1])), data.coming.length, 0]);
-    const chaptersShown = () => $$("ul.chapters > li").filter((x) => !x.hidden).map((x) => text(x.querySelector(".chapter-name")));
-    check("home: a tab for every chapter, and the first chapter on show", [$$(".tabs button").map(text), chaptersShown()], [allChapters, [allChapters[0]]]);
-    $$(".tabs button").find((b) => text(b) === "Grub").click();
-    check("home: a tab shows its chapter and no other", [chaptersShown(), $$(".tabs button[aria-pressed=true]").map(text)], [["Grub"], ["Grub"]]);
+    const chaptersOpen = () => $$("ul.chapters > li").filter((x) => !x.querySelector("ul.titles").hidden).map((x) => text(x.querySelector(".chapter-name")));
+    check("home: every chapter is on show, closed", [$$("button.chapter").every((b) => b.offsetHeight >= 44 && b.getAttribute("aria-expanded") === "false"), chaptersOpen()], [true, []]);
+    const chapterButton = (c) => $$("button.chapter").find((b) => text(b.querySelector(".chapter-name")) === c);
+    chapterButton("Chicken").click();
+    chapterButton("Sweets").click();
+    check("home: a chapter opens in place, and the one open before it closes", [chaptersOpen(), chapterButton("Sweets").getAttribute("aria-expanded"), chapterButton("Chicken").getAttribute("aria-expanded")], [["Sweets"], "true", "false"]);
+    chapterButton("Sweets").click();
+    check("home: pressed again it closes", chaptersOpen(), []);
+    chapterButton("Chicken").click();
     await go("#/saved", "saved");
     await go("#/", "home");
-    check("home: coming back shows the same chapter", chaptersShown(), ["Grub"]);
+    check("home: coming back finds the same chapter open", chaptersOpen(), ["Chicken"]);
     type($("#home-search"), "peanut");
     $(".home-search").requestSubmit();
     await until("Browse", () => $("#search"));
@@ -201,15 +205,15 @@ try {
     type($("#search"), "zzzz");
     check("browse: nothing found is said plainly", [rowTitles(), text($(".results .empty"))], [[], "Nothing matches that. Try one word, like an ingredient, or take a filter off."]);
     type($("#search"), "");
-    button("Drank").click();
-    check("browse: narrow by chapter", [rowTitles(), button("Drank").getAttribute("aria-pressed"), button("All").getAttribute("aria-pressed")],
-      [narrow(data.recipes, { chapter: "Drank" }).map((r) => r.title), "true", "false"]);
+    button("Cocktails").click();
+    check("browse: narrow by chapter", [rowTitles(), button("Cocktails").getAttribute("aria-pressed"), button("All").getAttribute("aria-pressed")],
+      [narrow(data.recipes, { chapter: "Cocktails" }).map((r) => r.title), "true", "false"]);
     button("30 minutes or less").click();
-    check("browse: narrow by chapter and time", rowTitles(), narrow(data.recipes, { chapter: "Drank", maxMinutes: 30 }).map((r) => r.title));
-    check("browse: the address follows the filters", win().location.hash, "#/browse?chapter=Drank&time=30");
+    check("browse: narrow by chapter and time", rowTitles(), narrow(data.recipes, { chapter: "Cocktails", maxMinutes: 30 }).map((r) => r.title));
+    check("browse: the address follows the filters", win().location.hash, "#/browse?chapter=Cocktails&time=30");
     await reload();
-    check("browse: a reload comes back to the same list", [rowTitles(), button("Drank").getAttribute("aria-pressed"), button("30 minutes or less").getAttribute("aria-pressed")],
-      [narrow(data.recipes, { chapter: "Drank", maxMinutes: 30 }).map((r) => r.title), "true", "true"]);
+    check("browse: a reload comes back to the same list", [rowTitles(), button("Cocktails").getAttribute("aria-pressed"), button("30 minutes or less").getAttribute("aria-pressed")],
+      [narrow(data.recipes, { chapter: "Cocktails", maxMinutes: 30 }).map((r) => r.title), "true", "true"]);
     button("All").click();
     check("browse: narrow by time", rowTitles(), narrow(data.recipes, { maxMinutes: 30 }).map((r) => r.title));
     button("An hour or less").click();
@@ -220,17 +224,19 @@ try {
 
     // the address is the only memory: in by a chapter link, narrow further, open a recipe, come Back
     await go("#/", "home");
-    $$("ul.chapters a.chapter").find((a) => text(a.querySelector(".chapter-name")) === "Grub").click();
-    await until("Browse narrowed to Grub", () => app().dataset.page === "browse" && app().dataset.hash === "#/browse?chapter=Grub");
-    check("browse: in by a chapter link", [rowTitles(), button("Grub").getAttribute("aria-pressed")], [narrow(data.recipes, { chapter: "Grub" }).map((r) => r.title), "true"]);
+    const noodles = padThai.section;
+    await go("#/r/pad-thai-baby", "recipe");
+    $$(".kicker a").find((a) => text(a) === noodles).click();
+    await until("Browse narrowed to its chapter", () => app().dataset.page === "browse" && $("#search"));
+    check("browse: in by a chapter link", [rowTitles(), button(noodles).getAttribute("aria-pressed")], [narrow(data.recipes, { chapter: noodles }).map((r) => r.title), "true"]);
     type($("#search"), "peanut");
-    const both = narrow(data.recipes, { chapter: "Grub", query: "peanut" }).map((r) => r.title);
-    check("browse: chapter and search together", [rowTitles(), win().location.hash], [both, "#/browse?chapter=Grub&q=peanut"]);
+    const both = narrow(data.recipes, { chapter: noodles, query: "peanut" }).map((r) => r.title);
+    check("browse: chapter and search together", [rowTitles(), win().location.hash], [both, browseHash({ chapter: noodles, query: "peanut" })]);
     $("ul.rows a.row-link").click();
     await until("the recipe", () => app().dataset.page === "recipe");
     win().history.back();
     await until("Browse again", () => app().dataset.page === "browse");
-    check("browse: Back from a recipe returns to the same narrowed list", [rowTitles(), $("#search").value, button("Grub").getAttribute("aria-pressed")], [both, "peanut", "true"]);
+    check("browse: Back from a recipe returns to the same narrowed list", [rowTitles(), $("#search").value, button(noodles).getAttribute("aria-pressed")], [both, "peanut", "true"]);
     button("All").click();
     type($("#search"), "");
     $("ul.rows a.row-link").click();
@@ -238,7 +244,7 @@ try {
     win().history.back();
     await until("Browse again", () => app().dataset.page === "browse");
     check("browse: a chapter taken off stays off after Back", [rowTitles().length, button("All").getAttribute("aria-pressed"), win().location.hash], [data.recipes.length, "true", "#/browse"]);
-    button("Drank").click();
+    button("Cocktails").click();
     type($("#search"), "rum");
     await go("#/", "home");
     $("ol.doors a[href='#/browse']").click();
@@ -259,7 +265,7 @@ try {
       check("recipe: its status line is in the page while it is empty, and takes no room there",
         [$(".switch-note").getAttribute("role"), text($(".switch-note")), win().getComputedStyle($(".switch-note")).display === "none", $(".switch-note").getBoundingClientRect().height], ["status", "", false, 0]);
     }
-    check("recipe: a line for the paper names the cookbook and the chapter, and is not on the screen", [text($(".print-only")), win().getComputedStyle($(".print-only")).display], ["Whole Fam Eats, Grub", "none"]);
+    check("recipe: a line for the paper names the cookbook and the chapter, and is not on the screen", [text($(".print-only")), win().getComputedStyle($(".print-only")).display], ["Whole Fam Eats, " + padThai.section, "none"]);
     audit("recipe");
     // a window shorter than the ingredient list
     frame.setAttribute("height", "500");

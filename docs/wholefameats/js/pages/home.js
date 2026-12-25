@@ -1,5 +1,5 @@
 // Home, set like an app's first screen: a search box, the six doors as tiles with what is waiting behind each, and
-// the cookbook's contents, one chapter at a time.
+// the cookbook's contents, every chapter at once, each opening in place.
 import { h, put, lineIcon } from "../dom.js";
 import { browseHash, countText, chapterList, chapterOf, SITE_TITLE } from "../lib.js";
 import { counts } from "../shopping-list.js";
@@ -19,7 +19,7 @@ const ICONS = {
   "#/browse": "M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z",
 };
 const SEARCH = "M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z M15.5 15.5L20 20";
-let shown = ""; // the chapter on show
+let opened = ""; // the chapter that is open
 
 export function home(app, data) {
   // the home screen note can change while the page is on show (a browser's Install offer comes late, or is used).
@@ -51,7 +51,7 @@ export function home(app, data) {
     ["Browse", "#/browse", "Every recipe, by chapter, with search.", countText(data.recipes.length, "recipe", "recipes")],
   ];
   const row = ([name, href, what, count]) => h("li", {}, h("a", { href }, lineIcon(ICONS[href]),
-    h("span", { class: "door-name" }, name), " ", h("span", { class: "door-count" }, count), " ", h("span", { class: "door-what" }, what)));
+    h("span", { class: "door-words" }, h("span", { class: "door-name" }, name), " ", h("span", { class: "door-count" }, count), " ", h("span", { class: "door-what" }, what))));
 
   // the search box is Browse's: what is typed here opens Browse with it
   const query = h("input", { class: "search", id: "home-search", type: "search", placeholder: "Search recipes", "aria-label": "Search recipes",
@@ -59,32 +59,34 @@ export function home(app, data) {
   const search = h("form", { class: "home-search", role: "search", onsubmit: (e) => { e.preventDefault(); location.hash = browseHash({ query: query.value }); } },
     lineIcon(SEARCH), query);
 
-  // the contents: each chapter leads into Browse narrowed to it, and each recipe under it leads to its page. The
-  // dishes with no recipe yet (coming-soon.json) stand among the cookbook's by title, in a lighter grey, and lead
-  // nowhere. His own recipes come last, as they do everywhere. One chapter is on show at a time, picked by the
-  // tabs above it, and coming back to Home shows the same one.
+  // the contents: every chapter at once, each a tile that drops open under its row onto what is in it. One is open
+  // at a time, so it is plain which tile the list belongs to. A recipe leads to its page. The dishes with no recipe yet (coming-soon.json) stand among the cookbook's by title, in a lighter grey,
+  // and lead nowhere. His own recipes come last, as they do everywhere. Coming back to Home finds the same one open.
   const byTitle = (a, b) => { const x = a.title.toLowerCase(), y = b.title.toLowerCase(); return x < y ? -1 : x > y ? 1 : 0; };
-  const chapters = chapterList(data.sections, data.recipes);
-  const chapterRows = chapters.map((c) => {
+  const chapterRows = chapterList(data.sections, data.recipes).map((c, i) => {
     const list = data.recipes.filter((r) => chapterOf(r) === c);
     const coming = data.coming.filter((x) => x.section === c);
     const titles = list.filter((r) => !r.own).concat(coming).sort(byTitle).concat(list.filter((r) => r.own));
-    return h("li", {},
-      h("a", { class: "chapter", href: "#/browse?chapter=" + encodeURIComponent(c) },
-        h("span", { class: "chapter-name" }, c), " ",
-        h("span", { class: "door-count" }, list.length ? countText(list.length, "recipe", "recipes") : "Nothing yet")),
-      titles.length ? h("ul", { class: "titles" }, titles.map((r) => coming.includes(r)
-        ? h("li", {}, h("span", { class: "coming" }, r.title + " (coming soon)"))
-        : h("li", {}, h("a", { href: "#/r/" + r.id }, r.title,
-          ownMark(r) ? [h("span", { class: "offscreen" }, ", "), ownMark(r)] : null)))) : null);
+    const inside = h("ul", { class: "titles", id: "chapter-" + i, hidden: opened !== c }, titles.map((r) => coming.includes(r)
+      ? h("li", {}, h("span", { class: "coming" }, r.title + " (coming soon)"))
+      : h("li", {}, h("a", { href: "#/r/" + r.id }, r.title,
+        ownMark(r) ? [h("span", { class: "offscreen" }, ", "), ownMark(r)] : null))));
+    const head = h("button", { type: "button", class: "chapter", "aria-expanded": String(opened === c), "aria-controls": "chapter-" + i, onclick: () => {
+      const was = head.getBoundingClientRect().top;
+      opened = opened === c ? "" : c;
+      for (const li of chapterRows) {
+        const on = li._chapter === opened;
+        li.querySelector("button.chapter").setAttribute("aria-expanded", String(on));
+        li.querySelector("ul.titles").hidden = !on;
+      }
+      // a longer list closing further up must not carry the pressed tile away from the finger
+      window.scrollBy(0, head.getBoundingClientRect().top - was);
+    } }, h("span", { class: "chapter-name" }, c), " ",
+      h("span", { class: "door-count" }, list.length ? countText(list.length, "recipe", "recipes") : coming.length ? coming.length + " coming soon" : "Nothing yet"));
+    const li = h("li", {}, h("h3", {}, head), inside);
+    li._chapter = c;
+    return li;
   });
-
-  const tabs = chapters.map((c) => h("button", { type: "button", class: "tab", onclick: () => show(c) }, c));
-  function show(c) {
-    shown = chapters.includes(c) ? c : chapters[0];
-    chapters.forEach((name, i) => { tabs[i].setAttribute("aria-pressed", String(name === shown)); chapterRows[i].hidden = name !== shown; });
-  }
-  show(shown);
 
   app.className = "home";
   put(app, h("div", { class: "home-grid" },
@@ -97,8 +99,7 @@ export function home(app, data) {
     search,
     h("ol", { class: "doors" }, doors.map(row)),
     h("div", { class: "home-chapters" },
-      h("h2", { class: "chapters-title" }, "Chapters"),
-      h("div", { class: "tabs", role: "group", "aria-label": "Chapter to show" }, tabs),
+      h("h2", { class: "chapters-title" }, "Recipes"),
       h("ul", { class: "chapters" }, chapterRows))));
   return whileShown(drawn);
 }

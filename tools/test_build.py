@@ -225,9 +225,9 @@ class WholeBuild(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             self.assertEqual(build.coming_soon(root, []), [])
             with open(os.path.join(root, "coming-soon.json"), "w", encoding="utf-8") as fh:
-                json.dump({"Grub": ["Tostadas", "test beans", "Fondue"]}, fh)
+                json.dump({"Chicken": ["Tostadas", "test beans", "Fondue"]}, fh)
             self.assertEqual(build.coming_soon(root, [recipe()]),
-                             [{"title": "Fondue", "section": "Grub"}, {"title": "Tostadas", "section": "Grub"}])
+                             [{"title": "Fondue", "section": "Chicken"}, {"title": "Tostadas", "section": "Chicken"}])
             with open(os.path.join(root, "coming-soon.json"), "w", encoding="utf-8") as fh:
                 json.dump({"Lunch": ["Soup"]}, fh)
             with self.assertRaises(SystemExit):
