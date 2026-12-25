@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "id": "dutch-oven-citrus-braised-chicken",
+  "version": 1,
+  "created": "2026-12-25T21:20:00Z",
+  "updated": "2026-12-25T21:20:00Z",
+  "title": "Dutch Oven Citrus Braised Chicken",
+  "section": "Proteins",
+  "total_minutes": 60,
+  "total_minutes_estimated": true,
+  "active_minutes": 25,
+  "tags": [
+    "chicken",
+    "braised",
+    "citrus",
+    "lemon",
+    "tacos"
+  ],
+  "ingredients": [
+    {
+      "section": "Sauce",
+      "items": [
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "lemon juice",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "tomato paste",
+          "note": ""
+        },
+        {
+          "qty": "1 1/2",
+          "unit": "tablespoons",
+          "name": "Worcestershire",
+          "note": ""
+        },
+        {
+          "qty": "4",
+          "unit": "cloves",
+          "name": "garlic",
+          "note": "minced"
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "ground cumin",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "dried oregano",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "teaspoons",
+          "name": "kosher salt",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "pepper",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "ground cinnamon",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Chicken",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "pound",
+          "name": "chicken breast",
+          "note": "trimmed"
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "shallot",
+          "note": "quartered"
+        },
+        {
+          "qty": "2",
+          "unit": "oz",
+          "name": "cherry tomatoes",
+          "note": "halved"
+        },
+        {
+          "qty": "2",
+          "unit": "tablespoons",
+          "name": "white vinegar",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "salt and pepper",
+          "note": "as needed"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Whisk everything for the sauce together in a 10-inch Dutch oven",
+        "Pat the chicken dry and nestle it in the sauce",
+        "Baste the chicken, then nestle in the shallot and tomatoes",
+        "Cover and cook on low for 35 minutes",
+        "Pull the shallot and shred the chicken with a fork",
+        "Return to the heat and cook over medium, uncovered, stirring until it reaches the moisture you want, then pull it",
+        "Stir in the vinegar evenly, then salt and pepper as needed"
+      ]
+    }
+  ],
+  "notes": [
+    "Have a few over cheap tortillas ASAP and save some for later.",
+    "The notebook left the cook time blank, so 35 minutes is a best guess."
+  ]
+}
