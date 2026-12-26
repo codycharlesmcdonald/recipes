@@ -29,14 +29,25 @@ export function minDays(totalMinutes) {
   return n >= 1440 ? Math.min(MAX_DAYS, Math.floor(n / 1440) + 1) : 1;
 }
 
+// "2026", "2026-12" or "2026-12-25", and a date there is
+export function realWhen(when) {
+  const m = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/.exec(when || "");
+  if (!m || m[1] < "1900") return false;
+  if (m[2] && (m[2] < "01" || m[2] > "12")) return false;
+  return !m[3] || (m[3] >= "01" && Number(m[3]) <= new Date(Number(m[1]), Number(m[2]), 0).getDate());
+}
+
 export function parseRoute(hash) {
-  // "#/", "#/browse?chapter=Grub", "#/saved", "#/shopping", "#/prep", "#/draft", "#/draft?copy=<recipe id>", "#/draft/<id>", "#/r/<id>"
+  // "#/", "#/browse?chapter=Grub", "#/saved", "#/shopping", "#/prep", "#/draft", "#/draft?copy=<recipe id>", "#/draft/<id>", "#/r/<id>",
+  // "#/calendar", "#/calendar/2026", "#/calendar/2026-12", "#/calendar/2026-12-25", "#/taste/2026-05-19"
   const [path, search = ""] = String(hash || "").replace(/^#/, "").split("?");
   const query = new URLSearchParams(search);
   let m;
   if (!path.startsWith("/") || path === "/") return { name: "home", arg: null, query }; // "", "#/", and a bare "#app" from the skip link
   if ((m = path.match(/^\/r\/([a-z0-9-]+)$/))) return { name: "recipe", arg: m[1], query };
   if ((m = path.match(/^\/draft\/([a-z0-9]+)$/))) return { name: "draft", arg: m[1], query };
+  if ((m = path.match(/^\/calendar(?:\/([0-9-]+))?\/?$/)) && (!m[1] || realWhen(m[1]))) return { name: "calendar", arg: m[1] || null, query };
+  if ((m = path.match(/^\/taste\/([0-9-]+)\/?$/)) && TASTES.includes(m[1])) return { name: "taste", arg: m[1], query };
   if ((m = path.match(/^\/(browse|saved|shopping|prep|draft|cookin|admin)\/?$/))) return { name: m[1], arg: null, query };
   return { name: "missing", arg: null, query };
 }
@@ -180,10 +191,17 @@ export function narrow(recipes, { query = "", chapter = "", noAlcohol = false, m
 
 // The pages under events/, one feast each (Cody's word for them, Dec 25, 2026; the folder kept its name so links already sent still open). They are not recipes and no chapter shows them: the search finds one, and
 // its star keeps it on Saved (Cody, Dec 25, 2026). words is what finds it besides its title; id is what a star keeps,
-// so it never changes (two hyphens in a row, which no recipe's address has).
+// so it never changes (two hyphens in a row, which no recipe's address has). day, photo and dishes are for the calendar:
+// dishes are the recipes its page links to, in the page's order.
 export const FEASTS = [
-  { id: "feast--christmas-2026", title: "Casey & Cody\u2019s Christmas", href: "events/christmas/", when: "December 25, 2026", words: "christmas dinner feast meal xmas holiday december rib roast" },
+  { id: "feast--christmas-2026", title: "Casey & Cody\u2019s Christmas", href: "events/christmas/", when: "December 25, 2026", words: "christmas dinner feast meal xmas holiday december rib roast",
+    day: "2026-12-25", photo: "events/christmas/plate-1000.webp",
+    dishes: ["horseradish-cream-sauce-sour", "chicken-gravy", "roasted-carrots", "lemon-whipped-feta", "mashed-potatoes", "shallot-crisps-and-oil", "charred-sprouts-with-bacon-and-dates", "tangzhong-dinner-rolls"] },
 ];
+
+// The days of a taste test, for the calendar. Each opens #/taste/<day>, which says that there was one and nothing about
+// what it was: the work is confidential and this file is public, so no name, flavor or note ever goes here.
+export const TASTES = ["2026-05-19", "2026-08-06", "2026-08-28", "2026-12-16"];
 
 export function findFeasts({ query = "", chapter = "", maxMinutes = 0, minDays: least = 0 } = {}) {
   // From the third letter on, so a feast does not come and go while another word is being typed, and never with a

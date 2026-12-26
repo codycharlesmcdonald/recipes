@@ -7,6 +7,7 @@ recipe: a whole number above zero. days is there only on a recipe that cannot be
 number from 2 to 14, the calendar days from the first step to eating (2 means it starts the day before). A
 total of 24 hours or more must say its days. The checks are tested by tools/test_build.py. Standard library only.
 """
+import datetime
 import glob
 import json
 import os
@@ -118,6 +119,30 @@ def coming_soon(root, recipes):
     return [d for d in dishes if d["title"].strip().lower() not in have]
 
 
+def made(root, recipes):
+    """The days in <root>/made.json ({"2026-12-05": [ids]}), the dates on the recipes' notebook pages, earliest first.
+    The calendar shows them. No file means none."""
+    path = os.path.join(root, "made.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        days = json.load(fh)
+    have = {r["id"] for r in recipes}
+    for day, ids in days.items():
+        try:
+            real = datetime.date.fromisoformat(day).isoformat() == day
+        except ValueError:
+            real = False
+        if not real:
+            sys.exit("made.json: %s is not a date written like 2026-12-25; nothing written" % day)
+        for i in ids:
+            if i not in have:
+                sys.exit("made.json: %s, on %s, is not a recipe; nothing written" % (i, day))
+        if len(set(ids)) != len(ids):
+            sys.exit("made.json: %s names a recipe twice; nothing written" % day)
+    return {day: days[day] for day in sorted(days)}
+
+
 def main(root=ROOT):
     """Check the recipes in <root>/recipes and write <root>/docs/wholefameats/data/recipes.json. root is this project,
     except in tools/test_build.py, which builds a throwaway folder."""
@@ -147,11 +172,11 @@ def main(root=ROOT):
         sys.exit("%d recipe file(s) failed; nothing written" % bad)
     recipes.sort(key=lambda r: (SECTION_ORDER.index(r.get("section")) if r.get("section") in SECTION_ORDER else len(SECTION_ORDER),
                                 r["title"].lower()))
-    coming = coming_soon(root, recipes)
+    coming, days = coming_soon(root, recipes), made(root, recipes)
     out = os.path.join(root, "docs", "wholefameats", "data", "recipes.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
-        json.dump({"sections": SECTION_ORDER, "recipes": recipes, "coming": coming}, fh, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"sections": SECTION_ORDER, "recipes": recipes, "coming": coming, "made": days}, fh, ensure_ascii=False, separators=(",", ":"))
         fh.write("\n")
     print("%d recipes -> %s (%d with a PDF)" % (len(recipes), out, sum(1 for r in recipes if r.get("pdf"))))
     spare = unlinked_pdfs(root, recipes)

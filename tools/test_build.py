@@ -375,7 +375,39 @@ class TabletPdfWords(unittest.TestCase):
 
 
 
+class Made(unittest.TestCase):
+    def days(self, root, text):
+        with open(os.path.join(root, "made.json"), "w", encoding="utf-8") as fh:
+            fh.write(text)
+        return build.made(root, [recipe()])
+
+    def test_the_days_come_in_order_and_no_file_is_none(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.assertEqual(build.made(root, []), {})
+            i = recipe()["id"]
+            got = self.days(root, json.dumps({"2026-12-05": [i], "2025-12-05": [i]}))
+            self.assertEqual(list(got), ["2025-12-05", "2026-12-05"])
+
+    def test_a_wrong_day_an_unknown_recipe_or_one_named_twice_stops_the_build(self):
+        i = recipe()["id"]
+        with tempfile.TemporaryDirectory() as root:
+            for bad in ({"2026-02-30": [i]}, {"12/5/26": [i]}, {"20261205": [i]}, {"2026-12-05": ["not-here"]}, {"2026-12-05": [i, i]}):
+                with self.assertRaises(SystemExit, msg=str(bad)):
+                    self.days(root, json.dumps(bad))
+
+
 class EventPages(unittest.TestCase):
+    def test_the_calendar_lists_the_dishes_each_feast_page_links_to(self):
+        with open(os.path.join(ROOT, "docs", "wholefameats", "js", "lib.js"), encoding="utf-8") as fh:
+            feasts = re.findall(r'href: "(events/[a-z0-9-]+/)".*?day: "([0-9-]+)", photo: "([^"]+)",\s*dishes: \[([^\]]*)\]', fh.read(), re.S)
+        self.assertTrue(feasts)
+        for href, day, photo, dishes in feasts:
+            with open(os.path.join(ROOT, "docs", "wholefameats", href, "index.html"), encoding="utf-8") as fh:
+                page = fh.read()
+            self.assertEqual(re.findall(r'"([^"]+)"', dishes), list(dict.fromkeys(re.findall(r'href="\.\./\.\./#/r/([^"]+)"', page))), href)
+            self.assertIn('datetime="%s"' % day, page)
+            self.assertTrue(os.path.exists(os.path.join(ROOT, "docs", "wholefameats", photo)), photo)
+
     def test_every_recipe_an_event_links_to_is_on_the_site(self):
         pages = glob.glob(os.path.join(ROOT, "docs", "wholefameats", "events", "*", "index.html"))
         self.assertTrue(pages)

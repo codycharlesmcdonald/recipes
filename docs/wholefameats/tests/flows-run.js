@@ -1,12 +1,13 @@
 // Drives the real pages: loads ../index.html in a frame on the same origin, goes to an address, clicks, types
 // and reads what the page shows. Loaded only by flows.js, and only on this computer (see local-only.js),
 // because it empties and fills the site's own storage. Run with tools/run_tests.py <site> tests/flows.html
-import { browseHash, haystack, narrow, chapterList, chapterOf, mergedLines, daysLabel, shortTime, totalText, timeFacts, slug, isNoAlcohol, countText } from "../js/lib.js";
+import { browseHash, haystack, narrow, chapterList, chapterOf, mergedLines, daysLabel, shortTime, totalText, timeFacts, slug, isNoAlcohol, countText, FEASTS, TASTES } from "../js/lib.js";
 import { realIngredients } from "../js/shopping-list.js";
 import { draftFromRecipe, recipeFromDraft, recipeFileText } from "../js/recipe-format.js";
 import { dateValue, defaultDay } from "../js/plan.js";
 import { NOT_KEPT } from "../js/state.js";
 import { joinData, sameWords } from "../js/own.js";
+import { TCD } from "../js/pages/taste.js";
 
 const frame = document.getElementById("site");
 const lines = [];
@@ -334,6 +335,35 @@ try {
     check("recipe: an unknown id is said plainly", text($("#app p")), "That recipe is not here.");
     await go("#/nowhere", "missing");
     check("an unknown address is said plainly", text($("#app p")), "There is no page at this address.");
+  });
+
+  await flow("calendar", async () => {
+    await open("#/");
+    check("calendar: the foot of Home says it and leads there", [text($(".sign-off-words")), $(".sign-off a").getAttribute("href")], ["Here\u2019s some shit I made this year!", "#/calendar"]);
+    await go("#/calendar", "calendar");
+    const here = () => [text($(".cal-head h2")), text($('.cal-views [aria-current="page"]'))];
+    check("calendar: it opens on a year of twelve months", [here()[1], $$(".cal-year > li").length, $$(".cal-mini .cal-on").length > 0], ["Year", 12, true]);
+    await go("#/calendar/2026", "calendar");
+    const dated = Object.entries(data.made).filter(([d]) => d.startsWith("2026"));
+    const colored = new Set(dated.map(([d]) => d).concat(FEASTS.map((e) => e.day), TASTES).filter((d) => d.startsWith("2026")));
+    check("calendar: a year colors every day with something on it", $$(".cal-mini .cal-on").length, colored.size);
+    check("calendar: a month with nothing in it is not a link", $$(".cal-year > li").map((x) => !!x.querySelector("a")), Array.from({ length: 12 }, (_, n) => [...colored].some((d) => Number(d.slice(5, 7)) === n + 1)));
+    await go("#/calendar/2026-12", "calendar");
+    check("calendar: a month names every recipe written down in it", [here(), $$(".cal-list .t").map(text).sort()],
+      [["December 2026", "Month"], dated.filter(([d]) => d.startsWith("2026-12")).flatMap(([, ids]) => ids.map((id) => data.recipes.find((r) => r.id === id).title))
+        .concat(FEASTS.filter((e) => e.day.startsWith("2026-12")).map((e) => e.title), TASTES.filter((d) => d.startsWith("2026-12")).map(() => "Taste test")).sort()]);
+    check("calendar: each square with something on it leads to its day", $$("a.cal-day").map((a) => a.getAttribute("href")), [...colored].filter((d) => d.startsWith("2026-12")).sort().map((d) => "#/calendar/" + d));
+    await go("#/calendar/2026-12-25", "calendar");
+    check("calendar: a feast's day shows the feast, then what was on the table", [here(), $$(".cal-open .t").map(text)],
+      [["December 25, 2026", "Day"], [FEASTS[0].title].concat(FEASTS[0].dishes.map((id) => data.recipes.find((r) => r.id === id).title))]);
+    await go("#/calendar/2026-12-24", "calendar");
+    check("calendar: a day with nothing on it says so", text($(".empty")), "Nothing written down for this day.");
+    await go("#/calendar/" + TASTES[0], "calendar");
+    check("calendar: a taste test leads to its own page and says nothing more", $$(".cal-open a.row-link").filter((a) => /^#.taste/.test(a.getAttribute("href"))).map((a) => [text(a), a.getAttribute("href")]), [["Taste testTop secret", "#/taste/" + TASTES[0]]]);
+    await go("#/taste/" + TASTES[0], "taste");
+    check("taste test: his words", [text($("h1")), text($(".taste-line"))], ["I did a taste test this day!", "That\u2019s all I can tell you. It was some top secret shit, but it tasted good as hell."]);
+    check("taste test: the button is there only with an address to go to, and the logo is a picture that is there",
+      [$$(".taste-go").map((a) => [text(a), a.href]), $$(".taste-logo img").length], [TCD.site ? [["Drink TCD", new URL(TCD.site).href]] : [], TCD.logo ? 1 : 0]);
   });
 
   await flow("saved", async () => {
@@ -1731,12 +1761,12 @@ try {
     delete win().navigator.clipboard.writeText; // the browser's own again
     const hashes = [["#/", "home"], ["#/browse", "browse"], ["#/saved", "saved"], ["#/shopping", "shopping"], ["#/prep", "prep"], ["#/draft", "draft"], ["#/draft/dlong", "draft"],
       ["#/r/pad-thai-baby", "recipe"], ["#/r/grilled-cheese", "recipe"], ["#/r/my--test-toast", "recipe"],
-      ["#/r/larp-chicken-and-sticky-rice", "recipe"], ["#/browse?time=days", "browse"], ["#/draft?copy=larp-chicken-and-sticky-rice", "draft"]];
+      ["#/r/larp-chicken-and-sticky-rice", "recipe"], ["#/browse?time=days", "browse"], ["#/calendar", "calendar"], ["#/calendar/2026-12", "calendar"], ["#/calendar/2026-12-25", "calendar"], ["#/taste/" + TASTES[0], "taste"], ["#/draft?copy=larp-chicken-and-sticky-rice", "draft"]];
     const wide = [], small = [];
     for (const [hash, page] of hashes) {
       await go(hash, page);
       if (doc().documentElement.scrollWidth > 390) wide.push(hash + " is " + doc().documentElement.scrollWidth + " wide");
-      for (const el of $$("button, #nav a, ol.doors a, ul.chapters a, a.row-link, select, textarea, input:not([type=checkbox]), summary, ul.ing label, ul.shop label, label.check, label.switch, .row.minor a")) {
+      for (const el of $$("button, #nav a, ol.doors a, ul.chapters a, a.row-link, .cal-views a, a.cal-step, a.cal-month, a.cal-day, .sign-off a, .taste-go, select, textarea, input:not([type=checkbox]), summary, ul.ing label, ul.shop label, label.check, label.switch, .row.minor a")) {
         const box = el.getBoundingClientRect();
         if (box.width && box.height < 43.5) small.push(hash + " " + (text(el) || el.id || el.type).slice(0, 30) + " is " + Math.round(box.height));
       }

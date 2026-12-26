@@ -3,6 +3,7 @@ import { fold, slug, haystack, matches, minutesText, countText, chapterList, nar
   parseRoute, nameKey, browseState, browseHash, pdfHref, scanHrefs, MAX_MINUTES,
   daysOf, daysLabel, minDays, timePicked, timeChoice, BROWSE_TIMES, MAX_DAYS, totalText, DRINKS, isNoAlcohol } from "../js/lib.js";
 import * as lib from "../js/lib.js";
+import * as made from "../js/made.js";
 import { parseIngredientLine, ingredientLine, parseIngredients, parseSteps, parseTips, emptyFields, fieldsFromRecipe, totalMinutes, timeProblem, fieldsBlank,
   draftFromRecipe, draftChanged, nothingToKeep, recipeFromDraft, draftProblems, recipeFileText, recipeFileName, cleanDraft,
   daysFromField, daysField, daysWords, daysProblem, CHAPTERS } from "../js/recipe-format.js";
@@ -396,6 +397,27 @@ check("route: the five areas", ["#/browse", "#/saved", "#/shopping", "#/prep", "
 check("route: a recipe and a draft", [routeOf("#/r/pad-thai-baby"), routeOf("#/draft/dabc123")], [["recipe", "pad-thai-baby", ""], ["draft", "dabc123", ""]]);
 check("route: a copy of a recipe as a draft", routeOf("#/draft?copy=spring-rolls"), ["draft", null, "copy=spring-rolls"]);
 check("route: browse with filters", routeOf("#/browse?chapter=Grub&q=pea+nut&time=30"), ["browse", null, "chapter=Grub&q=pea+nut&time=30"]);
+check("route: the calendar as a year, a month and a day", ["#/calendar", "#/calendar/", "#/calendar/2026", "#/calendar/2026-12", "#/calendar/2028-02-29"].map((x) => routeOf(x).slice(0, 2)),
+  [["calendar", null], ["calendar", null], ["calendar", "2026"], ["calendar", "2026-12"], ["calendar", "2028-02-29"]]);
+check("route: a date there never was is missing", ["#/calendar/2026-13", "#/calendar/2026-02-29", "#/calendar/2026-1", "#/calendar/26", "#/calendar/2026-12-25-1", "#/calendar/0000"].map((x) => routeOf(x)[0]), Array(6).fill("missing"));
+check("route: a taste test has a page on its own day alone", [routeOf("#/taste/" + lib.TASTES[0]).slice(0, 2), routeOf("#/taste/2026-05-20")[0], routeOf("#/taste/")[0]], [["taste", lib.TASTES[0]], "missing", "missing"]);
+
+// the calendar
+const calDays = made.daysMade({ made: { "2026-03-01": ["b", "gone"], "2025-12-31": ["a"], "2026-02-30": ["a"] }, recipes: [{ id: "a" }, { id: "b" }], feasts: [{ day: "2026-03-01" }, {}], tastes: ["2026-01-05"], journal: [{ date: "2026-03-01" }, { date: "" }, {}] });
+check("calendar: the days in order, without a day that never was, a recipe that is gone or an entry with no date",
+  [...calDays].map(([d, x]) => [d, x.feasts.length, x.recipes.map((r) => r.id), x.tastes.length, x.cooked.length]), [["2025-12-31", 0, ["a"], 0, 0], ["2026-01-05", 0, [], 1, 0], ["2026-03-01", 1, ["b"], 0, 1]]);
+check("calendar: what a year, a month and a day hold, in words", ["2026", "2026-03", "2026-01", "2025-12-31", "2027"].map((x) => made.tally(calDays, x)),
+  ["1 feast, 1 recipe, 1 taste test and 1 from your journal", "1 feast, 1 recipe and 1 from your journal", "1 taste test", "1 recipe", "Nothing yet"]);
+check("calendar: a month in weeks from Sunday", [made.monthWeeks("2026-12").map((w) => w.length), made.monthWeeks("2026-12")[0], made.monthWeeks("2026-02").length, made.monthWeeks("2028-02").flat().filter(Boolean).length],
+  [[7, 7, 7, 7, 7], ["", "", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05"], 4, 29]);
+check("calendar: it opens on the last year with something in it", [made.openingYear(calDays, "2026-06-01"), made.openingYear(calDays, "2027-01-02"), made.openingYear(new Map(), "2027-01-02")], ["2026", "2026", "2027"]);
+check("calendar: the arrows go a year or a month at a time and stop at the ends, and from day to day with something on it",
+  ["2025", "2026", "2025-12", "2026-01", "2026-03", "2025-12-31", "2026-01-05", "2026-02-01"].map((x) => Object.values(made.steps(calDays, x, "2026-03-02"))),
+  [["", "2026"], ["2025", ""], ["", "2026-01"], ["2025-12", "2026-02"], ["2026-02", ""], ["", "2026-01-05"], ["2025-12-31", "2026-03-01"], ["2026-01-05", "2026-03-01"]]);
+check("calendar: the same place as a year, a month and a day", ["2026", "2026-01", "2026-02-10", "2030"].map((x) => Object.values(made.views(calDays, x))),
+  [["2026", "2026-03", "2026-03-01"], ["2026", "2026-01", "2026-01-05"], ["2026", "2026-02", "2026-02-10"], ["2030", "2030-01", "2030-01-01"]]);
+check("calendar: every feast stands on its own day, with dishes that are on the site", FEASTS.map((e) => [lib.realWhen(e.day), e.dishes.filter((id) => !data.recipes.some((r) => r.id === id))]), FEASTS.map(() => [true, []]));
+check("calendar: every taste test is on a real day, once", [lib.TASTES.every((d) => d.length === 10 && lib.realWhen(d)), new Set(lib.TASTES).size], [true, lib.TASTES.length]);
 check("route: anything else is missing", ["#/nowhere", "#/r/", "#/r/Bad_Id", "#/draft/a/b"].map((x) => routeOf(x)[0]), ["missing", "missing", "missing", "missing"]);
 
 // Browse keeps what is picked in the address and nowhere else

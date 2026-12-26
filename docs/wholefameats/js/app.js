@@ -14,14 +14,16 @@ import { draft } from "./pages/draft.js";
 import { recipe } from "./pages/recipe.js";
 import { cookin } from "./pages/cookin.js";
 import { admin } from "./pages/admin.js";
+import { calendar } from "./pages/calendar.js";
+import { taste } from "./pages/taste.js";
 import { setUp as setUpInstall, updateLine, whenUpdate } from "./install.js";
 
 const FONT = "https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap";
 
 const app = document.getElementById("app");
-const PAGES = { home, browse, saved, shopping, prep, draft, recipe, cookin, admin };
+const PAGES = { home, browse, saved, shopping, prep, draft, recipe, cookin, admin, calendar, taste };
 // each page's own tone; Home and a recipe put on the tone of the dish they show
-const TONES = { browse: "butter", shopping: "mint", prep: "sky", cookin: "chili", saved: "bubblegum", draft: "lilac" };
+const TONES = { browse: "butter", shopping: "mint", prep: "sky", cookin: "chili", saved: "bubblegum", draft: "lilac", calendar: "sage", taste: "secret" };
 let data = null;
 let leave = null; // what the page on show wants done when it is left (the recipe page lets go of the screen lock)
 let unstick = null;

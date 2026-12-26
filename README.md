@@ -18,6 +18,8 @@ A family recipe site, at pantsonmyhead.com/wholefameats (the old /grub addresses
 
 A drink with no alcohol in it carries the tag `non-alcoholic`. The "Non-alcoholic only" switch in Drinks, on Home and in Browse, lists those. In `coming-soon.json` such a dish is written `{ "title": "Hot Cocoa", "tags": ["non-alcoholic"] }`.
 
+The calendar (`#/calendar`, from the foot of Home) shows what was made when, as a year, a month or a day. `made.json` holds the days: `"2026-12-05": ["recipe-id"]`, the date on each recipe's notebook page. Add a new recipe's id there when its page has a date; `build.py` stops on an unknown id or a date that never was. Feasts carry their own `day` and `dishes` in `FEASTS` (`js/lib.js`), and taste tests are bare dates in `TASTES`. Never write what was tasted anywhere in this repository: it is confidential and this is public.
+
 Dishes with no recipe yet are named in `coming-soon.json`, by chapter. `build.py` adds them to the data file and Home lists them among the recipes by title, in a lighter grey, ending in "(coming soon)". One drops off by itself once a recipe with the same title is in `recipes/`.
 
 After changing a recipe: raise its `version` by one, then run `make_pdf.py` on it, then `build.py`. The PDF of the version before is removed by `make_pdf.py`, so the site only ever holds the PDF it links to. A new recipe takes the same two steps, `make_pdf.py` then `build.py`, and the tests name any recipe that has no PDF yet.

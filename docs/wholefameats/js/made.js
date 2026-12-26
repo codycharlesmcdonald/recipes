@@ -1,0 +1,72 @@
+// What was made on which day, for the calendar (pages/calendar.js). Nothing here touches the page. A day is
+// "2026-12-25", a month "2026-12" and a year "2026", so they sort as text and one is the start of the other.
+import { countText, realWhen } from "./lib.js";
+
+const two = (n) => String(n).padStart(2, "0");
+
+// Every day with something on it, the earliest first: a Map of day -> { feasts, recipes, tastes, cooked }.
+//   made      day -> ids of recipes, the dates on their notebook pages (made.json, through tools/build.py)
+//   feasts    lib.js's FEASTS, each on its own day
+//   tastes    lib.js's TASTES, the days of a taste test; what was tasted is never said
+//   journal   what this device's What's cookin' holds; an entry with no date has no day to stand on
+export function daysMade({ made = {}, recipes = [], feasts = [], tastes = [], journal = [] }) {
+  const byId = new Map(recipes.map((r) => [r.id, r])), days = new Map();
+  const on = (day) => { if (!days.has(day)) days.set(day, { feasts: [], recipes: [], tastes: [], cooked: [] }); return days.get(day); };
+  const real = (day) => typeof day === "string" && day.length === 10 && realWhen(day);
+  for (const [day, ids] of Object.entries(made)) for (const id of real(day) && Array.isArray(ids) ? ids : []) if (byId.has(id)) on(day).recipes.push(byId.get(id));
+  for (const f of feasts) if (real(f.day)) on(f.day).feasts.push(f);
+  for (const d of tastes) if (real(d)) on(d).tastes.push(d);
+  for (const e of journal) if (real(e.date)) on(e.date).cooked.push(e);
+  return new Map([...days].sort((a, b) => (a[0] < b[0] ? -1 : 1)));
+}
+
+// the days with something on them inside a year, a month or a day
+export function daysIn(days, when) { return [...days.keys()].filter((d) => d.startsWith(when)); }
+
+// "1 feast and 17 recipes", "2 recipes and 1 from your journal", "Nothing yet"
+export function tally(days, when) {
+  let feasts = 0, recipes = 0, tastes = 0, cooked = 0;
+  for (const d of daysIn(days, when)) { const x = days.get(d); feasts += x.feasts.length; recipes += x.recipes.length; tastes += x.tastes.length; cooked += x.cooked.length; }
+  const parts = [feasts && countText(feasts, "feast", "feasts"), recipes && countText(recipes, "recipe", "recipes"), tastes && countText(tastes, "taste test", "taste tests"), cooked && cooked + " from your journal"].filter(Boolean);
+  const last = parts.pop();
+  return parts.length ? parts.join(", ") + " and " + last : last || "Nothing yet";
+}
+
+// a month as weeks of seven, Sunday first, with "" where a week runs into the month before or after
+export function monthWeeks(month) {
+  const [y, m] = month.split("-").map(Number);
+  const cells = Array(new Date(y, m - 1, 1).getDay()).fill("");
+  for (let d = 1; d <= new Date(y, m, 0).getDate(); d += 1) cells.push(month + "-" + two(d));
+  while (cells.length % 7) cells.push("");
+  return Array.from({ length: cells.length / 7 }, (_, n) => cells.slice(n * 7, n * 7 + 7));
+}
+
+// The year the calendar opens on: the last one with something on it that has begun, so that in the first days of
+// January it does not open on an empty year.
+export function openingYear(days, today) {
+  const years = [...days.keys()].map((d) => d.slice(0, 4));
+  return years.filter((y) => y <= today.slice(0, 4)).pop() || years[0] || today.slice(0, 4);
+}
+
+// Where the arrows beside a year, a month or a day lead, "" for nowhere. A year or a month steps to the next one, no
+// further than the first and the last with something on them (or today's). A day steps to the next with something on it.
+export function steps(days, when, today) {
+  const all = [...days.keys()];
+  if (when.length === 10) return { before: all.filter((d) => d < when).pop() || "", after: all.find((d) => d > when) || "" };
+  const size = when.length, marks = all.concat(today).map((d) => d.slice(0, size)).sort();
+  const [y, m = 1] = when.split("-").map(Number);
+  const move = (by) => {
+    if (size === 4) return String(y + by);
+    const d = new Date(y, m - 1 + by, 1);
+    return d.getFullYear() + "-" + two(d.getMonth() + 1);
+  };
+  const before = move(-1), after = move(1);
+  return { before: before >= marks[0] ? before : "", after: after <= marks[marks.length - 1] ? after : "" };
+}
+
+// The same place seen as a year, a month and a day. Going closer in lands on the last day with something on it there.
+export function views(days, when) {
+  const last = daysIn(days, when).pop();
+  const month = when.length >= 7 ? when.slice(0, 7) : last ? last.slice(0, 7) : when + "-01";
+  return { year: when.slice(0, 4), month, day: when.length === 10 ? when : last || month + "-01" };
+}
