@@ -33,7 +33,13 @@ button.star:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px
 button.star[aria-pressed="true"] .star-icon { fill: var(--gold); }
 .roast { width: 100%; max-width: 600px; margin: 20px auto 0; }
 /* the edge of the tablecloth the platter stands on */
-.cloth { height: 34px; margin-top: -8px; background: radial-gradient(circle at 17px 12px, var(--cream) 16.5px, transparent 17px) 0 0 / 34px 34px repeat-x, linear-gradient(var(--cream) 13px, transparent 13px); }
+.cloth { position: relative; z-index: 1; height: 34px; margin-top: -8px; background: radial-gradient(circle at 17px 12px, var(--cream) 16.5px, transparent 17px) 0 0 / 34px 34px repeat-x, linear-gradient(var(--cream) 13px, transparent 13px); }
+/* The photographs. The cloth hangs over the top edge of the first one, which runs the full width of the page. */
+img { display: block; height: auto; }
+.plate { width: 100%; max-width: 1600px; margin: -21px auto 0; aspect-ratio: 4 / 3; object-fit: cover; }
+.photo { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.spread > .photo { margin-top: 28px; }
+.pair { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
 main { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
 section { padding-top: 52px; }
@@ -53,7 +59,19 @@ footer a { display: inline-block; padding: 10px 0; }
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: end; padding-top: 64px; }
   .hero-words { padding-bottom: 72px; }
   h1 { font-size: clamp(3.4rem, 7.4vw, 5.7rem); }
-  .dishes { grid-template-columns: 1fr 1fr; gap: 56px 48px; }
+  .plate { aspect-ratio: 2 / 1; }
+  section { padding-top: 88px; }
+  /* a photograph beside its dishes, on the left, then on the right */
+  .spread { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; column-gap: 64px; }
+  .spread > .photo { grid-area: 1 / 1 / 3 / 2; margin-top: 0; align-self: start; }
+  .spread > h2 { grid-area: 1 / 2; align-self: end; }
+  .spread > .dishes { grid-area: 2 / 2; align-self: start; }
+  .flip { grid-template-rows: auto 1fr auto; }
+  .flip > .photo { grid-area: 1 / 2 / 3 / 3; }
+  .flip > h2 { grid-area: 1 / 1; }
+  .flip > .dishes { grid-area: 2 / 1 / 4 / 2; }
+  .pair { grid-area: 3 / 2; margin-top: 12px; }
+  .dishes { gap: 40px; }
   .dish { grid-template-columns: 136px minmax(0, 1fr); gap: 26px; }
   .dish-art { width: 136px; height: 136px; }
 }

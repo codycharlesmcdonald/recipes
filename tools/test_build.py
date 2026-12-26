@@ -385,6 +385,24 @@ class EventPages(unittest.TestCase):
             self.assertTrue(ids, page)
             self.assertEqual([i for i in ids if not os.path.exists(os.path.join(ROOT, "recipes", i + ".json"))], [], page)
 
+    def test_every_picture_is_there_and_says_nothing_about_where_it_was_taken(self):
+        for page in glob.glob(os.path.join(ROOT, "docs", "wholefameats", "events", "*", "index.html")):
+            with open(page, encoding="utf-8") as fh:
+                text = fh.read()
+            names = set(re.findall(r'[\w-]+\.webp', text))
+            here = {os.path.basename(p) for p in glob.glob(os.path.join(os.path.dirname(page), "*.webp"))}
+            self.assertEqual(names, here, page)
+            for name in here:
+                with open(os.path.join(os.path.dirname(page), name), "rb") as fh:
+                    data = fh.read()
+                parts, at = [], 12  # a WebP file is a run of named parts; the camera's notes would be in one of their own
+                while at < len(data):
+                    parts.append(data[at:at + 4])
+                    size = int.from_bytes(data[at + 4:at + 8], "little")
+                    at += 8 + size + size % 2
+                self.assertTrue(parts, name)
+                self.assertEqual([p for p in parts if p in (b"EXIF", b"XMP ")], [], name)
+
     def test_every_feast_the_search_finds_has_its_page(self):
         with open(os.path.join(ROOT, "docs", "wholefameats", "js", "lib.js"), encoding="utf-8") as fh:
             found = re.findall(r'title: "([^"]+)", href: "(events/[a-z0-9-]+/)"', fh.read())
