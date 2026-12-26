@@ -1,7 +1,7 @@
 // Drives the real pages: loads ../index.html in a frame on the same origin, goes to an address, clicks, types
 // and reads what the page shows. Loaded only by flows.js, and only on this computer (see local-only.js),
 // because it empties and fills the site's own storage. Run with tools/run_tests.py <site> tests/flows.html
-import { browseHash, haystack, narrow, chapterList, chapterOf, mergedLines, daysLabel, shortTime, totalText, timeFacts, slug, isNoAlcohol } from "../js/lib.js";
+import { browseHash, haystack, narrow, chapterList, chapterOf, mergedLines, daysLabel, shortTime, totalText, timeFacts, slug, isNoAlcohol, countText } from "../js/lib.js";
 import { realIngredients } from "../js/shopping-list.js";
 import { draftFromRecipe, recipeFromDraft, recipeFileText } from "../js/recipe-format.js";
 import { dateValue, defaultDay } from "../js/plan.js";
@@ -229,6 +229,12 @@ try {
     check("browse: search narrows the list", [rowTitles(), peanut.length > 0 && peanut.length < data.recipes.length], [peanut, true]);
     check("browse: the count says so", text($(".count")), peanut.length + (peanut.length === 1 ? " recipe" : " recipes") + " of " + data.recipes.length);
     check("browse: the address follows the search", [win().location.hash, app().dataset.hash], ["#/browse?q=peanut", "#/browse?q=peanut"]);
+    type($("#search"), "christmas din");
+    check("browse: a dinner comes up in the search, with its date and no star", [rowTitles(), text($(".results .row-link .m")), $(".results .row-link").getAttribute("href"), $$(".results .star").length, text($(".count")), $(".results .empty")],
+      [["Casey & Cody\u2019s Christmas"], "December 25, 2026", "events/christmas/", 0, "1 dinner", null]);
+    type($("#search"), "dinner");
+    check("browse: and beside the recipes that match too", [rowTitles(), text($(".count"))],
+      [["Casey & Cody\u2019s Christmas"].concat(narrow(data.recipes, { query: "dinner" }).map((r) => r.title)), "1 dinner and " + countText(narrow(data.recipes, { query: "dinner" }).length, "recipe", "recipes") + " of " + data.recipes.length]);
     type($("#search"), "zzzz");
     check("browse: nothing found is said plainly", [rowTitles(), text($(".results .empty"))], [[], "Nothing matches that. Try one word, like an ingredient, or take a filter off."]);
     type($("#search"), "");

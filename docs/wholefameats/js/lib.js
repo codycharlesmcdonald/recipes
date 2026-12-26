@@ -178,6 +178,19 @@ export function narrow(recipes, { query = "", chapter = "", noAlcohol = false, m
     && (!least || daysOf(r) >= least));
 }
 
+// The pages under events/, one dinner each. They are not recipes and no list shows them: typing in the search is
+// what finds one (Cody, Dec 25, 2026). words is what finds it besides its title.
+export const EVENTS = [
+  { title: "Casey & Cody\u2019s Christmas", href: "events/christmas/", when: "December 25, 2026", words: "christmas dinner xmas holiday december rib roast" },
+];
+
+export function findEvents({ query = "", chapter = "", maxMinutes = 0, minDays: least = 0 } = {}) {
+  // From the third letter on, so a dinner does not come and go while another word is being typed, and never with a
+  // chapter or a time picked: a dinner has neither. A search that asks for nothing ("recipes") finds none.
+  if (fold(query).length < 3 || chapter || maxMinutes || least || matches([], query)) return [];
+  return EVENTS.filter((e) => matches(fold(e.title + " " + e.words).split(" "), query));
+}
+
 export function timeFacts(r) {
   // what the recipe page says about time. A guessed total is said to be a guess in plain words.
   const counted = r.total_minutes > 0 ? totalText(r.total_minutes, daysOf(r)) : "";

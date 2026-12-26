@@ -23,6 +23,12 @@ export function starButton(r, { withText = false, onChange = null } = {}) {
   return b;
 }
 
+// the dinners under events/ that a search found: a title and its date, with no star, for they are not recipes
+export function eventRows(list) {
+  return h("ul", { class: "rows" }, list.map((e) => h("li", {},
+    h("a", { class: "row-link", href: e.href }, h("span", { class: "t" }, e.title), h("span", { class: "m" }, e.when)))));
+}
+
 // mark: false leaves out the Yours mark, for a list where every row is his own (Draft's Your recipes)
 export function recipeRows(list, { showChapter = false, onStar = null, mark = true } = {}) {
   return h("ul", { class: "rows" }, list.map((r) => h("li", {},

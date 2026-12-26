@@ -4,8 +4,8 @@
 // that need more than one day) and nowhere else, so Back and a reload come back to the same list, and the
 // plain Browse link always shows every recipe.
 import { h, put } from "../dom.js";
-import { narrow, chapterList, chapterOf, countText, browseState, browseHash, timePicked, timeChoice, BROWSE_TIMES, DRINKS } from "../lib.js";
-import { recipeRows } from "../lists.js";
+import { narrow, findEvents, chapterList, chapterOf, countText, browseState, browseHash, timePicked, timeChoice, BROWSE_TIMES, DRINKS } from "../lib.js";
+import { recipeRows, eventRows } from "../lists.js";
 import { art, toneOf } from "../art.js";
 import { SITE_TITLE } from "./home.js";
 
@@ -46,9 +46,12 @@ export function browse(app, data, route) {
     dryBox.checked = Boolean(picked.noAlcohol);
     const found = narrow(data.recipes, picked);
     const narrowed = Boolean(picked.query.trim() || picked.chapter || timeChoice(picked));
-    count.textContent = countText(found.length, "recipe", "recipes") + (narrowed ? " of " + data.recipes.length : "");
+    const dinners = findEvents(picked);
+    count.textContent = (dinners.length ? countText(dinners.length, "dinner", "dinners") + (found.length ? " and " : "") : "")
+      + (found.length || !dinners.length ? countText(found.length, "recipe", "recipes") + (narrowed ? " of " + data.recipes.length : "") : "");
     results.replaceChildren();
-    if (!found.length) {
+    if (dinners.length) results.append(h("h2", { "data-tone": toneOf("Dinner") }, art("Dinner"), "Dinner"), eventRows(dinners));
+    else if (!found.length) {
       const onlyChapter = picked.chapter && !picked.query.trim() && !timeChoice(picked) && !picked.noAlcohol;
       results.append(h("p", { class: "empty" }, onlyChapter ? "Nothing in " + picked.chapter + " yet."
         : "Nothing matches that. Try one word, like an ingredient, or take a filter off."));

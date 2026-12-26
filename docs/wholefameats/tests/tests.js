@@ -1,4 +1,4 @@
-import { fold, slug, haystack, matches, minutesText, countText, chapterList, narrow, timeFacts, shortTime, ingredientText, amountText,
+import { fold, slug, haystack, matches, minutesText, countText, chapterList, narrow, findEvents, timeFacts, shortTime, ingredientText, amountText,
   mergedLines, shoppingLine, isoStamp, buildIcs, buildPlanIcs, icsFileName, planFileName,
   parseRoute, nameKey, browseState, browseHash, pdfHref, scanHrefs, MAX_MINUTES,
   daysOf, daysLabel, minDays, timePicked, timeChoice, BROWSE_TIMES, MAX_DAYS, totalText, DRINKS, isNoAlcohol } from "../js/lib.js";
@@ -51,6 +51,13 @@ check("search section", matches(words, "grub"), true);
 check("search skips joke lines", matches(words, "drummers"), false);
 check("search miss", matches(words, "chicken"), false);
 check("empty search matches", matches(words, "  "), true);
+{
+  const dinners = (typed, more = {}) => findEvents({ query: typed, ...more }).map((e) => e.href);
+  const xmas = ["events/christmas/"];
+  check("a dinner is found by its name, its people, its day and its roast", ["christmas", "Christmas din", "xmas", "casey", "Casey & Cody", "rib roast", "holiday"].map((t) => dinners(t)), Array(7).fill(xmas));
+  check("a dinner stays out of every other search", ["", "ch", "chicken", "peanut", "recipes", "christmas cookies"].map((t) => dinners(t)), Array(6).fill([]));
+  check("and out of a chapter and a time", [dinners("christmas", { chapter: "Drinks" }), dinners("christmas", { maxMinutes: 30 }), dinners("christmas", { minDays: 2 })], [[], [], []]);
+}
 
 check("ingredient text", ingredientText({ qty: "2", unit: "cloves", name: "garlic", note: "smashed" }), "2 cloves garlic, smashed");
 check("ingredient no amount", ingredientText({ qty: "", unit: "", name: "ice", note: "" }), "ice");
