@@ -1,7 +1,7 @@
 // Rows of recipes with a star on each, and the star itself. Used by Browse, Saved and the recipe page.
 import { h, starIcon } from "./dom.js";
 import { art, toneOf } from "./art.js";
-import { shortTime, chapterOf, FEASTS } from "./lib.js";
+import { shortTime, chapterOf, MEALS } from "./lib.js";
 import { isStarred, setStar } from "./state.js";
 import { daysMark, ownMark } from "./recipe-view.js";
 
@@ -23,18 +23,18 @@ export function starButton(r, { withText = false, onChange = null } = {}) {
   return b;
 }
 
-// a feast under events/: its date stands where a recipe has its time
-function feastRow(e, { showChapter, onStar }) {
+// a meal under events/: its date stands where a recipe has its time
+function mealRow(e, { showChapter, onStar }) {
   return h("li", {},
-    showChapter ? h("span", { class: "thumb", "data-tone": toneOf("Feasts") }, art("Feasts")) : null,
-    h("a", { class: "row-link", href: e.href }, h("span", { class: "t" }, e.title), h("span", { class: "m" }, (showChapter ? "Feast, " : "") + e.when)),
+    showChapter ? h("span", { class: "thumb", "data-tone": toneOf("Meals") }, art("Meals")) : null,
+    h("a", { class: "row-link", href: e.href }, h("span", { class: "t" }, e.title), h("span", { class: "m" }, (showChapter ? "Meal, " : "") + e.when)),
     starButton(e, { onChange: onStar }));
 }
 
-// The list may hold feasts among the recipes. mark: false leaves out the Yours mark, for a list where every row is
+// The list may hold meals among the recipes. mark: false leaves out the Yours mark, for a list where every row is
 // his own (Draft's Your recipes).
 export function recipeRows(list, { showChapter = false, onStar = null, mark = true } = {}) {
-  return h("ul", { class: "rows" }, list.map((r) => (FEASTS.includes(r) ? feastRow(r, { showChapter, onStar }) : h("li", {},
+  return h("ul", { class: "rows" }, list.map((r) => (MEALS.includes(r) ? mealRow(r, { showChapter, onStar }) : h("li", {},
     showChapter ? h("span", { class: "thumb", "data-tone": toneOf(chapterOf(r)) }, art(chapterOf(r))) : null,
     h("a", { class: "row-link", href: "#/r/" + r.id },
       h("span", { class: "t" }, r.title),

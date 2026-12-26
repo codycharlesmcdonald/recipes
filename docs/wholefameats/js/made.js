@@ -4,17 +4,17 @@ import { countText, realWhen } from "./lib.js";
 
 const two = (n) => String(n).padStart(2, "0");
 
-// Every day with something on it, the earliest first: a Map of day -> { feasts, recipes, tastes, cooked }.
+// Every day with something on it, the earliest first: a Map of day -> { meals, recipes, tastes, cooked }.
 //   made      day -> ids of recipes, the dates on their notebook pages (made.json, through tools/build.py)
-//   feasts    lib.js's FEASTS, each on its own day
+//   meals    lib.js's MEALS, each on its own day
 //   tastes    lib.js's TASTES, the days of a taste test; what was tasted is never said
 //   journal   what this device's What's cookin' holds; an entry with no date has no day to stand on
-export function daysMade({ made = {}, recipes = [], feasts = [], tastes = [], journal = [] }) {
+export function daysMade({ made = {}, recipes = [], meals = [], tastes = [], journal = [] }) {
   const byId = new Map(recipes.map((r) => [r.id, r])), days = new Map();
-  const on = (day) => { if (!days.has(day)) days.set(day, { feasts: [], recipes: [], tastes: [], cooked: [] }); return days.get(day); };
+  const on = (day) => { if (!days.has(day)) days.set(day, { meals: [], recipes: [], tastes: [], cooked: [] }); return days.get(day); };
   const real = (day) => typeof day === "string" && day.length === 10 && realWhen(day);
   for (const [day, ids] of Object.entries(made)) for (const id of real(day) && Array.isArray(ids) ? ids : []) if (byId.has(id)) on(day).recipes.push(byId.get(id));
-  for (const f of feasts) if (real(f.day)) on(f.day).feasts.push(f);
+  for (const f of meals) if (real(f.day)) on(f.day).meals.push(f);
   for (const d of tastes) if (real(d)) on(d).tastes.push(d);
   for (const e of journal) if (real(e.date)) on(e.date).cooked.push(e);
   return new Map([...days].sort((a, b) => (a[0] < b[0] ? -1 : 1)));
@@ -23,11 +23,12 @@ export function daysMade({ made = {}, recipes = [], feasts = [], tastes = [], jo
 // the days with something on them inside a year, a month or a day
 export function daysIn(days, when) { return [...days.keys()].filter((d) => d.startsWith(when)); }
 
-// "1 feast and 17 recipes", "2 recipes and 1 from your journal", "Nothing yet"
+// "1 meal and 17 recipes", "2 recipes and 1 from your journal", "Nothing yet". Said by a screen reader where the page
+// shows colours; it is not written out on the calendar (Cody, Dec 26, 2026).
 export function tally(days, when) {
-  let feasts = 0, recipes = 0, tastes = 0, cooked = 0;
-  for (const d of daysIn(days, when)) { const x = days.get(d); feasts += x.feasts.length; recipes += x.recipes.length; tastes += x.tastes.length; cooked += x.cooked.length; }
-  const parts = [feasts && countText(feasts, "feast", "feasts"), recipes && countText(recipes, "recipe", "recipes"), tastes && countText(tastes, "taste test", "taste tests"), cooked && cooked + " from your journal"].filter(Boolean);
+  let meals = 0, recipes = 0, tastes = 0, cooked = 0;
+  for (const d of daysIn(days, when)) { const x = days.get(d); meals += x.meals.length; recipes += x.recipes.length; tastes += x.tastes.length; cooked += x.cooked.length; }
+  const parts = [meals && countText(meals, "meal", "meals"), recipes && countText(recipes, "recipe", "recipes"), tastes && countText(tastes, "taste test", "taste tests"), cooked && cooked + " from your journal"].filter(Boolean);
   const last = parts.pop();
   return parts.length ? parts.join(", ") + " and " + last : last || "Nothing yet";
 }

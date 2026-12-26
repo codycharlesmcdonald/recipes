@@ -1,7 +1,7 @@
 // Drives the real pages: loads ../index.html in a frame on the same origin, goes to an address, clicks, types
 // and reads what the page shows. Loaded only by flows.js, and only on this computer (see local-only.js),
 // because it empties and fills the site's own storage. Run with tools/run_tests.py <site> tests/flows.html
-import { browseHash, haystack, narrow, chapterList, chapterOf, mergedLines, daysLabel, shortTime, totalText, timeFacts, slug, isNoAlcohol, countText, FEASTS, TASTES } from "../js/lib.js";
+import { browseHash, haystack, narrow, chapterList, chapterOf, mergedLines, daysLabel, shortTime, totalText, timeFacts, slug, isNoAlcohol, countText, MEALS, TASTES } from "../js/lib.js";
 import { realIngredients } from "../js/shopping-list.js";
 import { draftFromRecipe, recipeFromDraft, recipeFileText } from "../js/recipe-format.js";
 import { dateValue, defaultDay } from "../js/plan.js";
@@ -231,11 +231,11 @@ try {
     check("browse: the count says so", text($(".count")), peanut.length + (peanut.length === 1 ? " recipe" : " recipes") + " of " + data.recipes.length);
     check("browse: the address follows the search", [win().location.hash, app().dataset.hash], ["#/browse?q=peanut", "#/browse?q=peanut"]);
     type($("#search"), "christmas din");
-    check("browse: a feast comes up in the search, with its date and a star", [rowTitles(), text($(".results .row-link .m")), $(".results .row-link").getAttribute("href"), $$(".results .star").length, text($(".count")), $(".results .empty")],
-      [["Casey & Cody\u2019s Christmas"], "December 25, 2026", "events/christmas/", 1, "1 feast", null]);
+    check("browse: a meal comes up in the search, with its date and a star", [rowTitles(), text($(".results .row-link .m")), $(".results .row-link").getAttribute("href"), $$(".results .star").length, text($(".count")), $(".results .empty")],
+      [["Casey & Cody\u2019s Christmas"], "December 25, 2026", "events/christmas/", 1, "1 meal", null]);
     type($("#search"), "dinner");
     check("browse: and beside the recipes that match too", [rowTitles(), text($(".count"))],
-      [["Casey & Cody\u2019s Christmas"].concat(narrow(data.recipes, { query: "dinner" }).map((r) => r.title)), "1 feast and " + countText(narrow(data.recipes, { query: "dinner" }).length, "recipe", "recipes") + " of " + data.recipes.length]);
+      [["Casey & Cody\u2019s Christmas"].concat(narrow(data.recipes, { query: "dinner" }).map((r) => r.title)), "1 meal and " + countText(narrow(data.recipes, { query: "dinner" }).length, "recipe", "recipes") + " of " + data.recipes.length]);
     type($("#search"), "zzzz");
     check("browse: nothing found is said plainly", [rowTitles(), text($(".results .empty"))], [[], "Nothing matches that. Try one word, like an ingredient, or take a filter off."]);
     type($("#search"), "");
@@ -342,23 +342,24 @@ try {
     const homeYear = $(".home-year .button").getAttribute("href").slice(-4);
     check("calendar: the foot of Home is the year itself, under his words, each month with something in it leading to its page",
       [text($(".home-year h2")), $$(".home-year .cal-year > li").length, $$(".home-year a.cal-month").map((a) => a.getAttribute("href"))],
-      ["Here\u2019s some shit I made this year!", 12, [...new Set(Object.keys(data.made).concat(FEASTS.map((e) => e.day), TASTES).filter((d) => d.startsWith(homeYear)).map((d) => "#/calendar/" + d.slice(0, 7)))].sort()]);
+      ["Here\u2019s some shit I made this year!", 12, [...new Set(Object.keys(data.made).concat(MEALS.map((e) => e.day), TASTES).filter((d) => d.startsWith(homeYear)).map((d) => "#/calendar/" + d.slice(0, 7)))].sort()]);
     await go("#/calendar", "calendar");
     const here = () => [text($(".cal-head h2")), text($('.cal-views [aria-current="page"]'))];
     check("calendar: it opens on a year of twelve months", [here()[1], $$(".cal-year > li").length, $$(".cal-mini .cal-on").length > 0], ["Year", 12, true]);
     await go("#/calendar/2026", "calendar");
     const dated = Object.entries(data.made).filter(([d]) => d.startsWith("2026"));
-    const colored = new Set(dated.map(([d]) => d).concat(FEASTS.map((e) => e.day), TASTES).filter((d) => d.startsWith("2026")));
+    const colored = new Set(dated.map(([d]) => d).concat(MEALS.map((e) => e.day), TASTES).filter((d) => d.startsWith("2026")));
     check("calendar: a year colors every day with something on it", $$(".cal-mini .cal-on").length, colored.size);
     check("calendar: a month with nothing in it is not a link", $$(".cal-year > li").map((x) => !!x.querySelector("a")), Array.from({ length: 12 }, (_, n) => [...colored].some((d) => Number(d.slice(5, 7)) === n + 1)));
     await go("#/calendar/2026-12", "calendar");
     check("calendar: a month names every recipe written down in it", [here(), $$(".cal-list .t").map(text).sort()],
       [["December 2026", "Month"], dated.filter(([d]) => d.startsWith("2026-12")).flatMap(([, ids]) => ids.map((id) => data.recipes.find((r) => r.id === id).title))
-        .concat(FEASTS.filter((e) => e.day.startsWith("2026-12")).map((e) => e.title), TASTES.filter((d) => d.startsWith("2026-12")).map(() => "Taste test")).sort()]);
+        .concat(MEALS.filter((e) => e.day.startsWith("2026-12")).map((e) => e.title), TASTES.filter((d) => d.startsWith("2026-12")).map(() => "Taste test")).sort()]);
+    check("calendar: nothing is counted out on it", [$$(".cal-under").length, /\d (meal|recipe|taste)/.test($$("#app p").map(text).join(" "))], [0, false]);
     check("calendar: each square with something on it leads to its day", $$("a.cal-day").map((a) => a.getAttribute("href")), [...colored].filter((d) => d.startsWith("2026-12")).sort().map((d) => "#/calendar/" + d));
     await go("#/calendar/2026-12-25", "calendar");
-    check("calendar: a feast's day shows the feast, then what was on the table", [here(), $$(".cal-open .t").map(text)],
-      [["December 25, 2026", "Day"], [FEASTS[0].title].concat(FEASTS[0].dishes.map((id) => data.recipes.find((r) => r.id === id).title))]);
+    check("calendar: a meal's day shows the meal, then what was on the table", [here(), $$(".cal-open .t").map(text)],
+      [["December 25, 2026", "Day"], [MEALS[0].title].concat(MEALS[0].dishes.map((id) => data.recipes.find((r) => r.id === id).title))]);
     await go("#/calendar/2026-12-24", "calendar");
     check("calendar: a day with nothing on it says so", text($(".empty")), "Nothing written down for this day.");
     await go("#/calendar/" + TASTES[0], "calendar");
@@ -403,32 +404,32 @@ try {
     await go("#/", "home");
     check("home: the saved count", doorCounts().Saved, "1 saved");
 
-    // a feast is saved from its own page, and from the search
+    // a meal is saved from its own page, and from the search
     const XMAS = "Casey & Cody\u2019s Christmas";
-    const feastPage = async () => {
+    const mealPage = async () => {
       await new Promise((res) => { frame.addEventListener("load", res, { once: true }); frame.src = "../events/christmas/index.html"; });
-      return until("the feast's Save button", () => $("#save button.star"));
+      return until("the meal's Save button", () => $("#save button.star"));
     };
-    let save = await feastPage();
-    check("feast: its page has the Save button, off", [text(save), save.getAttribute("aria-pressed")], ["Save", "false"]);
+    let save = await mealPage();
+    check("meal: its page has the Save button, off", [text(save), save.getAttribute("aria-pressed")], ["Save", "false"]);
     save.click();
-    check("feast: saved", [text(save), save.getAttribute("aria-pressed")], ["Saved", "true"]);
+    check("meal: saved", [text(save), save.getAttribute("aria-pressed")], ["Saved", "true"]);
     await open("#/saved");
-    check("feast: it is on Saved with the recipes, newest first, with its date", [rowTitles(), text($(".row-link .m")), $(".row-link").getAttribute("href"), text($(".count"))],
-      [[XMAS, "Pad Thai, Baby"], "Feast, December 25, 2026", "events/christmas/", "1 feast and 1 recipe. Kept on this device."]);
-    audit("saved, with a feast");
+    check("meal: it is on Saved with the recipes, newest first, with its date", [rowTitles(), text($(".row-link .m")), $(".row-link").getAttribute("href"), text($(".count"))],
+      [[XMAS, "Pad Thai, Baby"], "Meal, December 25, 2026", "events/christmas/", "1 meal and 1 recipe. Kept on this device."]);
+    audit("saved, with a meal");
     await go("#/", "home");
-    check("home: the saved count has the feast", doorCounts().Saved, "2 saved");
+    check("home: the saved count has the meal", doorCounts().Saved, "2 saved");
     await go("#/browse?q=christmas", "browse");
-    check("feast: its star is on in the search too", $(".results button.star").getAttribute("aria-pressed"), "true");
+    check("meal: its star is on in the search too", $(".results button.star").getAttribute("aria-pressed"), "true");
     $(".results button.star").click();
-    save = await feastPage();
-    check("feast: taken off in the search, it is off on its page", save.getAttribute("aria-pressed"), "false");
+    save = await mealPage();
+    check("meal: taken off in the search, it is off on its page", save.getAttribute("aria-pressed"), "false");
     await open("#/saved");
-    check("feast: and off Saved", rowTitles(), ["Pad Thai, Baby"]);
+    check("meal: and off Saved", rowTitles(), ["Pad Thai, Baby"]);
     store("stars", ["feast--christmas-2026", "pad-thai-baby"]);
     win().dispatchEvent(new (win().PageTransitionEvent)("pageshow", { persisted: true }));
-    check("feast: Back from its page draws the stars again", rowTitles(), [XMAS, "Pad Thai, Baby"]);
+    check("meal: Back from its page draws the stars again", rowTitles(), [XMAS, "Pad Thai, Baby"]);
     store("stars", ["pad-thai-baby"]);
     await open("#/");
   });

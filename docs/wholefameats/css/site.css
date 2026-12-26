@@ -720,7 +720,7 @@ ol.journal > li { border-bottom: 1px solid var(--line); padding: 14px 0; }
 /* ---------- the foot of Home, and the calendar it leads to (js/pages/calendar.js) ---------- */
 .home-year { margin-top: 56px; }
 .home-year h2 { font-size: clamp(30px, 8.4vw, 46px); line-height: 1.1; margin: 0 0 8px; text-wrap: balance; }
-.home-year .count { margin: 0 0 22px; color: var(--ink-soft); }
+.home-year .cal-under { margin: 0 0 22px; }
 .home-year .cal-year + p { margin-top: 28px; }
 /* here a day is a dot and a month is the thing to tap, so that the whole year fits on a phone's screen */
 .home-year .cal-mini { gap: 3px; }
@@ -734,7 +734,8 @@ ol.journal > li { border-bottom: 1px solid var(--line); padding: 14px 0; }
 .cal-head h2 { margin: 0; text-wrap: balance; }
 .cal-step { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; color: var(--ink); }
 .cal-step svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.cal-count { margin: 2px 0 22px; color: var(--ink-soft); }
+.cal-head { margin-bottom: 18px; }
+.cal-under { margin: -14px 0 22px; color: var(--ink-soft); }
 .cal-about { margin-top: 36px; }
 .cal-now { box-shadow: inset 0 0 0 2px var(--accent); }
 .cal-on { background: var(--tone); }

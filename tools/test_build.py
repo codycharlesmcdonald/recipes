@@ -397,11 +397,11 @@ class Made(unittest.TestCase):
 
 
 class EventPages(unittest.TestCase):
-    def test_the_calendar_lists_the_dishes_each_feast_page_links_to(self):
+    def test_the_calendar_lists_the_dishes_each_meal_page_links_to(self):
         with open(os.path.join(ROOT, "docs", "wholefameats", "js", "lib.js"), encoding="utf-8") as fh:
-            feasts = re.findall(r'href: "(events/[a-z0-9-]+/)".*?day: "([0-9-]+)", photo: "([^"]+)",\s*dishes: \[([^\]]*)\]', fh.read(), re.S)
-        self.assertTrue(feasts)
-        for href, day, photo, dishes in feasts:
+            meals = re.findall(r'href: "(events/[a-z0-9-]+/)".*?day: "([0-9-]+)", photo: "([^"]+)",\s*dishes: \[([^\]]*)\]', fh.read(), re.S)
+        self.assertTrue(meals)
+        for href, day, photo, dishes in meals:
             with open(os.path.join(ROOT, "docs", "wholefameats", href, "index.html"), encoding="utf-8") as fh:
                 page = fh.read()
             self.assertEqual(re.findall(r'"([^"]+)"', dishes), list(dict.fromkeys(re.findall(r'href="\.\./\.\./#/r/([^"]+)"', page))), href)
@@ -435,7 +435,7 @@ class EventPages(unittest.TestCase):
                 self.assertTrue(parts, name)
                 self.assertEqual([p for p in parts if p in (b"EXIF", b"XMP ")], [], name)
 
-    def test_every_feast_the_search_finds_has_its_page(self):
+    def test_every_meal_the_search_finds_has_its_page(self):
         with open(os.path.join(ROOT, "docs", "wholefameats", "js", "lib.js"), encoding="utf-8") as fh:
             found = re.findall(r'title: "([^"]+)", href: "(events/[a-z0-9-]+/)"', fh.read())
         self.assertTrue(found)

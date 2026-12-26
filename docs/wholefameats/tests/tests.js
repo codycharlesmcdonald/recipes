@@ -1,4 +1,4 @@
-import { fold, slug, haystack, matches, minutesText, countText, chapterList, narrow, findFeasts, savedItems, countMixed, FEASTS, timeFacts, shortTime, ingredientText, amountText,
+import { fold, slug, haystack, matches, minutesText, countText, chapterList, narrow, findMeals, savedItems, countMixed, MEALS, timeFacts, shortTime, ingredientText, amountText,
   mergedLines, shoppingLine, isoStamp, buildIcs, buildPlanIcs, icsFileName, planFileName,
   parseRoute, nameKey, browseState, browseHash, pdfHref, scanHrefs, MAX_MINUTES,
   daysOf, daysLabel, minDays, timePicked, timeChoice, BROWSE_TIMES, MAX_DAYS, totalText, DRINKS, isNoAlcohol } from "../js/lib.js";
@@ -53,11 +53,11 @@ check("search skips joke lines", matches(words, "drummers"), false);
 check("search miss", matches(words, "chicken"), false);
 check("empty search matches", matches(words, "  "), true);
 {
-  const feasts = (typed, more = {}) => findFeasts({ query: typed, ...more }).map((e) => e.href);
+  const meals = (typed, more = {}) => findMeals({ query: typed, ...more }).map((e) => e.href);
   const xmas = ["events/christmas/"];
-  check("a feast is found by its name, its people, its day and its roast", ["christmas", "Christmas din", "xmas", "casey", "Casey & Cody", "rib roast", "holiday"].map((t) => feasts(t)), Array(7).fill(xmas));
-  check("a feast stays out of every other search", ["", "ch", "chicken", "peanut", "recipes", "christmas cookies"].map((t) => feasts(t)), Array(6).fill([]));
-  check("and out of a chapter and a time", [feasts("christmas", { chapter: "Drinks" }), feasts("christmas", { maxMinutes: 30 }), feasts("christmas", { minDays: 2 })], [[], [], []]);
+  check("a meal is found by its name, its people, its day and its roast", ["christmas", "Christmas din", "xmas", "casey", "Casey & Cody", "rib roast", "holiday"].map((t) => meals(t)), Array(7).fill(xmas));
+  check("a meal stays out of every other search", ["", "ch", "chicken", "peanut", "recipes", "christmas cookies"].map((t) => meals(t)), Array(6).fill([]));
+  check("and out of a chapter and a time", [meals("christmas", { chapter: "Drinks" }), meals("christmas", { maxMinutes: 30 }), meals("christmas", { minDays: 2 })], [[], [], []]);
 }
 
 check("ingredient text", ingredientText({ qty: "2", unit: "cloves", name: "garlic", note: "smashed" }), "2 cloves garlic, smashed");
@@ -329,10 +329,10 @@ check("time facts: a guess with no words of his", timeFacts({ total_minutes: 18,
 check("time facts: nothing yet", timeFacts({ total_minutes: 0 }).ready, "No total time yet");
 check("short time", [shortTime({ total_minutes: 60 }), shortTime({ total_minutes: 1440, total_minutes_estimated: true }), shortTime({ total_minutes: 1500 })], ["1 hour", "about 1 day", "1 day 1 hour"]);
 check("every guessed recipe says about, or his own words", data.recipes.filter((x) => x.total_minutes_estimated && !x.time_text && !timeFacts(x).ready.startsWith("Ready in about ")).length, 0);
-check("a star keeps a feast beside the recipes, in the order they were starred, and passes over what is gone",
-  savedItems(["pad-thai-baby", FEASTS[0].id, "no-such-recipe"], data.recipes).map((x) => x.title), [data.recipes.find((r) => r.id === "pad-thai-baby").title, FEASTS[0].title]);
-check("no feast shares its id with a recipe or another feast", [new Set(FEASTS.map((e) => e.id)).size, FEASTS.filter((e) => !/^feast--[a-z0-9-]+$/.test(e.id) || data.recipes.some((r) => r.id === e.id))], [FEASTS.length, []]);
-check("feasts and recipes counted together", [countMixed(1, 2), countMixed(1, 0), countMixed(0, 0), countMixed(2, 1, " of 9")], ["1 feast and 2 recipes", "1 feast", "0 recipes", "2 feasts and 1 recipe of 9"]);
+check("a star keeps a meal beside the recipes, in the order they were starred, and passes over what is gone",
+  savedItems(["pad-thai-baby", MEALS[0].id, "no-such-recipe"], data.recipes).map((x) => x.title), [data.recipes.find((r) => r.id === "pad-thai-baby").title, MEALS[0].title]);
+check("no meal shares its id with a recipe or another meal", [new Set(MEALS.map((e) => e.id)).size, MEALS.filter((e) => !/^feast--[a-z0-9-]+$/.test(e.id) || data.recipes.some((r) => r.id === e.id))], [MEALS.length, []]);
+check("meals and recipes counted together", [countMixed(1, 2), countMixed(1, 0), countMixed(0, 0), countMixed(2, 1, " of 9")], ["1 meal and 2 recipes", "1 meal", "0 recipes", "2 meals and 1 recipe of 9"]);
 
 // storage: the prefix, the format number, and a browser with storage switched off
 const box = new Map();
@@ -403,11 +403,11 @@ check("route: a date there never was is missing", ["#/calendar/2026-13", "#/cale
 check("route: a taste test has a page on its own day alone", [routeOf("#/taste/" + lib.TASTES[0]).slice(0, 2), routeOf("#/taste/2026-05-20")[0], routeOf("#/taste/")[0]], [["taste", lib.TASTES[0]], "missing", "missing"]);
 
 // the calendar
-const calDays = made.daysMade({ made: { "2026-03-01": ["b", "gone"], "2025-12-31": ["a"], "2026-02-30": ["a"] }, recipes: [{ id: "a" }, { id: "b" }], feasts: [{ day: "2026-03-01" }, {}], tastes: ["2026-01-05"], journal: [{ date: "2026-03-01" }, { date: "" }, {}] });
+const calDays = made.daysMade({ made: { "2026-03-01": ["b", "gone"], "2025-12-31": ["a"], "2026-02-30": ["a"] }, recipes: [{ id: "a" }, { id: "b" }], meals: [{ day: "2026-03-01" }, {}], tastes: ["2026-01-05"], journal: [{ date: "2026-03-01" }, { date: "" }, {}] });
 check("calendar: the days in order, without a day that never was, a recipe that is gone or an entry with no date",
-  [...calDays].map(([d, x]) => [d, x.feasts.length, x.recipes.map((r) => r.id), x.tastes.length, x.cooked.length]), [["2025-12-31", 0, ["a"], 0, 0], ["2026-01-05", 0, [], 1, 0], ["2026-03-01", 1, ["b"], 0, 1]]);
+  [...calDays].map(([d, x]) => [d, x.meals.length, x.recipes.map((r) => r.id), x.tastes.length, x.cooked.length]), [["2025-12-31", 0, ["a"], 0, 0], ["2026-01-05", 0, [], 1, 0], ["2026-03-01", 1, ["b"], 0, 1]]);
 check("calendar: what a year, a month and a day hold, in words", ["2026", "2026-03", "2026-01", "2025-12-31", "2027"].map((x) => made.tally(calDays, x)),
-  ["1 feast, 1 recipe, 1 taste test and 1 from your journal", "1 feast, 1 recipe and 1 from your journal", "1 taste test", "1 recipe", "Nothing yet"]);
+  ["1 meal, 1 recipe, 1 taste test and 1 from your journal", "1 meal, 1 recipe and 1 from your journal", "1 taste test", "1 recipe", "Nothing yet"]);
 check("calendar: a month in weeks from Sunday", [made.monthWeeks("2026-12").map((w) => w.length), made.monthWeeks("2026-12")[0], made.monthWeeks("2026-02").length, made.monthWeeks("2028-02").flat().filter(Boolean).length],
   [[7, 7, 7, 7, 7], ["", "", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05"], 4, 29]);
 check("calendar: it opens on the last year with something in it", [made.openingYear(calDays, "2026-06-01"), made.openingYear(calDays, "2027-01-02"), made.openingYear(new Map(), "2027-01-02")], ["2026", "2026", "2027"]);
@@ -416,7 +416,7 @@ check("calendar: the arrows go a year or a month at a time and stop at the ends,
   [["", "2026"], ["2025", ""], ["", "2026-01"], ["2025-12", "2026-02"], ["2026-02", ""], ["", "2026-01-05"], ["2025-12-31", "2026-03-01"], ["2026-01-05", "2026-03-01"]]);
 check("calendar: the same place as a year, a month and a day", ["2026", "2026-01", "2026-02-10", "2030"].map((x) => Object.values(made.views(calDays, x))),
   [["2026", "2026-03", "2026-03-01"], ["2026", "2026-01", "2026-01-05"], ["2026", "2026-02", "2026-02-10"], ["2030", "2030-01", "2030-01-01"]]);
-check("calendar: every feast stands on its own day, with dishes that are on the site", FEASTS.map((e) => [lib.realWhen(e.day), e.dishes.filter((id) => !data.recipes.some((r) => r.id === id))]), FEASTS.map(() => [true, []]));
+check("calendar: every meal stands on its own day, with dishes that are on the site", MEALS.map((e) => [lib.realWhen(e.day), e.dishes.filter((id) => !data.recipes.some((r) => r.id === id))]), MEALS.map(() => [true, []]));
 check("calendar: every taste test is on a real day, once", [lib.TASTES.every((d) => d.length === 10 && lib.realWhen(d)), new Set(lib.TASTES).size], [true, lib.TASTES.length]);
 check("route: anything else is missing", ["#/nowhere", "#/r/", "#/r/Bad_Id", "#/draft/a/b"].map((x) => routeOf(x)[0]), ["missing", "missing", "missing", "missing"]);
 

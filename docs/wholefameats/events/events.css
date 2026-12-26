@@ -1,4 +1,4 @@
-/* The pages under events/: one feast each, a menu with its drawings. They stand apart from the recipe site: one look
+/* The pages under events/: one meal each, a menu with its drawings. They stand apart from the recipe site: one look
    by day and by night, their own styles, and one script, js/event.js, for the Save button. The titles are in the site's own face (Caprasimo). */
 @font-face { font-family: Caprasimo; src: url("../fonts/caprasimo.woff2") format("woff2"); font-display: swap; }
 :root {

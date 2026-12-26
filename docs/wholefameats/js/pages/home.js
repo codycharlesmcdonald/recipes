@@ -59,7 +59,7 @@ export function home(app, data) {
     ["Shopping", "#/shopping", "One running list. Add to it from any recipe.", toGet ? toGet + " to get" : "Nothing to get"],
     ["Prep", "#/prep", "Pick what you're cooking and when you eat. Get the start times and a calendar file.", planned ? planned + " planned" : "Nothing planned"],
     ["What's cookin'?", "#/cookin", "A journal of what you cooked, when, and how it went.", nCooked ? countText(nCooked, "entry", "entries") : "Nothing yet"],
-    ["Saved", "#/saved", "The recipes and feasts you starred.", saved ? saved + " saved" : "None saved"],
+    ["Saved", "#/saved", "The recipes and meals you starred.", saved ? saved + " saved" : "None saved"],
     ["Browse", "#/browse", "Every recipe, by chapter, with search.", countText(data.recipes.length, "recipe", "recipes")],
   ];
   const row = ([name, href, what, count]) => h("li", {}, h("a", { href }, h("span", { class: "door-icon", "data-tone": DOOR_TONES[href] }, lineIcon(ICONS[href])),

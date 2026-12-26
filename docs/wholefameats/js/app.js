@@ -86,7 +86,7 @@ async function start() {
   }
   document.getElementById("skip").addEventListener("click", (e) => { e.preventDefault(); app.focus(); });
   window.addEventListener("hashchange", route);
-  // Back from a feast's page (events/) can bring this page back as it was left, with its old stars: the pages that
+  // Back from a meal's page (events/) can bring this page back as it was left, with its old stars: the pages that
   // show them are drawn again, at the same place.
   window.addEventListener("pageshow", (e) => {
     if (!e.persisted || !["home", "browse", "saved"].includes(app.dataset.page)) return;

@@ -1,9 +1,9 @@
 // The calendar: what was made when, as a year, a month or a day (#/calendar, #/calendar/2026, #/calendar/2026-12,
-// #/calendar/2026-12-25). A recipe stands on the date of its notebook page and a feast on its own; what this device's
+// #/calendar/2026-12-25). A recipe stands on the date of its notebook page and a meal on its own; what this device's
 // What's cookin' holds is shown among them. Which day holds what is worked out in js/made.js.
 import { h, put, lineIcon } from "../dom.js";
 import { art, toneOf } from "../art.js";
-import { chapterOf, FEASTS, TASTES, SITE_TITLE } from "../lib.js";
+import { chapterOf, MEALS, TASTES, SITE_TITLE } from "../lib.js";
 import { recipeRows } from "../lists.js";
 import { daysMade, daysIn, monthWeeks, openingYear, steps, tally, views } from "../made.js";
 import * as state from "../state.js";
@@ -19,13 +19,13 @@ const NAMES = {
 };
 const nameOf = (when) => NAMES[when.length](when);
 
-// what a day is drawn with: its feast, the chapter of each recipe on it, a taste test
+// what a day is drawn with: its meal, the chapter of each recipe on it, a taste test
 function chaptersOf(day, recipes) {
   const cooked = day.cooked.map((e) => recipes.find((r) => r.id === e.recipeId)).map((r) => (r ? chapterOf(r) : ""));
-  return day.feasts.map(() => "Feasts").concat(day.recipes.map(chapterOf), day.tastes.map(() => "Taste tests"), cooked);
+  return day.meals.map(() => "Meals").concat(day.recipes.map(chapterOf), day.tastes.map(() => "Taste tests"), cooked);
 }
 
-const allDays = (data) => daysMade({ made: data.made, recipes: data.recipes, feasts: FEASTS, tastes: TASTES, journal: state.journal() });
+const allDays = (data) => daysMade({ made: data.made, recipes: data.recipes, meals: MEALS, tastes: TASTES, journal: state.journal() });
 
 // a year: twelve small months, each a way into its month, with the days that have something on them in colour
 function yearGrid(days, year, now, recipes) {
@@ -46,7 +46,7 @@ export function yearOnHome(data) {
   const now = today(), days = allDays(data), year = openingYear(days, now);
   return h("section", { class: "home-year calendar" },
     h("h2", {}, "Here\u2019s some shit I made this year!"),
-    h("p", { class: "count" }, year + ": " + tally(days, year) + "."),
+    h("p", { class: "cal-under" }, year),
     yearGrid(days, year, now, data.recipes),
     h("p", {}, h("a", { class: "button", href: at(year) }, "Open the calendar")));
 }
@@ -64,7 +64,7 @@ export function calendar(app, data, route) {
   const head = [
     h("nav", { class: "cal-views", "aria-label": "Calendar view" }, view("Year", 4), view("Month", 7), view("Day", 10)),
     h("div", { class: "cal-head" }, step(to.before, LEFT, "Before"), h("h2", {}, nameOf(when)), step(to.after, RIGHT, "After")),
-    h("p", { class: "count cal-count" }, (when.length === 10 ? say(when, { weekday: "long" }) + ". " : "") + tally(days, when) + "."),
+    when.length === 10 ? h("p", { class: "cal-under" }, say(when, { weekday: "long" })) : null,
   ];
 
   // a month: a square for each day, with the drawing of what was made, and under it the dishes by name
@@ -85,13 +85,13 @@ export function calendar(app, data, route) {
       h("h3", {}, h("a", { href: at(d) }, say(d, { weekday: "long", month: "long", day: "numeric" }))),
       dishes(days.get(d))])));
 
-  // what is on a day, as rows. A feast's own dishes are listed when the day itself is open.
+  // what is on a day, as rows. A meal's own dishes are listed when the day itself is open.
   const dishes = (day, open = false) => [
-    day.feasts.map((f) => [
+    day.meals.map((f) => [
       open && f.photo ? h("a", { class: "cal-photo", href: f.href, tabindex: "-1", "aria-hidden": "true" }, h("img", { src: f.photo, alt: "", width: "1000", height: "733" })) : null,
       recipeRows([f], { showChapter: true }),
       open && f.dishes ? [h("h3", {}, "On the table"), recipeRows(f.dishes.map((id) => data.recipes.find((r) => r.id === id)).filter(Boolean), { showChapter: true })] : null]),
-    day.recipes.length ? [open && day.feasts.length ? h("h3", {}, "Written down that day") : null, recipeRows(day.recipes, { showChapter: true })] : null,
+    day.recipes.length ? [open && day.meals.length ? h("h3", {}, "Written down that day") : null, recipeRows(day.recipes, { showChapter: true })] : null,
     day.tastes.length ? h("ul", { class: "rows" }, day.tastes.map((d) => h("li", {},
       h("span", { class: "thumb", "data-tone": toneOf("Taste tests") }, art("Taste tests")),
       h("a", { class: "row-link", href: "#/taste/" + d }, h("span", { class: "t" }, "Taste test"), h("span", { class: "m" }, "Top secret"))))) : null,

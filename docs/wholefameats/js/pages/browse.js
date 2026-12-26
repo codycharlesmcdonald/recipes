@@ -4,7 +4,7 @@
 // that need more than one day) and nowhere else, so Back and a reload come back to the same list, and the
 // plain Browse link always shows every recipe.
 import { h, put } from "../dom.js";
-import { narrow, findFeasts, chapterList, chapterOf, countMixed, browseState, browseHash, timePicked, timeChoice, BROWSE_TIMES, DRINKS } from "../lib.js";
+import { narrow, findMeals, chapterList, chapterOf, countMixed, browseState, browseHash, timePicked, timeChoice, BROWSE_TIMES, DRINKS } from "../lib.js";
 import { recipeRows } from "../lists.js";
 import { art, toneOf } from "../art.js";
 import { SITE_TITLE } from "./home.js";
@@ -46,10 +46,10 @@ export function browse(app, data, route) {
     dryBox.checked = Boolean(picked.noAlcohol);
     const found = narrow(data.recipes, picked);
     const narrowed = Boolean(picked.query.trim() || picked.chapter || timeChoice(picked));
-    const feasts = findFeasts(picked);
-    count.textContent = countMixed(feasts.length, found.length, narrowed ? " of " + data.recipes.length : "");
+    const meals = findMeals(picked);
+    count.textContent = countMixed(meals.length, found.length, narrowed ? " of " + data.recipes.length : "");
     results.replaceChildren();
-    if (feasts.length) results.append(h("h2", { "data-tone": toneOf("Feasts") }, art("Feasts"), "Feasts"), recipeRows(feasts));
+    if (meals.length) results.append(h("h2", { "data-tone": toneOf("Meals") }, art("Meals"), "Meals"), recipeRows(meals));
     else if (!found.length) {
       const onlyChapter = picked.chapter && !picked.query.trim() && !timeChoice(picked) && !picked.noAlcohol;
       results.append(h("p", { class: "empty" }, onlyChapter ? "Nothing in " + picked.chapter + " yet."
