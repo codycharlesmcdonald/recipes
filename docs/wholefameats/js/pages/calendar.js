@@ -2,8 +2,8 @@
 // #/calendar/2026-12-25). A recipe stands on the date of its notebook page and a meal on its own; what this device's
 // What's cookin' holds is shown among them. Which day holds what is worked out in js/made.js.
 import { h, put, lineIcon } from "../dom.js";
-import { art, toneOf } from "../art.js";
-import { chapterOf, MEALS, TASTES, SITE_TITLE } from "../lib.js";
+import { art, drawingOf, toneOf } from "../art.js";
+import { MEALS, TASTES, SITE_TITLE } from "../lib.js";
 import { recipeRows, shareButton } from "../lists.js";
 import { tasteTest } from "./taste.js";
 import { daysMade, daysIn, monthWeeks, openingYear, steps, tally, views } from "../made.js";
@@ -20,10 +20,14 @@ const NAMES = {
 };
 const nameOf = (when) => NAMES[when.length](when);
 
+// a meal's dishes by the name each had on the table, which may be shorter than its recipe's
+export const onTable = (meal, recipes) => meal.dishes.map((id) => recipes.find((r) => r.id === id)).filter(Boolean)
+  .map((r) => (meal.names?.[r.id] ? { ...r, title: meal.names[r.id] } : r));
+
 // what a day is drawn with: its meal, the chapter of each recipe on it, a taste test
 function chaptersOf(day, recipes) {
-  const cooked = day.cooked.map((e) => recipes.find((r) => r.id === e.recipeId)).map((r) => (r ? chapterOf(r) : ""));
-  return day.meals.map(() => "Meals").concat(day.recipes.map(chapterOf), day.tastes.map(() => "Taste tests"), cooked);
+  const cooked = day.cooked.map((e) => recipes.find((r) => r.id === e.recipeId)).map((r) => (r ? drawingOf(r) : ""));
+  return day.meals.map(() => "Meals").concat(day.recipes.map(drawingOf), day.tastes.map(() => "Taste tests"), cooked);
 }
 
 const allDays = (data) => daysMade({ made: data.made, recipes: data.recipes, meals: MEALS, tastes: TASTES, journal: state.journal() });
@@ -95,7 +99,7 @@ export function calendar(app, data, route) {
     day.meals.map((f) => [
       open && f.photo ? h("a", { class: "cal-photo", href: f.href, tabindex: "-1", "aria-hidden": "true" }, h("img", { src: f.photo, alt: "", width: "1000", height: "733" })) : null,
       recipeRows([f], { showChapter: true }),
-      open && f.dishes ? [h("h3", {}, "On the table"), recipeRows(f.dishes.map((id) => data.recipes.find((r) => r.id === id)).filter(Boolean), { showChapter: true })] : null]),
+      open && f.dishes ? [h("h3", {}, "On the table"), recipeRows(onTable(f, data.recipes), { showChapter: true })] : null]),
     day.recipes.length ? [open && day.meals.length ? h("h3", {}, "Written down that day") : null, recipeRows(day.recipes, { showChapter: true })] : null,
     open ? day.tastes.map(tasteTest) : day.tastes.length ? h("ul", { class: "rows" }, day.tastes.map((d) => h("li", {},
       h("span", { class: "thumb", "data-tone": toneOf("Taste tests") }, art("Taste tests")),

@@ -15,7 +15,7 @@
 
    The site is never shown inside a frame. The tests show it in one, and the tests pages themselves, and both must
    see the files as they are on the server, so neither is answered from here. */
-const VERSION = "8dbb07052ccc";
+const VERSION = "56464389bab8";
 const SHELL = "wholefameats-shell-" + VERSION;
 const DATA = "wholefameats-data";
 const WAIT_MS = 3000;

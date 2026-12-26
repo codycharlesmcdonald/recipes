@@ -1,7 +1,7 @@
 // Rows of recipes with a star on each, the star itself, and the Share button. Used by Browse, Saved, the recipe page,
 // the calendar and the meals' pages.
 import { h, starIcon, lineIcon, statusLine, copyWithFallback } from "./dom.js";
-import { art, toneOf } from "./art.js";
+import { art, drawingOf, toneOf } from "./art.js";
 import { shortTime, chapterOf, MEALS } from "./lib.js";
 import { isStarred, setStar } from "./state.js";
 import { daysMark, ownMark } from "./recipe-view.js";
@@ -62,7 +62,7 @@ function mealRow(e, { showChapter, onStar }) {
 // his own (Draft's Your recipes).
 export function recipeRows(list, { showChapter = false, onStar = null, mark = true } = {}) {
   return h("ul", { class: "rows" }, list.map((r) => (MEALS.includes(r) ? mealRow(r, { showChapter, onStar }) : h("li", {},
-    showChapter ? h("span", { class: "thumb", "data-tone": toneOf(chapterOf(r)) }, art(chapterOf(r))) : null,
+    showChapter ? h("span", { class: "thumb", "data-tone": toneOf(drawingOf(r)) }, art(drawingOf(r))) : null,
     h("a", { class: "row-link", href: "#/r/" + r.id },
       h("span", { class: "t" }, r.title),
       // the time, and beside it the tag of a recipe that needs more than one day, so it is seen before the recipe is chosen

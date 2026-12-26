@@ -398,7 +398,7 @@ try {
     check("calendar: each square with something on it leads to its day", $$("a.cal-day").map((a) => a.getAttribute("href")), [...colored].filter((d) => d.startsWith("2026-12")).sort().map((d) => "#/calendar/" + d));
     await go("#/calendar/2026-12-25", "calendar");
     check("calendar: a meal's day shows the meal, then what was on the table", [here(), $$(".cal-open .t").map(text)],
-      [["December 25, 2026", "Day"], [MEALS[0].title].concat(MEALS[0].dishes.map((id) => data.recipes.find((r) => r.id === id).title))]);
+      [["December 25, 2026", "Day"], [MEALS[0].title].concat(MEALS[0].dishes.map((id) => (MEALS[0].names || {})[id] || data.recipes.find((r) => r.id === id).title))]);
     await go("#/calendar/2026-12-24", "calendar");
     check("calendar: a day with nothing on it says so", text($(".empty")), "Nothing written down for this day.");
     await go("#/calendar/" + TASTES[0], "calendar");

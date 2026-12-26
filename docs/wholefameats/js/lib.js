@@ -192,11 +192,13 @@ export function narrow(recipes, { query = "", chapter = "", noAlcohol = false, m
 // The pages under events/, one meal each (Cody's word for them, Dec 26, 2026; the folder kept its name so links already sent still open). They are not recipes and no chapter shows them: the search finds one, and
 // its star keeps it on Saved (Cody, Dec 25, 2026). words is what finds it besides its title; id is what a star keeps,
 // so it never changes (two hyphens in a row, which no recipe's address has). day, photo and dishes are for the calendar:
-// dishes are the recipes its page links to, in the page's order.
+// dishes are the recipes its page links to, in the page's order, and names what one was on the table where its recipe
+// is called something else.
 export const MEALS = [
   { id: "feast--christmas-2026", title: "Casey & Cody\u2019s Christmas", href: "events/christmas/", when: "December 25, 2026", words: "christmas dinner feast meal xmas holiday december rib roast",
     day: "2026-12-25", photo: "events/christmas/plate-1000.webp",
-    dishes: ["horseradish-cream-sauce-sour", "chicken-gravy", "roasted-carrots", "lemon-whipped-feta", "mashed-potatoes", "shallot-crisps-and-oil", "charred-sprouts-with-bacon-and-dates", "tangzhong-dinner-rolls"] },
+    dishes: ["horseradish-cream-sauce-hot", "chicken-gravy", "roasted-carrots", "lemon-whipped-feta", "mashed-potatoes", "shallot-crisps-and-oil", "charred-sprouts-with-bacon-and-dates", "tangzhong-dinner-rolls"],
+    names: { "shallot-crisps-and-oil": "Shallot Crisps" } },
 ];
 
 // The days of a taste test, for the calendar. Its day on the calendar says that there was one and nothing about

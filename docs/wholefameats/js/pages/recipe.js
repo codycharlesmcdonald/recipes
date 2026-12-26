@@ -2,7 +2,7 @@
 // has its recipe file to copy or download, and can be deleted from the device.
 import { h, put, statusLine, ask, copyWithFallback, download, takeWord } from "../dom.js";
 import { chapterOf, ingredientText, countText, pdfHref, scanHrefs } from "../lib.js";
-import { art, toneOf, wear } from "../art.js";
+import { art, drawingOf, toneOf, wear } from "../art.js";
 import { addFromRecipe, realIngredients } from "../shopping-list.js";
 import { addToPlan } from "../plan.js";
 import { recipeFileText, recipeFileName } from "../recipe-format.js";
@@ -242,10 +242,10 @@ export function recipe(app, data, route) {
 
   status.textContent = takeWord() || ""; // "Added to your recipes", left by Draft
   app.className = "recipe";
-  const tone = toneOf(chapterOf(r));
+  const tone = toneOf(drawingOf(r));
   wear(tone);
   put(app,
-    h("div", { class: "recipe-top bleed", "data-tone": tone }, art(chapterOf(r)), h("header", { class: "recipe-head" }, recipeHead(r), ownLines(r, data, askDelete)), actions, file ? said : shareSaid),
+    h("div", { class: "recipe-top bleed", "data-tone": tone }, art(drawingOf(r)), h("header", { class: "recipe-head" }, recipeHead(r), ownLines(r, data, askDelete)), actions, file ? said : shareSaid),
     extra,
     cols,
     originalNote(r));

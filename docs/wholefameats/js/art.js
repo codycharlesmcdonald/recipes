@@ -3,6 +3,7 @@
 // 120 square: [fill, path, opacity] for a filled one, [colour, path, opacity, line width] for a drawn line. The light
 // comes from the upper left. A chapter with none of its own (one a visitor made up) gets a plate, on the plain tone.
 import { SVG_NS } from "./dom.js";
+import { chapterOf } from "./lib.js";
 
 const oval = (x, y, a, b) => `M${x - a} ${y}a${a} ${b} 0 1 0 ${2 * a} 0a${a} ${b} 0 1 0 ${-2 * a} 0z`;
 const dot = (x, y, r) => oval(x, y, r, r);
@@ -84,7 +85,32 @@ const LOOKS = {
 const PLATE = ["plain", [shade(oval(64, 66, 40, 40), 0.16), [WHITE, dot(60, 60, 40)], ["#e4dcd5", dot(60, 60, 27)], [WHITE, dot(59, 59, 25)],
   [INK, "M10 14v26M4 14v16a6 6 0 0 0 12 0V14M10 40v66M112 106V14c-7 6-9 24-7 44h7", 1, 4]]];
 
-const look = (chapter) => (Object.hasOwn(LOOKS, chapter) ? LOOKS[chapter] : PLATE);
+// A dish that its chapter's drawing would call something it is not (a carrot on the mash) has one of its own, by its id,
+// on its chapter's tone.
+const DISHES = {
+  "mashed-potatoes": ["mint", [
+    ["#2a1712", "M20 111a40 6 0 1 0 80 0a40 6 0 1 0 -80 0z", 0.18], ["#ffdf86", "M14 58c0-14 10-16 18-22 6-5 8-16 24-17 14-1 18 8 28 12 14 5 22 12 22 27z"], ["#edbb4a", "M106 58c0-15-8-22-22-27-6-2-10-6-15-9 4 12 18 14 16 36z", 0.75],
+    ["#c98f1f", "M30 50c10-8 24-6 30-14M58 54c10-2 18-6 22-14", 0.8, 3], ["#fff6d6", "M50 24l18-4 6 12-19 5z"], ["#e8a33c", "M55 37l19-5c4 4 2 8-2 12-4-5-12-2-17-7z", 0.9],
+    ["#8a4a1c", "M31 44a7 4.5 0 1 0 14 0a7 4.5 0 1 0 -14 0z", 1, 3.2], ["#8a4a1c", "M81 46a7 4.5 0 1 0 14 0a7 4.5 0 1 0 -14 0z", 1, 3.2], ["#8a4a1c", "M66 54a6 3.5 0 1 0 12 0a6 3.5 0 1 0 -12 0z", 1, 3],
+    ["#3f8f3a", "M26 54l4-3M48 46l4 2M80 38l4 2M96 54l3-3", 1, 3.5], ["#ffffff", "M10 56h100c0 26-15 41-34 48v5H44v-5C25 97 10 82 10 56z"], ["#2a1712", "M78 56h32c0 26-15 41-34 48v5H62c14-10 17-30 16-53z", 0.13],
+    ["#3c78b8", "M12 68h96c-1 5-3 9-5 13H17c-2-4-4-8-5-13z"]]],
+  "charred-sprouts-with-bacon-and-dates": ["mint", [
+    ["#2a1712", "M8 102a48 8 0 1 0 96 0a48 8 0 1 0 -96 0z", 0.22], ["#c8371f", "M92 66L114 44", 1, 10], ["#e8492f", "M4 66h100c0 24-16 36-50 36S4 90 4 66z"],
+    ["#b02c17", "M80 66h24c0 24-16 36-50 36 20-6 27-18 26-36z", 0.7], ["#ff8a6c", "M4 66a50 20 0 1 0 100 0a50 20 0 1 0 -100 0z"], ["#3a231b", "M9 66a45 16.5 0 1 0 90 0a45 16.5 0 1 0 -90 0z"],
+    ["#5ca53a", "M15 60a11 10.1 0 1 0 22 0a11 10.1 0 1 0 -22 0z"], ["#3b7d27", "M18.3 61.1q7.7 -9.9 14.3 -4.4M22.7 68.8q1.1 -9.9 11 -7.7", 1, 2.2], ["#a4d667", "M19.9 56.1q2.2 -3.3 5.5 -3.8", 1, 2.4],
+    ["#d8e58a", "M71 60a11 9.5 0 1 0 22 0a11 9.5 0 1 0 -22 0z"], ["#5c3a1c", "M71 60a11 9.5 0 1 0 22 0a11 9.5 0 1 0 -22 0z", 1, 2.6], ["#8fae3c", "M82 67.7V55.6M82 62.2l-5.5 -4.4M82 62.2l5.5 -4.4", 1, 2.2],
+    ["#d8e58a", "M34 50a12 10.3 0 1 0 24 0a12 10.3 0 1 0 -24 0z"], ["#5c3a1c", "M34 50a12 10.3 0 1 0 24 0a12 10.3 0 1 0 -24 0z", 1, 2.6], ["#8fae3c", "M46 58.4V45.2M46 52.4l-6 -4.8M46 52.4l6 -4.8", 1, 2.2],
+    ["#5ca53a", "M55 50a11 10.1 0 1 0 22 0a11 10.1 0 1 0 -22 0z"], ["#3b7d27", "M58.3 51.1q7.7 -9.9 14.3 -4.4M62.7 58.8q1.1 -9.9 11 -7.7", 1, 2.2], ["#a4d667", "M60 46.1q2.2 -3.3 5.5 -3.8", 1, 2.4],
+    ["#5ca53a", "M27 70a11 10.1 0 1 0 22 0a11 10.1 0 1 0 -22 0z"], ["#3b7d27", "M30.3 71.1q7.7 -9.9 14.3 -4.4M34.7 78.8q1.1 -9.9 11 -7.7", 1, 2.2], ["#a4d667", "M31.9 66.2q2.2 -3.3 5.5 -3.8", 1, 2.4],
+    ["#d8e58a", "M48 69a12 10.3 0 1 0 24 0a12 10.3 0 1 0 -24 0z"], ["#5c3a1c", "M48 69a12 10.3 0 1 0 24 0a12 10.3 0 1 0 -24 0z", 1, 2.6], ["#8fae3c", "M60 77.4V64.2M60 71.4l-6 -4.8M60 71.4l6 -4.8", 1, 2.2],
+    ["#5ca53a", "M70 73a9 8.3 0 1 0 18 0a9 8.3 0 1 0 -18 0z"], ["#3b7d27", "M72.7 73.9q6.3 -8.1 11.7 -3.6M76.3 80.2q0.9 -8.1 9 -6.3", 1, 2.2], ["#a4d667", "M74 69.8q1.8 -2.7 4.5 -3.1", 1, 2.4],
+    ["#ff9c8f", "M20 72c3-4 6 2 9-2M52 60c3-4 6 2 9-2M70 62c3-4 5 2 8-2", 1, 4.5], ["#6b2f16", "M44 79a6 3.6 0 1 0 12 0a6 3.6 0 1 0 -12 0z"], ["#6b2f16", "M87 68a5 3.6 0 1 0 10 0a5 3.6 0 1 0 -10 0z"],
+    ["#6b2f16", "M27 52a5 3.4 0 1 0 10 0a5 3.4 0 1 0 -10 0z"]]],
+};
+
+const look = (name) => (Object.hasOwn(LOOKS, name) ? LOOKS[name] : Object.hasOwn(DISHES, name) ? DISHES[name] : PLATE);
+// what to draw for a recipe, by name: hand it to art() and toneOf()
+export const drawingOf = (r) => (Object.hasOwn(DISHES, r.id) ? r.id : chapterOf(r));
 export const toneOf = (chapter) => look(chapter)[0];
 
 export function art(chapter, cls = "") {

@@ -15,7 +15,7 @@ import * as own from "../js/own.js";
 import { localOnly } from "./local-only.js";
 import * as install from "../js/install.js";
 import { home } from "../js/pages/home.js";
-import { toneOf } from "../js/art.js";
+import { art, drawingOf, toneOf } from "../js/art.js";
 import * as state from "../js/state.js";
 import { FORMAT } from "../js/state.js";
 import { store as deviceStore } from "../js/store.js";
@@ -1042,6 +1042,10 @@ check("home screen note: none once opened from the icon, after Not now, or on a 
 // A chapter that js/art.js does not know gets the plain plate, so a rename that forgets it would lose its colour.
 check("every chapter has a drawing and a tone of its own", [CHAPTERS.filter((c) => toneOf(c) === "plain"), new Set(CHAPTERS.map(toneOf)).size], [[], CHAPTERS.length]);
 const siteCss = await fetch("../css/site.css").then((x) => x.text());
+check("a dish its chapter's drawing would misname has its own, on the chapter's tone, and every other wears its chapter's",
+  [data.recipes.filter((r) => drawingOf(r) !== lib.chapterOf(r)).map((r) => [r.id, toneOf(drawingOf(r)) === toneOf(lib.chapterOf(r)), art(drawingOf(r)).outerHTML !== art(lib.chapterOf(r)).outerHTML]).sort(), drawingOf({ id: "x" })],
+  [[["charred-sprouts-with-bacon-and-dates", true, true], ["mashed-potatoes", true, true]], "Other"]);
+check("a meal's own name for a dish belongs to a dish it lists", MEALS.flatMap((m) => Object.keys(m.names || {}).filter((id) => !m.dishes.includes(id))), []);
 check("and the styles know every one of those tones", CHAPTERS.map(toneOf).filter((tone) => !siteCss.includes('[data-tone="' + tone + '"] { --tone:')), []);
 const swText = await fetch("../sw.js").then((x) => (x.ok ? x.text() : ""));
 const swBlock = swText.match(/const FILES = \[([\s\S]*?)\];/);

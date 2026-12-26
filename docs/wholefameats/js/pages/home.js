@@ -6,7 +6,7 @@ import { h, put, lineIcon } from "../dom.js";
 import { browseHash, countText, chapterList, chapterOf, shortTime, SITE_TITLE, DRINKS, isNoAlcohol, savedItems } from "../lib.js";
 import { counts } from "../shopping-list.js";
 import { ownMark } from "../recipe-view.js";
-import { art, toneOf, wear } from "../art.js";
+import { art, drawingOf, toneOf, wear } from "../art.js";
 import * as state from "../state.js";
 import { hintNote, whileShown } from "../install.js";
 
@@ -89,10 +89,10 @@ export function home(app, data) {
     pickGo.href = "#/r/" + r.id;
     pickGo.setAttribute("aria-label", "Make it: " + r.title);
     pickAbout.textContent = chapterOf(r) + ", " + shortTime(r);
-    const tone = toneOf(chapterOf(r));
+    const tone = toneOf(drawingOf(r));
     hero.dataset.tone = tone;
     hero.querySelector(".art")?.remove();
-    hero.prepend(art(chapterOf(r)));
+    hero.prepend(art(drawingOf(r)));
     wear(tone);
   };
   const pick = hat.length ? h("section", { class: "pick", "aria-labelledby": "pick-title" },
