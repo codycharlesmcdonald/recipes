@@ -62,7 +62,7 @@
 [data-tone="lagoon"] { --tone: #57d5c7; }
 [data-tone="bubblegum"] { --tone: #ffa6cf; }
 [data-tone="sage"] { --tone: #b7d0a8; }
-[data-tone="secret"] { --tone: #f3ece4; }
+[data-tone="secret"] { --tone: #d8c0a0; }
 [data-tone="plain"] { --tone: #ddd5ce; }
 /* A field of tone from one side of the screen to the other. Everything in it is ink, buttons too. */
 .bleed { background: var(--tone); box-shadow: 0 0 0 100vmax var(--tone); clip-path: inset(0 -100vmax 2px); }
@@ -718,8 +718,14 @@ ol.journal > li { border-bottom: 1px solid var(--line); padding: 14px 0; }
 .admin-line { margin-top: 10px; }
 
 /* ---------- the foot of Home, and the calendar it leads to (js/pages/calendar.js) ---------- */
-.sign-off { margin-top: 56px; padding: 36px 0 40px; }
-.sign-off-words { font: 400 clamp(30px, 8.4vw, 46px)/1.1 var(--display); color: var(--head); margin: 0 0 18px; text-wrap: balance; }
+.home-year { margin-top: 56px; }
+.home-year h2 { font-size: clamp(30px, 8.4vw, 46px); line-height: 1.1; margin: 0 0 8px; text-wrap: balance; }
+.home-year .count { margin: 0 0 22px; color: var(--ink-soft); }
+.home-year .cal-year + p { margin-top: 28px; }
+/* here a day is a dot and a month is the thing to tap, so that the whole year fits on a phone's screen */
+.home-year .cal-mini { gap: 3px; }
+.home-year .cal-mini > span { font-size: 0; }
+.home-year .cal-mini > span:not(:empty):not(.cal-on) { background: var(--tint); }
 
 .cal-views { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--tint); }
 .cal-views a { display: inline-flex; align-items: center; justify-content: center; min-width: 84px; min-height: 44px; padding: 0 16px; border-radius: 999px; font-weight: 600; color: var(--ink); text-decoration: none; }
@@ -774,6 +780,9 @@ a.cal-day { color: #1d1512; font-weight: 700; }
   .cal-views a { flex: 1; min-width: 0; }
   .cal-year { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
   .cal-mini > span { font-size: 11px; }
+  .home-year .cal-year { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 18px; }
+  .home-year .cal-mini { gap: 2px; }
+  .home-year .cal-month-name { font-size: clamp(13.5px, 4.1vw, 17px); margin-bottom: 4px; }
   .cal-grid { border-spacing: 3px; }
   .cal-day { padding: 6px 5px; border-radius: 10px; }
   .cal-day .art { width: 36px; height: 36px; }

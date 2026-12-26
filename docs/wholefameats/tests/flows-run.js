@@ -339,7 +339,10 @@ try {
 
   await flow("calendar", async () => {
     await open("#/");
-    check("calendar: the foot of Home says it and leads there", [text($(".sign-off-words")), $(".sign-off a").getAttribute("href")], ["Here\u2019s some shit I made this year!", "#/calendar"]);
+    const homeYear = $(".home-year .button").getAttribute("href").slice(-4);
+    check("calendar: the foot of Home is the year itself, under his words, each month with something in it leading to its page",
+      [text($(".home-year h2")), $$(".home-year .cal-year > li").length, $$(".home-year a.cal-month").map((a) => a.getAttribute("href"))],
+      ["Here\u2019s some shit I made this year!", 12, [...new Set(Object.keys(data.made).concat(FEASTS.map((e) => e.day), TASTES).filter((d) => d.startsWith(homeYear)).map((d) => "#/calendar/" + d.slice(0, 7)))].sort()]);
     await go("#/calendar", "calendar");
     const here = () => [text($(".cal-head h2")), text($('.cal-views [aria-current="page"]'))];
     check("calendar: it opens on a year of twelve months", [here()[1], $$(".cal-year > li").length, $$(".cal-mini .cal-on").length > 0], ["Year", 12, true]);
@@ -1766,7 +1769,7 @@ try {
     for (const [hash, page] of hashes) {
       await go(hash, page);
       if (doc().documentElement.scrollWidth > 390) wide.push(hash + " is " + doc().documentElement.scrollWidth + " wide");
-      for (const el of $$("button, #nav a, ol.doors a, ul.chapters a, a.row-link, .cal-views a, a.cal-step, a.cal-month, a.cal-day, .sign-off a, .taste-go, select, textarea, input:not([type=checkbox]), summary, ul.ing label, ul.shop label, label.check, label.switch, .row.minor a")) {
+      for (const el of $$("button, #nav a, ol.doors a, ul.chapters a, a.row-link, .cal-views a, a.cal-step, a.cal-month, a.cal-day, .home-year .button, .taste-go, select, textarea, input:not([type=checkbox]), summary, ul.ing label, ul.shop label, label.check, label.switch, .row.minor a")) {
         const box = el.getBoundingClientRect();
         if (box.width && box.height < 43.5) small.push(hash + " " + (text(el) || el.id || el.type).slice(0, 30) + " is " + Math.round(box.height));
       }

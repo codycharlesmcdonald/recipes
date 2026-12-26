@@ -25,9 +25,34 @@ function chaptersOf(day, recipes) {
   return day.feasts.map(() => "Feasts").concat(day.recipes.map(chapterOf), day.tastes.map(() => "Taste tests"), cooked);
 }
 
+const allDays = (data) => daysMade({ made: data.made, recipes: data.recipes, feasts: FEASTS, tastes: TASTES, journal: state.journal() });
+
+// a year: twelve small months, each a way into its month, with the days that have something on them in colour
+function yearGrid(days, year, now, recipes) {
+  return h("ol", { class: "cal-year" }, Array.from({ length: 12 }, (_, n) => {
+    const month = year + "-" + String(n + 1).padStart(2, "0"), some = daysIn(days, month).length > 0;
+    const inside = [
+      h("span", { class: "cal-month-name" }, say(month, { month: "long" })),
+      some ? h("span", { class: "offscreen" }, ", " + tally(days, month)) : null,
+      h("span", { class: "cal-mini", "aria-hidden": "true" }, monthWeeks(month).flat().map((d) => h("span",
+        { class: [d && days.has(d) ? "cal-on" : "", d === now ? "cal-now" : ""].join(" ").trim() || null, "data-tone": days.has(d) ? toneOf(chaptersOf(days.get(d), recipes)[0]) : null }, d ? String(Number(d.slice(8))) : ""))),
+    ];
+    return h("li", {}, some ? h("a", { class: "cal-month", href: at(month) }, inside) : h("div", { class: "cal-month" }, inside));
+  }));
+}
+
+// The foot of Home: the year itself, its days as dots, under his own words (Dec 25, 2026)
+export function yearOnHome(data) {
+  const now = today(), days = allDays(data), year = openingYear(days, now);
+  return h("section", { class: "home-year calendar" },
+    h("h2", {}, "Here\u2019s some shit I made this year!"),
+    h("p", { class: "count" }, year + ": " + tally(days, year) + "."),
+    yearGrid(days, year, now, data.recipes),
+    h("p", {}, h("a", { class: "button", href: at(year) }, "Open the calendar")));
+}
+
 export function calendar(app, data, route) {
-  const now = today();
-  const days = daysMade({ made: data.made, recipes: data.recipes, feasts: FEASTS, tastes: TASTES, journal: state.journal() });
+  const now = today(), days = allDays(data);
   const when = route.arg || openingYear(days, now);
   const as = views(days, when), to = steps(days, when, now);
   const chapters = (d) => chaptersOf(days.get(d), data.recipes);
@@ -41,18 +66,6 @@ export function calendar(app, data, route) {
     h("div", { class: "cal-head" }, step(to.before, LEFT, "Before"), h("h2", {}, nameOf(when)), step(to.after, RIGHT, "After")),
     h("p", { class: "count cal-count" }, (when.length === 10 ? say(when, { weekday: "long" }) + ". " : "") + tally(days, when) + "."),
   ];
-
-  // a year: twelve small months, each a way into its month, with the days that have something on them in colour
-  const year = () => h("ol", { class: "cal-year" }, Array.from({ length: 12 }, (_, n) => {
-    const month = when + "-" + String(n + 1).padStart(2, "0"), some = daysIn(days, month).length > 0;
-    const inside = [
-      h("span", { class: "cal-month-name" }, say(month, { month: "long" })),
-      some ? h("span", { class: "offscreen" }, ", " + tally(days, month)) : null,
-      h("span", { class: "cal-mini", "aria-hidden": "true" }, monthWeeks(month).flat().map((d) => h("span",
-        { class: [d && days.has(d) ? "cal-on" : "", d === now ? "cal-now" : ""].join(" ").trim() || null, "data-tone": days.has(d) ? toneOf(chapters(d)[0]) : null }, d ? String(Number(d.slice(8))) : ""))),
-    ];
-    return h("li", {}, some ? h("a", { class: "cal-month", href: at(month) }, inside) : h("div", { class: "cal-month" }, inside));
-  }));
 
   // a month: a square for each day, with the drawing of what was made, and under it the dishes by name
   const month = () => h("div", { class: "cal-spread" },
@@ -91,6 +104,6 @@ export function calendar(app, data, route) {
 
   document.title = nameOf(when) + " | " + SITE_TITLE;
   app.className = "calendar";
-  put(app, h("h1", {}, "Calendar"), head, when.length === 4 ? year() : when.length === 7 ? month() : day(),
+  put(app, h("h1", {}, "Calendar"), head, when.length === 4 ? yearGrid(days, when, now, data.recipes) : when.length === 7 ? month() : day(),
     h("p", { class: "quiet small cal-about" }, "Recipes are on the date written on their notebook page. What you add to ", h("a", { href: "#/cookin" }, "What's cookin'"), " shows here too, on this device."));
 }

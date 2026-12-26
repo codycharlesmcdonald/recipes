@@ -1,6 +1,7 @@
 // Home: the site's name on a field of colour with one recipe out of the hat, whose chapter gives the field its tone and
 // its drawing; then search, the cookbook's contents, every chapter at once, each a tile that opens in place; then the
-// six doors with what is waiting behind each, and last the way into the calendar.
+// six doors with what is waiting behind each, and last the year in what was made.
+import { yearOnHome } from "./calendar.js";
 import { h, put, lineIcon } from "../dom.js";
 import { browseHash, countText, chapterList, chapterOf, shortTime, SITE_TITLE, DRINKS, isNoAlcohol, savedItems } from "../lib.js";
 import { counts } from "../shopping-list.js";
@@ -159,9 +160,6 @@ export function home(app, data) {
     h("section", { class: "home-doors" },
       h("h2", {}, "Your kitchen"),
       h("ol", { class: "doors" }, doors.map(row))),
-    // his words (Dec 25, 2026)
-    h("footer", { class: "sign-off bleed", "data-tone": "sage" },
-      h("p", { class: "sign-off-words" }, "Here\u2019s some shit I made this year!"),
-      h("a", { class: "button", href: "#/calendar" }, "See the calendar")));
+    yearOnHome(data));
   return whileShown(drawn);
 }
