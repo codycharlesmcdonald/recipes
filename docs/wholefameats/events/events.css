@@ -54,6 +54,7 @@ h2 { font-size: 1.35rem; line-height: 1.2; color: var(--gold); }
 .links a { display: inline-block; padding: 10px 0; }
 footer { max-width: 1120px; margin: 64px auto 0; padding: 28px var(--gutter) calc(48px + env(safe-area-inset-bottom)); color: var(--soft); }
 footer a { display: inline-block; padding: 10px 0; }
+.sign-off { font-family: var(--display); font-size: clamp(1.9rem, 8.4vw, 3rem); line-height: 1.1; color: var(--cream); text-wrap: balance; }
 
 @media (min-width: 760px) {
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: end; padding-top: 64px; }
