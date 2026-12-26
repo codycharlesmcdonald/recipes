@@ -227,7 +227,7 @@ export function recipe(app, data, route) {
   ] : [edit];
 
   // one of his own recipes is on this device alone: its link would open nothing for anyone else, its recipe file does
-  const [share, shareSaid] = file ? [null, null] : shareButton(r.title, "#/r/" + r.id, { words: r.title });
+  const [share, shareSaid] = file ? [null, null] : shareButton(r.title, "r/" + r.id + "/");
 
   const actions = h("div", { class: "actions" },
     h("div", { class: "row main" }, starButton(r, { withText: true }), share, shop, planIt),

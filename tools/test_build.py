@@ -11,6 +11,7 @@ library only.
 """
 import contextlib
 import glob
+import html
 import importlib.util
 import io
 import json
@@ -442,6 +443,63 @@ class EventPages(unittest.TestCase):
         for title, href in found:
             with open(os.path.join(ROOT, "docs", "wholefameats", href, "index.html"), encoding="utf-8") as fh:
                 self.assertIn("<h1>" + title.replace("&", "&amp;").replace("\\u2019", "\u2019") + "</h1>", fh.read())
+
+
+
+class SharePages(unittest.TestCase):
+    """What a message shows for a link: the name and picture in the page as the server sends it."""
+    SITE = os.path.join(ROOT, "docs", "wholefameats")
+
+    def said(self, *path):
+        with open(os.path.join(self.SITE, *path), encoding="utf-8") as fh:
+            page = fh.read()
+        return {k: html.unescape(v) for k, v in re.findall(r'<meta property="(og:[a-z:_]+)" content="([^"]*)">', page)}
+
+    def picture(self, address):
+        """The size of a picture on the site, once it is sure to be there and to hold nothing a camera wrote."""
+        self.assertTrue(address.startswith(build.SITE), address)
+        with open(os.path.join(self.SITE, *address[len(build.SITE):].split("/")), "rb") as fh:
+            data = fh.read()
+        self.assertLess(len(data), 600000, address)
+        if data[:8] == b"\x89PNG\r\n\x1a\n":
+            self.assertNotIn(b"eXIf", data)
+            return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+        self.assertEqual(data[:2], b"\xff\xd8", address)
+        at, size = 2, None
+        while data[at + 1] != 0xDA:  # a JPEG is a run of marked parts up to the picture itself
+            mark, length = data[at + 1], int.from_bytes(data[at + 2:at + 4], "big")
+            self.assertNotIn(mark, (0xE1, 0xED), address)  # where Exif, XMP and the like are kept
+            if mark in (0xC0, 0xC1, 0xC2):
+                size = int.from_bytes(data[at + 7:at + 9], "big"), int.from_bytes(data[at + 5:at + 7], "big")
+            at += 2 + length
+        return size
+
+    def test_every_recipe_is_shared_by_its_own_name_and_a_picture(self):
+        with open(os.path.join(self.SITE, "data", "recipes.json"), encoding="utf-8") as fh:
+            recipes = json.load(fh)["recipes"]
+        self.assertEqual(sorted(os.listdir(os.path.join(self.SITE, "r"))), sorted(r["id"] for r in recipes))
+        for r in recipes:
+            said = self.said("r", r["id"], "index.html")
+            self.assertEqual((said["og:title"], said["og:url"]), (r["title"], build.SITE + "r/" + r["id"] + "/"))
+            self.assertEqual(said["og:image"], build.SITE + "previews/" + build.preview(ROOT, r), r["id"])
+
+    def test_a_recipe_with_no_chapter_and_no_picture_still_has_its_page(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bare, gone = build.share_pages(tmp, [{"id": "toast", "title": "Toast & \"Jam\""}])
+            with open(os.path.join(tmp, "docs", "wholefameats", "r", "toast", "index.html"), encoding="utf-8") as fh:
+                page = fh.read()
+        self.assertEqual((bare, gone), (["toast"], []))
+        self.assertIn('<meta property="og:title" content="Toast &amp; &quot;Jam&quot;">', page)
+        self.assertNotIn("og:image", page)
+
+    def test_every_picture_is_the_right_size_and_says_nothing_about_where_it_was_taken(self):
+        pages = [("index.html",), ("calendar", "index.html")] + [tuple(os.path.relpath(p, self.SITE).split(os.sep))
+                 for kind in ("r", "events") for p in glob.glob(os.path.join(self.SITE, kind, "*", "index.html"))]
+        shown = {self.said(*p)["og:image"] for p in pages}
+        for address in shown:
+            self.assertEqual(self.picture(address), (1200, 630), address)
+        here = {build.SITE + "previews/" + n for n in os.listdir(os.path.join(self.SITE, "previews"))}
+        self.assertEqual(here - shown, set())
 
 
 if __name__ == "__main__":

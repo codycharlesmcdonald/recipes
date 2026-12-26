@@ -7,13 +7,14 @@ import { isStarred, setStar } from "./state.js";
 import { daysMark, ownMark } from "./recipe-view.js";
 
 // Share: the phone's own share sheet with the page's link, and where a browser has none, the link is copied. Returns the
-// button and the place under it where what happened is said. words go along with the link where its preview shows only
-// the site's name: every page after a # is one page to Messages.
+// button and the place under it where what happened is said. The link is one with a name and a picture of its own to show
+// in a message (tools/build.py, share_pages); words go along where that name does not say which page it is.
 export function shareButton(name, href, { words = "", withText = true } = {}) {
   const status = statusLine(), box = h("div", {});
   const link = () => {
     const url = new URL(href, location.href);
-    url.search = "";
+    if (!href) url.search = "";
+    url.hash = "";
     url.pathname = url.pathname.replace(/index\.html$/, "");
     return url.href;
   };

@@ -9,6 +9,7 @@ total of 24 hours or more must say its days. The checks are tested by tools/test
 """
 import datetime
 import glob
+import html
 import json
 import os
 import re
@@ -143,6 +144,68 @@ def made(root, recipes):
     return {day: days[day] for day in sorted(days)}
 
 
+SITE = "https://pantsonmyhead.com/wholefameats/"
+# Messages and the like read a page as the server sends it: they run no script, and an address after a # is the same
+# page to them. So a recipe is shared by a page of its own, which carries its name and picture and hands a person on to
+# the recipe (js/to.js).
+SHARE_PAGE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>{title}</title>
+<meta name="description" content="{about}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Whole Fam Eats">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{about}">
+<meta property="og:url" content="{site}r/{id}/">
+{image}<link rel="icon" href="../../icons/icon-192.png" type="image/png">
+<script src="../../js/to.js" data-to="../../#/r/{id}"></script>
+</head>
+<body>
+<noscript><p><a href="../../#/r/{id}">{title}</a></p></noscript>
+</body>
+</html>
+"""
+SHARE_IMAGE = """<meta property="og:image" content="{site}previews/{file}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{alt}">
+<meta name="twitter:card" content="summary_large_image">
+"""
+
+
+def preview(root, r):
+    """The picture a shared recipe shows: a photograph of the dish, previews/<id>.jpg, or its chapter's card."""
+    card = "card-%s.png" % re.sub(r"[^a-z0-9]+", "-", (r.get("section") or "").lower()).strip("-")
+    for name in (r["id"] + ".jpg", card):
+        if os.path.exists(os.path.join(root, "docs", "wholefameats", "previews", name)):
+            return name
+    return ""
+
+
+def share_pages(root, recipes):
+    """Write docs/wholefameats/r/<id>/index.html for every recipe. Returns the ids with no picture and the pages of
+    recipes that are gone."""
+    folder, bare = os.path.join(root, "docs", "wholefameats", "r"), []
+    for r in recipes:
+        file, title = preview(root, r), html.escape(r["title"])
+        chapter = html.escape(r.get("section") or "")  # a recipe may have none
+        alt = title if file.endswith(".jpg") else "A drawing for " + chapter
+        page = SHARE_PAGE.format(site=SITE, id=r["id"], title=title, about="A recipe from Whole Fam Eats" + (": " + chapter if chapter else ""),
+                                 image=SHARE_IMAGE.format(site=SITE, file=file, alt=alt) if file else "")
+        if not file:
+            bare.append(r["id"])
+        os.makedirs(os.path.join(folder, r["id"]), exist_ok=True)
+        with open(os.path.join(folder, r["id"], "index.html"), "w", encoding="utf-8") as fh:
+            fh.write(page)
+    return bare, sorted(set(os.listdir(folder)) - {r["id"] for r in recipes}) if recipes else []
+
+
 def main(root=ROOT):
     """Check the recipes in <root>/recipes and write <root>/docs/wholefameats/data/recipes.json. root is this project,
     except in tools/test_build.py, which builds a throwaway folder."""
@@ -179,6 +242,11 @@ def main(root=ROOT):
         json.dump({"sections": SECTION_ORDER, "recipes": recipes, "coming": coming, "made": days}, fh, ensure_ascii=False, separators=(",", ":"))
         fh.write("\n")
     print("%d recipes -> %s (%d with a PDF)" % (len(recipes), out, sum(1 for r in recipes if r.get("pdf"))))
+    bare, gone = share_pages(root, recipes)
+    if bare and os.path.isdir(os.path.join(root, "docs", "wholefameats", "previews")):
+        print("Note: no picture to share in docs/wholefameats/previews for: %s." % ", ".join(bare))
+    if gone:
+        print("Note: docs/wholefameats/r has a page for a recipe that is not here: %s. It is still published with the site." % ", ".join(gone))
     spare = unlinked_pdfs(root, recipes)
     if spare:
         one = len(spare) == 1

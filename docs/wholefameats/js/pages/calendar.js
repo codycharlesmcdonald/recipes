@@ -63,7 +63,7 @@ export function calendar(app, data, route) {
   const view = (name, size) => h("a", { href: at(as[name.toLowerCase()]), "aria-current": when.length === size ? "page" : null }, name);
   // no Share where all there is comes from the journal: that is on this device only, and the link would open on nothing
   const forAll = daysIn(days, when).some((d) => { const x = days.get(d); return x.meals.length + x.recipes.length + x.tastes.length > 0; });
-  const [share, said] = forAll ? shareButton(nameOf(when), at(when), { words: when.length === 4 ? "Some shit I made in " + when : "Some shit I made: " + nameOf(when), withText: false }) : [null, null];
+  const [share, said] = forAll ? shareButton(nameOf(when), "calendar/?" + when, { words: when.length === 4 ? "" : nameOf(when), withText: false }) : [null, null];
   const head = [
     h("div", { class: "cal-top" }, h("nav", { class: "cal-views", "aria-label": "Calendar view" }, view("Year", 4), view("Month", 7), view("Day", 10)), share),
     said,

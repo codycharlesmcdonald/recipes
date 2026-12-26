@@ -309,13 +309,13 @@ try {
     }
     check("recipe: the things to do with it", ["Add to shopping list", "Plan a meal", "Print", "Edit a copy as a draft"].map((x) => Boolean(button(x))), [true, true, true, true]);
     {
-      const shareIt = () => $(".actions button.share"), shared = [], link = win().location.origin + win().location.pathname.replace(/index\.html$/, "") + "#/r/pad-thai-baby";
+      const shareIt = () => $(".actions button.share"), shared = [], link = win().location.origin + win().location.pathname.replace(/index\.html$/, "") + "r/pad-thai-baby/";
       let copied = "";
       Object.defineProperty(win().navigator, "clipboard", { configurable: true, value: { writeText: async (words) => { copied = words; } } });
       Object.defineProperty(win().navigator, "share", { configurable: true, value: async (x) => { shared.push(x); } });
       shareIt().click();
       await until("the share sheet", () => shared.length === 1);
-      check("share: a recipe goes to the phone's share sheet with its name and its own link", [shared[0], text($(".share-said .status"))], [{ title: padThai.title, text: padThai.title, url: link }, ""]);
+      check("share: a recipe goes to the phone's share sheet with its name and its own link", [shared[0], text($(".share-said .status"))], [{ title: padThai.title, url: link }, ""]);
       Object.defineProperty(win().navigator, "share", { configurable: true, value: async () => { throw new (win().DOMException)("closed", "AbortError"); } });
       shareIt().click();
       await sleep(50);
@@ -334,6 +334,17 @@ try {
       check("share: and sharing again puts that box away", [$(".share-said textarea"), text($(".share-said .status"))], [null, ""]);
       delete win().navigator.clipboard;
       delete win().navigator.share;
+    }
+    {
+      const arrive = async (path, page) => {
+        frame.src = "../" + path;
+        await until(path + " to hand on", () => win().location.hash && app() && app().dataset.page === page);
+        return [win().location.hash, text($(page === "recipe" ? "h1" : ".cal-head h2"))];
+      };
+      check("share: and one with anything else after it, on the calendar", (await arrive("calendar/index.html?//elsewhere.example", "calendar"))[0], "#/calendar");
+      check("share: a recipe's link lands on the recipe", await arrive("r/pad-thai-baby/index.html", "recipe"), ["#/r/pad-thai-baby", padThai.title]);
+      check("share: a month's link lands on the month", await arrive("calendar/index.html?2026-12", "calendar"), ["#/calendar/2026-12", "December 2026"]);
+      await open("#/r/pad-thai-baby");
     }
     check("recipe: the tablet PDF link", $$(".actions a").filter((a) => text(a) === "Tablet PDF").map((a) => a.getAttribute("href")), [padThai.pdf]);
     check("recipe: in a computer window the ingredients start in the top third", $(".ingredients h2").getBoundingClientRect().top < 330, true);
