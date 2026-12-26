@@ -230,11 +230,11 @@ try {
     check("browse: the count says so", text($(".count")), peanut.length + (peanut.length === 1 ? " recipe" : " recipes") + " of " + data.recipes.length);
     check("browse: the address follows the search", [win().location.hash, app().dataset.hash], ["#/browse?q=peanut", "#/browse?q=peanut"]);
     type($("#search"), "christmas din");
-    check("browse: a dinner comes up in the search, with its date and no star", [rowTitles(), text($(".results .row-link .m")), $(".results .row-link").getAttribute("href"), $$(".results .star").length, text($(".count")), $(".results .empty")],
-      [["Casey & Cody\u2019s Christmas"], "December 25, 2026", "events/christmas/", 0, "1 dinner", null]);
+    check("browse: a feast comes up in the search, with its date and a star", [rowTitles(), text($(".results .row-link .m")), $(".results .row-link").getAttribute("href"), $$(".results .star").length, text($(".count")), $(".results .empty")],
+      [["Casey & Cody\u2019s Christmas"], "December 25, 2026", "events/christmas/", 1, "1 feast", null]);
     type($("#search"), "dinner");
     check("browse: and beside the recipes that match too", [rowTitles(), text($(".count"))],
-      [["Casey & Cody\u2019s Christmas"].concat(narrow(data.recipes, { query: "dinner" }).map((r) => r.title)), "1 dinner and " + countText(narrow(data.recipes, { query: "dinner" }).length, "recipe", "recipes") + " of " + data.recipes.length]);
+      [["Casey & Cody\u2019s Christmas"].concat(narrow(data.recipes, { query: "dinner" }).map((r) => r.title)), "1 feast and " + countText(narrow(data.recipes, { query: "dinner" }).length, "recipe", "recipes") + " of " + data.recipes.length]);
     type($("#search"), "zzzz");
     check("browse: nothing found is said plainly", [rowTitles(), text($(".results .empty"))], [[], "Nothing matches that. Try one word, like an ingredient, or take a filter off."]);
     type($("#search"), "");
@@ -369,6 +369,35 @@ try {
     audit("saved");
     await go("#/", "home");
     check("home: the saved count", doorCounts().Saved, "1 saved");
+
+    // a feast is saved from its own page, and from the search
+    const XMAS = "Casey & Cody\u2019s Christmas";
+    const feastPage = async () => {
+      await new Promise((res) => { frame.addEventListener("load", res, { once: true }); frame.src = "../events/christmas/index.html"; });
+      return until("the feast's Save button", () => $("#save button.star"));
+    };
+    let save = await feastPage();
+    check("feast: its page has the Save button, off", [text(save), save.getAttribute("aria-pressed")], ["Save", "false"]);
+    save.click();
+    check("feast: saved", [text(save), save.getAttribute("aria-pressed")], ["Saved", "true"]);
+    await open("#/saved");
+    check("feast: it is on Saved with the recipes, newest first, with its date", [rowTitles(), text($(".row-link .m")), $(".row-link").getAttribute("href"), text($(".count"))],
+      [[XMAS, "Pad Thai, Baby"], "Feast, December 25, 2026", "events/christmas/", "1 feast and 1 recipe. Kept on this device."]);
+    audit("saved, with a feast");
+    await go("#/", "home");
+    check("home: the saved count has the feast", doorCounts().Saved, "2 saved");
+    await go("#/browse?q=christmas", "browse");
+    check("feast: its star is on in the search too", $(".results button.star").getAttribute("aria-pressed"), "true");
+    $(".results button.star").click();
+    save = await feastPage();
+    check("feast: taken off in the search, it is off on its page", save.getAttribute("aria-pressed"), "false");
+    await open("#/saved");
+    check("feast: and off Saved", rowTitles(), ["Pad Thai, Baby"]);
+    store("stars", ["feast--christmas-2026", "pad-thai-baby"]);
+    win().dispatchEvent(new (win().PageTransitionEvent)("pageshow", { persisted: true }));
+    check("feast: Back from its page draws the stars again", rowTitles(), [XMAS, "Pad Thai, Baby"]);
+    store("stars", ["pad-thai-baby"]);
+    await open("#/");
   });
 
   await flow("shopping", async () => {

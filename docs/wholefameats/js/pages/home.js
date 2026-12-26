@@ -2,7 +2,7 @@
 // its drawing; then search, the cookbook's contents, every chapter at once, each a tile that opens in place; then the
 // six doors with what is waiting behind each.
 import { h, put, lineIcon } from "../dom.js";
-import { browseHash, countText, chapterList, chapterOf, shortTime, SITE_TITLE, DRINKS, isNoAlcohol } from "../lib.js";
+import { browseHash, countText, chapterList, chapterOf, shortTime, SITE_TITLE, DRINKS, isNoAlcohol, savedItems } from "../lib.js";
 import { counts } from "../shopping-list.js";
 import { ownMark } from "../recipe-view.js";
 import { art, toneOf, wear } from "../art.js";
@@ -50,7 +50,7 @@ export function home(app, data) {
   const nDrafts = state.drafts().length;
   const toGet = counts(state.shopping()).toGet;
   const planned = state.plan().items.filter((x) => here(x.id)).length;
-  const saved = state.stars().filter(here).length;
+  const saved = savedItems(state.stars(), data.recipes).length;
   const nCooked = state.journal().length;
 
   const doors = [
@@ -58,7 +58,7 @@ export function home(app, data) {
     ["Shopping", "#/shopping", "One running list. Add to it from any recipe.", toGet ? toGet + " to get" : "Nothing to get"],
     ["Prep", "#/prep", "Pick what you're cooking and when you eat. Get the start times and a calendar file.", planned ? planned + " planned" : "Nothing planned"],
     ["What's cookin'?", "#/cookin", "A journal of what you cooked, when, and how it went.", nCooked ? countText(nCooked, "entry", "entries") : "Nothing yet"],
-    ["Saved", "#/saved", "The recipes you starred.", saved ? saved + " saved" : "None saved"],
+    ["Saved", "#/saved", "The recipes and feasts you starred.", saved ? saved + " saved" : "None saved"],
     ["Browse", "#/browse", "Every recipe, by chapter, with search.", countText(data.recipes.length, "recipe", "recipes")],
   ];
   const row = ([name, href, what, count]) => h("li", {}, h("a", { href }, h("span", { class: "door-icon", "data-tone": DOOR_TONES[href] }, lineIcon(ICONS[href])),

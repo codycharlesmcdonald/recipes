@@ -84,6 +84,14 @@ async function start() {
   }
   document.getElementById("skip").addEventListener("click", (e) => { e.preventDefault(); app.focus(); });
   window.addEventListener("hashchange", route);
+  // Back from a feast's page (events/) can bring this page back as it was left, with its old stars: the pages that
+  // show them are drawn again, at the same place.
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted || !["home", "browse", "saved"].includes(app.dataset.page)) return;
+    const y = window.scrollY;
+    route();
+    window.scrollTo(0, y);
+  });
   route();
   // The note cards' handwriting face, from Google Fonts. Asked for here, once the page is drawn, and not by a link
   // in the page's head, which holds up the whole site while Google answers: on a weak signal, with every file of

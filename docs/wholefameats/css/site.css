@@ -61,6 +61,7 @@
 [data-tone="garlic"] { --tone: #bba2f3; }
 [data-tone="lagoon"] { --tone: #57d5c7; }
 [data-tone="bubblegum"] { --tone: #ffa6cf; }
+[data-tone="sage"] { --tone: #b7d0a8; }
 [data-tone="plain"] { --tone: #ddd5ce; }
 /* A field of tone from one side of the screen to the other. Everything in it is ink, buttons too. */
 .bleed { background: var(--tone); box-shadow: 0 0 0 100vmax var(--tone); clip-path: inset(0 -100vmax 2px); }

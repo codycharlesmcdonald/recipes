@@ -178,17 +178,30 @@ export function narrow(recipes, { query = "", chapter = "", noAlcohol = false, m
     && (!least || daysOf(r) >= least));
 }
 
-// The pages under events/, one dinner each. They are not recipes and no list shows them: typing in the search is
-// what finds one (Cody, Dec 25, 2026). words is what finds it besides its title.
-export const EVENTS = [
-  { title: "Casey & Cody\u2019s Christmas", href: "events/christmas/", when: "December 25, 2026", words: "christmas dinner xmas holiday december rib roast" },
+// The pages under events/, one feast each (Cody's word for them, Dec 25, 2026; the folder kept its name so links already sent still open). They are not recipes and no chapter shows them: the search finds one, and
+// its star keeps it on Saved (Cody, Dec 25, 2026). words is what finds it besides its title; id is what a star keeps,
+// so it never changes (two hyphens in a row, which no recipe's address has).
+export const FEASTS = [
+  { id: "feast--christmas-2026", title: "Casey & Cody\u2019s Christmas", href: "events/christmas/", when: "December 25, 2026", words: "christmas dinner feast meal xmas holiday december rib roast" },
 ];
 
-export function findEvents({ query = "", chapter = "", maxMinutes = 0, minDays: least = 0 } = {}) {
-  // From the third letter on, so a dinner does not come and go while another word is being typed, and never with a
-  // chapter or a time picked: a dinner has neither. A search that asks for nothing ("recipes") finds none.
+export function findFeasts({ query = "", chapter = "", maxMinutes = 0, minDays: least = 0 } = {}) {
+  // From the third letter on, so a feast does not come and go while another word is being typed, and never with a
+  // chapter or a time picked: a feast has neither. A search that asks for nothing ("recipes") finds none.
   if (fold(query).length < 3 || chapter || maxMinutes || least || matches([], query)) return [];
-  return EVENTS.filter((e) => matches(fold(e.title + " " + e.words).split(" "), query));
+  return FEASTS.filter((e) => matches(fold(e.title + " " + e.words).split(" "), query));
+}
+
+export function savedItems(ids, recipes) {
+  // what the stars stand for, in their order: recipes and feasts. A star on something that is gone is passed over.
+  return ids.map((id) => recipes.find((r) => r.id === id) || FEASTS.find((e) => e.id === id)).filter(Boolean);
+}
+
+export function countMixed(feasts, recipes, of = "") {
+  // "1 feast and 2 recipes", "1 feast", "2 recipes of 103"
+  const parts = feasts ? [countText(feasts, "feast", "feasts")] : [];
+  if (recipes || !feasts) parts.push(countText(recipes, "recipe", "recipes") + of);
+  return parts.join(" and ");
 }
 
 export function timeFacts(r) {

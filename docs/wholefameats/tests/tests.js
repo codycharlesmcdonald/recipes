@@ -1,4 +1,4 @@
-import { fold, slug, haystack, matches, minutesText, countText, chapterList, narrow, findEvents, timeFacts, shortTime, ingredientText, amountText,
+import { fold, slug, haystack, matches, minutesText, countText, chapterList, narrow, findFeasts, savedItems, countMixed, FEASTS, timeFacts, shortTime, ingredientText, amountText,
   mergedLines, shoppingLine, isoStamp, buildIcs, buildPlanIcs, icsFileName, planFileName,
   parseRoute, nameKey, browseState, browseHash, pdfHref, scanHrefs, MAX_MINUTES,
   daysOf, daysLabel, minDays, timePicked, timeChoice, BROWSE_TIMES, MAX_DAYS, totalText, DRINKS, isNoAlcohol } from "../js/lib.js";
@@ -52,11 +52,11 @@ check("search skips joke lines", matches(words, "drummers"), false);
 check("search miss", matches(words, "chicken"), false);
 check("empty search matches", matches(words, "  "), true);
 {
-  const dinners = (typed, more = {}) => findEvents({ query: typed, ...more }).map((e) => e.href);
+  const feasts = (typed, more = {}) => findFeasts({ query: typed, ...more }).map((e) => e.href);
   const xmas = ["events/christmas/"];
-  check("a dinner is found by its name, its people, its day and its roast", ["christmas", "Christmas din", "xmas", "casey", "Casey & Cody", "rib roast", "holiday"].map((t) => dinners(t)), Array(7).fill(xmas));
-  check("a dinner stays out of every other search", ["", "ch", "chicken", "peanut", "recipes", "christmas cookies"].map((t) => dinners(t)), Array(6).fill([]));
-  check("and out of a chapter and a time", [dinners("christmas", { chapter: "Drinks" }), dinners("christmas", { maxMinutes: 30 }), dinners("christmas", { minDays: 2 })], [[], [], []]);
+  check("a feast is found by its name, its people, its day and its roast", ["christmas", "Christmas din", "xmas", "casey", "Casey & Cody", "rib roast", "holiday"].map((t) => feasts(t)), Array(7).fill(xmas));
+  check("a feast stays out of every other search", ["", "ch", "chicken", "peanut", "recipes", "christmas cookies"].map((t) => feasts(t)), Array(6).fill([]));
+  check("and out of a chapter and a time", [feasts("christmas", { chapter: "Drinks" }), feasts("christmas", { maxMinutes: 30 }), feasts("christmas", { minDays: 2 })], [[], [], []]);
 }
 
 check("ingredient text", ingredientText({ qty: "2", unit: "cloves", name: "garlic", note: "smashed" }), "2 cloves garlic, smashed");
@@ -328,6 +328,10 @@ check("time facts: a guess with no words of his", timeFacts({ total_minutes: 18,
 check("time facts: nothing yet", timeFacts({ total_minutes: 0 }).ready, "No total time yet");
 check("short time", [shortTime({ total_minutes: 60 }), shortTime({ total_minutes: 1440, total_minutes_estimated: true }), shortTime({ total_minutes: 1500 })], ["1 hour", "about 1 day", "1 day 1 hour"]);
 check("every guessed recipe says about, or his own words", data.recipes.filter((x) => x.total_minutes_estimated && !x.time_text && !timeFacts(x).ready.startsWith("Ready in about ")).length, 0);
+check("a star keeps a feast beside the recipes, in the order they were starred, and passes over what is gone",
+  savedItems(["pad-thai-baby", FEASTS[0].id, "no-such-recipe"], data.recipes).map((x) => x.title), [data.recipes.find((r) => r.id === "pad-thai-baby").title, FEASTS[0].title]);
+check("no feast shares its id with a recipe or another feast", [new Set(FEASTS.map((e) => e.id)).size, FEASTS.filter((e) => !/^feast--[a-z0-9-]+$/.test(e.id) || data.recipes.some((r) => r.id === e.id))], [FEASTS.length, []]);
+check("feasts and recipes counted together", [countMixed(1, 2), countMixed(1, 0), countMixed(0, 0), countMixed(2, 1, " of 9")], ["1 feast and 2 recipes", "1 feast", "0 recipes", "2 feasts and 1 recipe of 9"]);
 
 // storage: the prefix, the format number, and a browser with storage switched off
 const box = new Map();

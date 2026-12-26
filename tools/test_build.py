@@ -385,7 +385,7 @@ class EventPages(unittest.TestCase):
             self.assertTrue(ids, page)
             self.assertEqual([i for i in ids if not os.path.exists(os.path.join(ROOT, "recipes", i + ".json"))], [], page)
 
-    def test_every_dinner_the_search_finds_has_its_page(self):
+    def test_every_feast_the_search_finds_has_its_page(self):
         with open(os.path.join(ROOT, "docs", "wholefameats", "js", "lib.js"), encoding="utf-8") as fh:
             found = re.findall(r'title: "([^"]+)", href: "(events/[a-z0-9-]+/)"', fh.read())
         self.assertTrue(found)

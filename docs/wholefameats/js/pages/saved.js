@@ -1,6 +1,6 @@
-// Saved: the starred recipes, newest star first. Kept on this device.
+// Saved: the starred recipes and feasts, newest star first. Kept on this device.
 import { h, statusLine } from "../dom.js";
-import { countText } from "../lib.js";
+import { countMixed, savedItems, FEASTS } from "../lib.js";
 import { recipeRows } from "../lists.js";
 import * as state from "../state.js";
 import { SITE_TITLE } from "./home.js";
@@ -9,11 +9,11 @@ export function saved(app, data) {
   document.title = "Saved | " + SITE_TITLE;
   const count = h("p", { class: "count quiet small" });
   const status = statusLine();
-  const list = state.stars().map((id) => data.recipes.find((r) => r.id === id)).filter(Boolean);
+  const list = savedItems(state.stars(), data.recipes);
 
   function say() {
-    const n = state.stars().filter((id) => data.recipes.some((r) => r.id === id)).length;
-    count.textContent = countText(n, "recipe", "recipes") + ". " + state.keptWords("Kept on this device.");
+    const now = savedItems(state.stars(), data.recipes), feasts = now.filter((x) => FEASTS.includes(x)).length;
+    count.textContent = countMixed(feasts, now.length - feasts) + ". " + state.keptWords("Kept on this device.");
   }
 
   // A star pressed by mistake must be easy to put back: the row stays where it is, with a hollow star, until
