@@ -18,7 +18,7 @@ export function shareButton(name, href, { words = "", withText = true } = {}) {
     return url.href;
   };
   const b = h("button", { type: "button", class: "share" + (withText ? " with-text" : ""), "aria-label": "Share " + name, title: "Share" },
-    lineIcon("M12 15V3.5M8 7.2l4-3.9 4 3.9M8 11H5.5v9.5h13V11H16"), withText ? h("span", {}, "Share") : null);
+    lineIcon("M20.6 3.4L10.4 13.6M20.6 3.4l-6.1 17.2-4.1-7-7-4.1z"), withText ? h("span", {}, "Share") : null);
   b.addEventListener("click", async () => {
     status.textContent = "";
     box.replaceChildren();

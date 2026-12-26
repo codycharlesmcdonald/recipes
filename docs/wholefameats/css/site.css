@@ -348,6 +348,7 @@ button.star[aria-pressed="true"] .star-icon { fill: var(--accent-fill); stroke: 
 .recipe-top .recipe-head { padding-right: 190px; }
 .recipe-top .actions .row.main button { background: var(--surface); border-color: transparent; }
 .recipe-top .actions .row.main button:hover, .recipe-top .actions .row.main button[aria-expanded="true"], .recipe-top .actions .row.main button[aria-pressed="true"] { border-color: var(--ink); }
+@media (hover: none) { .recipe-top .actions .row.main button.share:hover { border-color: transparent; } } /* a phone leaves the last thing tapped as if the pointer were on it */
 .recipe > .cols { margin-top: 34px; }
 .recipe-head { max-width: 48rem; }
 .headnote { font: 400 19px/1.5 var(--sans); margin: 0 0 16px; max-width: 36rem; overflow-wrap: anywhere; }
@@ -357,8 +358,8 @@ button.star[aria-pressed="true"] .star-icon { fill: var(--accent-fill); stroke: 
 .actions .row { margin-top: 0; }
 .row.minor { gap: 2px 24px; }
 .row.minor a, .row.minor button.linklike { font: 500 16px/1.2 var(--sans); min-height: 44px; display: inline-flex; align-items: center; }
-.row.minor button.share { gap: 8px; }
-.share .line-icon { width: 20px; height: 20px; }
+button.share.with-text { padding: 0 16px 0 12px; }
+.share .line-icon { width: 22px; height: 22px; stroke-width: 1.6; } /* the star's size and line: the two are a pair */
 .panel { border-top: 2px solid var(--accent-fill); padding: 16px 0 0; margin-bottom: 40px; }
 .panel h2 { margin-top: 0; }
 /* his own recipes: where one is kept, and how it stands beside the cookbook, in quiet lines under the time */
@@ -508,7 +509,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
 
 /* A wide window: the things to do with a recipe sit beside its title, so the ingredients start high on the page. */
 @media (min-width: 1200px) {
-  .recipe-top { display: grid; grid-template-columns: minmax(0, 1fr) 140px 29rem; column-gap: 36px; align-items: end; padding: 18px 0 22px; }
+  .recipe-top { display: grid; grid-template-columns: minmax(0, 1fr) 140px 30rem; column-gap: 36px; align-items: end; padding: 18px 0 22px; }
   .recipe-top > .art { position: static; grid-column: 2; grid-row: 1; width: 140px; height: 140px; }
   .recipe-top .actions .row.minor { justify-content: flex-end; }
   .recipe-top .recipe-head { grid-column: 1; grid-row: 1; padding-right: 0; max-width: none; }
@@ -598,7 +599,6 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   /* what else to do with a recipe: small filled buttons, easier to hit than a line of links */
   .actions .row.minor { gap: 8px; margin-top: 6px; }
   .actions .row.minor a, .actions .row.minor button.linklike { padding: 0 14px; border-radius: 999px; background: var(--tint); color: var(--ink); font-size: 14px; text-decoration: none; }
-  .actions .row.minor button.share { padding-left: 11px; background: var(--surface); font-weight: 600; }
   .door-what { display: none; }
   .results h2 { font-size: 23px; margin-top: 28px; }
   .headnote { font-size: 19px; }
@@ -606,14 +606,14 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .row-link .m { justify-self: start; justify-content: flex-start; text-align: left; } /* under the title, from the left; a long time and the tag go onto two lines before anything is cut off */
   ol.steps li { padding-left: 38px; font-size: 17px; }
   .stack, .add-own { max-width: none; }
-  /* a recipe's three buttons in one row */
+  /* a recipe's four buttons in one row */
   .actions { gap: 0; margin-top: 14px; }
   .actions .row.main { flex-wrap: nowrap; gap: 8px; width: 100%; }
   .actions .row.main button { padding: 0 10px; font-size: 15px; white-space: nowrap; }
-  .actions .row.main button:not(.star) { flex: 1 1 auto; }
-  /* the star is a star alone here, as it is in the lists; its word stays for a screen reader */
-  .actions button.star.with-text { width: 44px; padding: 0; flex: none; }
-  .actions button.star.with-text > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .actions .row.main button:not(.star, .share) { flex: 1 1 auto; }
+  /* the star and the plane stand alone here, as the star does in the lists; their words stay for a screen reader */
+  .actions button.star.with-text, .actions button.share.with-text { width: 44px; padding: 0; flex: none; }
+  .actions button.star.with-text > span, .actions button.share.with-text > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .row.minor:not(.actions *) { gap: 0 20px; }
   .row .push, .row .push.quiet-btn { margin-left: 0; margin-right: 0; }
   .row .push.quiet-btn { padding-left: 0; } /* on a row of its own, its words start on the page's left edge */
@@ -731,8 +731,8 @@ ol.journal > li { border-bottom: 1px solid var(--line); padding: 14px 0; }
 .home-year .cal-mini > span:not(:empty):not(.cal-on) { background: var(--tint); }
 
 .cal-top { display: flex; align-items: center; gap: 10px; }
-.cal-top > .share { flex: none; width: 48px; height: 48px; min-height: 48px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: var(--tint); color: var(--ink); }
-.cal-top > .share .line-icon { width: 23px; height: 23px; }
+.cal-top > .share { flex: none; width: 52px; height: 52px; min-height: 52px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: var(--tint); color: var(--ink); }
+.cal-top > .share .line-icon { width: 24px; height: 24px; margin: 1px 2px 0 0; } /* a plane looks centred a little to the left */
 .cal-views { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--tint); }
 .cal-views a { display: inline-flex; align-items: center; justify-content: center; min-width: 84px; min-height: 44px; padding: 0 16px; border-radius: 999px; font-weight: 600; color: var(--ink); text-decoration: none; }
 .cal-views a[aria-current="page"] { background: var(--accent); color: var(--on-accent); }

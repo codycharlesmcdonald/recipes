@@ -1770,7 +1770,7 @@ try {
     button("Add to shopping list").click();
     $(".panel button.primary").click();
     button("Close").click();
-    check("phone: a recipe's three buttons sit in one row", new Set($$(".actions .row.main button").map((b) => Math.round(b.getBoundingClientRect().top))).size, 1);
+    check("phone: a recipe's four buttons sit in one row", [$$(".actions .row.main button").length, new Set($$(".actions .row.main button").map((b) => Math.round(b.getBoundingClientRect().top))).size, $(".actions .row.main").scrollWidth <= $(".actions .row.main").clientWidth], [4, 1, true]);
     button("Plan a meal").click();
     await until("the prep page", () => app().dataset.page === "prep");
     await go("#/shopping", "shopping");

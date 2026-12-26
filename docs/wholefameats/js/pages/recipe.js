@@ -151,7 +151,7 @@ export function recipe(app, data, route) {
     else { picker = shoppingPicker(r, () => { shop.click(); shop.focus(); }); left.append(picker); }
     list.hidden = open; // one list of ingredients on the page at a time
     if (open) picker.scrollIntoView({ block: "nearest" });
-  } }, "Add to shopping list");
+  } }, h("span", {}, "Add to ", h("span", { class: "offscreen" }, "shopping "), "list")); // short, so the four fit one row on a phone
   const planIt = h("button", { type: "button", onclick: () => {
     state.setPlan(addToPlan(state.plan(), r.id));
     location.hash = "#/prep";
@@ -228,11 +228,10 @@ export function recipe(app, data, route) {
 
   // one of his own recipes is on this device alone: its link would open nothing for anyone else, its recipe file does
   const [share, shareSaid] = file ? [null, null] : shareButton(r.title, "#/r/" + r.id, { words: r.title });
-  if (share) share.classList.add("linklike");
 
   const actions = h("div", { class: "actions" },
-    h("div", { class: "row main" }, starButton(r, { withText: true }), shop, planIt),
-    h("div", { class: "row minor" }, share,
+    h("div", { class: "row main" }, starButton(r, { withText: true }), share, shop, planIt),
+    h("div", { class: "row minor" },
       h("button", { type: "button", class: "linklike", onclick: () => window.print() }, "Print"),
       pdf ? h("a", { href: pdf, target: "_blank", rel: "noopener" }, "Tablet PDF") : null,
       cardBtn,
