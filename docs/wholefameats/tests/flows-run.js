@@ -402,11 +402,12 @@ try {
     await go("#/calendar/2026-12-24", "calendar");
     check("calendar: a day with nothing on it says so", text($(".empty")), "Nothing written down for this day.");
     await go("#/calendar/" + TASTES[0], "calendar");
-    check("calendar: a taste test leads to its own page and says nothing more", $$(".cal-open a.row-link").filter((a) => /^#.taste/.test(a.getAttribute("href"))).map((a) => [text(a), a.getAttribute("href")]), [["Taste testTop secret", "#/taste/" + TASTES[0]]]);
-    await go("#/taste/" + TASTES[0], "taste");
-    check("taste test: his words", [text($("h1")), text($(".taste-line"))], ["I did a taste test this day!", "That\u2019s all I can tell you. It was some top secret shit, but it tasted good as hell."]);
+    check("taste test: its day says his words, with no page after it", [text($(".cal-taste h3")), text($(".cal-taste p")), $$('#app a[href*="taste"]').length],
+      ["I did a taste test this day!", "That\u2019s all I can tell you. It was some top secret shit, but it tasted good as hell.", 0]);
     check("taste test: the button is there only with an address to go to, and the logo is a picture that is there",
-      [$$(".taste-go").map((a) => [text(a), a.href]), $$(".taste-logo img").length], [TCD.site ? [["Drink TCD", new URL(TCD.site).href]] : [], TCD.logo ? 1 : 0]);
+      [$$(".cal-taste .button").map((a) => [text(a), a.href]), $$(".cal-taste-logo img").length], [TCD.site ? [["Drink TCD", new URL(TCD.site).href]] : [], TCD.logo ? 1 : 0]);
+    await go("#/taste/" + TASTES[0], "calendar");
+    check("taste test: an older link opens its day", text($(".cal-taste h3")), "I did a taste test this day!");
   });
 
   await flow("saved", async () => {
@@ -1805,12 +1806,12 @@ try {
     delete win().navigator.clipboard.writeText; // the browser's own again
     const hashes = [["#/", "home"], ["#/browse", "browse"], ["#/saved", "saved"], ["#/shopping", "shopping"], ["#/prep", "prep"], ["#/draft", "draft"], ["#/draft/dlong", "draft"],
       ["#/r/pad-thai-baby", "recipe"], ["#/r/grilled-cheese", "recipe"], ["#/r/my--test-toast", "recipe"],
-      ["#/r/larp-chicken-and-sticky-rice", "recipe"], ["#/browse?time=days", "browse"], ["#/calendar", "calendar"], ["#/calendar/2026-12", "calendar"], ["#/calendar/2026-12-25", "calendar"], ["#/taste/" + TASTES[0], "taste"], ["#/draft?copy=larp-chicken-and-sticky-rice", "draft"]];
+      ["#/r/larp-chicken-and-sticky-rice", "recipe"], ["#/browse?time=days", "browse"], ["#/calendar", "calendar"], ["#/calendar/2026-12", "calendar"], ["#/calendar/2026-12-25", "calendar"], ["#/calendar/" + TASTES[0], "calendar"], ["#/draft?copy=larp-chicken-and-sticky-rice", "draft"]];
     const wide = [], small = [];
     for (const [hash, page] of hashes) {
       await go(hash, page);
       if (doc().documentElement.scrollWidth > 390) wide.push(hash + " is " + doc().documentElement.scrollWidth + " wide");
-      for (const el of $$("button, #nav a, ol.doors a, ul.chapters a, a.row-link, .cal-views a, a.cal-step, a.cal-month, a.cal-day, .home-year .button, .taste-go, select, textarea, input:not([type=checkbox]), summary, ul.ing label, ul.shop label, label.check, label.switch, .row.minor a")) {
+      for (const el of $$("button, #nav a, ol.doors a, ul.chapters a, a.row-link, .cal-views a, a.cal-step, a.cal-month, a.cal-day, .home-year .button, .cal-taste .button, select, textarea, input:not([type=checkbox]), summary, ul.ing label, ul.shop label, label.check, label.switch, .row.minor a")) {
         const box = el.getBoundingClientRect();
         if (box.width && box.height < 43.5) small.push(hash + " " + (text(el) || el.id || el.type).slice(0, 30) + " is " + Math.round(box.height));
       }

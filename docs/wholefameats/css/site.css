@@ -796,18 +796,10 @@ a.cal-day { color: #1d1512; font-weight: 700; }
   .cal-more { right: 4px; font-size: 11px; }
 }
 
-/* ---------- a taste test (js/pages/taste.js): one short page, all in one colour ---------- */
-body[data-page="taste"] { background: var(--tone); }
-.taste-in { position: relative; display: grid; gap: 8px; align-content: center; min-height: calc(100svh - 190px); padding: 24px 0 40px; }
-.taste-in > .art { width: clamp(150px, 46vw, 250px); height: auto; margin-left: -22px; }
-.taste h1 { padding: 0; margin: 0 0 18px; font-size: clamp(42px, 12.4vw, 84px); line-height: 1; max-width: 9em; background: none; box-shadow: none; clip-path: none; text-wrap: balance; }
-.taste-day { margin: 0 0 8px; font-weight: 600; }
-.taste-line { margin: 0 0 26px; max-width: 24em; font-size: 21px; line-height: 1.4; }
-.taste a.taste-go { min-height: 54px; padding: 0 28px; font-size: 19px; border-radius: 999px; }
-.taste-logo { display: inline-block; margin: 14px 0 6px; }
-.taste-logo img { display: block; width: auto; height: 56px; }
-.taste-back a { display: inline-block; padding: 10px 0; }
-@media (min-width: 900px) {
-  .taste-in { grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: center; }
-  .taste-in > .art { order: 2; width: 320px; margin: 0; }
-}
+/* a taste test's day (js/pages/taste.js): the can, Cody's words, and the way to The Creative Dept */
+.cal-taste { display: flex; gap: 20px; align-items: flex-start; }
+.cal-taste .thumb { width: 92px; height: 92px; margin: 4px 0 0; border-radius: 22px; }
+.cal-taste h3 { margin: 0 0 12px; font: 400 clamp(26px, 7.4vw, 36px)/1.12 var(--display); color: var(--head); text-wrap: balance; }
+.cal-taste p { margin: 0 0 18px; font-size: 19px; line-height: 1.45; }
+.cal-taste-logo { display: inline-block; }
+.cal-taste-logo img { display: block; width: auto; height: 48px; }

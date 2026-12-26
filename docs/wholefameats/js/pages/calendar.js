@@ -5,6 +5,7 @@ import { h, put, lineIcon } from "../dom.js";
 import { art, toneOf } from "../art.js";
 import { chapterOf, MEALS, TASTES, SITE_TITLE } from "../lib.js";
 import { recipeRows, shareButton } from "../lists.js";
+import { tasteTest } from "./taste.js";
 import { daysMade, daysIn, monthWeeks, openingYear, steps, tally, views } from "../made.js";
 import * as state from "../state.js";
 import { today } from "./cookin.js";
@@ -96,9 +97,9 @@ export function calendar(app, data, route) {
       recipeRows([f], { showChapter: true }),
       open && f.dishes ? [h("h3", {}, "On the table"), recipeRows(f.dishes.map((id) => data.recipes.find((r) => r.id === id)).filter(Boolean), { showChapter: true })] : null]),
     day.recipes.length ? [open && day.meals.length ? h("h3", {}, "Written down that day") : null, recipeRows(day.recipes, { showChapter: true })] : null,
-    day.tastes.length ? h("ul", { class: "rows" }, day.tastes.map((d) => h("li", {},
+    open ? day.tastes.map(tasteTest) : day.tastes.length ? h("ul", { class: "rows" }, day.tastes.map((d) => h("li", {},
       h("span", { class: "thumb", "data-tone": toneOf("Taste tests") }, art("Taste tests")),
-      h("a", { class: "row-link", href: "#/taste/" + d }, h("span", { class: "t" }, "Taste test"), h("span", { class: "m" }, "Top secret"))))) : null,
+      h("a", { class: "row-link", href: at(d) }, h("span", { class: "t" }, "Taste test"), h("span", { class: "m" }, "Top secret"))))) : null,
     day.cooked.length ? [h("h3", { class: "cal-cooked" }, "From What's cookin'"), h("ul", { class: "cal-journal" }, day.cooked.map((e) => {
       const r = data.recipes.find((x) => x.id === e.recipeId);
       return h("li", {}, h("p", { class: "journal-dish" }, r ? h("a", { href: "#/r/" + r.id }, e.dish) : e.dish), e.notes ? h("p", { class: "journal-notes" }, e.notes) : null);
@@ -109,5 +110,5 @@ export function calendar(app, data, route) {
   document.title = nameOf(when) + " | " + SITE_TITLE;
   app.className = "calendar";
   put(app, h("h1", {}, "Calendar"), head, when.length === 4 ? yearGrid(days, when, now, data.recipes) : when.length === 7 ? month() : day(),
-    h("p", { class: "quiet small cal-about" }, "Recipes are on the date written on their notebook page. What you add to ", h("a", { href: "#/cookin" }, "What's cookin'"), " shows here too, on this device."));
+    when.length === 10 && days.has(when) && days.get(when).tastes.length ? null : h("p", { class: "quiet small cal-about" }, "Recipes are on the date written on their notebook page. What you add to ", h("a", { href: "#/cookin" }, "What's cookin'"), " shows here too, on this device."));
 }

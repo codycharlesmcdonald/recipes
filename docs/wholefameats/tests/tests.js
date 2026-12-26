@@ -400,7 +400,7 @@ check("route: browse with filters", routeOf("#/browse?chapter=Grub&q=pea+nut&tim
 check("route: the calendar as a year, a month and a day", ["#/calendar", "#/calendar/", "#/calendar/2026", "#/calendar/2026-12", "#/calendar/2028-02-29"].map((x) => routeOf(x).slice(0, 2)),
   [["calendar", null], ["calendar", null], ["calendar", "2026"], ["calendar", "2026-12"], ["calendar", "2028-02-29"]]);
 check("route: a date there never was is missing", ["#/calendar/2026-13", "#/calendar/2026-02-29", "#/calendar/2026-1", "#/calendar/26", "#/calendar/2026-12-25-1", "#/calendar/0000"].map((x) => routeOf(x)[0]), Array(6).fill("missing"));
-check("route: a taste test has a page on its own day alone", [routeOf("#/taste/" + lib.TASTES[0]).slice(0, 2), routeOf("#/taste/2026-05-20")[0], routeOf("#/taste/")[0]], [["taste", lib.TASTES[0]], "missing", "missing"]);
+check("route: an older link to a taste test opens its day, and no other day has one", [routeOf("#/taste/" + lib.TASTES[0]).slice(0, 2), routeOf("#/taste/2026-05-20")[0], routeOf("#/taste/")[0]], [["calendar", lib.TASTES[0]], "missing", "missing"]);
 
 // the calendar
 const calDays = made.daysMade({ made: { "2026-03-01": ["b", "gone"], "2025-12-31": ["a"], "2026-02-30": ["a"] }, recipes: [{ id: "a" }, { id: "b" }], meals: [{ day: "2026-03-01" }, {}], tastes: ["2026-01-05"], journal: [{ date: "2026-03-01" }, { date: "" }, {}] });

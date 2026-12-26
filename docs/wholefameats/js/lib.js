@@ -39,7 +39,7 @@ export function realWhen(when) {
 
 export function parseRoute(hash) {
   // "#/", "#/browse?chapter=Grub", "#/saved", "#/shopping", "#/prep", "#/draft", "#/draft?copy=<recipe id>", "#/draft/<id>", "#/r/<id>",
-  // "#/calendar", "#/calendar/2026", "#/calendar/2026-12", "#/calendar/2026-12-25", "#/taste/2026-05-19"
+  // "#/calendar", "#/calendar/2026", "#/calendar/2026-12", "#/calendar/2026-12-25"; "#/taste/2026-05-19" is an older address of that day
   const [path, search = ""] = String(hash || "").replace(/^#/, "").split("?");
   const query = new URLSearchParams(search);
   let m;
@@ -47,7 +47,7 @@ export function parseRoute(hash) {
   if ((m = path.match(/^\/r\/([a-z0-9-]+)$/))) return { name: "recipe", arg: m[1], query };
   if ((m = path.match(/^\/draft\/([a-z0-9]+)$/))) return { name: "draft", arg: m[1], query };
   if ((m = path.match(/^\/calendar(?:\/([0-9-]+))?\/?$/)) && (!m[1] || realWhen(m[1]))) return { name: "calendar", arg: m[1] || null, query };
-  if ((m = path.match(/^\/taste\/([0-9-]+)\/?$/)) && TASTES.includes(m[1])) return { name: "taste", arg: m[1], query };
+  if ((m = path.match(/^\/taste\/([0-9-]+)\/?$/)) && TASTES.includes(m[1])) return { name: "calendar", arg: m[1], query };
   if ((m = path.match(/^\/(browse|saved|shopping|prep|draft|cookin|admin)\/?$/))) return { name: m[1], arg: null, query };
   return { name: "missing", arg: null, query };
 }
@@ -199,7 +199,7 @@ export const MEALS = [
     dishes: ["horseradish-cream-sauce-sour", "chicken-gravy", "roasted-carrots", "lemon-whipped-feta", "mashed-potatoes", "shallot-crisps-and-oil", "charred-sprouts-with-bacon-and-dates", "tangzhong-dinner-rolls"] },
 ];
 
-// The days of a taste test, for the calendar. Each opens #/taste/<day>, which says that there was one and nothing about
+// The days of a taste test, for the calendar. Its day on the calendar says that there was one and nothing about
 // what it was: the work is confidential and this file is public, so no name, flavor or note ever goes here.
 export const TASTES = ["2026-05-19", "2026-08-06", "2026-08-28", "2026-12-16"];
 
