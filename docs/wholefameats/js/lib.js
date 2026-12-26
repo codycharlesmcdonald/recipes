@@ -192,14 +192,11 @@ export function findEvents({ query = "", chapter = "", maxMinutes = 0, minDays: 
 }
 
 export function timeFacts(r) {
-  // what the recipe page says about time. A guessed total is said to be a guess in plain words.
+  // What the recipe page says about time. A total nobody timed says "about" and no more: Cody had the line that
+  // called it a guess taken off the recipes (Dec 25, 2026). Prep, where the number can be changed, still says so.
   const counted = r.total_minutes > 0 ? totalText(r.total_minutes, daysOf(r)) : "";
-  if (!counted) return { ready: r.time_text ? "Ready in " + r.time_text : "No total time yet", guess: "" };
-  if (!r.total_minutes_estimated) return { ready: "Ready in " + (r.time_text || counted), guess: "" };
-  return {
-    ready: r.time_text ? "Ready in " + r.time_text : "Ready in about " + counted,
-    guess: "The total time is a guess. Plans count it as " + counted + ", and you can change that in Prep.",
-  };
+  if (!counted) return { ready: r.time_text ? "Ready in " + r.time_text : "No total time yet" };
+  return { ready: "Ready in " + (r.time_text || (r.total_minutes_estimated ? "about " : "") + counted) };
 }
 
 export function shortTime(r) {

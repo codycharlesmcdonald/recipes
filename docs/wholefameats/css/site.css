@@ -351,7 +351,6 @@ button.star[aria-pressed="true"] .star-icon { fill: var(--accent-fill); stroke: 
 .headnote { font: 400 19px/1.5 var(--sans); margin: 0 0 16px; max-width: 36rem; overflow-wrap: anywhere; }
 .meta { color: var(--ink-soft); margin: 0 0 6px; max-width: 40rem; text-wrap: pretty; overflow-wrap: anywhere; }
 .meta .tag-gap { word-spacing: 6px; } /* the space on each side of the tag: wider than a word space, and gone at the start or end of a line */
-.guess { margin: 0 0 6px; text-wrap: pretty; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; margin: 18px 0 0; }
 .actions .row { margin-top: 0; }
 .row.minor { gap: 2px 24px; }
@@ -634,7 +633,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .results h2 { background: none; padding: 0; min-height: 0; }
   body { font-size: 11pt; padding: 0; }
   .top, .skip, .actions, .panel, .kicker, .star, .status, .filter, .no-alcohol, .field, .row, .stack, details.help, .add-own, .remove, .pick-row, .when-boxes,
-  .finish, .form, .drafts, .new-title, .preview-label, .keep-on, .guess, .guess-line, .count, .lede, .plan-note, .warn, .no-print,
+  .finish, .form, .drafts, .new-title, .preview-label, .keep-on, .guess-line, .count, .lede, .plan-note, .warn, .no-print,
   .own-line, .own-said, .own-ask, .mine-list, .newer, .original, .note-panel, .suggest-panel, .admin-line, .journal-form,
   main[data-page="draft"] > h1 { display: none !important; }
   .print-only { display: block; }

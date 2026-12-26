@@ -43,7 +43,6 @@ export function recipeHead(r, { preview = false } = {}) {
     h("p", { class: "meta" },
       marks.length ? [h("span", {}, stopped(facts.ready)), marks.map((m) => [gap(), m, h("span", { class: "offscreen" }, ".")]), gap()] : sentence(facts.ready),
       meta.map(sentence)),
-    facts.guess ? h("p", { class: "guess small quiet" }, facts.guess) : null,
   ];
 }
 

@@ -308,7 +308,6 @@ try {
     }
     check("recipe: the things to do with it", ["Add to shopping list", "Plan a meal", "Print", "Edit a copy as a draft"].map((x) => Boolean(button(x))), [true, true, true, true]);
     check("recipe: the tablet PDF link", $$(".actions a").filter((a) => text(a) === "Tablet PDF").map((a) => a.getAttribute("href")), [padThai.pdf]);
-    check("recipe: his time is not called a guess", $(".guess"), null);
     check("recipe: in a computer window the ingredients start in the top third", $(".ingredients h2").getBoundingClientRect().top < 330, true);
     check("recipe: the ingredients column never scrolls inside itself", noInnerScroll($(".recipe .cols .left")), ["visible", true, true]);
     if ("wakeLock" in win().navigator) {
@@ -330,8 +329,7 @@ try {
     frame.setAttribute("height", "900");
     await open("#/r/larp-chicken-and-sticky-rice");
     await go("#/r/larp-chicken-and-sticky-rice", "recipe");
-    check("recipe: a guessed total time is said to be a guess, counted in hours beside the tag", [text($(".guess")), /\d days?\b/.test(text($(".guess")))],
-      ["The total time is a guess. Plans count it as " + totalText(larp.total_minutes, larp.days) + ", and you can change that in Prep.", false]);
+    check("recipe: no line calls its time a guess", [text($(".meta span")), /guess|change that in Prep/i.test(text($(".recipe-head") || $(".recipe")))], [timeFacts(larp).ready + ".", false]);
     await go("#/r/no-such-recipe", "recipe");
     check("recipe: an unknown id is said plainly", text($("#app p")), "That recipe is not here.");
     await go("#/nowhere", "missing");

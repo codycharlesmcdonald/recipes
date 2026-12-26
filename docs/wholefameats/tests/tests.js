@@ -321,13 +321,13 @@ check("the cookbook's drinks chapter is there, with some that have no alcohol an
 check("narrow by nothing", narrow(three).length, 3);
 check("chapter list", chapterList(["Brekky", "Grub"], three), ["Brekky", "Grub", "Drank", "Other"]);
 check("count text", [countText(1, "recipe", "recipes"), countText(0, "recipe", "recipes")], ["1 recipe", "0 recipes"]);
-check("time facts: his own words", timeFacts(padThai), { ready: "Ready in an hour including prep", guess: "" });
-check("time facts: a guess is said to be a guess", timeFacts({ total_minutes: 600, total_minutes_estimated: true, time_text: "most of a day" }),
-  { ready: "Ready in most of a day", guess: "The total time is a guess. Plans count it as 10 hours, and you can change that in Prep." });
+check("time facts: his own words", timeFacts(padThai), { ready: "Ready in an hour including prep" });
+check("time facts: a guess with his own words says only those", timeFacts({ total_minutes: 600, total_minutes_estimated: true, time_text: "most of a day" }),
+  { ready: "Ready in most of a day" });
 check("time facts: a guess with no words of his", timeFacts({ total_minutes: 18, total_minutes_estimated: true }).ready, "Ready in about 18 minutes");
 check("time facts: nothing yet", timeFacts({ total_minutes: 0 }).ready, "No total time yet");
 check("short time", [shortTime({ total_minutes: 60 }), shortTime({ total_minutes: 1440, total_minutes_estimated: true }), shortTime({ total_minutes: 1500 })], ["1 hour", "about 1 day", "1 day 1 hour"]);
-check("every guessed recipe says so", data.recipes.filter((x) => x.total_minutes_estimated && !timeFacts(x).guess).length, 0);
+check("every guessed recipe says about, or his own words", data.recipes.filter((x) => x.total_minutes_estimated && !x.time_text && !timeFacts(x).ready.startsWith("Ready in about ")).length, 0);
 
 // storage: the prefix, the format number, and a browser with storage switched off
 const box = new Map();
@@ -708,11 +708,10 @@ check("total text: with 2 days or more it is counted in hours", [totalText(1440,
   ["24 hours", "25 hours", "14 hours", "49 hours 30 minutes", "20 minutes", "1 hour", "1 hour 1 minute", "336 hours"]);
 const dayLong = { total_minutes: 1440, total_minutes_estimated: true, days: 2 };
 check("short time: a tagged recipe never says a number of days beside its tag", [shortTime(dayLong), shortTime({ total_minutes: 4000, days: 3 }), shortTime({ ...dayLong, days: undefined })], ["about 24 hours", "66 hours 40 minutes", "about 1 day"]);
-check("time facts: the same on the recipe page", [timeFacts(dayLong), timeFacts({ ...dayLong, time_text: "a day" }).guess, timeFacts({ total_minutes: 1440, days: 2 }).ready],
-  [{ ready: "Ready in about 24 hours", guess: "The total time is a guess. Plans count it as 24 hours, and you can change that in Prep." },
-    "The total time is a guess. Plans count it as 24 hours, and you can change that in Prep.", "Ready in 24 hours"]);
-check("the larp's own count is in hours, in the list and on its page", [shortTime(larp).endsWith(totalText(larp.total_minutes, larp.days)), /\d days?\b/.test(shortTime(larp)), /\d days?\b/.test(timeFacts(larp).guess)],
-  [true, false, false]);
+check("time facts: the same on the recipe page", [timeFacts(dayLong), timeFacts({ total_minutes: 1440, days: 2 }).ready],
+  [{ ready: "Ready in about 24 hours" }, "Ready in 24 hours"]);
+check("the larp's own count is in hours in the list", [shortTime(larp).endsWith(totalText(larp.total_minutes, larp.days)), /\d days?\b/.test(shortTime(larp))],
+  [true, false]);
 
 // a changed copy is numbered from the later of its own version and the site's, so it is never handed over as a
 // version the site already has
