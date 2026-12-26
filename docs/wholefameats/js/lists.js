@@ -1,5 +1,5 @@
-// Rows of recipes with a star on each, the star itself, and the Share button. Used by Browse, Saved, the recipe page,
-// the calendar and the meals' pages.
+// Rows of recipes with a star on each, the star itself, and the Share button. Used by Browse, Saved, the recipe page
+// and the calendar.
 import { h, starIcon, lineIcon, statusLine, copyWithFallback } from "./dom.js";
 import { art, drawingOf, toneOf } from "./art.js";
 import { shortTime, chapterOf, MEALS } from "./lib.js";
@@ -50,7 +50,7 @@ export function starButton(r, { withText = false, onChange = null } = {}) {
   return b;
 }
 
-// a meal under events/: its date stands where a recipe has its time
+// a meal: its date stands where a recipe has its time
 function mealRow(e, { showChapter, onStar }) {
   return h("li", {},
     showChapter ? h("span", { class: "thumb", "data-tone": toneOf("Meals") }, art("Meals")) : null,
@@ -68,6 +68,6 @@ export function recipeRows(list, { showChapter = false, onStar = null, mark = tr
       // the time, and beside it the tag of a recipe that needs more than one day, so it is seen before the recipe is chosen
       h("span", { class: "m" }, h("span", { class: "time" }, (showChapter ? chapterOf(r) + ", " : "") + shortTime(r)),
         // the comma is heard, not drawn; one of his own recipes says so the same way
-        [daysMark(r), mark ? ownMark(r) : null].filter(Boolean).map((m) => [h("span", { class: "offscreen" }, ", "), m]))),
+        [r.says ? h("span", { class: "says" }, r.says) : null, daysMark(r), mark ? ownMark(r) : null].filter(Boolean).map((m) => [h("span", { class: "offscreen" }, ", "), m]))),
     starButton(r, { onChange: onStar })))));
 }

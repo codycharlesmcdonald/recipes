@@ -397,36 +397,40 @@ class Made(unittest.TestCase):
                     self.days(root, json.dumps(bad))
 
 
-class EventPages(unittest.TestCase):
-    def test_the_calendar_lists_the_dishes_each_meal_page_links_to(self):
-        with open(os.path.join(ROOT, "docs", "wholefameats", "js", "lib.js"), encoding="utf-8") as fh:
-            meals = re.findall(r'href: "(events/[a-z0-9-]+/)".*?day: "([0-9-]+)", photo: "([^"]+)",\s*dishes: \[([^\]]*)\]', fh.read(), re.S)
-        self.assertTrue(meals)
-        for href, day, photo, dishes in meals:
-            with open(os.path.join(ROOT, "docs", "wholefameats", href, "index.html"), encoding="utf-8") as fh:
-                page = fh.read()
-            self.assertEqual(re.findall(r'"([^"]+)"', dishes), list(dict.fromkeys(re.findall(r'href="\.\./\.\./#/r/([^"]+)"', page))), href)
-            self.assertIn('datetime="%s"' % day, page)
-            self.assertTrue(os.path.exists(os.path.join(ROOT, "docs", "wholefameats", photo)), photo)
+class Meals(unittest.TestCase):
+    """The meals in js/lib.js, against what lies under events/."""
+    SITE = os.path.join(ROOT, "docs", "wholefameats")
 
-    def test_every_recipe_an_event_links_to_is_on_the_site(self):
-        pages = glob.glob(os.path.join(ROOT, "docs", "wholefameats", "events", "*", "index.html"))
-        self.assertTrue(pages)
-        for page in pages:
-            with open(page, encoding="utf-8") as fh:
-                ids = re.findall(r'href="\.\./\.\./#/r/([^"]+)"', fh.read())
-            self.assertTrue(ids, page)
-            self.assertEqual([i for i in ids if not os.path.exists(os.path.join(ROOT, "recipes", i + ".json"))], [], page)
+    def meals(self):
+        with open(os.path.join(self.SITE, "js", "lib.js"), encoding="utf-8") as fh:
+            text = fh.read()
+        text = text[text.index("export const MEALS = ["):]
+        text = text[:text.index("\n];")].replace("\\u2019", "\u2019")
+        found = [(re.search(r'title: "([^"]+)", day: "([0-9-]+)", href: "([^"]+)", link: "(events/[a-z0-9-]+/)"', m).groups(),
+                  [src + "-" + w + ".webp" for src, sizes in re.findall(r'src: "([^"]+)", sizes: \[([0-9, ]+)\]', m) for w in sizes.split(", ")])
+                 for m in re.split(r'\{ id: ', text)[1:]]
+        self.assertTrue(found)
+        return found
+
+    def test_the_link_to_a_meal_shows_its_name_and_opens_its_day(self):
+        links = []
+        for (title, day, href, link), _ in self.meals():
+            with open(os.path.join(self.SITE, link, "index.html"), encoding="utf-8") as fh:
+                page = fh.read()
+            self.assertIn('<meta property="og:title" content="%s">' % html.escape(title), page)
+            self.assertIn('<script src="../../js/to.js" data-to="../../%s"></script>' % href, page)
+            self.assertEqual(href, "#/calendar/" + day)
+            links.append(link)
+        self.assertEqual(sorted(links), sorted(os.path.relpath(os.path.dirname(p), self.SITE).replace(os.sep, "/") + "/"
+                                               for p in glob.glob(os.path.join(self.SITE, "events", "*", "index.html"))))
 
     def test_every_picture_is_there_and_says_nothing_about_where_it_was_taken(self):
-        for page in glob.glob(os.path.join(ROOT, "docs", "wholefameats", "events", "*", "index.html")):
-            with open(page, encoding="utf-8") as fh:
-                text = fh.read()
-            names = set(re.findall(r'[\w-]+\.webp', text))
-            here = {os.path.basename(p) for p in glob.glob(os.path.join(os.path.dirname(page), "*.webp"))}
-            self.assertEqual(names, here, page)
+        for (_, _, _, link), names in self.meals():
+            here = {link + os.path.basename(p) for p in glob.glob(os.path.join(self.SITE, link, "*.webp"))}
+            self.assertEqual(set(names), here, link)
+            self.assertTrue(here, link)
             for name in here:
-                with open(os.path.join(os.path.dirname(page), name), "rb") as fh:
+                with open(os.path.join(self.SITE, name), "rb") as fh:
                     data = fh.read()
                 parts, at = [], 12  # a WebP file is a run of named parts; the camera's notes would be in one of their own
                 while at < len(data):
@@ -435,15 +439,6 @@ class EventPages(unittest.TestCase):
                     at += 8 + size + size % 2
                 self.assertTrue(parts, name)
                 self.assertEqual([p for p in parts if p in (b"EXIF", b"XMP ")], [], name)
-
-    def test_every_meal_the_search_finds_has_its_page(self):
-        with open(os.path.join(ROOT, "docs", "wholefameats", "js", "lib.js"), encoding="utf-8") as fh:
-            found = re.findall(r'title: "([^"]+)", href: "(events/[a-z0-9-]+/)"', fh.read())
-        self.assertTrue(found)
-        for title, href in found:
-            with open(os.path.join(ROOT, "docs", "wholefameats", href, "index.html"), encoding="utf-8") as fh:
-                self.assertIn("<h1>" + title.replace("&", "&amp;").replace("\\u2019", "\u2019") + "</h1>", fh.read())
-
 
 
 class SharePages(unittest.TestCase):

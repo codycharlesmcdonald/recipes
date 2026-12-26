@@ -67,7 +67,7 @@ const LOOKS = {
   "Drinks": ["lagoon", [
     floor(32, 111), [WHITE, "M56 66h8v36h-8zM36 102h48c4 0 5 8 0 8H36c-5 0-4-8 0-8z"], [WHITE, "M12 20h96L64 72h-8z", 0.55], ["#ff4f74", "M24 33h72L63 71h-6z"], ["#c92c55", "M78 33h18L63 71h-4c10-10 17-22 19-38z", 0.7],
     ["#ff9ab0", oval(60, 33, 36, 4)], ["#7a4a1e", "M46 40L94 8", 1, 3], ["#7fa62e", dot(62, 30, 9)], ["#d9381f", dot(58, 33, 3)], [WHITE, "M22 25l10 11", 0.9, 4]]],
-  // no chapter: the heading over the pages under events/, wherever one is listed
+  // no chapter: a meal, wherever one is listed
   "Meals": ["sage", [
     floor(48, 110), ["#fff3dc", "M36 50L24 20M52 43L46 11M68 42L70 10", 1, 8], [WHITE, oval(60, 97, 54, 10)], ["#d9d3cb", "M6 97c0 6 24 10 54 10s54-4 54-10c-8 5-30 7-54 7S14 102 6 97z"],
     ["#8f4a20", "M14 78c-3-24 16-42 44-42 24 0 42 10 47 28 4 16-4 34-20 36H34C22 100 15 90 14 78z"], ["#6b3212", "M14 78c10 9 34 11 54 9l6 13H34C22 100 15 90 14 78z", 0.7],
