@@ -8,7 +8,7 @@ import { addToPlan } from "../plan.js";
 import { recipeFileText, recipeFileName } from "../recipe-format.js";
 import { recipeHead, recipeColumns } from "../recipe-view.js";
 import { isOwnId, plainId, twinOf, sameWords, recipeFileOf } from "../own.js";
-import { starButton } from "../lists.js";
+import { starButton, shareButton } from "../lists.js";
 import * as state from "../state.js";
 import { SITE_TITLE } from "./home.js";
 import { notePanel } from "../notecard.js";
@@ -226,9 +226,13 @@ export function recipe(app, data, route) {
     h("button", { type: "button", class: "linklike", onclick: (e) => askDelete(e.currentTarget) }, "Delete"),
   ] : [edit];
 
+  // one of his own recipes is on this device alone: its link would open nothing for anyone else, its recipe file does
+  const [share, shareSaid] = file ? [null, null] : shareButton(r.title, "#/r/" + r.id, { words: r.title });
+  if (share) share.classList.add("linklike");
+
   const actions = h("div", { class: "actions" },
     h("div", { class: "row main" }, starButton(r, { withText: true }), shop, planIt),
-    h("div", { class: "row minor" },
+    h("div", { class: "row minor" }, share,
       h("button", { type: "button", class: "linklike", onclick: () => window.print() }, "Print"),
       pdf ? h("a", { href: pdf, target: "_blank", rel: "noopener" }, "Tablet PDF") : null,
       cardBtn,
@@ -242,7 +246,7 @@ export function recipe(app, data, route) {
   const tone = toneOf(chapterOf(r));
   wear(tone);
   put(app,
-    h("div", { class: "recipe-top bleed", "data-tone": tone }, art(chapterOf(r)), h("header", { class: "recipe-head" }, recipeHead(r), ownLines(r, data, askDelete)), actions, file ? said : null),
+    h("div", { class: "recipe-top bleed", "data-tone": tone }, art(chapterOf(r)), h("header", { class: "recipe-head" }, recipeHead(r), ownLines(r, data, askDelete)), actions, file ? said : shareSaid),
     extra,
     cols,
     originalNote(r));

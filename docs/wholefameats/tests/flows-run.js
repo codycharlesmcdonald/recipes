@@ -308,6 +308,33 @@ try {
       check("recipe: and the check comes off again", struck(), ["none", "none", "none"]);
     }
     check("recipe: the things to do with it", ["Add to shopping list", "Plan a meal", "Print", "Edit a copy as a draft"].map((x) => Boolean(button(x))), [true, true, true, true]);
+    {
+      const shareIt = () => $(".actions button.share"), shared = [], link = win().location.origin + win().location.pathname.replace(/index\.html$/, "") + "#/r/pad-thai-baby";
+      let copied = "";
+      Object.defineProperty(win().navigator, "clipboard", { configurable: true, value: { writeText: async (words) => { copied = words; } } });
+      Object.defineProperty(win().navigator, "share", { configurable: true, value: async (x) => { shared.push(x); } });
+      shareIt().click();
+      await until("the share sheet", () => shared.length === 1);
+      check("share: a recipe goes to the phone's share sheet with its name and its own link", [shared[0], text($(".share-said .status"))], [{ title: padThai.title, text: padThai.title, url: link }, ""]);
+      Object.defineProperty(win().navigator, "share", { configurable: true, value: async () => { throw new (win().DOMException)("closed", "AbortError"); } });
+      shareIt().click();
+      await sleep(50);
+      check("share: closing the sheet copies nothing and says nothing", [copied, text($(".share-said .status"))], ["", ""]);
+      Object.defineProperty(win().navigator, "share", { configurable: true, value: undefined });
+      shareIt().click();
+      await until("the link to be copied", () => text($(".share-said .status")));
+      check("share: with no share sheet the link is copied, and it says so", [copied, text($(".share-said .status"))], [link, "Copied the link."]);
+      win().navigator.clipboard.writeText = async () => { throw new Error("refused by the test"); };
+      shareIt().click();
+      await until("the box with the link", () => $(".share-said textarea"));
+      check("share: and when that is refused it is there to copy by hand", $(".share-said textarea").value, link);
+      Object.defineProperty(win().navigator, "share", { configurable: true, value: async (x) => { shared.push(x); } });
+      shareIt().click();
+      await until("the share sheet again", () => shared.length === 2);
+      check("share: and sharing again puts that box away", [$(".share-said textarea"), text($(".share-said .status"))], [null, ""]);
+      delete win().navigator.clipboard;
+      delete win().navigator.share;
+    }
     check("recipe: the tablet PDF link", $$(".actions a").filter((a) => text(a) === "Tablet PDF").map((a) => a.getAttribute("href")), [padThai.pdf]);
     check("recipe: in a computer window the ingredients start in the top third", $(".ingredients h2").getBoundingClientRect().top < 330, true);
     check("recipe: the ingredients column never scrolls inside itself", noInnerScroll($(".recipe .cols .left")), ["visible", true, true]);
@@ -355,6 +382,7 @@ try {
     check("calendar: a month names every recipe written down in it", [here(), $$(".cal-list .t").map(text).sort()],
       [["December 2026", "Month"], dated.filter(([d]) => d.startsWith("2026-12")).flatMap(([, ids]) => ids.map((id) => data.recipes.find((r) => r.id === id).title))
         .concat(MEALS.filter((e) => e.day.startsWith("2026-12")).map((e) => e.title), TASTES.filter((d) => d.startsWith("2026-12")).map(() => "Taste test")).sort()]);
+    check("calendar: it can be shared", $(".cal-top button.share").getAttribute("aria-label"), "Share " + text($(".cal-head h2")));
     check("calendar: nothing is counted out on it", [$$(".cal-under").length, /\d (meal|recipe|taste)/.test($$("#app p").map(text).join(" "))], [0, false]);
     check("calendar: each square with something on it leads to its day", $$("a.cal-day").map((a) => a.getAttribute("href")), [...colored].filter((d) => d.startsWith("2026-12")).sort().map((d) => "#/calendar/" + d));
     await go("#/calendar/2026-12-25", "calendar");
@@ -413,6 +441,7 @@ try {
     let save = await mealPage();
     check("meal: its page has the Save button, off", [text(save), save.getAttribute("aria-pressed")], ["Save", "false"]);
     save.click();
+    check("meal: and Share beside it", text($("#save button.share")), "Share");
     check("meal: saved", [text(save), save.getAttribute("aria-pressed")], ["Saved", "true"]);
     await open("#/saved");
     check("meal: it is on Saved with the recipes, newest first, with its date", [rowTitles(), text($(".row-link .m")), $(".row-link").getAttribute("href"), text($(".count"))],

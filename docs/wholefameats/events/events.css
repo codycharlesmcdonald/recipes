@@ -1,5 +1,5 @@
 /* The pages under events/: one meal each, a menu with its drawings. They stand apart from the recipe site: one look
-   by day and by night, their own styles, and one script, js/event.js, for the Save button. The titles are in the site's own face (Caprasimo). */
+   by day and by night, their own styles, and one script, js/event.js, for Save and Share. The titles are in the site's own face (Caprasimo). */
 @font-face { font-family: Caprasimo; src: url("../fonts/caprasimo.woff2") format("woff2"); font-display: swap; }
 :root {
   --ground: #0e3b2c;
@@ -26,11 +26,15 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-ra
 .hero { max-width: 1120px; margin: 0 auto; padding: calc(40px + env(safe-area-inset-top)) var(--gutter) 0; }
 h1 { font-size: clamp(2.6rem, 15.6vw, 7rem); line-height: 0.96; letter-spacing: -0.01em; overflow-wrap: normal; }
 .when { margin-top: 20px; font-size: 1.2rem; line-height: 1.4; color: var(--gold); }
-.save { margin-top: 18px; min-height: 48px; } /* the room is there before the button is */
-button.star { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; margin: 0; padding: 0 20px 0 14px; border: 2px solid var(--gold); border-radius: 999px; background: transparent; color: var(--cream); font: 600 17px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; cursor: pointer; }
-button.star:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+.save { margin-top: 18px; min-height: 48px; display: flex; flex-wrap: wrap; gap: 10px; } /* the room is there before the button is */
+button.star, button.share { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; margin: 0; padding: 0 20px 0 14px; border: 2px solid var(--gold); border-radius: 999px; background: transparent; color: var(--cream); font: 600 17px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+button.star:focus-visible, button.share:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
 .star-icon { width: 24px; height: 24px; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linejoin: round; }
 button.star[aria-pressed="true"] .star-icon { fill: var(--gold); }
+.share .line-icon { width: 22px; height: 22px; fill: none; stroke: var(--gold); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.status { margin-top: 10px; }
+.status:empty { display: none; }
+.copybox { display: block; width: 100%; margin-top: 8px; padding: 10px; border: 2px solid var(--gold); border-radius: 10px; background: var(--deep); color: var(--cream); font: inherit; }
 .roast { width: 100%; max-width: 600px; margin: 20px auto 0; }
 /* the edge of the tablecloth the platter stands on */
 .cloth { position: relative; z-index: 1; height: 34px; margin-top: -8px; background: radial-gradient(circle at 17px 12px, var(--cream) 16.5px, transparent 17px) 0 0 / 34px 34px repeat-x, linear-gradient(var(--cream) 13px, transparent 13px); }
@@ -81,4 +85,4 @@ footer a { display: inline-block; padding: 10px 0; }
   .flame:nth-of-type(2n) { animation-duration: 3.3s; animation-delay: -1.2s; }
   @keyframes flame { 0% { transform: scale(1, 1) rotate(-2deg); } 40% { transform: scale(0.95, 1.07) rotate(1.5deg); } 100% { transform: scale(1.04, 0.95) rotate(2.5deg); } }
 }
-@media print { :root { --ground: #ffffff; --cream: #1d1512; --soft: #3b2c25; --gold: #0e3b2c; --berry: #a82513; } .cloth, .save { display: none; } }
+@media print { :root { --ground: #ffffff; --cream: #1d1512; --soft: #3b2c25; --gold: #0e3b2c; --berry: #a82513; } .cloth, .save, .share-said { display: none; } }

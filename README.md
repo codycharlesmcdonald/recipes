@@ -18,6 +18,8 @@ A family recipe site, at pantsonmyhead.com/wholefameats (the old /grub addresses
 
 A drink with no alcohol in it carries the tag `non-alcoholic`. The "Non-alcoholic only" switch in Drinks, on Home and in Browse, lists those. In `coming-soon.json` such a dish is written `{ "title": "Hot Cocoa", "tags": ["non-alcoholic"] }`.
 
+Share (`shareButton` in `js/lists.js`) is on the recipes in the book, the meals' pages and the calendar. It opens the phone's share sheet, and copies the link where a browser has none. A recipe someone added on their own device has no Share, because its link opens nothing anywhere else.
+
 The calendar (`#/calendar`, from the foot of Home) shows what was made when, as a year, a month or a day. `made.json` holds the days: `"2026-12-05": ["recipe-id"]`, the date on each recipe's notebook page. Add a new recipe's id there when its page has a date; `build.py` stops on an unknown id or a date that never was. Meals carry their own `day` and `dishes` in `MEALS` (`js/lib.js`), and taste tests are bare dates in `TASTES`. Never write what was tasted anywhere in this repository: it is confidential and this is public.
 
 Dishes with no recipe yet are named in `coming-soon.json`, by chapter. `build.py` adds them to the data file and Home lists them among the recipes by title, in a lighter grey, ending in "(coming soon)". One drops off by itself once a recipe with the same title is in `recipes/`.

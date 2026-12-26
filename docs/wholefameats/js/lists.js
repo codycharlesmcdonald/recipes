@@ -1,9 +1,35 @@
-// Rows of recipes with a star on each, and the star itself. Used by Browse, Saved and the recipe page.
-import { h, starIcon } from "./dom.js";
+// Rows of recipes with a star on each, the star itself, and the Share button. Used by Browse, Saved, the recipe page,
+// the calendar and the meals' pages.
+import { h, starIcon, lineIcon, statusLine, copyWithFallback } from "./dom.js";
 import { art, toneOf } from "./art.js";
 import { shortTime, chapterOf, MEALS } from "./lib.js";
 import { isStarred, setStar } from "./state.js";
 import { daysMark, ownMark } from "./recipe-view.js";
+
+// Share: the phone's own share sheet with the page's link, and where a browser has none, the link is copied. Returns the
+// button and the place under it where what happened is said. words go along with the link where its preview shows only
+// the site's name: every page after a # is one page to Messages.
+export function shareButton(name, href, { words = "", withText = true } = {}) {
+  const status = statusLine(), box = h("div", {});
+  const link = () => {
+    const url = new URL(href, location.href);
+    url.search = "";
+    url.pathname = url.pathname.replace(/index\.html$/, "");
+    return url.href;
+  };
+  const b = h("button", { type: "button", class: "share" + (withText ? " with-text" : ""), "aria-label": "Share " + name, title: "Share" },
+    lineIcon("M12 15V3.5M8 7.2l4-3.9 4 3.9M8 11H5.5v9.5h13V11H16"), withText ? h("span", {}, "Share") : null);
+  b.addEventListener("click", async () => {
+    status.textContent = "";
+    box.replaceChildren();
+    if (navigator.share) {
+      try { await navigator.share({ title: name, ...(words ? { text: words } : {}), url: link() }); return; }
+      catch (e) { if (e && e.name === "AbortError") return; } // the sheet was closed again: nothing to say
+    }
+    await copyWithFallback(link(), status, box, "Copied the link.");
+  });
+  return [b, h("div", { class: "share-said" }, status, box)];
+}
 
 export function starButton(r, { withText = false, onChange = null } = {}) {
   const text = withText ? h("span", {}, "") : null;

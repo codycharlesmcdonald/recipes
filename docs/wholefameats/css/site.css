@@ -357,6 +357,8 @@ button.star[aria-pressed="true"] .star-icon { fill: var(--accent-fill); stroke: 
 .actions .row { margin-top: 0; }
 .row.minor { gap: 2px 24px; }
 .row.minor a, .row.minor button.linklike { font: 500 16px/1.2 var(--sans); min-height: 44px; display: inline-flex; align-items: center; }
+.row.minor button.share { gap: 8px; }
+.share .line-icon { width: 20px; height: 20px; }
 .panel { border-top: 2px solid var(--accent-fill); padding: 16px 0 0; margin-bottom: 40px; }
 .panel h2 { margin-top: 0; }
 /* his own recipes: where one is kept, and how it stands beside the cookbook, in quiet lines under the time */
@@ -514,7 +516,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .actions { flex-direction: column; align-items: flex-end; gap: 0; margin: 0; }
   /* what Download, Copy and Delete say, and Delete's question, open in that same column, under the links that
      were pressed. Its width is the column's: the zero width keeps its words from widening the column. */
-  .recipe-top > .own-said { grid-column: 3; width: 0; min-width: 100%; }
+  .recipe-top > .own-said, .recipe-top > .share-said { grid-column: 3; width: 0; min-width: 100%; }
 }
 
 /* Home in a computer window: the site's name is the hero's, so the top row leaves it out and keeps its place. */
@@ -596,6 +598,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   /* what else to do with a recipe: small filled buttons, easier to hit than a line of links */
   .actions .row.minor { gap: 8px; margin-top: 6px; }
   .actions .row.minor a, .actions .row.minor button.linklike { padding: 0 14px; border-radius: 999px; background: var(--tint); color: var(--ink); font-size: 14px; text-decoration: none; }
+  .actions .row.minor button.share { padding-left: 11px; background: var(--surface); font-weight: 600; }
   .door-what { display: none; }
   .results h2 { font-size: 23px; margin-top: 28px; }
   .headnote { font-size: 19px; }
@@ -636,7 +639,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   body { font-size: 11pt; padding: 0; }
   .top, .skip, .actions, .panel, .kicker, .star, .status, .filter, .no-alcohol, .field, .row, .stack, details.help, .add-own, .remove, .pick-row, .when-boxes,
   .finish, .form, .drafts, .new-title, .preview-label, .keep-on, .guess-line, .count, .lede, .plan-note, .warn, .no-print,
-  .own-line, .own-said, .own-ask, .mine-list, .newer, .original, .note-panel, .suggest-panel, .admin-line, .journal-form,
+  .own-line, .own-said, .share, .share-said, .cal-views, .own-ask, .mine-list, .newer, .original, .note-panel, .suggest-panel, .admin-line, .journal-form,
   main[data-page="draft"] > h1 { display: none !important; }
   .print-only { display: block; }
   .recipe .ingredients[hidden] { display: block !important; } /* the shopping picker was open: the paper still gets the ingredients */
@@ -727,6 +730,9 @@ ol.journal > li { border-bottom: 1px solid var(--line); padding: 14px 0; }
 .home-year .cal-mini > span { font-size: 0; }
 .home-year .cal-mini > span:not(:empty):not(.cal-on) { background: var(--tint); }
 
+.cal-top { display: flex; align-items: center; gap: 10px; }
+.cal-top > .share { flex: none; width: 48px; height: 48px; min-height: 48px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: var(--tint); color: var(--ink); }
+.cal-top > .share .line-icon { width: 23px; height: 23px; }
 .cal-views { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--tint); }
 .cal-views a { display: inline-flex; align-items: center; justify-content: center; min-width: 84px; min-height: 44px; padding: 0 16px; border-radius: 999px; font-weight: 600; color: var(--ink); text-decoration: none; }
 .cal-views a[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
@@ -777,8 +783,8 @@ a.cal-day { color: #1d1512; font-weight: 700; }
   .cal-year { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .cal-views { display: flex; }
-  .cal-views a { flex: 1; min-width: 0; }
+  .cal-views { display: flex; flex: 1; }
+  .cal-views a { flex: 1; min-width: 0; padding: 0 6px; }
   .cal-year { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
   .cal-mini > span { font-size: 11px; }
   .home-year .cal-year { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 18px; }

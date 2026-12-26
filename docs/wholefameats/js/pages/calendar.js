@@ -4,7 +4,7 @@
 import { h, put, lineIcon } from "../dom.js";
 import { art, toneOf } from "../art.js";
 import { chapterOf, MEALS, TASTES, SITE_TITLE } from "../lib.js";
-import { recipeRows } from "../lists.js";
+import { recipeRows, shareButton } from "../lists.js";
 import { daysMade, daysIn, monthWeeks, openingYear, steps, tally, views } from "../made.js";
 import * as state from "../state.js";
 import { today } from "./cookin.js";
@@ -61,8 +61,12 @@ export function calendar(app, data, route) {
     ? h("a", { class: "cal-step", href: at(there), "aria-label": word + ": " + nameOf(there) }, lineIcon(icon))
     : h("span", { class: "cal-step", "aria-hidden": "true" }));
   const view = (name, size) => h("a", { href: at(as[name.toLowerCase()]), "aria-current": when.length === size ? "page" : null }, name);
+  // no Share where all there is comes from the journal: that is on this device only, and the link would open on nothing
+  const forAll = daysIn(days, when).some((d) => { const x = days.get(d); return x.meals.length + x.recipes.length + x.tastes.length > 0; });
+  const [share, said] = forAll ? shareButton(nameOf(when), at(when), { words: when.length === 4 ? "Some shit I made in " + when : "Some shit I made: " + nameOf(when), withText: false }) : [null, null];
   const head = [
-    h("nav", { class: "cal-views", "aria-label": "Calendar view" }, view("Year", 4), view("Month", 7), view("Day", 10)),
+    h("div", { class: "cal-top" }, h("nav", { class: "cal-views", "aria-label": "Calendar view" }, view("Year", 4), view("Month", 7), view("Day", 10)), share),
+    said,
     h("div", { class: "cal-head" }, step(to.before, LEFT, "Before"), h("h2", {}, nameOf(when)), step(to.after, RIGHT, "After")),
     when.length === 10 ? h("p", { class: "cal-under" }, say(when, { weekday: "long" })) : null,
   ];
