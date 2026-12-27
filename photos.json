@@ -48,10 +48,6 @@
       "alt": "The spicy tuna in cups cut from cucumber",
       "size": [768, 716]
     },
-    "crispy-rice-from-above": {
-      "alt": "Six pieces of crispy rice on a long black plate, from above",
-      "size": [768, 1024]
-    },
     "pickles": {
       "alt": "A person on a green leather couch holding up two packs of Grillo’s pickles",
       "size": [928, 1400],
@@ -66,6 +62,30 @@
       "alt": "A handful of raspberries in front of the bush",
       "size": [768, 1024],
       "dish": false
+    },
+    "pickletini": {
+      "alt": "A martini held up in warm light, with a pick of olives and pickle chunks on the rim",
+      "size": [589, 1048]
+    },
+    "pickletini-and-titos": {
+      "alt": "A cloudy pickletini with dill, olives and pickle, beside a bottle of Tito’s and a shot glass",
+      "size": [768, 1024]
+    },
+    "rice-in-the-tray": {
+      "alt": "Sushi rice pressed flat and wrapped in plastic in a sheet pan, with a knife beside it",
+      "size": [768, 1024]
+    },
+    "rolls-brushed-with-butter": {
+      "alt": "Golden pull-apart rolls in a round green dish, being brushed with butter",
+      "size": [1300, 975]
+    },
+    "carrots-on-whipped-feta": {
+      "alt": "Three charred carrots with lemon zest on whipped feta, on the Christmas plate",
+      "size": [860, 645]
+    },
+    "horseradish-cream-on-the-roast": {
+      "alt": "White horseradish cream over a slice of rib roast, beside charred carrots",
+      "size": [960, 720]
     }
   },
   "recipes": {
@@ -74,9 +94,12 @@
     "charred-sprouts-with-bacon-and-dates": ["sprouts-in-the-pan", "steak-sprouts-and-mash"],
     "mashed-potatoes": ["prime-rib-plate", "mash-in-the-mixer"],
     "chimichurri": ["chimichurri"],
-    "spicy-tuna-crispy-rice": ["crispy-rice", "crispy-rice-cucumber", "crispy-rice-in-hand", "spicy-tuna-cucumber-cups", "crispy-rice-from-above"],
-    "pickletini": ["pickles"],
+    "spicy-tuna-crispy-rice": ["crispy-rice", "crispy-rice-cucumber", "crispy-rice-in-hand", "spicy-tuna-cucumber-cups", "rice-in-the-tray"],
+    "pickletini": ["pickletini", "pickletini-and-titos", "pickles"],
     "seared-shrimp-and-cauliflower-puree": ["shrimp-chef"],
-    "berry-cobbler": ["raspberries"]
+    "berry-cobbler": ["raspberries"],
+    "tangzhong-dinner-rolls": ["rolls-brushed-with-butter"],
+    "roasted-carrots": ["carrots-on-whipped-feta"],
+    "horseradish-cream-sauce-hot": ["horseradish-cream-on-the-roast"]
   }
 }
