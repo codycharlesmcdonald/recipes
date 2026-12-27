@@ -104,7 +104,7 @@ function besideWords(r, hands, shots) {
     const taken = (uses[n] || []).reduce((m, i) => m + 10 + 25 * lines(ingredientText(items[i]), 20), 0);
     return sum + 26 + Math.max(taken, 42 + 26 * lines(s, 42));
   }, 130);
-  const tall = (x) => 40 + (hands.includes(x) ? 50 + 660 * x.end : 540);
+  const tall = (x) => 40 + (hands.includes(x) ? 776 * x.end : 560);
   let n = 0, down = 0;
   while (n < all.length && (n === 0 || down + tall(all[n]) * 0.6 < words)) { down += tall(all[n]); n += 1; }
   if (all.length - n === 1 && hands.includes(all[n])) n += 1;
@@ -237,9 +237,9 @@ export function recipe(app, data, route) {
   const shots = photosOf(r), lead = shots[0], scans = scanHrefs(r);
   const hands = scans.map((src, i) => {
     const alt = "The handwritten recipe for " + r.title + (scans.length > 1 ? ", page " + (i + 1) + " of " + scans.length : "");
-    const img = handPage(src, alt, data, { ink: true }), box = h("div", { class: "hand", "data-tone": tone }, img);
+    const img = handPage(src, alt, data), box = h("div", { class: "hand", "data-tone": tone }, img);
     // no signal and never seen before: the page is left out, and so is its color
-    img.addEventListener("error", () => { if (img.dataset.ink !== "true") box.remove(); });
+    img.addEventListener("error", () => box.remove());
     box.end = img.end;
     return box;
   });

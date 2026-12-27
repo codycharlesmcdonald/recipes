@@ -451,19 +451,19 @@ try {
     await go("#/r/mashed-potatoes", "recipe");
     check("recipe: the best photo is beside the title, and the handwritten page and the next photo are beside the steps, in two even columns",
       [shown(), even(), at(".recipe-lead").top < at(".recipe-title").top, $(".recipe-art .art") !== null, styleOf($(".hand")).backgroundColor === "rgb(230, 203, 166)"],
-      [["photos/prime-rib-plate.webp", "words", "ink/mashed-potatoes-1.webp", "photos/mash-in-the-mixer.webp"], true, true, true, true]);
+      [["photos/prime-rib-plate.webp", "words", "notes/mashed-potatoes-1.webp", "photos/mash-in-the-mixer.webp"], true, true, true, true]);
     win().scrollTo(0, 900);
     await settled(() => at(".recipe-side > .sticky").bottom > at(".recipe-lead").bottom);
     check("recipe: scrolled down, the pictures keep to their own column, never over the photo above it", [at(".recipe-side > .sticky").top >= at(".recipe-side").top, at(".recipe-side > .sticky").bottom <= at(".recipe-side").bottom], [true, true]);
     win().scrollTo(0, 0);
     await go("#/r/spicy-tuna-crispy-rice", "recipe");
-    const tuna = data.recipes.find((x) => x.id === "spicy-tuna-crispy-rice"), everyOne = [...tuna.photos.map((p) => p.src), "words", ...tuna.scans.map((x) => x.replace("notes/", "ink/"))].sort();
+    const tuna = data.recipes.find((x) => x.id === "spicy-tuna-crispy-rice"), everyOne = [...tuna.photos.map((p) => p.src), "words", ...tuna.scans].sort();
     check("recipe: with more pictures than words, the last ones go across under them, and every one is there once",
       [[...shown()].sort(), $$(".recipe-more img").length, at(".recipe-more").top >= at(".recipe-words").bottom, app().scrollWidth <= win().innerWidth], [everyOne, 2, true, true]);
     const noShot = data.recipes.find((x) => !x.photos && x.scans), nothing = data.recipes.find((x) => !x.photos && !x.scans);
     await go("#/r/" + noShot.id, "recipe");
     check("recipe: with no photo yet, its drawing stands where the photo would, and its page is beside the steps",
-      [$(".recipe-lead"), at(".recipe-art").left > at(".recipe-head").right, shown()], [null, true, ["words", ...noShot.scans.map((x) => x.replace("notes/", "ink/"))]]);
+      [$(".recipe-lead"), at(".recipe-art").left > at(".recipe-head").right, shown()], [null, true, ["words", ...noShot.scans]]);
     await go("#/r/" + nothing.id, "recipe");
     check("recipe: with neither, there is no empty column beside the steps", [shown(), $(".recipe-side"), Math.round(at(".recipe-words").width) === Math.round(at(".recipe-end").width)], [["words"], null, true]);
     await go("#/r/no-such-recipe", "recipe");
@@ -2054,22 +2054,18 @@ try {
     wipe();
     const r = data.recipes.find((x) => x.id === "spicy-tuna-crispy-rice");
     await open("#/r/" + r.id);
-    const pics = () => $$(".hand img"), inks = r.scans.map((x) => x.replace("notes/", "ink/"));
-    check("handwritten page: every one, in order, each saying what it is", [pics().map((i) => i.getAttribute("src")), pics()[1].alt], [inks, "The handwritten recipe for " + r.title + ", page 2 of " + r.scans.length]);
+    const pics = () => $$(".hand img");
+    check("handwritten page: every one, in order, each saying what it is", [pics().map((i) => i.getAttribute("src")), pics()[1].alt], [r.scans, "The handwritten recipe for " + r.title + ", page 2 of " + r.scans.length]);
     pics().forEach((i) => { i.loading = "eager"; });
     await until("the pages", () => pics().every((i) => i.complete && i.naturalWidth > 0), 8000);
     const shape = () => pics().map((i) => {
-      const { width, height } = i.getBoundingClientRect(), end = data.ends[i.getAttribute("src").replace("ink/", "notes/")] || 1;
+      const { width, height } = i.getBoundingClientRect(), end = data.ends[i.getAttribute("src")] || 1;
       return [i.naturalWidth, i.naturalHeight, Math.abs(height / width - (1525 * end) / 1100) < 0.02];
     });
     check("handwritten page: down to its last line of writing, with none of it squeezed", shape(), r.scans.map(() => [1100, 1525, true]));
     check("handwritten page: on the recipe's own color, and it fits the screen", [$$(".hand").map((x) => x.dataset.tone), app().scrollWidth <= app().clientWidth], [r.scans.map(() => $(".recipe-head").dataset.tone), true]);
     audit("handwritten page");
-    const fails = () => pics().forEach((i) => i.dispatchEvent(new (win().Event)("error")));
-    fails();
-    await until("the photographed pages", () => pics().every((i) => i.getAttribute("src").startsWith("notes/") && i.complete && i.naturalWidth > 0), 8000);
-    check("handwritten page: where the writing alone never comes, the page itself is shown, the same shape", [pics().map((i) => i.getAttribute("src")), shape()], [r.scans, r.scans.map(() => [1100, 1525, true])]);
-    fails();
+    pics().forEach((i) => i.dispatchEvent(new (win().Event)("error")));
     check("handwritten page: with none that load, nothing is left of it", $(".hand"), null);
     const none = data.recipes.find((x) => !x.scans);
     await go("#/r/" + none.id, "recipe");

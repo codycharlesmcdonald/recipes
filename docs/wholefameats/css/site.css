@@ -686,10 +686,9 @@ a.button:hover { background: var(--head); }
 @media (hover: none) { .recipe-head .actions .row.main button.share:hover { border-color: transparent; } } /* a phone leaves the last thing tapped as if the pointer were on it */
 .recipe-art .art { display: block; width: 100%; height: 100%; }
 .recipe-lead img, .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* the handwriting, as if written on the color; the photographed page, where that is all there is */
+/* the notebook page as it is, stains and all (Cody, Dec 27, 2026: "I like the stains!!"), laid on the recipe's color */
 .hand { background: var(--tone); }
-.hand img { display: block; width: 100%; height: auto; object-fit: cover; object-position: top; }
-.hand img[data-ink="page"] { mix-blend-mode: multiply; filter: grayscale(1) contrast(1.5) brightness(1.12); }
+.hand img { display: block; width: 100%; height: auto; object-fit: cover; object-position: top; mix-blend-mode: multiply; }
 .recipe-words .cols { display: block; margin-top: 0; }
 .recipe-words .right h2 { margin-bottom: 14px; }
 /* the whole list, folded away, and the way onto the shopping list */
@@ -721,7 +720,6 @@ button.to-shop { flex: none; background: var(--tone); border-color: transparent;
   .need .everything button { justify-content: space-between; }
   .need > h2:not(.everything) { padding: 14px 0 6px; }
   button.to-shop { width: 100%; }
-  .hand { padding: 20px 14px 16px; }
   .recipe-side > .sticky > * + * { margin-top: 16px; }
   .recipe-side + .recipe-more { margin-top: 16px; }
   .recipe-end { margin-top: 30px; }
@@ -729,7 +727,6 @@ button.to-shop { flex: none; background: var(--tone); border-color: transparent;
 /* a tablet: the photograph is not as tall as the screen */
 @media (min-width: 641px) and (max-width: 899px) {
   .recipe-lead img, .shot img { aspect-ratio: 3 / 2; }
-  .hand { padding: 28px 12% 24px; }
   .recipe-more { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
@@ -754,7 +751,6 @@ button.to-shop { flex: none; background: var(--tone); border-color: transparent;
   .recipe-words ol.steps > li:last-child { margin-bottom: 0; }
   .recipe-side { grid-column: 2; grid-row: 3; padding: 40px 0 44px; display: grid; align-items: start; } /* its pictures keep pace with the steps */
   .recipe-side > .sticky { display: grid; gap: 40px; }
-  .hand { padding: 26px 26px 22px; }
   .shot { aspect-ratio: 1; }
   .recipe-more { grid-column: 1 / -1; min-width: 0; gap: 36px; margin: 0 0 52px; }
   .recipe-more.of-2, .recipe-more.of-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
