@@ -17,6 +17,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+LINK_RE = re.compile(r"^https://[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+(/[^\s\"<>]*)?\Z")
 SECTION_ORDER = ["Brekky", "Bites", "Soups & Salads", "Sammies & Burgs", "Noods & Rice", "Proteins", "Veggies & Sides", "Bread & Dough", "Sauce", "Staples", "Drinks", "Treats"]
 MAX_MINUTES = 20160  # two weeks
 MAX_DAYS = 14        # js/lib.js holds the same number
@@ -73,6 +74,7 @@ def check(r, name):
         need(isinstance(g, dict) and isinstance(g.get("items"), list) and g["items"], "an ingredient group has no items")
         for i in g.get("items", []) if isinstance(g, dict) else []:
             need(isinstance(i, dict) and isinstance(i.get("name"), str) and i["name"].strip(), "an ingredient has no name")
+            need(not isinstance(i, dict) or "link" not in i or (isinstance(i["link"], str) and LINK_RE.match(i["link"])), "an ingredient's link must be an https address")
     steps = r.get("steps")
     need(isinstance(steps, list) and steps, "steps is missing")
     for g in steps if isinstance(steps, list) else []:

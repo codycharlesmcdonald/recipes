@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "solstice-spritz",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-25T19:30:00Z",
-  "updated": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-27T07:29:00Z",
   "title": "Solstice Spritz",
   "section": "Drinks",
   "total_minutes": 5,
@@ -48,7 +48,8 @@
           "qty": "",
           "unit": "",
           "name": "TCD social formula",
-          "note": ""
+          "note": "",
+          "link": "https://www.thecreativedepartment.com/products/social-formula"
         },
         {
           "qty": "1",

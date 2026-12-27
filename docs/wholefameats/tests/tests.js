@@ -1,6 +1,6 @@
 import { fold, slug, haystack, matches, minutesText, countText, chapterList, narrow, findMeals, savedItems, countMixed, MEALS, timeFacts, shortTime, ingredientText, amountText,
   mergedLines, shoppingLine, isoStamp, buildIcs, buildPlanIcs, icsFileName, planFileName,
-  parseRoute, nameKey, browseState, browseHash, pdfHref, scanHrefs, MAX_MINUTES,
+  parseRoute, nameKey, browseState, browseHash, productHref, pdfHref, scanHrefs, MAX_MINUTES,
   daysOf, daysLabel, minDays, timePicked, timeChoice, BROWSE_TIMES, MAX_DAYS, totalText, DRINKS, isNoAlcohol } from "../js/lib.js";
 import * as lib from "../js/lib.js";
 import * as made from "../js/made.js";
@@ -449,6 +449,9 @@ check("pdf link: the site's own file", data.recipes.every((x) => pdfHref(x) === 
 check("pdf link: anything else is no link", [{ pdf: "javascript:alert(1)" }, { pdf: "https://example.com/a.pdf" }, { pdf: "pdf/../x.pdf" }, { pdf: "/pdf/a-v1.pdf" }, { pdf: 5 }, {}].map(pdfHref),
   [null, null, null, null, null, null]);
 
+check("ingredient link: an https address, as it is written", productHref({ link: "https://www.example.com/products/a-b?x=1" }), "https://www.example.com/products/a-b?x=1");
+check("ingredient link: anything else is no link", ["javascript:alert(1)", "http://example.com/", "https://example", "https://example.com/a b", "//example.com/", "/products/a", 5, null, undefined].map((link) => productHref({ link })), Array(9).fill(null));
+
 check("scans: only the site's own files in notes/, in the order given", [scanHrefs({ scans: ["notes/a-b-1.webp", "https://example.com/a-1.webp", "notes/../x-1.webp", "/notes/a-1.webp", "notes/a.webp", 5, "notes/a-b-2.webp"] }),
   scanHrefs({}), scanHrefs({ scans: "notes/a-1.webp" })], [["notes/a-b-1.webp", "notes/a-b-2.webp"], [], []]);
 check("scans: every one the data lists is a file of that recipe's", data.recipes.filter((x) => x.scans).map((x) => [x.id, scanHrefs(x).length === x.scans.length && x.scans.every((s) => s.replace(/-\d+\.webp$/, "") === "notes/" + x.id)]).filter(([, ok]) => !ok), []);
@@ -801,8 +804,12 @@ check("own ids: the first free address, then -2, -3; a long one is cut to fit; o
 check("own ids: a cut that would end on a hyphen does not", own.freeOwnId("x".repeat(57) + "-yy", ["my--" + "x".repeat(57) + "-yy"]), "my--" + "x".repeat(57) + "-2");
 
 // the gate: every cookbook recipe comes through it word for word, so the limits are far above anything real
-check("gate: every cookbook recipe comes through word for word (only the address and the PDF are left behind)",
-  data.recipes.filter((x) => JSON.stringify(gate(x).recipe) !== JSON.stringify({ ...clean(x), id: "" })).map((x) => x.id), []);
+// a product's link stays with the cookbook: a recipe file can come from anyone, so nothing in one opens another site
+const unlinked = (x) => ({ ...x, ingredients: x.ingredients.map((g) => ({ ...g, items: g.items.map((i) => { const { link, ...rest } = i; return rest; }) })) });
+check("gate: every cookbook recipe comes through word for word (only the address, the PDF and a product's link are left behind)",
+  data.recipes.filter((x) => JSON.stringify(gate(x).recipe) !== JSON.stringify({ ...clean(unlinked(x)), id: "" })).map((x) => x.id), []);
+check("gate: a link in a recipe file is never copied", gate({ ...mine1(), ingredients: [{ section: "", items: [{ qty: "", unit: "", name: "bread", note: "", link: "https://example.com/" }] }] }).recipe.ingredients[0].items[0],
+  { qty: "", unit: "", name: "bread", note: "" });
 check("gate: one of his comes through as it is, in the files' key order", JSON.stringify(gate(mine1({ base: "pad-thai-baby" })).recipe), JSON.stringify(mine1({ base: "pad-thai-baby" })));
 const proto = Object.create({ title: "Inherited", total_minutes: 5, ingredients: mine1().ingredients, steps: mine1().steps });
 check("gate: only a value's own fields are read", gate(proto).problems, [own.NO_TITLE, own.NO_TIME, own.NO_INGREDIENT, own.NO_STEP]);

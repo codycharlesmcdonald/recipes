@@ -178,6 +178,11 @@ export function pdfHref(r) {
   return typeof r.pdf === "string" && /^pdf\/[a-z0-9-]+-v\d+\.pdf$/.test(r.pdf) ? r.pdf : null;
 }
 
+export function productHref(i) {
+  // the page of the product an ingredient names, when the recipe gives one: a plain https address and nothing else
+  return typeof i.link === "string" && /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+(\/[^\s"<>]*)?$/i.test(i.link) ? i.link : null;
+}
+
 export function narrow(recipes, { query = "", chapter = "", noAlcohol = false, maxMinutes = 0, minDays: least = 0 } = {}) {
   // The Browse filters: search words, one chapter (Drinks can be only the non-alcoholic ones), and a time choice. "30 minutes or less" is 30 or less and
   // never a recipe that needs more than one day, however short its own total reads. "Two days or more" is

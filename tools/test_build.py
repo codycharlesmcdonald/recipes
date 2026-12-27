@@ -129,6 +129,13 @@ class DaysRules(unittest.TestCase):
     def test_wrong_days_on_a_day_long_recipe_is_one_plain_line(self):
         self.assertEqual(problems(total_minutes=1440, days=1), [DAYS_SHAPE])
 
+    def test_an_ingredient_links_only_to_an_https_address(self):
+        def with_link(link):
+            return problems(ingredients=[{"section": "", "items": [{"qty": "", "unit": "", "name": "beans", "note": "", "link": link}]}])
+        self.assertEqual(with_link("https://www.example.com/products/beans"), [])
+        for bad in ("http://www.example.com/beans", "javascript:alert(1)", "/products/beans", "https://example.com/a b", "", None, 5):
+            self.assertEqual(with_link(bad), ["an ingredient's link must be an https address"], bad)
+
     def test_the_same_numbers_as_the_site(self):
         lib = site_lib()
         self.assertEqual(int(re.search(r"export const MAX_DAYS = (\d+);", lib).group(1)), build.MAX_DAYS)

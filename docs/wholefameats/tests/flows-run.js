@@ -317,6 +317,14 @@ try {
       check("recipe: and one tap on it crosses the step off", [struck(), style(box).backgroundImage, box.labels[0] === steps[1].querySelector("label")], [["none", "line-through", "none"], "none", true]);
       hit.click();
     }
+    // an ingredient that names a product can link to that product's page; the rest of its line still ticks the box
+    for (const r of data.recipes.filter((x) => x.ingredients.some((g) => g.items.some((i) => i.link)))) {
+      await go("#/r/" + r.id, "recipe");
+      const named = r.ingredients.flatMap((g) => g.items).filter((i) => i.link), links = $$(".ingredients ul.ing a");
+      check("recipe: " + r.title + " links the product it names, and only that", links.map((a) => [text(a), a.getAttribute("href"), a.target, a.rel]),
+        named.map((i) => [i.name, i.link, "_blank", "noopener"]));
+      await go("#/r/pad-thai-baby", "recipe");
+    }
     check("recipe: the things to do with it", ["Add to shopping list", "Plan a meal", "Print", "Edit a copy as a draft"].map((x) => Boolean(button(x))), [true, true, true, true]);
     {
       const shareIt = () => $(".actions button.share"), shared = [], link = win().location.origin + win().location.pathname.replace(/index\.html$/, "") + "r/pad-thai-baby/";
