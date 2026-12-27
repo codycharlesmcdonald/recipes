@@ -41,7 +41,6 @@
   .b-eats { --band: var(--eats); }
   .b-taper { --band: var(--taper); }
   .b-credit { --band: var(--credit); }
-  .b-media { --band: var(--media); --on: var(--ink); }
   /* Mostly Media: the newest posts, filled in daily by tools/mostly_media.py */
   .mm { margin-top: 64px; }
   .mm h2 { font: 700 clamp(30px, 6vw, 40px)/1.15 var(--marker); color: var(--taper); margin: 0 0 6px; }
@@ -50,6 +49,7 @@
   .mm-posts { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
   .mm-posts li { border-bottom: 2px solid var(--ink); }
   .mm-posts a { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: start; padding: 18px 0; }
+  .mm-posts a.no-pic { grid-template-columns: 1fr; } /* a post with no picture has the whole line for its words */
   .mm-posts img { width: 96px; height: 96px; object-fit: cover; display: block; background: #fff; border: 2px solid var(--ink); }
   .mm-posts a:hover .post-title { color: var(--eats); }
   .post { display: block; }
@@ -60,7 +60,7 @@
   .mm-all a { color: var(--taper); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .mm-sub { display: block; width: 100%; max-width: 480px; height: 150px; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: #fff; }
   a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
-  @media (max-width: 600px) { .name { font-size: 26px; } .mm-posts a { grid-template-columns: 72px 1fr; } .mm-posts img { width: 72px; height: 72px; } }
+  @media (max-width: 600px) { .name { font-size: 26px; } .mm-posts a:not(.no-pic) { grid-template-columns: 72px 1fr; } .mm-posts img { width: 72px; height: 72px; } }
 </style>
 </head>
 <body>
@@ -84,7 +84,6 @@
     <li class="b-eats"><a href="wholefameats/"><span class="name">Whole Fam Eats</span><span class="what">Family recipes, a cooking journal, shopping lists and cook planning.</span></a></li>
     <li class="b-taper"><a href="taper/"><span class="name">Taper</span><span class="what">A bad habit tracker for doing bad things less.</span></a></li>
     <li class="b-credit"><a href="credit/"><span class="name">Credit</span><span class="what">A credit score tracker and a plain guide. Your numbers stay on your device.</span></a></li>
-    <li class="b-media"><a href="mostlymedia/"><span class="name">Mostly Media</span><span class="what">My Substack: film projects and thoughts on the state of media.</span></a></li>
   </ul>
   <!-- mostly-media:start -->
   <section class="mm" aria-labelledby="mm-head">
@@ -92,11 +91,11 @@
     <p class="mm-intro">The latest from my Substack. Posts open on Substack.</p>
     <ul class="mm-posts">
       <li>
-        <a href="https://codystacks.substack.com/p/laughing-at-a-funeral">
+        <a href="https://codystacks.substack.com/p/laughing-at-a-funeral" class="no-pic">
         <span class="post">
           <time datetime="2026-12-15">December 15, 2026</time>
           <span class="post-title">Laughing at a funeral</span>
-          <span class="post-sub">RIP to a real one. We&amp;#8217;ll miss you, Flo.</span>
+          <span class="post-sub">RIP to a real one. We’ll miss you, Flo.</span>
         </span>
         </a>
       </li>

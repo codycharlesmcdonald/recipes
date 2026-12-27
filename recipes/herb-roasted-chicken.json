@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "herb-roasted-chicken",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-25T21:07:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-27T09:44:00Z",
   "title": "Herb Roasted Chicken",
   "section": "Proteins",
   "total_minutes": 165,
@@ -23,7 +23,7 @@
           "qty": "1",
           "unit": "",
           "name": "whole chicken",
-          "note": ""
+          "note": "5 pounds (2.3 kg)"
         },
         {
           "qty": "1/2",
