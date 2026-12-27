@@ -392,12 +392,12 @@ ul.ing .n { color: var(--ink-soft); }
 ul.ing li.aside { padding: 11px 0 11px 34px; font-style: italic; color: var(--ink-soft); overflow-wrap: anywhere; }
 .ingredients { margin-bottom: 40px; }
 ol.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
-ol.steps li { counter-increment: step; position: relative; padding-left: 46px; margin: 0 0 18px; font-size: 18px; line-height: 1.62; max-width: 38rem; overflow-wrap: anywhere; }
+ol.steps li { --num: 46px; counter-increment: step; position: relative; padding-left: var(--num); margin: 0 0 18px; font-size: 18px; line-height: 1.62; max-width: 38rem; overflow-wrap: anywhere; }
 /* the whole line checks a step off; the space above and below it is part of what can be pressed */
 ol.steps li { display: flow-root; } /* holds the line's outer space in, so the number stays level with the words */
-ol.steps .step-line { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; margin: -8px 0; padding: 8px 0; cursor: pointer; }
-ol.steps .step-line > span { min-width: 0; }
-ol.steps .step-line input { margin-top: 4px; }
+ol.steps .step-line { display: block; position: relative; margin: -8px 0 -8px calc(-1 * var(--num)); padding: 8px 0 8px var(--num); cursor: pointer; }
+/* the number is the checkbox: the control lies over it, unseen, 44 px across (Cody, Dec 26, 2026) */
+ol.steps .step-line input[type="checkbox"] { position: absolute; left: -7px; top: 1px; width: 44px; height: 44px; margin: 0; border: 0; border-radius: 50%; background: none; }
 ol.steps li:has(input:checked)::before { opacity: 0.55; }
 ol.steps .step-line > span:has(+ input:checked) { text-decoration: line-through; color: var(--ink-soft); }
 ol.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--tone, var(--accent)); color: #1d1512; font: 700 15px/30px var(--sans); text-align: center; }
@@ -607,7 +607,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .headnote { font-size: 19px; }
   a.row-link { grid-template-columns: minmax(0, 1fr); padding: 11px 0; }
   .row-link .m { justify-self: start; justify-content: flex-start; text-align: left; } /* under the title, from the left; a long time and the tag go onto two lines before anything is cut off */
-  ol.steps li { padding-left: 38px; font-size: 17px; }
+  ol.steps li { --num: 38px; font-size: 17px; }
   .stack, .add-own { max-width: none; }
   /* a recipe's four buttons in one row */
   .actions { gap: 0; margin-top: 14px; }

@@ -306,6 +306,16 @@ try {
       check("recipe: and it keeps its number", [style(steps[1], "::before").content, text(steps[1])], ["counter(step)", padThai.steps.flatMap((g) => g.items)[1]]);
       steps[1].querySelector("input").click();
       check("recipe: and the check comes off again", struck(), ["none", "none", "none"]);
+      // the number is the checkbox: what is under a finger on the number is the control, and no box is drawn anywhere else
+      steps[1].scrollIntoView({ block: "center" });
+      const at = steps[1].getBoundingClientRect(), box = steps[1].querySelector("input"), size = box.getBoundingClientRect(), look = style(box);
+      const hit = doc().elementFromPoint(at.left + 15, at.top + 15);
+      check("recipe: a step's number is what gets tapped, with room for a thumb, and has no box beside it",
+        [hit === box, Math.round(size.width), Math.round(size.height), Math.round(size.left + size.width / 2 - at.left), Math.round(size.top + size.height / 2 - at.top), look.borderTopWidth, look.backgroundColor, look.backgroundImage],
+        [true, 44, 44, 15, 15, "0px", "rgba(0, 0, 0, 0)", "none"]);
+      hit.click();
+      check("recipe: and one tap on it crosses the step off", [struck(), style(box).backgroundImage, box.labels[0] === steps[1].querySelector("label")], [["none", "line-through", "none"], "none", true]);
+      hit.click();
     }
     check("recipe: the things to do with it", ["Add to shopping list", "Plan a meal", "Print", "Edit a copy as a draft"].map((x) => Boolean(button(x))), [true, true, true, true]);
     {

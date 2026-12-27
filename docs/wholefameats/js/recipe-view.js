@@ -1,7 +1,7 @@
 // How a recipe is drawn. The recipe page and the Draft preview both use this, so a draft looks like its page will.
 // In the preview (preview: true) the same things are drawn one heading level down, because the Draft page has its
 // own top heading, and the tick boxes are pictures of boxes, not controls, so Tab does not stop on them. A step's
-// number stays when it is checked off (Cody, Dec 25, 2026); the box is at the end of its line, on the page only.
+// number is its checkbox: tap it and the step is crossed off, and the number stays (Cody, Dec 26, 2026).
 import { h } from "./dom.js";
 import { timeFacts, daysLabel, SITE_TITLE } from "./lib.js";
 
