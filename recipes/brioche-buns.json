@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "id": "brioche-buns",
+  "version": 1,
+  "created": "2026-12-27T07:46:00Z",
+  "updated": "2026-12-27T07:46:00Z",
+  "title": "Brioche Buns",
+  "section": "Bread & Dough",
+  "total_minutes": 960,
+  "total_minutes_estimated": true,
+  "active_minutes": 60,
+  "days": 2,
+  "tags": [
+    "bread",
+    "buns",
+    "brioche",
+    "baking",
+    "yeast"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "3",
+          "unit": "tablespoons",
+          "name": "warm milk",
+          "note": ""
+        },
+        {
+          "qty": "2 1/4",
+          "unit": "teaspoons",
+          "name": "active dry yeast",
+          "note": ""
+        },
+        {
+          "qty": "4",
+          "unit": "",
+          "name": "eggs",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "vanilla extract",
+          "note": ""
+        },
+        {
+          "qty": "325",
+          "unit": "g",
+          "name": "AP flour",
+          "note": "plus more for the surface"
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "fine salt",
+          "note": ""
+        },
+        {
+          "qty": "50",
+          "unit": "g",
+          "name": "sugar",
+          "note": ""
+        },
+        {
+          "qty": "12",
+          "unit": "tablespoons",
+          "name": "butter",
+          "note": "softened"
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "egg",
+          "note": "for the wash"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "Day 1",
+      "items": [
+        "Mix the yeast into the lukewarm milk in a medium bowl until it dissolves",
+        "Whisk in the 4 eggs, then the vanilla",
+        "Sift the flour into a stand mixer bowl and stir in the salt and sugar",
+        "Add the wet ingredients and mix with the paddle for 2 minutes on low, until no dry flour is left. Scrape down the bowl and mix on medium for 5 minutes",
+        "On medium, drop in the butter knob by knob until all of it is incorporated, then run another 5 minutes until glossy and elastic",
+        "Cover and proof for 1 hour, until visibly puffed up",
+        "Work the dough down, wrap it, and chill overnight or 12 hours, until firm and easy to handle"
+      ]
+    },
+    {
+      "section": "Day 2",
+      "items": [
+        "Knead on a floured surface, then quarter the dough and ball each piece by pulling the 4 corners over each other",
+        "Place in the cake pan, cover, and proof for 1 hour, until the buns are puffy and a light poke springs back slowly",
+        "Preheat the oven to 325°",
+        "Brush the tops with egg wash and bake 35 to 40 minutes, until golden brown. Check at 20 minutes and cover with foil if they’re browning too soon",
+        "Cool on a wire rack"
+      ]
+    }
+  ],
+  "notes": [
+    "Use a 28 cm rectangular cake pan."
+  ]
+}

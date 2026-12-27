@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "id": "coq-au-vin",
+  "version": 1,
+  "created": "2026-12-27T07:46:00Z",
+  "updated": "2026-12-27T07:46:00Z",
+  "title": "Coq au Vin",
+  "section": "Proteins",
+  "total_minutes": 90,
+  "total_minutes_estimated": true,
+  "active_minutes": 50,
+  "tags": [
+    "chicken",
+    "french",
+    "red wine",
+    "bacon",
+    "onion",
+    "braise"
+  ],
+  "ingredients": [
+    {
+      "section": "Chicken",
+      "items": [
+        {
+          "qty": "85",
+          "unit": "g",
+          "name": "bacon",
+          "note": ""
+        },
+        {
+          "qty": "28",
+          "unit": "g",
+          "name": "butter",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "kg",
+          "name": "chicken thighs",
+          "note": "diced"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "70",
+          "unit": "ml",
+          "name": "cognac",
+          "note": ""
+        },
+        {
+          "qty": "700",
+          "unit": "ml",
+          "name": "pinot",
+          "note": ""
+        },
+        {
+          "qty": "235",
+          "unit": "ml",
+          "name": "chicken stock",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "tomato paste",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "cloves",
+          "name": "garlic",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "bay leaf",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "sprig",
+          "name": "thyme",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Onions",
+      "items": [
+        {
+          "qty": "1.5",
+          "unit": "tablespoons",
+          "name": "butter",
+          "note": ""
+        },
+        {
+          "qty": "1.5",
+          "unit": "tablespoons",
+          "name": "EVOO",
+          "note": ""
+        },
+        {
+          "qty": "20",
+          "unit": "",
+          "name": "pearl onions",
+          "note": ""
+        },
+        {
+          "qty": "120",
+          "unit": "ml",
+          "name": "beef stock",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "bay leaf",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "sprig",
+          "name": "thyme",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Beurre manié",
+      "items": [
+        {
+          "qty": "28",
+          "unit": "g",
+          "name": "flour",
+          "note": ""
+        },
+        {
+          "qty": "28",
+          "unit": "g",
+          "name": "butter",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Blanch the bacon in water for 10 minutes, then remove it and pat completely dry",
+        "Fry the bacon in the butter until brown, and remove",
+        "In the same pan, brown the chicken with a pinch of salt",
+        "Return the bacon, cover, and fry for about 10 minutes",
+        "Add the cognac, wine, chicken stock, tomato paste, garlic, bay leaf and thyme. Cover and cook for 10 minutes, until the chicken has no pink left in the middle",
+        "For the onions, heat the oil and butter in another pan, add the onions, and cook 10 minutes, coating them well, until they start to brown",
+        "Add the beef stock and herbs to the onions and cook 40 minutes, until they’re soft and most of the liquid has evaporated",
+        "Mix the flour and the remaining butter into a smooth paste. This is the beurre manié",
+        "Pull the chicken and reduce the liquid to about 1 pint, a little under half of what went in",
+        "Whisk in the beurre manié until it’s thick enough to coat a spoon",
+        "Pour the sauce over the chicken and serve with the onions"
+      ]
+    }
+  ]
+}

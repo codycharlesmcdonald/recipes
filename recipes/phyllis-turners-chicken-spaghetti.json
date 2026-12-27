@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "id": "phyllis-turners-chicken-spaghetti",
+  "version": 1,
+  "created": "2026-12-27T07:46:00Z",
+  "updated": "2026-12-27T07:46:00Z",
+  "title": "Phyllis Turner’s Chicken Spaghetti",
+  "section": "Noods & Rice",
+  "headnote": "The rest of this recipe is lost to time.",
+  "time_text": "about 1 1/4 hours for the chicken, then nobody knows",
+  "total_minutes": 90,
+  "total_minutes_estimated": true,
+  "active_minutes": 30,
+  "tags": [
+    "chicken",
+    "pasta",
+    "spaghetti",
+    "cheese",
+    "tomato",
+    "mushroom",
+    "family"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "4 to 5",
+          "unit": "lb",
+          "name": "whole chicken",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "stalk",
+          "name": "celery",
+          "note": "chopped"
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "onion",
+          "note": "diced"
+        },
+        {
+          "qty": "2",
+          "unit": "",
+          "name": "chicken bouillon cubes",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "lb",
+          "name": "Kraft American cheese",
+          "note": "in the blue box, not Velveeta"
+        },
+        {
+          "qty": "1",
+          "unit": "large can",
+          "name": "stewed tomatoes",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "cups",
+          "name": "fresh cremini mushrooms",
+          "note": "diced"
+        },
+        {
+          "qty": "1",
+          "unit": "lb",
+          "name": "thin spaghetti",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Cover the chicken, celery, onion and bouillon with water, bring to a boil, and simmer until cooked through"
+      ]
+    }
+  ]
+}

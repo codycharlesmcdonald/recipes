@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "salmon-mosaic",
+  "version": 1,
+  "created": "2026-12-27T07:46:00Z",
+  "updated": "2026-12-27T07:46:00Z",
+  "title": "Salmon Mosaic",
+  "section": "Bites",
+  "total_minutes": 840,
+  "total_minutes_estimated": true,
+  "active_minutes": 60,
+  "days": 2,
+  "tags": [
+    "salmon",
+    "fish",
+    "seafood",
+    "nori",
+    "sous vide",
+    "cured"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "300",
+          "unit": "g",
+          "name": "salmon loin",
+          "note": ""
+        },
+        {
+          "qty": "50",
+          "unit": "g",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "25",
+          "unit": "g",
+          "name": "sugar",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "sheets",
+          "name": "nori",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "Day 1",
+      "items": [
+        "Remove the skin from the salmon loin and cut it into pieces 3/4 inch thick",
+        "Pour the salt and sugar into a baking pan and coat the salmon well",
+        "Cure in the fridge for 30 minutes",
+        "Rinse the salmon with cold water and pat dry with paper towels",
+        "Toast the nori over the stove flame until crisp, blitz it into a fine powder, and coat a baking tray with it",
+        "Roll the salmon pieces in the nori individually, and lay them on top of each other in plastic wrap",
+        "Wrap into a roll as tightly as possible, and vacuum seal it in a sous vide bag",
+        "Bring a baking dish full of water to 110°F and “bake” the roll in it for 20 minutes, then put it straight into an ice bath",
+        "Let it sit overnight in the fridge"
+      ]
+    },
+    {
+      "section": "Day 2",
+      "items": [
+        "Slice it with the wrap still on so the pieces hold together, peel off the wrap, and serve cold"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "id": "pasta-alla-zozzona",
+  "version": 1,
+  "created": "2026-12-27T07:46:00Z",
+  "updated": "2026-12-27T07:46:00Z",
+  "title": "Pasta alla Zozzona",
+  "section": "Noods & Rice",
+  "total_minutes": 50,
+  "total_minutes_estimated": true,
+  "active_minutes": 35,
+  "tags": [
+    "pasta",
+    "italian",
+    "sausage",
+    "guanciale",
+    "pecorino",
+    "tomato",
+    "egg"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "4",
+          "unit": "oz",
+          "name": "pancetta or guanciale",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "yellow onion",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "",
+          "name": "Italian sausages",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "cups",
+          "name": "passata",
+          "note": ""
+        },
+        {
+          "qty": "3",
+          "unit": "",
+          "name": "egg yolks",
+          "note": ""
+        },
+        {
+          "qty": "3",
+          "unit": "oz",
+          "name": "pecorino",
+          "note": "grated"
+        },
+        {
+          "qty": "1",
+          "unit": "lb",
+          "name": "rigatoni",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Brown the guanciale and set it aside",
+        "Cook the onion and sausage in the fat until the onion is soft and see-through and the sausage has no pink left",
+        "Add the passata and simmer about 20 minutes. It’s done when it coats the back of a spoon, and a spoon dragged across the pan leaves a trail that closes slowly",
+        "Boil the rigatoni until it’s tender with a little bite left, and save some of the pasta water",
+        "Whisk the yolks with the pecorino until you have a thick, smooth paste",
+        "Off the heat, toss it all together with the guanciale, the rigatoni and a splash of pasta water, until the sauce turns glossy and clings"
+      ]
+    }
+  ],
+  "notes": [
+    "If the sauce looks tight, add another splash of pasta water.",
+    "If the pan is too hot, the eggs scramble."
+  ]
+}

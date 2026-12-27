@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "id": "leek-tarte-and-dough",
+  "version": 1,
+  "created": "2026-12-27T07:46:00Z",
+  "updated": "2026-12-27T07:46:00Z",
+  "title": "Leek Tarte & Dough",
+  "section": "Bites",
+  "total_minutes": 135,
+  "total_minutes_estimated": true,
+  "active_minutes": 50,
+  "tags": [
+    "leek",
+    "tart",
+    "goat cheese",
+    "pastry",
+    "french",
+    "vegetarian"
+  ],
+  "ingredients": [
+    {
+      "section": "Dough",
+      "items": [
+        {
+          "qty": "2",
+          "unit": "cups",
+          "name": "AP flour",
+          "note": "plus more for the surface"
+        },
+        {
+          "qty": "1/4",
+          "unit": "teaspoon",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "EVOO",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "cold water",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Tarte",
+      "items": [
+        {
+          "qty": "4",
+          "unit": "",
+          "name": "leeks",
+          "note": "washed"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "EVOO",
+          "note": ""
+        },
+        {
+          "qty": "3",
+          "unit": "tablespoons",
+          "name": "Chablis",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "",
+          "name": "eggs",
+          "note": ""
+        },
+        {
+          "qty": "250",
+          "unit": "ml",
+          "name": "cream",
+          "note": "1 cup"
+        },
+        {
+          "qty": "100",
+          "unit": "g",
+          "name": "chèvre",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "pepper",
+          "note": "to taste"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "Dough",
+      "items": [
+        "In a large bowl, mix the flour and salt",
+        "With a fork, mix in the EVOO until you have coarse crumbs",
+        "Slowly mix in the cold water until the dough comes together",
+        "Move the dough to a floured surface and knead until smooth and dense",
+        "Wrap in plastic and refrigerate 30 to 60 minutes"
+      ]
+    },
+    {
+      "section": "Tarte",
+      "items": [
+        "Fry the leeks in EVOO until soft, about 10 minutes",
+        "Pour in the Chablis and fry another 10 minutes, until the wine has cooked off. Pull and reserve",
+        "Preheat the oven to 375°F",
+        "Mix the eggs, cream, chèvre and pepper",
+        "Put the pastry in a pie plate and pour in the leeks and the egg mixture",
+        "Bake about 40 minutes, until the crust is deep golden and the center is set with a slight jiggle. Start checking at 35"
+      ]
+    }
+  ],
+  "notes": [
+    "The dough is enough for two 8-inch tartes.",
+    "The dough keeps a few days in the fridge, or up to 3 months in the freezer. Thaw it before using."
+  ]
+}

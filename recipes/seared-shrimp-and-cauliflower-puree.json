@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "seared-shrimp-and-cauliflower-puree",
+  "version": 1,
+  "created": "2026-12-27T07:46:00Z",
+  "updated": "2026-12-27T07:46:00Z",
+  "title": "Seared Shrimp & Cauliflower Puree",
+  "section": "Proteins",
+  "total_minutes": 40,
+  "total_minutes_estimated": true,
+  "active_minutes": 30,
+  "tags": [
+    "shrimp",
+    "seafood",
+    "cauliflower",
+    "spinach",
+    "hazelnut",
+    "garlic"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "large head",
+          "name": "cauliflower",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "lb",
+          "name": "shrimp",
+          "note": ""
+        },
+        {
+          "qty": "About 9",
+          "unit": "oz",
+          "name": "spinach",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "oz",
+          "name": "hazelnuts",
+          "note": "chopped"
+        },
+        {
+          "qty": "1",
+          "unit": "tablespoon",
+          "name": "shallot crisps",
+          "note": ""
+        },
+        {
+          "qty": "4",
+          "unit": "cloves",
+          "name": "garlic",
+          "note": "minced"
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "EVOO",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "salt",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "lemon juice",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Boil the cauliflower until a knife slides in easily",
+        "Blend it with the garlic, olive oil and salt until smooth",
+        "Wilt the spinach with the lemon, just until it collapses",
+        "Sear the shrimp a minute or two per side, until they’re pink and curled into a C",
+        "Top with the hazelnuts and shallot crisps"
+      ]
+    }
+  ]
+}
