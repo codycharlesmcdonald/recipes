@@ -151,7 +151,7 @@ export function tape(chapter) {
   name.className = "offscreen";
   name.textContent = chapter;
   Object.assign(img, { className: "tape", alt: "", width, height: 138, onerror: () => { img.remove(); name.className = ""; } });
-  img.src = "tape/" + file + ".webp";
+  img.src = new URL("../tape/" + file + ".webp", import.meta.url).href; // from this file, so it is found whatever page asks
   return [img, name];
 }
 

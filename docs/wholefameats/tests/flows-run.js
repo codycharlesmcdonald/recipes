@@ -522,6 +522,20 @@ try {
     const bare = Object.keys(data.made).find((d) => data.made[d].every((id) => { const r = data.recipes.find((x) => x.id === id); return !r.photos && r.scans; }));
     await go("#/calendar/" + bare, "calendar");
     check("calendar: and one with no photographs has none", parts(), ["sheet-strip", "h2", "sheet-list", "sheet-notes"]);
+    // on a computer everything on the sheet stands in the same two columns (Cody, Dec 27, 2026)
+    const was = frame.getAttribute("width");
+    frame.setAttribute("width", "1280");
+    await settled(() => win().innerWidth === 1280);
+    const columns = async (day) => {
+      await go("#/calendar/" + day, "calendar");
+      const s = $(".sheet"), top = $(".cal-top").getBoundingClientRect(), r = s.getBoundingClientRect();
+      const ends = (x) => [x.offsetLeft, x.offsetLeft + x.offsetWidth].join("-"); // as laid out, before a photograph is tilted
+      return [Math.round(r.left - top.left), Math.round(r.right - top.right), new Set($$(".sheet-lead img, .sheet-notes img, .sheet-photos img").map(ends)).size, sideways()];
+    };
+    check("calendar: on a computer a day's sheet is as wide as the page, and its pictures share two columns",
+      [await columns("2025-12-25"), await columns("2026-01-11"), await columns("2025-12-21")], [[0, 0, 2, 0], [0, 0, 2, 0], [0, 0, 2, 0]]);
+    check("calendar: and a day with one handwritten page has it beside the date", (await columns("2026-01-13")).concat($(".sheet-notes img").offsetLeft > $(".sheet h2").offsetLeft + $(".sheet h2").offsetWidth), [0, 0, 1, 0, true]);
+    if (was) frame.setAttribute("width", was); else frame.removeAttribute("width");
     await go("#/calendar/2026-12-05", "calendar");
     check("calendar: two recipes from one handwritten page show it once", $$(".sheet-notes img").map((i) => i.alt), ["The handwritten page for Horseradish Cream Sauce (Sour) and Horseradish Cream Sauce (Hot)"]);
     await go("#/calendar/" + TASTES[0], "calendar");
