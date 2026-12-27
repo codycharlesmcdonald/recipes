@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "mashed-potatoes",
-  "version": 2,
+  "version": 3,
   "created": "2026-11-23T02:00:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-27T08:15:00Z",
   "title": "Mashed Potatoes",
   "section": "Veggies & Sides",
   "total_minutes": 50,
@@ -67,6 +67,12 @@
           "unit": "sprigs",
           "name": "rosemary",
           "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "sour cream",
+          "note": "for topping"
         }
       ]
     }

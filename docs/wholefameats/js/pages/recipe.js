@@ -141,7 +141,8 @@ export function recipe(app, data, route) {
   const cols = recipeColumns(r, { besideSteps: wake.el });
   const left = cols.querySelector(".left");
   const list = left.querySelector(".ingredients");
-  left.classList.add("sticky");
+  const fold = left.querySelector(".everything"); // the cookbook layout: the whole list is folded away above the steps
+  if (!fold) left.classList.add("sticky");
 
   let picker = null;
   const shop = h("button", { type: "button", "aria-expanded": "false", onclick: () => {
@@ -149,7 +150,8 @@ export function recipe(app, data, route) {
     shop.setAttribute("aria-expanded", String(open));
     if (picker) { picker.remove(); picker = null; }
     else { picker = shoppingPicker(r, () => { shop.click(); shop.focus(); }); left.append(picker); }
-    list.hidden = open; // one list of ingredients on the page at a time
+    if (fold) fold.hidden = open;
+    list.hidden = open || Boolean(fold && fold.querySelector("[aria-expanded=false]")); // one list of ingredients on the page at a time
     if (open) picker.scrollIntoView({ block: "nearest" });
   } }, h("span", {}, "Add to ", h("span", { class: "offscreen" }, "shopping "), "list")); // short, so the four fit one row on a phone
   const planIt = h("button", { type: "button", onclick: () => {

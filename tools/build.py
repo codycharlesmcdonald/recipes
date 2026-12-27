@@ -136,6 +136,38 @@ def ends(root):
         return {"notes/%s.webp" % k: v for k, v in json.load(fh).items()}
 
 
+def beside(root, recipes):
+    """What each step takes in, from <root>/uses.json, for the cookbook layout: r["uses"] = one list per step, in the
+    order of the steps, of places in the ingredients read as one list. uses.json names the ingredients; "salt#2" is
+    the second one called salt. A recipe whose words no longer match keeps the plain list, and is returned here with
+    the reason, as is one that leaves an ingredient out of every step."""
+    path = os.path.join(root, "uses.json")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        book = json.load(fh)
+    by_id, wrong = {r["id"]: r for r in recipes}, []
+    for i, steps in sorted(book.items()):
+        r = by_id.get(i)
+        if not r:
+            wrong.append("%s: not a recipe" % i)
+            continue
+        at, items = {}, [x for g in r["ingredients"] for x in g["items"]]
+        for n, x in enumerate(items):
+            k = 1 + sum(1 for y in items[:n] if y["name"] == x["name"])
+            at[x["name"] if k == 1 else "%s#%d" % (x["name"], k)] = n
+        want, unknown = sum(len(g["items"]) for g in r["steps"]), [x for s in steps for x in s if x not in at]
+        missed = [k for k, n in at.items() if not items[n].get("aside") and not any(k in s for s in steps)]
+        if len(steps) != want or unknown or missed:
+            wrong.append("%s: %s" % (i, "; ".join(filter(None, [
+                "%d steps here, %d in the recipe" % (len(steps), want) if len(steps) != want else "",
+                "not an ingredient: " + ", ".join(unknown) if unknown else "",
+                "in no step: " + ", ".join(missed) if missed else ""]))))
+            continue
+        r["uses"] = [[at[x] for x in s] for s in steps]
+    return wrong
+
+
 def photos(root, recipes):
     """Give each recipe named in <root>/photos.json its photographs, the best first: r["photos"] = [{src, w, h, alt}]. The
     pictures are docs/wholefameats/photos/<name>.webp. Returns the ids of the recipes with no photograph of the dish itself
@@ -293,7 +325,7 @@ def main(root=ROOT):
     recipes.sort(key=lambda r: (SECTION_ORDER.index(r.get("section")) if r.get("section") in SECTION_ORDER else len(SECTION_ORDER),
                                 r["title"].lower()))
     coming, days = coming_soon(root, recipes), made(root, recipes)
-    unseen, same = photos(root, recipes), twins(root)
+    unseen, same, astray = photos(root, recipes), twins(root), beside(root, recipes)
     out = os.path.join(root, "docs", "wholefameats", "data", "recipes.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
@@ -303,6 +335,9 @@ def main(root=ROOT):
     if "--no-photo" in sys.argv:
         print("\n".join("  " + r["title"] for r in recipes if r["id"] in unseen))
     print("%d of them have no photograph of the dish yet (--no-photo names them)" % len(unseen))
+    print("%d of them show each step's ingredients beside it (uses.json)" % sum(1 for r in recipes if "uses" in r))
+    for line in astray:
+        print("Note: uses.json, %s. It keeps the plain list." % line)
     bare, gone = share_pages(root, recipes)
     if bare and os.path.isdir(os.path.join(root, "docs", "wholefameats", "previews")):
         print("Note: no picture to share in docs/wholefameats/previews for: %s." % ", ".join(bare))

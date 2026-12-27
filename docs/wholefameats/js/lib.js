@@ -173,6 +173,14 @@ export function scanHrefs(r) {
   return Array.isArray(r.scans) ? r.scans.filter((x) => typeof x === "string" && /^notes\/[a-z0-9-]+-\d+\.webp$/.test(x)) : [];
 }
 
+// what each step takes in, one list per step in the order of the steps, of places in the ingredients read as one list
+// (uses.json, through tools/build.py); null when there is none, or it does not fit the recipe
+export function usesOf(r) {
+  const steps = r.steps.reduce((n, g) => n + g.items.length, 0), items = r.ingredients.reduce((n, g) => n + g.items.length, 0);
+  const good = Array.isArray(r.uses) && r.uses.length === steps && r.uses.every((s) => Array.isArray(s) && s.every((x) => Number.isInteger(x) && x >= 0 && x < items));
+  return good ? r.uses : null;
+}
+
 // a recipe's photographs, the best first (photos.json, through tools/build.py), only the site's own files in photos/
 export function photosOf(r) {
   return Array.isArray(r.photos) ? r.photos.filter((p) => p && typeof p.src === "string" && /^photos\/[a-z0-9-]+\.webp$/.test(p.src)) : [];

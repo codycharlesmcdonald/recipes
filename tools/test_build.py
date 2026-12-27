@@ -486,6 +486,35 @@ class Photos(unittest.TestCase):
         self.assertEqual(build.twins(ROOT), {"notes/horseradish-cream-sauce-sour-1.webp": "notes/horseradish-cream-sauce-hot-1.webp"})
 
 
+class Beside(unittest.TestCase):
+    """uses.json: what each step takes in."""
+
+    def built(self, book):
+        r = {"id": "soup", "ingredients": [{"items": [{"name": "salt"}, {"name": "leek"}]}, {"items": [{"name": "salt"}, {"name": "a joke", "aside": True}]}],
+             "steps": [{"items": ["Chop"]}, {"items": ["Salt", "Serve"]}]}
+        with tempfile.TemporaryDirectory() as root:
+            with open(os.path.join(root, "uses.json"), "w", encoding="utf-8") as fh:
+                json.dump(book, fh)
+            return build.beside(root, [r]), r.get("uses")
+
+    def test_names_become_places_in_the_list(self):
+        self.assertEqual(self.built({"soup": [["leek"], ["salt", "salt#2"], []]}), ([], [[1], [0, 2], []]))
+
+    def test_a_recipe_that_no_longer_fits_keeps_the_plain_list_and_is_named(self):
+        for steps, why in (([["leek"], ["salt", "salt#2"]], "2 steps here, 3 in the recipe"), ([["leek"], ["salt", "salt#2"], ["dill"]], "not an ingredient: dill"),
+                           ([["leek"], ["salt"], []], "in no step: salt#2")):
+            self.assertEqual(self.built({"soup": steps}), (["soup: " + why], None))
+        self.assertEqual(self.built({"stew": []}), (["stew: not a recipe"], None))
+
+    def test_every_recipe_named_fits(self):
+        recipes = []
+        for name in sorted(os.listdir(os.path.join(ROOT, "recipes"))):
+            if name.endswith(".json"):
+                with open(os.path.join(ROOT, "recipes", name), encoding="utf-8") as fh:
+                    recipes.append(json.load(fh))
+        self.assertEqual(build.beside(ROOT, recipes), [])
+
+
 class SharePages(unittest.TestCase):
     """What a message shows for a link: the name and picture in the page as the server sends it."""
     SITE = os.path.join(ROOT, "docs", "wholefameats")

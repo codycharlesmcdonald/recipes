@@ -2,8 +2,11 @@
 // In the preview (preview: true) the same things are drawn one heading level down, because the Draft page has its
 // own top heading, and the tick boxes are pictures of boxes, not controls, so Tab does not stop on them. A step's
 // number is its checkbox: tap it and the step is crossed off, and the number stays (Cody, Dec 26, 2026).
+// The cookbook layout, after the page Cody sent (Dec 26, 2026): what a step takes in stands to its left. An ingredient
+// has its amount where it first goes in, and its name alone where more of it does. The whole list is one tap away, for
+// the shop, and is on the paper. A recipe with nothing in uses.json, and anyone's own, keeps the list and the steps.
 import { h } from "./dom.js";
-import { timeFacts, daysLabel, productHref, alsoText, SITE_TITLE } from "./lib.js";
+import { timeFacts, daysLabel, productHref, alsoText, usesOf, SITE_TITLE } from "./lib.js";
 
 export function daysMark(r) {
   // The tag on a recipe that needs more than one day ("2-day recipe"), drawn the same way wherever a recipe's
@@ -55,7 +58,13 @@ export function recipeColumns(r, { preview = false, besideSteps = null } = {}) {
   const line = (i) => h("span", {}, amount(i) ? h("span", { class: "q" }, amount(i) + " ") : null, i.also ? alsoText(i) + " " : null,
     productHref(i) && !preview ? h("a", { href: productHref(i), target: "_blank", rel: "noopener" }, i.name) : i.name,
     i.note ? h("span", { class: "n" }, ", " + i.note) : null);
-  const ingredients = h("section", { class: "ingredients" }, h(head, { class: "t2" }, "Ingredients"),
+  const uses = preview ? null : usesOf(r), all = r.ingredients.flatMap((g) => g.items), seen = new Set();
+  const taken = (list) => h("ul", { class: "uses" }, list.map((n) => {
+    const i = all[n], again = seen.has(n);
+    seen.add(n);
+    return h("li", {}, again || i.aside ? i.name : line({ ...i, also: (i.also || "").replace(" ", "\u00a0"), note: (i.note || "").replace(/(\d) (g|ml)\b/g, "$1\u00a0$2") }));
+  }));
+  const ingredients = h("section", { class: "ingredients", hidden: uses ? "" : null }, h(head, { class: uses ? "t2 print-only" : "t2" }, "Ingredients"),
     r.ingredients.length ? null : h("p", { class: "quiet" }, "No ingredients yet."),
     r.ingredients.map((g) => [
       g.section ? h(group, { class: "t3" }, g.section) : null,
@@ -70,12 +79,19 @@ export function recipeColumns(r, { preview = false, besideSteps = null } = {}) {
   const steps = h("section", { class: "method" },
     besideSteps ? h("div", { class: "steps-head" }, stepsHead, besideSteps) : stepsHead,
     r.steps.length ? null : h("p", { class: "quiet" }, "No steps yet."),
-    r.steps.map((g) => [
+    r.steps.map((g, k) => [
       g.section ? h(group, { class: "t3" }, g.section) : null,
-      h("ol", { class: "steps" }, g.items.map((s) => h("li", {}, preview ? s
+      h("ol", { class: "steps" }, g.items.map((s, n) => h("li", {}, uses ? taken(uses[r.steps.slice(0, k).reduce((m, x) => m + x.items.length, n)]) : null, preview ? s
         : h("label", { class: "step-line" }, h("span", {}, s), h("input", { type: "checkbox" }))))),
     ]),
     r.notes && r.notes.length ? [h(head, { class: "t2" }, "Tips"), h("ul", { class: "tips" }, r.notes.map((n) => h("li", {}, n)))] : null);
 
+  if (uses) {
+    const fold = h("button", { type: "button", "aria-expanded": "false", onclick: () => {
+      ingredients.hidden = !ingredients.hidden;
+      fold.setAttribute("aria-expanded", String(!ingredients.hidden));
+    } }, "Everything you need");
+    return h("div", { class: "beside" }, h("div", { class: "left" }, h(head, { class: "everything" }, fold), ingredients), h("div", { class: "right" }, steps));
+  }
   return h("div", { class: "cols" }, h("div", { class: "left" }, ingredients), h("div", { class: "right" }, steps));
 }

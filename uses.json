@@ -1,0 +1,860 @@
+{
+ "aioli": [
+  ["stale sourdough", "milk"],
+  ["garlic"],
+  [],
+  [],
+  ["yolk", "salt"],
+  ["nice EVOO"],
+  ["lemon juice"]
+ ],
+ "apple-cider-spritz": [
+  [],
+  ["Cointreau", "apple cider", "champagne"],
+  []
+ ],
+ "avocado-toast": [
+  [],
+  [],
+  ["Bread"],
+  ["eggs"],
+  ["Butter"],
+  ["avo"],
+  [],
+  ["Nutritional yeast"],
+  ["Mama Lil’s peppers"],
+  ["Trader Joe's EBTB seasoning"],
+  []
+ ],
+ "baguettes": [
+  ["bread flour", "instant yeast", "warm water"],
+  ["salt"],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  []
+ ],
+ "balsamic-glaze": [
+  ["balsamic vinegar", "brown sugar", "honey", "salt"],
+  [],
+  [],
+  []
+ ],
+ "basil-mayo": [
+  ["egg yolk", "lemon juice", "dijon", "garlic", "salt", "basil leaves", "neutral oil"],
+  [],
+  []
+ ],
+ "beach-foam": [
+  ["vodka", "passionfruit liqueur", "pineapple juice", "coconut cream"]
+ ],
+ "berry-cobbler": [
+  [],
+  ["all-purpose flour", "rolled oats", "brown sugar", "granulated sugar", "cinnamon", "salt"],
+  ["unsalted butter"],
+  ["berries"],
+  ["granulated sugar#2", "corn starch"],
+  [],
+  [],
+  []
+ ],
+ "bianco-negroni": [
+  ["Carpano Bianco", "Beefeater gin", "Lillet Blanc", "orange bitters"],
+  ["lemon peel"]
+ ],
+ "boozy-iced-coffee": [
+  ["medium roast beans"],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  ["Baileys", "Kalua"]
+ ],
+ "bordelaise": [
+  ["red wine", "shallot", "thyme", "bay leaf", "peppercorns"],
+  [],
+  ["water", "demi-glace"],
+  [],
+  ["lemon juice", "butter", "steak pan fond"]
+ ],
+ "brioche-buns": [
+  ["warm milk", "active dry yeast"],
+  ["eggs", "vanilla extract"],
+  ["AP flour", "fine salt", "sugar"],
+  [],
+  ["butter"],
+  [],
+  [],
+  [],
+  [],
+  [],
+  ["egg"],
+  []
+ ],
+ "burts-beach": [
+  ["coconut cream", "vodka", "lemon juice", "passionfruit liqueur"],
+  [],
+  ["nutmeg"]
+ ],
+ "buttermilk": [
+  ["Whole milk", "White distilled vinegar"],
+  []
+ ],
+ "caesar-salad": [
+  ["stale baguette", "EVOO", "Maldon salt"],
+  [],
+  ["large romaine head"],
+  ["garlic", "anchovies", "salt"],
+  ["egg yolk", "dijon", "lemon"],
+  ["EVOO#2"],
+  ["parmigiano reggiano"]
+ ],
+ "cattle-coffee": [
+  ["Mr Black coffee liqueur", "High West Double Rye"],
+  []
+ ],
+ "charred-sprouts-with-bacon-and-dates": [
+  ["bacon", "EVOO"],
+  [],
+  ["brussels sprouts"],
+  [],
+  ["kosher salt", "black pepper"],
+  ["pitted dates"],
+  ["chicken stock"],
+  ["red wine vinegar"]
+ ],
+ "chicken-and-dumplings": [
+  ["chicken", "vegetable oil"],
+  ["butter", "carrots", "celery", "onion", "salt"],
+  ["flour"],
+  ["dry sherry"],
+  ["low-sodium chicken broth", "heavy cream", "fresh thyme", "bay leaves"],
+  [],
+  [],
+  [],
+  [],
+  ["unbleached flour", "baking powder", "salt#2"],
+  ["reserved chicken fat", "whole milk"],
+  [],
+  ["frozen peas", "parsley", "salt and pepper"],
+  []
+ ],
+ "chicken-and-peaches-with-pan-sauce": [
+  ["chicken thighs", "EVOO", "rosemary", "lemon", "kosher salt", "black pepper"],
+  ["flour"],
+  ["thick bacon"],
+  [],
+  [],
+  ["pinot gris", "water"],
+  ["peaches", "fresh mozzarella", "honey"],
+  [],
+  ["basil"]
+ ],
+ "chicken-gravy": [
+  ["flour", "water"],
+  ["water#2", "roast chicken drippings"],
+  [],
+  ["pepper"]
+ ],
+ "chicken-parm": [
+  ["chicken breasts"],
+  ["egg"],
+  ["bread crumbs"],
+  [],
+  [],
+  ["EVOO"],
+  ["pomodoro"],
+  [],
+  ["parmesan", "mozzarella"],
+  [],
+  []
+ ],
+ "chicken-piccata": [
+  ["large chicken breasts"],
+  ["flour", "salt", "pepper"],
+  ["oil"],
+  ["shallot", "garlic"],
+  ["dry white wine", "chicken stock"],
+  ["salt#2", "lemon", "capers", "butter"]
+ ],
+ "chimichurri": [
+  ["parsley", "dried oregano", "smoked paprika", "shallot", "EVOO"],
+  ["kosher salt", "black pepper", "red wine vinegar"]
+ ],
+ "chipotle-chicken": [
+  ["chipotle peppers in adobo", "avocado oil", "garlic powder", "oregano", "chili powder", "cumin", "salt", "pepper"],
+  ["chicken thighs"]
+ ],
+ "chocolate-chip-cookies": [
+  ["salted butter", "granulated sugar", "brown sugar"],
+  ["egg", "Trader Joe’s bourbon vanilla extract"],
+  ["AP flour", "baking soda", "baking powder", "sea salt"],
+  ["semisweet mini chocolate chips"],
+  []
+ ],
+ "coq-au-vin": [
+  ["bacon"],
+  ["butter"],
+  ["chicken thighs", "salt"],
+  [],
+  ["cognac", "pinot", "chicken stock", "tomato paste", "garlic", "bay leaf", "thyme"],
+  ["butter#2", "EVOO", "pearl onions"],
+  ["beef stock", "bay leaf#2", "thyme#2"],
+  ["flour", "butter#3"],
+  [],
+  [],
+  []
+ ],
+ "dutch-oven-citrus-braised-chicken": [
+  ["lemon juice", "tomato paste", "Worcestershire", "garlic", "ground cumin", "dried oregano", "kosher salt", "pepper", "ground cinnamon"],
+  ["bone-in chicken thighs"],
+  ["shallot", "cherry tomatoes"],
+  [],
+  [],
+  [],
+  ["white vinegar", "salt and pepper"]
+ ],
+ "easy-pizza-sauce": [
+  ["cloves of garlic"],
+  ["can of crushed tomatoes", "olive oil", "pinches of salt"]
+ ],
+ "egg-salad": [
+  ["eggs", "vinegar", "salt"],
+  [],
+  ["mayo", "mustard", "kosher salt"],
+  ["kosher salt", "paprika"]
+ ],
+ "empanadas-pastelillos": [
+  ["mayo", "ketchup", "lime", "garlic"],
+  ["Kikuet Puerto Rican style plantillas", "picadillo", "plantain"],
+  [],
+  ["neutral oil"],
+  [],
+  []
+ ],
+ "encanto": [
+  ["Ron del Barrilito 3 Star rum", "kiwi purée", "lime juice"],
+  [],
+  ["coconut foam"]
+ ],
+ "feta-arugula-prosciutto-wraps": [
+  ["feta", "corn starch"],
+  ["neutral oil"],
+  [],
+  ["arugula", "EVOO"],
+  ["prosciutto", "hot honey"],
+  []
+ ],
+ "fondue": [
+  ["dry white wine", "garlic"],
+  [],
+  ["Emmentaler", "Gruyère", "corn starch", "ground nutmeg"],
+  ["kirsch"],
+  ["pepper"]
+ ],
+ "fondue-natensons": [
+  ["dry white wine", "lemon juice"],
+  ["Emmentaler", "Gruyère"],
+  ["corn starch", "kirsch"],
+  ["white pepper", "cayenne", "ground nutmeg", "paprika"]
+ ],
+ "french-dressing": [
+  ["red wine vinegar", "salt", "shallot oil", "ground pepper", "finely chopped chives"],
+  []
+ ],
+ "french-onion-soup": [
+  ["onions", "butter", "oil"],
+  ["salt", "sugar"],
+  [],
+  ["stock"],
+  ["flour"],
+  ["wine", "salt#2", "pepper"],
+  [],
+  ["baguette"],
+  [],
+  [],
+  ["grated parm"],
+  []
+ ],
+ "garlic-chili-green-beans": [
+  ["green beans", "fry oil"],
+  [],
+  ["minced garlic in oil"],
+  ["honey gochujang seasoning", "Worcestershire", "salt"],
+  [],
+  []
+ ],
+ "garlic-confit": [
+  ["garlic", "oil"],
+  [],
+  [],
+  []
+ ],
+ "garlic-dressing": [
+  ["garlic confit"],
+  ["lemon", "garlic oil", "soy sauce"],
+  ["parmesan"],
+  ["salt and pepper"]
+ ],
+ "glazed-donuts": [
+  ["eggs", "canola oil", "kosher salt", "vanilla"],
+  ["granulated sugar", "water"],
+  ["whole milk", "dry active yeast", "sugar"],
+  ["confectioners sugar", "whole milk#2"],
+  [],
+  ["AP flour"],
+  ["canola oil#2"],
+  [],
+  ["neutral oil"],
+  [],
+  [],
+  []
+ ],
+ "grilled-cheese": [
+  ["Parmesan"],
+  ["Focaccia"],
+  ["pork ribs"],
+  ["Butter"],
+  ["Coarse sea salt"],
+  ["Brie", "Sharp cheddar"],
+  [],
+  []
+ ],
+ "halibut-crudo": [
+  ["halibut"],
+  [],
+  [],
+  ["EVOO", "lemon juice", "soy sauce"],
+  ["herb oil", "yuzu furikake", "habanero"]
+ ],
+ "happy-camp-chili-rice": [
+  ["rice", "sour cream", "Ortega chilis", "jack cheese"],
+  ["jack cheese#2"]
+ ],
+ "herb-dressed-crispy-taters": [
+  [],
+  ["cute taters"],
+  [],
+  ["avocado oil", "salt"],
+  [],
+  ["mayo", "Greek yogurt", "soy sauce", "whole grain mustard", "fresh lemon juice", "rice vinegar", "honey"],
+  ["small shallot", "parsley", "red pepper flakes"],
+  []
+ ],
+ "herb-oil": [
+  ["herbs"],
+  [],
+  [],
+  ["canola or neutral oil"],
+  [],
+  []
+ ],
+ "herb-roasted-chicken": [
+  ["whole chicken"],
+  [],
+  ["salt", "cold water"],
+  [],
+  ["fresh tarragon", "fresh thyme", "scallion greens", "garlic", "salt#2", "black pepper"],
+  ["unsalted butter"],
+  [],
+  [],
+  [],
+  ["pepper"],
+  ["vegetable oil"],
+  [],
+  [],
+  [],
+  [],
+  [],
+  []
+ ],
+ "hollandaise": [
+  [],
+  ["yolks", "vinegar", "salt", "lemon juice"],
+  [],
+  [],
+  [],
+  ["clarified butter"]
+ ],
+ "horseradish-cream-sauce-hot": [
+  ["heavy cream"],
+  ["creamy horseradish sauce", "ground black pepper"],
+  ["salt"],
+  []
+ ],
+ "horseradish-cream-sauce-sour": [
+  ["heavy cream"],
+  ["prepared horseradish", "salt", "ground black pepper", "worcestershire", "sour cream"],
+  []
+ ],
+ "hot-cocoa": [
+  ["milk", "sweetened condensed milk", "semisweet chocolate", "coffee"],
+  []
+ ],
+ "hot-italian-mushroom-rigatoni": [
+  ["mushrooms", "EVOO"],
+  ["shallot"],
+  ["spicy Italian sausage"],
+  ["heavy whipping cream", "tomato paste", "red wine"],
+  ["rigatoni"],
+  ["parmesan"],
+  [],
+  []
+ ],
+ "hot-philly-cheesesteaks": [
+  [],
+  ["yellow onion"],
+  ["butter", "Mama Lil’s peppers"],
+  ["hoagies"],
+  ["roast beef deli slices"],
+  ["Swiss cheese"],
+  ["warm water"],
+  [],
+  []
+ ],
+ "hot-toddy-ginger": [
+  ["Trader Joe’s ginger drink mix", "Freeland bourbon", "lemon juice", "honey"],
+  ["hot water"]
+ ],
+ "larp-chicken-and-sticky-rice": [
+  ["sticky rice"],
+  ["green onions", "cilantro", "mint", "lime leaves"],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  ["ground chicken"],
+  ["ground rice seasoning"],
+  ["Fish sauce"],
+  ["lime juice"],
+  ["Rep pepper flakes"],
+  [],
+  []
+ ],
+ "latkes": [
+  ["potatoes"],
+  ["grated shallot"],
+  ["eggs"],
+  [],
+  ["AP flour", "salt"],
+  ["fry oil"],
+  ["sour cream", "scallions", "chili crisp", "shallot crisps"]
+ ],
+ "leek-tarte-and-dough": [
+  ["AP flour", "salt"],
+  ["EVOO"],
+  ["cold water"],
+  [],
+  [],
+  ["leeks", "EVOO#2"],
+  ["Chablis"],
+  [],
+  ["eggs", "cream", "chèvre", "pepper"],
+  [],
+  []
+ ],
+ "lemon-beurre-blanc": [
+  ["medium lemons", "salt", "white pepper", "fish fond"],
+  [],
+  ["butter"],
+  ["butter"],
+  ["vegetable stock"],
+  []
+ ],
+ "lemon-drop": [
+  ["lemon wedge"],
+  ["vodka", "lemon juice", "Cointreau", "simple syrup"],
+  []
+ ],
+ "lemon-whipped-feta": [
+  ["block feta in brine", "greek yogurt", "lemon", "olive oil", "garlic"],
+  ["water"]
+ ],
+ "lemonade": [
+  ["granulated sugar", "water"],
+  [],
+  ["lemon juice"],
+  ["water#2"],
+  []
+ ],
+ "lox-toast": [
+  ["rustic bread"],
+  ["cream cheese"],
+  ["lox", "tomatoes", "red onion", "capers", "dill"]
+ ],
+ "maddys-bev-beericano-thing": [
+  ["Campari", "sweet vermouth"],
+  ["Peroni"],
+  ["Peroni", "salt"],
+  []
+ ],
+ "maple-old-fashioned": [
+  ["bourbon", "maple syrup", "Angostura bitters", "citrus bitters"],
+  []
+ ],
+ "mapo-tofu": [
+  ["veg oil"],
+  ["garlic", "green onion", "Thai dry chilis"],
+  ["ground pork"],
+  ["spicy bean paste"],
+  ["chicken stock"],
+  ["oyster sauce", "dark soy sauce", "sugar", "ground Sichuan pepper"],
+  ["corn starch", "water"],
+  ["soft tofu", "sesame oil"],
+  ["green onion"]
+ ],
+ "mashed-potatoes": [
+  ["golden yellow spuds", "garlic cloves"],
+  [],
+  ["sage"],
+  ["heavy cream"],
+  ["salted butter", "sage", "thyme"],
+  [],
+  ["salted butter", "sage", "rosemary"],
+  [],
+  [],
+  ["green onion"],
+  ["sour cream"]
+ ],
+ "mayo": [
+  ["egg", "white wine vinegar", "dijon mustard", "kosher salt", "sugar"],
+  ["vegetable oil"]
+ ],
+ "mojito": [
+  ["mint leaves", "lime juice", "simple syrup"],
+  ["white rum", "ice"],
+  ["ice", "club soda"]
+ ],
+ "moscow-mule": [
+  [],
+  ["vodka", "lime juice"],
+  ["ginger beer"]
+ ],
+ "negroni": [
+  ["Carpano Bianco sweet vermouth", "Campari", "dry gin"],
+  [],
+  ["orange peel"]
+ ],
+ "omelette": [
+  ["large eggs"],
+  ["salt"],
+  ["butter"],
+  [],
+  [],
+  ["Boursin"],
+  ["butter", "chives"]
+ ],
+ "pad-thai-baby": [
+  ["pad Thai rice sticks"],
+  ["fish sauce", "veggie oil", "peanut butter", "6 gallons of sriracha", "12 drummers drumming", "Enough viper venom to bring down a mature male Ibex", "sriracha"],
+  ["garlic", "green onions", "sugar", "paprika", "ground peanuts"],
+  ["eggs"],
+  [],
+  [],
+  [],
+  [],
+  [],
+  []
+ ],
+ "paper-plane": [
+  ["bourbon", "Aperol", "Amaro Nonino", "fresh lemon juice"],
+  ["lemon twist"]
+ ],
+ "pasta-alla-zozzona": [
+  ["pancetta or guanciale"],
+  ["yellow onion", "Italian sausages"],
+  ["passata"],
+  ["rigatoni"],
+  ["egg yolks", "pecorino"],
+  []
+ ],
+ "perfect-cup": [
+  ["filtered water"],
+  ["medium roast coffee"],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  []
+ ],
+ "peruvian-aji-sauce": [
+  ["green onions", "cilantro", "Peruvian aji paste", "sour cream", "mayo", "limes", "neutral oil", "garlic powder", "salt", "jalapeño"]
+ ],
+ "picadillo": [
+  ["ground beef"],
+  ["sofrito", "onion", "bell pepper"],
+  ["green olives", "adobo", "sazón", "oregano", "onion powder", "black pepper", "salt"],
+  ["beef stock", "tomato paste"],
+  []
+ ],
+ "pickletini": [
+  ["Grillo’s pickle juice", "Tito’s", "garlic olive juice"],
+  []
+ ],
+ "pina-colada": [
+  ["rum", "pineapple Juice", "coconut cream", "ice"]
+ ],
+ "pizza-dough": [
+  ["bread flour", "instant yeast", "salt"],
+  ["EVOO", "warm water"],
+  [],
+  [],
+  [],
+  []
+ ],
+ "porto-tonico": [
+  ["dry white port", "Fever-Tree tonic water"],
+  ["lemon"]
+ ],
+ "pozole-rojo": [
+  ["white onion", "garlic", "bay leaves"],
+  ["Boston butt", "salt", "water"],
+  [],
+  [],
+  ["dried guajillo chilis", "dried ancho chilis", "hot water"],
+  [],
+  ["oregano", "salt#2"],
+  [],
+  ["hominy", "salt#3"],
+  ["cabbage", "radish", "onion", "cotija", "lime wedges", "tostadas"]
+ ],
+ "pumpkin-cheesecake-cookies": [
+  [],
+  ["cream cheese", "granulated sugar", "vanilla"],
+  [],
+  ["granulated sugar#2", "pumpkin pie spice"],
+  [],
+  ["canned pumpkin puree"],
+  ["pumpkin pie spice#2", "AP flour", "baking powder", "baking soda", "salt"],
+  ["unsalted butter", "light brown sugar"],
+  ["egg yolks", "vanilla#2"],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  []
+ ],
+ "red-curry-and-paste": [
+  ["coconut milk", "Thai curry paste"],
+  ["chicken breast"],
+  [],
+  ["coconut milk", "julienne bamboo shoots", "straw mushrooms", "fish sauce", "sugar"],
+  ["basil"],
+  ["red chilis"],
+  ["lemongrass", "galangal", "shallot", "garlic", "shrimp paste", "peppercorns", "cilantro root"]
+ ],
+ "roasted-carrots": [
+  ["carrots"],
+  ["olive oil", "honey", "aleppo pepper", "ground cumin", "ground cinnamon", "paprika", "sea salt", "ground black pepper"],
+  [],
+  []
+ ],
+ "roasted-garlic": [
+  [],
+  ["garlic"],
+  [],
+  ["salt and pepper", "shallot oil"],
+  []
+ ],
+ "rum-old-fashioned": [
+  ["Ron del Barrilito 3 Star rum", "chocolate bitters", "orange bitters", "simple syrup", "ice"],
+  ["orange peel", "cinnamon stick"]
+ ],
+ "salmon-mosaic": [
+  ["salmon loin"],
+  ["salt", "sugar"],
+  [],
+  [],
+  ["nori"],
+  [],
+  [],
+  [],
+  [],
+  []
+ ],
+ "seared-shrimp-and-cauliflower-puree": [
+  ["cauliflower"],
+  ["garlic", "EVOO", "salt"],
+  ["spinach", "lemon juice"],
+  ["shrimp"],
+  ["hazelnuts", "shallot crisps"]
+ ],
+ "shallot-crisps-and-oil": [
+  ["shallot"],
+  ["olive oil (EVOO)"],
+  [],
+  []
+ ],
+ "simple-bangin-burgers": [
+  ["hamburger", "Ritz crackers", "barbecue sauce", "shredded cheddar cheese", "minced yellow onion", "garlic", "minced bacon"],
+  []
+ ],
+ "sofrito": [
+  ["culantro", "cilantro", "white onion", "green bell pepper", "red bell pepper", "cubanelle pepper", "garlic", "ají dulce pepper", "EVOO", "salt", "oregano"],
+  []
+ ],
+ "solstice-spritz": [
+  ["lemon juice", "blood orange juice", "honey"],
+  ["ice", "TCD social formula"],
+  ["basil", "lemon wedge"]
+ ],
+ "sour-cream": [
+  ["heavy cream", "lemon juice"],
+  [],
+  []
+ ],
+ "spicy-tuna-crispy-rice": [
+  ["green onion"],
+  ["English cucumber"],
+  ["rice vinegar", "soy sauce", "fish sauce"],
+  [],
+  ["sushi rice"],
+  ["rice vinegar", "mirin", "sugar", "salt"],
+  [],
+  [],
+  [],
+  [],
+  ["jalapeño"],
+  ["Green onion, wilted (from Day 1)"],
+  [],
+  ["wasabi", "soy"],
+  ["Kewpie mayo", "sriracha", "toasted sesame oil"],
+  ["Sushi rice, prepared (from Day 1)"],
+  ["fry oil"],
+  [],
+  [],
+  ["fresh ahi"],
+  ["Pickled cucumber, prepared (from Day 1)"]
+ ],
+ "spring-rolls": [
+  ["ground turkey"],
+  ["Bean starch noodles"],
+  ["carrots", "chopped lettuce", "chopped chives"],
+  [],
+  [],
+  [],
+  ["egg roll wraps", "eggs"],
+  [],
+  [],
+  []
+ ],
+ "steak-au-poivre": [
+  ["peppercorn mignonette"],
+  ["steaks"],
+  ["EVOO", "butter"],
+  [],
+  ["shallot", "beef stock"],
+  ["cognac"],
+  ["butter#2"]
+ ],
+ "tangzhong-dinner-rolls": [
+  ["water", "bread flour"],
+  [],
+  ["whole milk", "egg"],
+  ["bread flour#2", "active dry yeast"],
+  [],
+  [],
+  ["sugar", "kosher salt"],
+  ["unsalted butter"],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  ["unsalted butter#2"]
+ ],
+ "thai-custard": [
+  [],
+  ["eggs", "Palm sugar", "Pandan leaf", "Coconut milk"],
+  [],
+  []
+ ],
+ "tomatini": [
+  ["basil leaves", "cherry tomatoes", "kosher salt", "sugar"],
+  ["gin", "dry vermouth", "ice"],
+  [],
+  ["cherry tomatoes", "basil leaves"]
+ ],
+ "tortillas": [
+  ["AP flour", "baking powder", "salt"],
+  ["pork lard"],
+  ["hot tap water"],
+  [],
+  [],
+  [],
+  [],
+  [],
+  []
+ ],
+ "tostadas": [
+  [],
+  ["corn tortillas", "vegetable oil"],
+  [],
+  []
+ ],
+ "turkish-eggs": [
+  ["Greek yogurt", "garlic", "salt"],
+  ["baguette or ciabatta"],
+  ["water", "salt#2"],
+  ["eggs"],
+  ["distilled white vinegar"],
+  [],
+  ["butter", "Sonoran red dust"],
+  [],
+  ["garden cherry tomatoes", "chili crisp", "paprika", "salt and pepper", "dill"]
+ ],
+ "walkaway-ratatouille": [
+  [],
+  ["EVOO", "onions", "garlic", "salt and pepper"],
+  ["herbes de Provence", "pepper flakes", "bay leaf"],
+  ["eggplant", "Roma tomatoes", "salt and pepper"],
+  [],
+  [],
+  ["small zucchini", "red bell pepper", "yellow bell pepper", "salt and pepper"],
+  [],
+  [],
+  ["basil", "parsley", "sherry vinegar"],
+  ["EVOO#2", "basil"]
+ ],
+ "washington-red-apple": [
+  ["Crown Royal", "sour apple liqueur", "cranberry juice"],
+  []
+ ],
+ "whipped-cream": [
+  ["heavy whipping cream", "granulated sugar", "vanilla extract", "lemon zest"]
+ ],
+ "whiskey-sour": [
+  ["Maker’s Mark", "lemon juice", "simple syrup", "egg white"],
+  []
+ ],
+ "white-bolognese": [
+  ["dried chanterelles", "water"],
+  ["beef bouillon", "boiling water"],
+  ["Walla Walla onion", "carrots", "celery"],
+  ["ground beef", "Italian sausage"],
+  ["dry Italian white wine"],
+  [],
+  [],
+  ["heavy cream"],
+  ["tortiglioni"],
+  ["parmesan"]
+ ]
+}

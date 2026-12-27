@@ -148,7 +148,8 @@ wipe();
 
 const data = await fetch("../data/recipes.json").then((x) => x.json());
 for (const r of data.recipes) r._words = haystack(r);
-const clean = (x) => { const c = JSON.parse(JSON.stringify(x)); delete c.pdf; delete c._words; return c; };
+const ADDED = ["pdf", "scans", "photos", "uses", "_words"]; // what the build and the page put on a recipe, and its file does not have
+const clean = (x) => Object.fromEntries(Object.entries(JSON.parse(JSON.stringify(x))).filter(([k]) => !ADDED.includes(k)));
 const padThai = data.recipes.find((x) => x.id === "pad-thai-baby");
 const burgers = data.recipes.find((x) => x.id === "simple-bangin-burgers");
 const larp = data.recipes.find((x) => x.id === "larp-chicken-and-sticky-rice");
@@ -301,6 +302,30 @@ try {
 
     await go("#/r/pad-thai-baby", "recipe");
     check("recipe: the address #/r/<id> still works", [text($("h1")), doc().title], ["Pad Thai, Baby", "Pad Thai, Baby | Whole Fam Eats"]);
+    {
+      // the cookbook layout: what a step takes in stands to its left, and the whole list is folded away above
+      const all = padThai.ingredients.flatMap((g) => g.items), steps = $$(".method ol.steps > li"), of = (n) => [...steps[n].querySelectorAll(".uses li")].map(text);
+      const beside = () => { const a = steps[0].querySelector(".uses").getBoundingClientRect(), b = steps[0].querySelector(".step-line > span").getBoundingClientRect(); return [a.right < b.left, Math.abs(a.top - steps[0].getBoundingClientRect().top) < 2]; };
+      check("beside: every step is there, with what it takes in", [steps.length, steps.map((li) => li.querySelectorAll(".uses li").length)], [padThai.uses.length, padThai.uses.map((u) => u.length)]);
+      check("beside: an ingredient has its amount, and it stands level with its step, to the left", [of(0), beside()], [["12 oz (340 g) pad Thai rice sticks"], [true, true]]);
+      const box = steps[1].querySelector(".step-line input"), at = box.getBoundingClientRect(), num = win().getComputedStyle(steps[1], "::before");
+      check("beside: a step's number is what gets tapped", [Math.round(at.width), Math.round(at.left + 22 - steps[1].getBoundingClientRect().left - parseFloat(num.left)), Math.round(at.top + 22 - steps[1].getBoundingClientRect().top)], [44, 15, 15]);
+      box.click();
+      check("beside: and crosses off the step, not what it takes in", [win().getComputedStyle(steps[1].querySelector(".step-line > span")).textDecorationLine, win().getComputedStyle(steps[1].querySelector(".uses li")).textDecorationLine], ["line-through", "none"]);
+      const fold = $(".everything button"), shown = () => [fold.getAttribute("aria-expanded"), $(".ingredients").getClientRects().length > 0];
+      check("beside: the whole list is folded away", [text(fold), shown()], ["Everything you need", ["false", false]]);
+      fold.click();
+      check("beside: a tap brings it out", [shown(), $$(".ingredients ul.ing li").length], [["true", true], all.length]);
+      fold.click();
+      check("beside: and another folds it away again", shown(), ["false", false]);
+      audit("the cookbook layout");
+      await go("#/r/mashed-potatoes", "recipe");
+      check("beside: an ingredient used again has its amount only the first time", $$(".uses li").map(text).filter((x) => x.includes("sage")), ["8 leaves sage", "sage", "sage"]);
+    }
+    // a recipe without that, and anyone's own, is the list and the steps beside it
+    store("mine", [{ ...clean(padThai), id: "my--plain-thai", version: 1 }]);
+    await open("#/r/my--plain-thai");
+    check("beside: his own recipe keeps the list on show", [$(".beside"), $(".everything"), $(".ingredients").hidden], [null, null, false]);
     check("recipe: ticking ingredients and numbered steps", [$$(".ingredients ul.ing input[type=checkbox]").length, $$(".ingredients li.aside").length, $$(".method ol.steps li").length],
       [realIngredients(padThai).length, 3, padThai.steps.reduce((n, g) => n + g.items.length, 0)]);
     {
@@ -322,6 +347,20 @@ try {
       check("recipe: and one tap on it crosses the step off", [struck(), style(box).backgroundImage, box.labels[0] === steps[1].querySelector("label")], [["none", "line-through", "none"], "none", true]);
       hit.click();
     }
+    check("recipe: in a computer window the ingredients start in the top third", $(".ingredients h2").getBoundingClientRect().top < 330, true);
+    check("recipe: the ingredients column never scrolls inside itself", noInnerScroll($(".recipe .cols .left")), ["visible", true, true]);
+    // a window shorter than the ingredient list
+    frame.setAttribute("height", "500");
+    await open("#/r/my--plain-thai");
+    await until("the ingredients marked taller than the window", () => $(".recipe .cols .left").classList.contains("tall"));
+    win().scrollTo(0, 800);
+    await settled(() => Math.round($(".recipe .cols .left").getBoundingClientRect().bottom) === 500 - 16);
+    const col = $(".recipe .cols .left").getBoundingClientRect();
+    check("recipe: in a short window the ingredients ride up until their last line shows, then stay there beside the steps",
+      [Math.round(col.bottom), col.top < 0, noInnerScroll($(".recipe .cols .left"))[0]], [500 - 16, true, "visible"]);
+    frame.setAttribute("height", "900");
+    store("mine", []);
+    await open("#/r/tortillas");
     // grams stand beside the amount as he wrote it, and only there
     await go("#/r/tortillas", "recipe");
     check("recipe: grams stand beside the amount", $$(".ingredients ul.ing li").slice(0, 2).map((x) => [text(x), text(x.querySelector(".q"))]),
@@ -376,8 +415,6 @@ try {
       await open("#/r/pad-thai-baby");
     }
     check("recipe: the tablet PDF link", $$(".actions a").filter((a) => text(a) === "Tablet PDF").map((a) => a.getAttribute("href")), [padThai.pdf]);
-    check("recipe: in a computer window the ingredients start in the top third", $(".ingredients h2").getBoundingClientRect().top < 330, true);
-    check("recipe: the ingredients column never scrolls inside itself", noInnerScroll($(".recipe .cols .left")), ["visible", true, true]);
     if ("wakeLock" in win().navigator) {
       check("recipe: Keep screen on sits with the steps", Boolean($(".method .steps-head #keep-on")), true);
       check("recipe: its status line is in the page while it is empty, and takes no room there",
@@ -385,22 +422,12 @@ try {
     }
     check("recipe: a line for the paper names the cookbook and the chapter, and is not on the screen", [text($(".print-only")), win().getComputedStyle($(".print-only")).display], ["Whole Fam Eats, " + padThai.section, "none"]);
     audit("recipe");
-    // a window shorter than the ingredient list
-    frame.setAttribute("height", "500");
-    await open("#/r/pad-thai-baby");
-    await until("the ingredients marked taller than the window", () => $(".recipe .cols .left").classList.contains("tall"));
-    win().scrollTo(0, 800);
-    await settled(() => Math.round($(".recipe .cols .left").getBoundingClientRect().bottom) === 500 - 16);
-    const col = $(".recipe .cols .left").getBoundingClientRect();
-    check("recipe: in a short window the ingredients ride up until their last line shows, then stay there beside the steps",
-      [Math.round(col.bottom), col.top < 0, noInnerScroll($(".recipe .cols .left"))[0]], [500 - 16, true, "visible"]);
-    frame.setAttribute("height", "900");
     await open("#/r/larp-chicken-and-sticky-rice");
     await go("#/r/larp-chicken-and-sticky-rice", "recipe");
     check("recipe: no line calls its time a guess", [text($(".meta span")), /guess|change that in Prep/i.test(text($(".recipe-head") || $(".recipe")))], [timeFacts(larp).ready + ".", false]);
     await go("#/r/latkes", "recipe");
     check("recipe: its best photo is above the ingredients and the others are after the steps",
-      [$$(".recipe-photo img, .recipe .cols, .recipe-photos img").map((x) => x.getAttribute("src") || "cols"), !!$(".recipe-photos ~ .original")], [["photos/latkes.webp", "cols", "photos/latkes-up-close.webp"], !!$(".original")]);
+      [$$(".recipe-photo img, .recipe .beside, .recipe-photos img").map((x) => x.getAttribute("src") || "steps"), !!$(".recipe-photos ~ .original")], [["photos/latkes.webp", "steps", "photos/latkes-up-close.webp"], !!$(".original")]);
     await go("#/r/no-such-recipe", "recipe");
     check("recipe: an unknown id is said plainly", text($("#app p")), "That recipe is not here.");
     await go("#/nowhere", "missing");
@@ -572,7 +599,7 @@ try {
     check("shopping: joke lines are never offered", text($(".panel")).includes("drummers"), false);
     check("shopping: a tick in the picker does not cross the line out", win().getComputedStyle($(".panel ul.ing input:checked + span")).textDecorationLine, "none");
     check("shopping: the picker takes the place of the ingredient list, so there is one list on the page, not two",
-      [$(".panel").parentElement === $(".recipe .cols .left"), $(".ingredients").hidden, $$("ul.ing").filter((u) => u.getClientRects().length).length], [true, true, 1]);
+      [$(".panel").parentElement === $(".recipe .beside .left"), $(".ingredients").hidden && $(".everything").hidden, $$("ul.ing").filter((u) => u.getClientRects().length).length], [true, true, 1]);
     boxes[0].click();
     check("shopping: unticking counts down", text($(".panel button.primary")), "Add " + (real.length - 1) + " to the shopping list");
     $(".panel button.primary").click();
@@ -581,7 +608,12 @@ try {
     $(".panel button.primary").click();
     check("shopping: adding the same again does not double it", text($(".panel .status")), (real.length - 1) + " were already on the list. See the shopping list");
     button("Close").click();
-    check("shopping: closing the picker brings the ingredient list back", [$(".panel"), $(".ingredients").hidden, button("Add to shopping list").getAttribute("aria-expanded")], [null, false, "false"]);
+    check("shopping: closing the picker brings the folded list back as it was", [$(".panel"), $(".everything").hidden, $(".ingredients").hidden, button("Add to shopping list").getAttribute("aria-expanded")], [null, false, true, "false"]);
+    $(".everything button").click();
+    button("Add to shopping list").click();
+    const during = $(".ingredients").hidden;
+    button("Close").click();
+    check("shopping: and open when it was open", [during, $(".ingredients").hidden], [true, false]);
     await go("#/r/simple-bangin-burgers", "recipe");
     button("Add to shopping list").click();
     $(".panel button.primary").click();

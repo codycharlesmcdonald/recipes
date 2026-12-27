@@ -1,6 +1,6 @@
 import { fold, slug, haystack, matches, minutesText, countText, chapterList, narrow, findMeals, savedItems, countMixed, MEALS, timeFacts, shortTime, ingredientText, alsoText, amountText,
   mergedLines, shoppingLine, isoStamp, buildIcs, buildPlanIcs, icsFileName, planFileName,
-  parseRoute, nameKey, browseState, browseHash, productHref, pdfHref, scanHrefs, photosOf, MAX_MINUTES,
+  parseRoute, nameKey, browseState, browseHash, productHref, pdfHref, scanHrefs, photosOf, usesOf, MAX_MINUTES,
   daysOf, daysLabel, minDays, timePicked, timeChoice, BROWSE_TIMES, MAX_DAYS, totalText, DRINKS, isNoAlcohol } from "../js/lib.js";
 import * as lib from "../js/lib.js";
 import * as made from "../js/made.js";
@@ -192,7 +192,7 @@ check("an untouched line keeps the item it came from", parseIngredients("2 forkf
   [{ section: "", items: [kept, I("2", "", "forkfuls Mama Lil’s peppers")] }]);
 
 // the draft form: a recipe into the boxes and back, on every recipe the site has
-const clean = (x) => { const c = JSON.parse(JSON.stringify(x)); delete c.pdf; delete c.scans; delete c.photos; delete c._words; return c; };
+const clean = (x) => { const c = JSON.parse(JSON.stringify(x)); delete c.pdf; delete c.scans; delete c.photos; delete c.uses; delete c._words; return c; };
 const NOW = "2030-01-02T03:04:05Z";
 check("round trip: every recipe comes back the same, key for key",
   data.recipes.filter((x) => JSON.stringify(recipeFromDraft(draftFromRecipe(x, "d1", 0), NOW)) !== JSON.stringify(clean(x))).map((x) => x.id), []);
@@ -456,6 +456,11 @@ check("ingredient link: anything else is no link", ["javascript:alert(1)", "http
 
 check("scans: only the site's own files in notes/, in the order given", [scanHrefs({ scans: ["notes/a-b-1.webp", "https://example.com/a-1.webp", "notes/../x-1.webp", "/notes/a-1.webp", "notes/a.webp", 5, "notes/a-b-2.webp"] }),
   scanHrefs({}), scanHrefs({ scans: "notes/a-1.webp" })], [["notes/a-b-1.webp", "notes/a-b-2.webp"], [], []]);
+{
+  const r = { ingredients: [{ items: [{ name: "a" }, { name: "b" }] }], steps: [{ items: ["one"] }, { items: ["two"] }] };
+  check("beside: what a step takes in is used only when it fits the recipe", [[[0], [1, 0]], [[0]], [[0], [2]], [[0], "b"], undefined].map((uses) => usesOf({ ...r, uses }) !== null), [true, false, false, false, false]);
+  check("beside: in the cookbook every ingredient has its step", data.recipes.filter((x) => x.uses).filter((x) => !usesOf(x) || x.ingredients.flatMap((g) => g.items).some((i, n) => !i.aside && !x.uses.some((s) => s.includes(n)))).map((x) => x.id), []);
+}
 check("photos: only the site's own files in photos/, in the order given", [photosOf({ photos: [{ src: "photos/a-b.webp" }, { src: "https://example.com/a.webp" }, { src: "photos/../a.webp" }, null, "photos/a.webp", { src: "photos/c.webp" }] }).map((p) => p.src),
   photosOf({}), photosOf({ photos: "photos/a.webp" })], [["photos/a-b.webp", "photos/c.webp"], [], []]);
 check("photos: every one the data lists has its size and words for who cannot see it", data.recipes.flatMap((x) => photosOf(x)).filter((p) => !(p.w > 0 && p.h > 0 && p.alt.trim())), []);
@@ -914,8 +919,8 @@ check("twin: the cookbook recipe it stands beside, by its base, else by its plai
   ["pad-thai-baby", "pad-thai-baby", null]);
 
 // the recipe file of one of his: what tools/build.py takes into recipes/ as it is
-const fileOf = own.recipeFileOf({ ...asMine, own: true, _words: ["x"], pdf: "pdf/x-v1.pdf", scans: ["notes/x-1.webp"], photos: [{ src: "photos/x.webp" }] });
-check("recipe file: the id is its base, else the plain part of its address; base, own, _words, pdf, scans and photos stay out; the key order is the files'",
+const fileOf = own.recipeFileOf({ ...asMine, own: true, _words: ["x"], pdf: "pdf/x-v1.pdf", scans: ["notes/x-1.webp"], photos: [{ src: "photos/x.webp" }], uses: [[0]] });
+check("recipe file: the id is its base, else the plain part of its address; base, own, _words, pdf, scans, photos and uses stay out; the key order is the files'",
   [fileOf.id, Object.keys(fileOf).join(","), own.recipeFileOf(mine1()).id, recipeFileName(own.recipeFileOf(mine1()))],
   ["pad-thai-baby", Object.keys(clean(padThai)).join(","), "toast", "toast.json"]);
 check("recipe file: read back, it is the same recipe", own.sameWords(own.readRecipeFile(recipeFileText(fileOf), NOW).recipe, padThai), true);
