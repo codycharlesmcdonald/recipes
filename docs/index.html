@@ -8,7 +8,7 @@
 <title>Pants On My Head</title>
 <style>
   /* Design H, Doodle in color (Cody's pick, Dec 8): the pants doodle, marker type,
-     each card filled with its band color. Home page only; the apps keep their own look. */
+     the two apps filled with their band colors. Home page only; the apps keep their own look. */
   :root {
     --paper: #f6f1e7;
     --ink: #2b2b33;
@@ -31,14 +31,22 @@
   h1 { font: 700 clamp(44px, 9vw, 72px)/1.05 var(--marker); color: var(--eats); margin: 0 0 10px; transform: rotate(-2deg); }
   h1 .w3 { color: var(--taper); }
   .intro { color: var(--soft); font-size: 20px; margin: 0 0 36px; }
-  .things { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
-  .things li:nth-child(odd) a { transform: rotate(-0.8deg); }
-  .things li:nth-child(even) a { transform: rotate(0.8deg); }
-  .things a { display: block; padding: 22px 26px; background: var(--band); color: var(--on, #fff); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); transition: transform 0.15s ease, box-shadow 0.15s ease; }
-  .things a:hover, .things a:focus-visible { transform: rotate(0deg) translate(-2px, -2px); box-shadow: 9px 9px 0 var(--ink); outline: none; }
-  .name { display: block; font: 700 30px/1.15 var(--marker); }
+  .things { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px 24px; }
   .what { display: block; margin-top: 6px; opacity: 0.92; }
-  .b-eats { --band: var(--eats); }
+  /* Whole Fam Eats is a torn strip of masking tape across the top, like the names on its own pages (Cody, Dec 27, 2026).
+     The torn ends keep their shape and the middle stretches. */
+  .b-eats { grid-column: 1 / -1; text-align: center; }
+  .b-eats a { display: block; }
+  .tape { display: grid; place-items: center; height: clamp(92px, 21vw, 148px); margin: 0 -8px; padding: 0 0 4px; border-image: url(tape.webp) 0 109 0 74 fill / 0 clamp(50px, 14vw, 98px) 0 clamp(34px, 9.5vw, 67px) stretch; color: #1d1512; font: 700 clamp(30px, 10vw, 80px)/1 var(--marker); white-space: nowrap; transform: rotate(-1.6deg); filter: drop-shadow(0 3px 3px rgba(43, 43, 51, 0.38)); transition: transform 0.15s ease; }
+  .b-eats a:hover .tape, .b-eats a:focus-visible .tape { transform: rotate(0deg) scale(1.015); }
+  .b-eats .what { max-width: 34rem; margin: 14px auto 0; color: var(--soft); opacity: 1; }
+  /* the two apps, side by side */
+  .app a { display: block; height: 100%; padding: 20px 22px 22px; background: var(--band); color: #fff; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .b-credit a { transform: rotate(-0.8deg); }
+  .b-taper a { transform: rotate(0.8deg); }
+  .app a:hover, .app a:focus-visible { transform: rotate(0deg) translate(-2px, -2px); box-shadow: 9px 9px 0 var(--ink); outline: none; }
+  .app img { display: block; width: 76px; height: 76px; margin-bottom: 14px; border: 2px solid var(--ink); border-radius: 18px; }
+  .name { display: block; font: 700 30px/1.15 var(--marker); }
   .b-taper { --band: var(--taper); }
   .b-credit { --band: var(--credit); }
   /* Mostly Media: the newest posts, filled in daily by tools/mostly_media.py */
@@ -60,7 +68,7 @@
   .mm-all a { color: var(--taper); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .mm-sub { display: block; width: 100%; max-width: 480px; height: 150px; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: #fff; }
   a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
-  @media (max-width: 600px) { .name { font-size: 26px; } .mm-posts a:not(.no-pic) { grid-template-columns: 72px 1fr; } .mm-posts img { width: 72px; height: 72px; } }
+  @media (max-width: 600px) { .things { gap: 28px 18px; } .app a { padding: 16px 14px 18px; } .app img { width: 64px; height: 64px; margin-bottom: 12px; border-radius: 15px; } .app .what { font-size: 16px; line-height: 1.45; } .name { font-size: 26px; } .mm-posts a:not(.no-pic) { grid-template-columns: 72px 1fr; } .mm-posts img { width: 72px; height: 72px; } }
 </style>
 </head>
 <body>
@@ -81,9 +89,9 @@
     <p class="intro">A few small things I made.</p>
   </header>
   <ul class="things">
-    <li class="b-eats"><a href="wholefameats/"><span class="name">Whole Fam Eats</span><span class="what">Family recipes, a cooking journal, shopping lists and cook planning.</span></a></li>
-    <li class="b-taper"><a href="taper/"><span class="name">Taper</span><span class="what">A bad habit tracker for doing bad things less.</span></a></li>
-    <li class="b-credit"><a href="credit/"><span class="name">Credit</span><span class="what">A credit score tracker and a plain guide. Your numbers stay on your device.</span></a></li>
+    <li class="b-eats"><a href="wholefameats/"><span class="tape">whole fam eats</span><span class="what">Family recipes, a cooking journal, shopping lists and cook planning.</span></a></li>
+    <li class="app b-credit"><a href="credit/"><img src="credit/icons/icon-180.png" width="180" height="180" alt=""><span class="name">Credit</span><span class="what">A credit score tracker and a plain guide. Your numbers stay on your device.</span></a></li>
+    <li class="app b-taper"><a href="taper/"><img src="taper/icons/icon-180.png" width="180" height="180" alt=""><span class="name">Taper</span><span class="what">A bad habit tracker for doing bad things less.</span></a></li>
   </ul>
   <!-- mostly-media:start -->
   <section class="mm" aria-labelledby="mm-head">
