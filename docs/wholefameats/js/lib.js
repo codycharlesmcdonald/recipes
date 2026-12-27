@@ -194,29 +194,14 @@ export function narrow(recipes, { query = "", chapter = "", noAlcohol = false, m
     && (!least || daysOf(r) >= least));
 }
 
-// The meals (Cody's word for them, Dec 26, 2026). A meal's page is its day on the calendar: it had one of its own under
-// events/, and Cody liked the day better and found two of them one too many. It is not a recipe and no chapter shows
-// it: the search finds it, and its star keeps it on Saved (Cody, Dec 25, 2026). words is what finds it besides its
-// title; id is what a star keeps, so it never changes (two hyphens in a row, which no recipe's address has).
-//   link     what Share gives out: a small page with the meal's name and picture for a message to show, which opens the day
-//   photos   the first is the large one; sizes are the widths there are of each, as <src>-<width>.webp
-//   others   what was on the table with no recipe here
-//   dishes   the recipes that were on it; names is what one was called that night where its recipe is called something
-//            else, and says is what a guest had to know about it
+// The meals (Cody's word for them, Dec 26, 2026). A meal has a page of its own, at its date the way Cody writes it
+// (12-25-26/), and every road to it leads there: its day on the calendar, the search, Saved and a shared link. It is not
+// a recipe and no chapter shows it: the search finds it, and its star keeps it on Saved (Cody, Dec 25, 2026). words is what
+// finds it besides its title; id is what a star keeps, so it never changes (two hyphens in a row, which no recipe's
+// address has). The page itself holds everything else, its pictures and its dishes.
 export const MEALS = [
-  { id: "feast--christmas-2026", title: "Casey & Cody\u2019s Christmas", day: "2026-12-25", href: "#/calendar/2026-12-25", link: "events/christmas/",
-    when: "December 25, 2026", words: "christmas dinner feast meal xmas holiday december rib roast",
-    photos: [
-      { src: "events/christmas/plate", sizes: [1000, 2000], width: 2000, height: 1465, alt: "Dinner on an oval plate: rib roast under horseradish cream, charred carrots on whipped feta, mashed potatoes with shallot crisps and green onion, sprouts, and two rolls" },
-      { src: "events/christmas/roast", sizes: [640, 1100], width: 1100, height: 1100, alt: "Casey\u2019s rib roast on a tray before it went in the oven" },
-      { src: "events/christmas/stove", sizes: [640, 1100], width: 1100, height: 1100, alt: "A glass in hand over the stove, with a pot of mashed potatoes, a dish of baked rolls and a pan of roasted carrots" },
-      { src: "events/christmas/dough", sizes: [480, 900], width: 900, height: 900, alt: "Twelve rolls of risen dough in a round dish" },
-      { src: "events/christmas/butter", sizes: [480, 900], width: 900, height: 900, alt: "Butter being brushed on the baked rolls" },
-    ],
-    others: ["Casey\u2019s Rib Roast"],
-    dishes: ["horseradish-cream-sauce-hot", "chicken-gravy", "roasted-carrots", "lemon-whipped-feta", "mashed-potatoes", "shallot-crisps-and-oil", "charred-sprouts-with-bacon-and-dates", "tangzhong-dinner-rolls"],
-    names: { "shallot-crisps-and-oil": "Shallot Crisps" },
-    says: { "lemon-whipped-feta": "Contains walnuts" } },
+  { id: "feast--christmas-2026", title: "Casey & Cody\u2019s Christmas", day: "2026-12-25", href: "12-25-26/",
+    when: "December 25, 2026", words: "christmas dinner feast meal xmas holiday december rib roast" },
 ];
 
 // The days of a taste test, for the calendar. Its day on the calendar says that there was one and nothing about

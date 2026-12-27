@@ -1,10 +1,11 @@
 // The calendar: what was made when, as a year, a month or a day (#/calendar, #/calendar/2026, #/calendar/2026-12,
-// #/calendar/2026-12-25). A recipe stands on the date of its notebook page and a meal on its own; what this device's
-// What's cookin' holds is shown among them. Which day holds what is worked out in js/made.js.
+// #/calendar/2026-12-05). A recipe stands on the date of its notebook page and a meal on its own; what this device's
+// What's cookin' holds is shown among them. Which day holds what is worked out in js/made.js. A day with a meal is the
+// meal's own page (MEALS in js/lib.js), so its square leads there and so does its older address here.
 import { h, put, lineIcon } from "../dom.js";
 import { art, drawingOf, toneOf } from "../art.js";
 import { MEALS, TASTES, SITE_TITLE } from "../lib.js";
-import { recipeRows, shareButton, starButton } from "../lists.js";
+import { recipeRows, shareButton } from "../lists.js";
 import { tasteTest } from "./taste.js";
 import { daysMade, daysIn, monthWeeks, openingYear, steps, tally, views } from "../made.js";
 import * as state from "../state.js";
@@ -19,28 +20,6 @@ const NAMES = {
   10: (when) => say(when, { month: "long", day: "numeric", year: "numeric" }),
 };
 const nameOf = (when) => NAMES[when.length](when);
-
-// a meal's dishes as they were on the table: by the name each had there, with what a guest had to know about it
-const onTable = (meal, recipes) => meal.dishes.map((id) => recipes.find((r) => r.id === id)).filter(Boolean)
-  .map((r) => ({ ...r, title: meal.names?.[r.id] || r.title, says: meal.says?.[r.id] || "" }));
-
-const photo = (p, sizes) => h("img", { src: p.src + "-" + p.sizes[0] + ".webp", srcset: p.sizes.map((w) => p.src + "-" + w + ".webp " + w + "w").join(", "), sizes,
-  width: String(p.width), height: String(p.height), alt: p.alt, decoding: "async" });
-const pair = (list) => (list.length ? h("div", { class: "cal-photos" }, list.map((p) => photo(p, "(min-width: 800px) 360px, 46vw"))) : null);
-
-// A meal, open on its day: its photographs with what was on the table between them
-function theMeal(meal, recipes) {
-  const [first, ...rest] = meal.photos || [];
-  const rows = recipeRows(onTable(meal, recipes), { showChapter: true });
-  rows.prepend(...(meal.others || []).map((name) => h("li", {},
-    h("span", { class: "thumb", "data-tone": toneOf("Meals") }, art("Meals")), h("span", { class: "row-plain" }, h("span", { class: "t" }, name)))));
-  return h("section", { class: "cal-meal" },
-    first ? h("div", { class: "cal-photo" }, photo(first, "(min-width: 800px) 736px, 92vw")) : null,
-    h("div", { class: "cal-meal-head" }, h("h3", {}, meal.title), starButton(meal, { withText: true })),
-    pair(rest.slice(0, 2)),
-    h("h3", {}, "On the table"), rows,
-    pair(rest.slice(2)));
-}
 
 // what a day is drawn with: its meal, the chapter of each recipe on it, a taste test
 function chaptersOf(day, recipes) {
@@ -77,17 +56,24 @@ export function yearOnHome(data) {
 export function calendar(app, data, route) {
   const now = today(), days = allDays(data);
   const when = route.arg || openingYear(days, now);
+  const meal = when.length === 10 && days.has(when) ? days.get(when).meals[0] : null;
+  if (meal) {
+    // in place of this address, so Back goes to the month and not here again; the link is for where that fails
+    put(app, h("p", {}, h("a", { href: meal.href }, meal.title)));
+    location.replace(meal.href);
+    return;
+  }
+  const leadsTo = (there) => (there.length === 10 && days.has(there) && days.get(there).meals[0] ? days.get(there).meals[0].href : at(there));
   const as = views(days, when), to = steps(days, when, now);
   const chapters = (d) => chaptersOf(days.get(d), data.recipes);
 
   const step = (there, icon, word) => (there
-    ? h("a", { class: "cal-step", href: at(there), "aria-label": word + ": " + nameOf(there) }, lineIcon(icon))
+    ? h("a", { class: "cal-step", href: leadsTo(there), "aria-label": word + ": " + nameOf(there) }, lineIcon(icon))
     : h("span", { class: "cal-step", "aria-hidden": "true" }));
-  const view = (name, size) => h("a", { href: at(as[name.toLowerCase()]), "aria-current": when.length === size ? "page" : null }, name);
+  const view = (name, size) => h("a", { href: leadsTo(as[name.toLowerCase()]), "aria-current": when.length === size ? "page" : null }, name);
   // no Share where all there is comes from the journal: that is on this device only, and the link would open on nothing
   const forAll = daysIn(days, when).some((d) => { const x = days.get(d); return x.meals.length + x.recipes.length + x.tastes.length > 0; });
-  const meal = when.length === 10 && days.has(when) ? days.get(when).meals[0] : null;
-  const [share, said] = meal ? shareButton(meal.title, meal.link, { withText: false }) : forAll ? shareButton(nameOf(when), "calendar/?" + when, { words: when.length === 4 ? "" : nameOf(when), withText: false }) : [null, null];
+  const [share, said] = forAll ? shareButton(nameOf(when), "calendar/?" + when, { words: when.length === 4 ? "" : nameOf(when), withText: false }) : [null, null];
   const head = [
     h("div", { class: "cal-top" }, h("nav", { class: "cal-views", "aria-label": "Calendar view" }, view("Year", 4), view("Month", 7), view("Day", 10)), share),
     said,
@@ -105,18 +91,18 @@ export function calendar(app, data, route) {
         const n = d && String(Number(d.slice(8))), today_ = d === now ? " cal-now" : "";
         if (!d || !days.has(d)) return h("td", {}, d ? h("span", { class: "cal-day" + today_ }, n) : null);
         const list = chapters(d);
-        return h("td", {}, h("a", { class: "cal-day cal-on" + today_, href: at(d), "data-tone": toneOf(list[0]) },
+        return h("td", {}, h("a", { class: "cal-day cal-on" + today_, href: leadsTo(d), "data-tone": toneOf(list[0]) },
           h("span", { class: "cal-n" }, n), h("span", { class: "offscreen" }, ", " + tally(days, d)),
           art(list[0]), list.length > 1 ? h("span", { class: "cal-more", "aria-hidden": "true" }, "+" + (list.length - 1)) : null));
       }))))),
     h("div", { class: "cal-list" }, daysIn(days, when).map((d) => [
-      h("h3", {}, h("a", { href: at(d) }, say(d, { weekday: "long", month: "long", day: "numeric" }))),
+      h("h3", {}, h("a", { href: leadsTo(d) }, say(d, { weekday: "long", month: "long", day: "numeric" }))),
       dishes(days.get(d))])));
 
-  // what is on a day, as rows; a meal and a taste test are there in full when the day itself is open
+  // what is on a day, as rows; a taste test is there in full when the day itself is open
   const dishes = (day, open = false) => [
-    open ? day.meals.map((m) => theMeal(m, data.recipes)) : day.meals.length ? recipeRows(day.meals, { showChapter: true }) : null,
-    day.recipes.length ? [open && day.meals.length ? h("h3", {}, "Written down that day") : null, recipeRows(day.recipes, { showChapter: true })] : null,
+    day.meals.length ? recipeRows(day.meals, { showChapter: true }) : null,
+    day.recipes.length ? recipeRows(day.recipes, { showChapter: true }) : null,
     open ? day.tastes.map(tasteTest) : day.tastes.length ? h("ul", { class: "rows" }, day.tastes.map((d) => h("li", {},
       h("span", { class: "thumb", "data-tone": toneOf("Taste tests") }, art("Taste tests")),
       h("a", { class: "row-link", href: at(d) }, h("span", { class: "t" }, "Taste test"), h("span", { class: "m" }, "Top secret"))))) : null,
@@ -127,7 +113,7 @@ export function calendar(app, data, route) {
   ];
   const day = () => (days.has(when) ? h("div", { class: "cal-open" }, dishes(days.get(when), true)) : h("p", { class: "empty" }, "Nothing written down for this day."));
 
-  document.title = (meal ? meal.title : nameOf(when)) + " | " + SITE_TITLE;
+  document.title = nameOf(when) + " | " + SITE_TITLE;
   app.className = "calendar";
   put(app, h("h1", {}, "Calendar"), head, when.length === 4 ? yearGrid(days, when, now, data.recipes) : when.length === 7 ? month() : day(),
     when.length === 10 && days.has(when) && days.get(when).tastes.length ? null : h("p", { class: "quiet small cal-about" }, "Recipes are on the date written on their notebook page. What you add to ", h("a", { href: "#/cookin" }, "What's cookin'"), " shows here too, on this device."));

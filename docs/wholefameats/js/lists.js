@@ -68,6 +68,6 @@ export function recipeRows(list, { showChapter = false, onStar = null, mark = tr
       // the time, and beside it the tag of a recipe that needs more than one day, so it is seen before the recipe is chosen
       h("span", { class: "m" }, h("span", { class: "time" }, (showChapter ? chapterOf(r) + ", " : "") + shortTime(r)),
         // the comma is heard, not drawn; one of his own recipes says so the same way
-        [r.says ? h("span", { class: "says" }, r.says) : null, daysMark(r), mark ? ownMark(r) : null].filter(Boolean).map((m) => [h("span", { class: "offscreen" }, ", "), m]))),
+        [daysMark(r), mark ? ownMark(r) : null].filter(Boolean).map((m) => [h("span", { class: "offscreen" }, ", "), m]))),
     starButton(r, { onChange: onStar })))));
 }

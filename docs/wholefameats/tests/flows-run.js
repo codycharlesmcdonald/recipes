@@ -108,6 +108,11 @@ async function reload() {
   catchFiles();
   await until("the site after a reload", () => app() && app().dataset.page);
 }
+async function onMeal(meal) {
+  // a meal's page is a page of its own, beside the site's
+  await until("the page of " + meal.title, () => win().location.pathname.endsWith("/" + meal.href) || win().location.pathname.endsWith("/" + meal.href + "index.html"));
+  await until("its buttons", () => $("#keep button.star"));
+}
 async function go(hash, page) {
   if (win().location.hash !== hash) win().location.hash = hash;
   await until("the page " + hash, () => app().dataset.hash === hash && app().dataset.page === page);
@@ -232,7 +237,7 @@ try {
     check("browse: the address follows the search", [win().location.hash, app().dataset.hash], ["#/browse?q=peanut", "#/browse?q=peanut"]);
     type($("#search"), "christmas din");
     check("browse: a meal comes up in the search, with its date and a star", [rowTitles(), text($(".results .row-link .m")), $(".results .row-link").getAttribute("href"), $$(".results .star").length, text($(".count")), $(".results .empty")],
-      [["Casey & Cody\u2019s Christmas"], "December 25, 2026", "#/calendar/2026-12-25", 1, "1 meal", null]);
+      [["Casey & Cody\u2019s Christmas"], "December 25, 2026", "12-25-26/", 1, "1 meal", null]);
     type($("#search"), "dinner");
     check("browse: and beside the recipes that match too", [rowTitles(), text($(".count"))],
       [["Casey & Cody\u2019s Christmas"].concat(narrow(data.recipes, { query: "dinner" }).map((r) => r.title)), "1 meal and " + countText(narrow(data.recipes, { query: "dinner" }).length, "recipe", "recipes") + " of " + data.recipes.length]);
@@ -367,7 +372,7 @@ try {
       check("share: a recipe's link lands on the recipe", await arrive("r/pad-thai-baby/index.html", "recipe"), ["#/r/pad-thai-baby", padThai.title]);
       check("share: a month's link lands on the month", await arrive("calendar/index.html?2026-12", "calendar"), ["#/calendar/2026-12", "December 2026"]);
       await open("#/r/pad-thai-baby");
-      check("share: a meal's link lands on its day", await arrive(MEALS[0].link + "index.html", "calendar"), [MEALS[0].href, "December 25, 2026"]);
+      check("share: a meal's older link lands on its page", await (async () => { frame.src = "../events/christmas/index.html"; await onMeal(MEALS[0]); return text($("h1")); })(), MEALS[0].title);
       await open("#/r/pad-thai-baby");
     }
     check("recipe: the tablet PDF link", $$(".actions a").filter((a) => text(a) === "Tablet PDF").map((a) => a.getAttribute("href")), [padThai.pdf]);
@@ -419,16 +424,22 @@ try {
         .concat(MEALS.filter((e) => e.day.startsWith("2026-12")).map((e) => e.title), TASTES.filter((d) => d.startsWith("2026-12")).map(() => "Taste test")).sort()]);
     check("calendar: it can be shared", $(".cal-top button.share").getAttribute("aria-label"), "Share " + text($(".cal-head h2")));
     check("calendar: nothing is counted out on it", [$$(".cal-under").length, /\d (meal|recipe|taste)/.test($$("#app p").map(text).join(" "))], [0, false]);
-    check("calendar: each square with something on it leads to its day", $$("a.cal-day").map((a) => a.getAttribute("href")), [...colored].filter((d) => d.startsWith("2026-12")).sort().map((d) => "#/calendar/" + d));
-    await go("#/calendar/2026-12-25", "calendar");
-    check("calendar: a meal's day is the meal, with what was on the table", [here(), text($(".cal-meal-head h3")), $$(".cal-open .t").map(text)],
-      [["December 25, 2026", "Day"], MEALS[0].title, MEALS[0].others.concat(MEALS[0].dishes.map((id) => (MEALS[0].names || {})[id] || data.recipes.find((r) => r.id === id).title))]);
-    check("calendar: and everything on it leads to a recipe, with no second page about the meal", $$(".cal-open a").map((a) => a.getAttribute("href")), MEALS[0].dishes.map((id) => "#/r/" + id));
-    await until("the photographs", () => $$(".cal-meal img").every((i) => i.complete));
-    check("calendar: every photograph of it is there, with words for who cannot see it", $$(".cal-meal img").map((i) => [i.naturalWidth > 0, i.alt]), MEALS[0].photos.map((p) => [true, p.alt]));
-    check("calendar: what a guest had to know is beside the dish", $$(".cal-meal .says").map((x) => [text(x.closest("li").querySelector(".t")), text(x)]), [["Lemon Whipped Feta", "Contains walnuts"]]);
-    check("calendar: Share on it is the meal's own", $(".cal-top button.share").getAttribute("aria-label"), "Share " + MEALS[0].title);
-    await go("#/calendar/2026-12-24", "calendar");
+    check("calendar: each square with something on it leads to its day", $$("a.cal-day").map((a) => a.getAttribute("href")), [...colored].filter((d) => d.startsWith("2026-12")).sort().map((d) => (MEALS.find((e) => e.day === d) || {}).href || "#/calendar/" + d));
+    check("calendar: and a day's name in the list under it leads where its square does", $$(".cal-list h3 a").map((a) => a.getAttribute("href")), $$("a.cal-day").map((a) => a.getAttribute("href")));
+    $('a.cal-day[href="' + MEALS[0].href + '"]').click();
+    await onMeal(MEALS[0]);
+    check("meal: a tap on its day in the month opens its page", [text($("h1")), doc().title], [MEALS[0].title, MEALS[0].title]);
+    await until("its pictures", () => { win().scrollTo(0, 1e6); return $$("img").every((i) => i.complete && i.naturalWidth); });
+    check("meal: every picture has words for who cannot see it", $$("img").filter((i) => !i.alt.trim()).length, 0);
+    check("meal: every dish with a recipe leads to one that is on the site", $$("main li a").map((a) => a.getAttribute("href").replace("../#/r/", "")).filter((id) => !data.recipes.some((r) => r.id === id)), []);
+    check("meal: what a guest had to know is beside the dish", $$("main li small").map((x) => [text(x.parentElement.querySelector("strong")), text(x)]), [["Lemon Whipped Feta", "Contains walnuts"]]);
+    check("meal: it can be saved and shared, and the way back is at its foot", [$$("#keep button").map((b) => b.getAttribute("aria-label")), $("footer a").getAttribute("href")], [["Save " + MEALS[0].title, "Share " + MEALS[0].title], "../#/calendar"]);
+    await open("#/r/pad-thai-baby");
+    win().location.hash = "#/calendar/" + MEALS[0].day;
+    await onMeal(MEALS[0]);
+    check("meal: its older address on the calendar opens its page", text($("h1")), MEALS[0].title);
+    await open("#/calendar/2026-12-24");
+    check("calendar: the arrow to a day with a meal leads to its page", $$("a.cal-step").map((a) => a.getAttribute("href")).filter((x) => !x.startsWith("#")), [MEALS[0].href]);
     check("calendar: a day with nothing on it says so", text($(".empty")), "Nothing written down for this day.");
     await go("#/calendar/" + TASTES[0], "calendar");
     check("taste test: its day says his words, with no page after it", [text($(".cal-taste h3")), text($(".cal-taste p")), $$('#app a[href*="taste"]').length],
@@ -477,14 +488,14 @@ try {
 
     // a meal is saved from its day, and from the search
     const XMAS = "Casey & Cody\u2019s Christmas";
-    const mealPage = async () => { await go(MEALS[0].href, "calendar"); return $(".cal-meal-head button.star"); };
+    const mealPage = async () => { frame.src = "../" + MEALS[0].href + "index.html"; await onMeal(MEALS[0]); return $("#keep button.star"); };
     let save = await mealPage();
-    check("meal: its day has the Save button, off", [text(save), save.getAttribute("aria-pressed")], ["Save", "false"]);
+    check("meal: its page has the star, off", save.getAttribute("aria-pressed"), "false");
     save.click();
-    check("meal: saved", [text(save), save.getAttribute("aria-pressed")], ["Saved", "true"]);
+    check("meal: saved", save.getAttribute("aria-pressed"), "true");
     await open("#/saved");
     check("meal: it is on Saved with the recipes, newest first, with its date", [rowTitles(), text($(".row-link .m")), $(".row-link").getAttribute("href"), text($(".count"))],
-      [[XMAS, "Pad Thai, Baby"], "Meal, December 25, 2026", "#/calendar/2026-12-25", "1 meal and 1 recipe. Kept on this device."]);
+      [[XMAS, "Pad Thai, Baby"], "Meal, December 25, 2026", "12-25-26/", "1 meal and 1 recipe. Kept on this device."]);
     audit("saved, with a meal");
     await go("#/", "home");
     check("home: the saved count has the meal", doorCounts().Saved, "2 saved");
@@ -492,7 +503,7 @@ try {
     check("meal: its star is on in the search too", $(".results button.star").getAttribute("aria-pressed"), "true");
     $(".results button.star").click();
     save = await mealPage();
-    check("meal: taken off in the search, it is off on its day", save.getAttribute("aria-pressed"), "false");
+    check("meal: taken off in the search, it is off on its page", save.getAttribute("aria-pressed"), "false");
     await open("#/saved");
     check("meal: and off Saved", rowTitles(), ["Pad Thai, Baby"]);
     store("stars", ["feast--christmas-2026", "pad-thai-baby"]);
@@ -1833,7 +1844,7 @@ try {
     delete win().navigator.clipboard.writeText; // the browser's own again
     const hashes = [["#/", "home"], ["#/browse", "browse"], ["#/saved", "saved"], ["#/shopping", "shopping"], ["#/prep", "prep"], ["#/draft", "draft"], ["#/draft/dlong", "draft"],
       ["#/r/pad-thai-baby", "recipe"], ["#/r/grilled-cheese", "recipe"], ["#/r/my--test-toast", "recipe"],
-      ["#/r/larp-chicken-and-sticky-rice", "recipe"], ["#/browse?time=days", "browse"], ["#/calendar", "calendar"], ["#/calendar/2026-12", "calendar"], ["#/calendar/2026-12-25", "calendar"], ["#/calendar/" + TASTES[0], "calendar"], ["#/draft?copy=larp-chicken-and-sticky-rice", "draft"]];
+      ["#/r/larp-chicken-and-sticky-rice", "recipe"], ["#/browse?time=days", "browse"], ["#/calendar", "calendar"], ["#/calendar/2026-12", "calendar"], ["#/calendar/" + TASTES[0], "calendar"], ["#/draft?copy=larp-chicken-and-sticky-rice", "draft"]];
     const wide = [], small = [];
     for (const [hash, page] of hashes) {
       await go(hash, page);

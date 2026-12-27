@@ -54,7 +54,7 @@ check("search miss", matches(words, "chicken"), false);
 check("empty search matches", matches(words, "  "), true);
 {
   const meals = (typed, more = {}) => findMeals({ query: typed, ...more }).map((e) => e.href);
-  const xmas = ["#/calendar/2026-12-25"];
+  const xmas = ["12-25-26/"];
   check("a meal is found by its name, its people, its day and its roast", ["christmas", "Christmas din", "xmas", "casey", "Casey & Cody", "rib roast", "holiday"].map((t) => meals(t)), Array(7).fill(xmas));
   check("a meal stays out of every other search", ["", "ch", "chicken", "peanut", "recipes", "christmas cookies"].map((t) => meals(t)), Array(6).fill([]));
   check("and out of a chapter and a time", [meals("christmas", { chapter: "Drinks" }), meals("christmas", { maxMinutes: 30 }), meals("christmas", { minDays: 2 })], [[], [], []]);
@@ -419,9 +419,8 @@ check("calendar: the arrows go a year or a month at a time and stop at the ends,
   [["", "2026"], ["2025", ""], ["", "2026-01"], ["2025-12", "2026-02"], ["2026-02", ""], ["", "2026-01-05"], ["2025-12-31", "2026-03-01"], ["2026-01-05", "2026-03-01"]]);
 check("calendar: the same place as a year, a month and a day", ["2026", "2026-01", "2026-02-10", "2030"].map((x) => Object.values(made.views(calDays, x))),
   [["2026", "2026-03", "2026-03-01"], ["2026", "2026-01", "2026-01-05"], ["2026", "2026-02", "2026-02-10"], ["2030", "2030-01", "2030-01-01"]]);
-check("calendar: a meal's page is its day, by every road to it", MEALS.map((e) => [e.href, routeOf(e.href).slice(0, 2), e.when]),
-  MEALS.map((e) => ["#/calendar/" + e.day, ["calendar", e.day], new Date(e.day + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })]));
-check("calendar: every meal stands on its own day, with dishes that are on the site", MEALS.map((e) => [lib.realWhen(e.day), e.dishes.filter((id) => !data.recipes.some((r) => r.id === id))]), MEALS.map(() => [true, []]));
+check("calendar: a meal's address is its date the way Cody writes it, and it says the same day in words", MEALS.map((e) => [e.href, e.when, lib.realWhen(e.day)]),
+  MEALS.map((e) => [e.day.slice(5) + "-" + e.day.slice(2, 4) + "/", new Date(e.day + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }), true]));
 check("calendar: every taste test is on a real day, once", [lib.TASTES.every((d) => d.length === 10 && lib.realWhen(d)), new Set(lib.TASTES).size], [true, lib.TASTES.length]);
 check("route: anything else is missing", ["#/nowhere", "#/r/", "#/r/Bad_Id", "#/draft/a/b"].map((x) => routeOf(x)[0]), ["missing", "missing", "missing", "missing"]);
 
@@ -1063,7 +1062,6 @@ const siteCss = await fetch("../css/site.css").then((x) => x.text());
 check("a dish its chapter's drawing would misname has its own, on the chapter's tone, and every other wears its chapter's",
   [data.recipes.filter((r) => drawingOf(r) !== lib.chapterOf(r)).map((r) => [r.id, toneOf(drawingOf(r)) === toneOf(lib.chapterOf(r)), art(drawingOf(r)).outerHTML !== art(lib.chapterOf(r)).outerHTML]).sort(), drawingOf({ id: "x" })],
   [[["charred-sprouts-with-bacon-and-dates", true, true], ["mashed-potatoes", true, true]], "Other"]);
-check("a meal's own name for a dish, and what it says of one, belongs to a dish it lists", MEALS.flatMap((m) => Object.keys({ ...m.names, ...m.says }).filter((id) => !m.dishes.includes(id))), []);
 check("and the styles know every one of those tones", CHAPTERS.map(toneOf).filter((tone) => !siteCss.includes('[data-tone="' + tone + '"] { --tone:')), []);
 const swText = await fetch("../sw.js").then((x) => (x.ok ? x.text() : ""));
 const swBlock = swText.match(/const FILES = \[([\s\S]*?)\];/);

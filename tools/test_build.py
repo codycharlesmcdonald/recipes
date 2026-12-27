@@ -406,7 +406,7 @@ class Made(unittest.TestCase):
 
 
 class Meals(unittest.TestCase):
-    """The meals in js/lib.js, against what lies under events/."""
+    """The meals in js/lib.js, against the page each has at its date."""
     SITE = os.path.join(ROOT, "docs", "wholefameats")
 
     def meals(self):
@@ -414,31 +414,36 @@ class Meals(unittest.TestCase):
             text = fh.read()
         text = text[text.index("export const MEALS = ["):]
         text = text[:text.index("\n];")].replace("\\u2019", "\u2019")
-        found = [(re.search(r'title: "([^"]+)", day: "([0-9-]+)", href: "([^"]+)", link: "(events/[a-z0-9-]+/)"', m).groups(),
-                  [src + "-" + w + ".webp" for src, sizes in re.findall(r'src: "([^"]+)", sizes: \[([0-9, ]+)\]', m) for w in sizes.split(", ")])
-                 for m in re.split(r'\{ id: ', text)[1:]]
+        found = re.findall(r'title: "([^"]+)", day: "([0-9-]+)", href: "([0-9-]+/)"', text)
+        self.assertEqual(len(found), text.count("{ id: "))
         self.assertTrue(found)
         return found
 
-    def test_the_link_to_a_meal_shows_its_name_and_opens_its_day(self):
-        links = []
-        for (title, day, href, link), _ in self.meals():
-            with open(os.path.join(self.SITE, link, "index.html"), encoding="utf-8") as fh:
-                page = fh.read()
-            self.assertIn('<meta property="og:title" content="%s">' % html.escape(title), page)
-            self.assertIn('<script src="../../js/to.js" data-to="../../%s"></script>' % href, page)
-            self.assertEqual(href, "#/calendar/" + day)
-            links.append(link)
-        self.assertEqual(sorted(links), sorted(os.path.relpath(os.path.dirname(p), self.SITE).replace(os.sep, "/") + "/"
-                                               for p in glob.glob(os.path.join(self.SITE, "events", "*", "index.html"))))
+    def page(self, *path):
+        with open(os.path.join(self.SITE, *path, "index.html"), encoding="utf-8") as fh:
+            return fh.read()
 
-    def test_every_picture_is_there_and_says_nothing_about_where_it_was_taken(self):
-        for (_, _, _, link), names in self.meals():
-            here = {link + os.path.basename(p) for p in glob.glob(os.path.join(self.SITE, link, "*.webp"))}
-            self.assertEqual(set(names), here, link)
-            self.assertTrue(here, link)
+    def test_every_meal_has_its_page_and_every_such_page_is_a_meal(self):
+        for title, _, href in self.meals():
+            page = self.page(href)
+            for said in ('<meta property="og:title" content="%s">', "<title>%s</title>", "<h1>%s</h1>"):
+                self.assertIn(said % html.escape(title), page)
+            self.assertIn('<meta property="og:url" content="%s%s">' % (build.SITE, href), page)
+        self.assertEqual(sorted(h for _, _, h in self.meals()),
+                         sorted(n + "/" for n in os.listdir(self.SITE) if re.fullmatch(r"\d\d-\d\d-\d\d", n)))
+
+    def test_an_older_address_under_events_hands_a_person_on_to_a_page_that_is_there(self):
+        for p in glob.glob(os.path.join(self.SITE, "events", "*", "index.html")):
+            page = self.page("events", os.path.basename(os.path.dirname(p)))
+            to = re.search(r'<script src="../../js/to.js" data-to="../../([0-9-]+/)"></script>', page).group(1)
+            self.assertIn(to, [h for _, _, h in self.meals()])
+
+    def test_every_picture_is_there_and_used_and_says_nothing_about_where_it_was_taken(self):
+        for _, _, href in self.meals():
+            here = {os.path.basename(p) for p in glob.glob(os.path.join(self.SITE, href, "*.webp"))}
+            self.assertEqual(set(re.findall(r'<img [^>]*src="([^"]+)"', self.page(href))), here, href)
             for name in here:
-                with open(os.path.join(self.SITE, name), "rb") as fh:
+                with open(os.path.join(self.SITE, href, name), "rb") as fh:
                     data = fh.read()
                 parts, at = [], 12  # a WebP file is a run of named parts; the camera's notes would be in one of their own
                 while at < len(data):
@@ -497,7 +502,7 @@ class SharePages(unittest.TestCase):
 
     def test_every_picture_is_the_right_size_and_says_nothing_about_where_it_was_taken(self):
         pages = [("index.html",), ("calendar", "index.html")] + [tuple(os.path.relpath(p, self.SITE).split(os.sep))
-                 for kind in ("r", "events") for p in glob.glob(os.path.join(self.SITE, kind, "*", "index.html"))]
+                 for kind in ("r/*", "events/*", "[0-9]*-[0-9]*-[0-9]*") for p in glob.glob(os.path.join(self.SITE, kind, "index.html"))]
         shown = {self.said(*p)["og:image"] for p in pages}
         for address in shown:
             self.assertEqual(self.picture(address), (1200, 630), address)
