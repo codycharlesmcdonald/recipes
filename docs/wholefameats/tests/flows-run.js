@@ -176,6 +176,7 @@ try {
       const a = i.getBoundingClientRect(), b = i.closest("button.chapter").getBoundingClientRect();
       return [text(i.closest(".chapter-name")), i.naturalHeight, a.left >= b.left && a.right <= b.right + 0.5, a.height > 0];
     }), allChapters.map((c) => [c, 138, true, true]));
+    check("home: every strip is one height, so the letters are one size", new Set(tapes.map((i) => i.getBoundingClientRect().height)).size, 1);
     tapes[0].dispatchEvent(new (win().Event)("error"));
     const first = $("ul.chapters .chapter-name");
     check("home: and the name shows in type if its picture never comes", [first.querySelectorAll("img").length, text(first), first.querySelectorAll(".offscreen").length], [0, allChapters[0], 0]);

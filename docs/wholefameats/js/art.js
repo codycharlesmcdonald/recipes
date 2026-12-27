@@ -138,10 +138,10 @@ export function art(chapter, cls = "") {
 // The chapters' names as Cody wrote them on masking tape, photographed on December 27, 2026 and cut out: the picture
 // in tape/ and its width at 138 high. A chapter with no strip keeps its name in type.
 const TAPE = {
-  Brekky: ["brekky", 361], Bites: ["bites", 377], "Soups & Salads": ["soups-salads", 591],
-  "Sammies & Burgs": ["sammies-burgs", 750], "Noods & Rice": ["noods-rice", 655], Proteins: ["proteins", 470],
-  "Veggies & Sides": ["veggies-sides", 695], "Bread & Dough": ["bread-dough", 726], Sauce: ["sauce", 380],
-  Staples: ["staples", 478], Drinks: ["drinks", 522], Treats: ["treats", 392]
+  Brekky: ["brekky", 426], Bites: ["bites", 326], "Soups & Salads": ["soups-salads", 690],
+  "Sammies & Burgs": ["sammies-burgs", 777], "Noods & Rice": ["noods-rice", 630], Proteins: ["proteins", 517],
+  "Veggies & Sides": ["veggies-sides", 730], "Bread & Dough": ["bread-dough", 714], Sauce: ["sauce", 420],
+  Staples: ["staples", 544], Drinks: ["drinks", 518], Treats: ["treats", 396]
 };
 
 // The strip, with the name beside it for whoever cannot see it; the name shows itself if the picture never comes.
