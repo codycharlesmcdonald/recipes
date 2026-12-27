@@ -170,6 +170,15 @@ try {
       [["Draft", "#/draft"], ["Shopping", "#/shopping"], ["Prep", "#/prep"], ["Cookin'", "#/cookin"], ["Saved", "#/saved"], ["Browse", "#/browse"]]);
     check("home: the site title links home", $(".brand").getAttribute("href"), "#/");
     check("home: the chapters", $$("ul.chapters .chapter-name").map(text), allChapters);
+    const tapes = $$("ul.chapters .chapter-name .tape");
+    await Promise.all(tapes.map((i) => i.decode().catch(() => {})));
+    check("home: each chapter's name is on its strip of tape, inside its tile", tapes.map((i) => {
+      const a = i.getBoundingClientRect(), b = i.closest("button.chapter").getBoundingClientRect();
+      return [text(i.closest(".chapter-name")), i.naturalHeight, a.left >= b.left && a.right <= b.right + 0.5, a.height > 0];
+    }), allChapters.map((c) => [c, 138, true, true]));
+    tapes[0].dispatchEvent(new (win().Event)("error"));
+    const first = $("ul.chapters .chapter-name");
+    check("home: and the name shows in type if its picture never comes", [first.querySelectorAll("img").length, text(first), first.querySelectorAll(".offscreen").length], [0, allChapters[0], 0]);
     check("home: the contents name every recipe under its chapter, each a link to its page", $$("ul.titles a").map((a) => [text(a), a.getAttribute("href")]),
       allChapters.flatMap((c) => data.recipes.filter((r) => chapterOf(r) === c)).map((r) => [r.title, "#/r/" + r.id]));
     check("home: a dish with no recipe yet stands among its chapter's recipes by title, marked, and is not a link",
@@ -230,6 +239,7 @@ try {
     const chapters = allChapters.filter((c) => data.recipes.some((r) => chapterOf(r) === c));
     check("browse: every recipe", rowTitles(), data.recipes.map((r) => r.title));
     check("browse: by his chapters", $$(".results h2").map(text), chapters);
+    check("browse: each on its strip of tape", $$(".results h2").map((x) => x.querySelectorAll(".tape").length), chapters.map(() => 1));
     check("browse: marked in the navigation", $$("#nav a[aria-current]").map(text), ["Browse"]);
     check("browse: the top row is back on every page but home", win().getComputedStyle($(".top")).display === "none", false);
     type($("#search"), "peanut");
@@ -247,7 +257,7 @@ try {
     check("browse: nothing found is said plainly", [rowTitles(), text($(".results .empty"))], [[], "Nothing matches that. Try one word, like an ingredient, or take a filter off."]);
     type($("#search"), "");
     button("Drinks").click();
-    check("browse: a chapter with no photographs of its own shows none", $$(".results img").length, 0);
+    check("browse: a chapter with no photographs of its own shows none", $$(".results img:not(.tape)").length, 0);
     button("Noods & Rice").click();
     const noods = data.chapterPhotos["Noods & Rice"].map((p) => p.src), inOrder = () => $$(".results > h2, .results .chapter-lead img, .results > .rows, .results .chapter-photos img").map((x) => x.getAttribute("src") || x.tagName);
     check("browse: one with photographs has its best one, the recipes, then the others, like a day on the calendar", [noods.length > 1, inOrder()], [true, ["H2", noods[0], "UL"].concat(noods.slice(1))]);

@@ -6,7 +6,7 @@
 import { h, put } from "../dom.js";
 import { narrow, findMeals, chapterList, chapterOf, countMixed, browseState, browseHash, timePicked, timeChoice, BROWSE_TIMES, DRINKS, photosOf } from "../lib.js";
 import { recipeRows, photo } from "../lists.js";
-import { art, toneOf } from "../art.js";
+import { art, tape, toneOf } from "../art.js";
 import { SITE_TITLE } from "./home.js";
 
 export function browse(app, data, route) {
@@ -62,7 +62,7 @@ export function browse(app, data, route) {
     const shots = whole ? photosOf({ photos: data.chapterPhotos[picked.chapter] }) : [];
     for (const c of chapters) {
       const list = found.filter((r) => chapterOf(r) === c);
-      if (list.length) results.append(h("h2", { "data-tone": toneOf(c) }, art(c), c),
+      if (list.length) results.append(h("h2", { "data-tone": toneOf(c) }, art(c), tape(c)),
         shots.length ? h("div", { class: "chapter-lead" }, photo(shots[0], false)) : "", recipeRows(list));
     }
     if (shots.length > 1) results.append(h("div", { class: "chapter-photos" }, shots.slice(1).map((p) => photo(p))));

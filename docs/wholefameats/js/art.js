@@ -135,6 +135,26 @@ export function art(chapter, cls = "") {
   return svg;
 }
 
+// The chapters' names as Cody wrote them on masking tape, photographed on December 27, 2026 and cut out: the picture
+// in tape/ and its width at 138 high. A chapter with no strip keeps its name in type.
+const TAPE = {
+  Brekky: ["brekky", 361], Bites: ["bites", 377], "Soups & Salads": ["soups-salads", 591],
+  "Sammies & Burgs": ["sammies-burgs", 750], "Noods & Rice": ["noods-rice", 655], Proteins: ["proteins", 470],
+  "Veggies & Sides": ["veggies-sides", 695], "Bread & Dough": ["bread-dough", 726], Sauce: ["sauce", 380],
+  Staples: ["staples", 478], Drinks: ["drinks", 522], Treats: ["treats", 392]
+};
+
+// The strip, with the name beside it for whoever cannot see it; the name shows itself if the picture never comes.
+export function tape(chapter) {
+  if (!Object.hasOwn(TAPE, chapter)) return [chapter];
+  const [file, width] = TAPE[chapter], img = document.createElement("img"), name = document.createElement("span");
+  name.className = "offscreen";
+  name.textContent = chapter;
+  Object.assign(img, { className: "tape", alt: "", width, height: 138, onerror: () => { img.remove(); name.className = ""; } });
+  img.src = "tape/" + file + ".webp";
+  return [img, name];
+}
+
 // Puts a tone on the page: the strip at the top of the screen and, where a browser colours its own bar, that too.
 // With none, the page goes back to plain.
 export function wear(tone) {

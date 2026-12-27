@@ -108,8 +108,8 @@ check("slug apostrophes dropped", slug("Tosh’s 'Ritos & more!"), "toshs-ritos-
 check("slug runs to one hyphen, ends trimmed", slug("  Pad Thai,   Baby  "), "pad-thai-baby");
 check("slug of only symbols is empty", slug("!!! ???"), "");
 check("slug stops at 60 with no hyphen at the end", slug("a".repeat(59) + " bcd"), "a".repeat(59));
-check("slug matches the ids in use (the spring rolls were named by hand)",
-  data.recipes.filter((x) => slug(x.title) !== x.id).map((x) => x.id), ["spring-rolls"]);
+check("slug matches the ids in use (the spring rolls were named by hand, and the sprouts kept their link when Cody renamed them)",
+  data.recipes.filter((x) => slug(x.title) !== x.id).map((x) => x.id), ["spring-rolls", "charred-sprouts-with-bacon-and-dates"]);
 
 // the several-event calendar file: Pad Thai (1 hour) and Larp (1 day), eating 2026-11-30 02:30 UTC
 const plan2 = buildPlanIcs({ events: [{ id: "pad-thai-baby", title: "Pad Thai, Baby", totalMinutes: 60 },

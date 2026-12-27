@@ -6,7 +6,7 @@ import { h, put, lineIcon } from "../dom.js";
 import { browseHash, countText, chapterList, chapterOf, shortTime, SITE_TITLE, DRINKS, isNoAlcohol, savedItems } from "../lib.js";
 import { counts } from "../shopping-list.js";
 import { ownMark } from "../recipe-view.js";
-import { art, drawingOf, toneOf, wear } from "../art.js";
+import { art, drawingOf, tape, toneOf, wear } from "../art.js";
 import * as state from "../state.js";
 import { hintNote, whileShown } from "../install.js";
 
@@ -133,7 +133,7 @@ export function home(app, data) {
       }
       // a longer list closing further up must not carry the pressed tile away from the finger
       window.scrollBy(0, head.getBoundingClientRect().top - was);
-    } }, h("span", { class: "chapter-words" }, h("span", { class: "chapter-name" }, c), " ",
+    } }, h("span", { class: "chapter-words" }, h("span", { class: "chapter-name" }, tape(c)), " ",
       list.length || !coming.length ? h("span", { class: "chapter-count" }, list.length ? countText(list.length, "recipe", "recipes") : "Nothing yet") : null,
       list.length && coming.length ? h("span", { class: "offscreen" }, ", ") : null,
       coming.length ? h("span", { class: "chapter-soon" }, coming.length + " coming soon") : null),

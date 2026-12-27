@@ -256,7 +256,7 @@ ol.doors, ul.chapters, ul.titles { list-style: none; margin: 0; padding: 0; }
 /* Every chapter is a tile in its own tone: its name, how many recipes, how many to come, an arrow and its drawing.
    The open one turns its arrow up, and its list, edged in the same tone, takes the full width under its row: the
    tile and the list are both cells of the grid, and "dense" lets the tiles beside it keep their place. */
-ul.chapters { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 12px; }
+ul.chapters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 12px; }
 ul.chapters > li { display: contents; }
 ul.chapters h3 { margin: 0; display: grid; }
 button.chapter {
@@ -268,8 +268,11 @@ button.chapter:hover { background: var(--tone); }
 button.chapter:active { transform: scale(0.97); }
 button.chapter:focus-visible { outline: 3px solid #1d1512; outline-offset: -6px; }
 button.chapter .art { position: absolute; right: -8px; bottom: -8px; width: 92px; height: 92px; transition: transform 0.2s; }
-.chapter-words { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
-.chapter-name { font: 400 19px/1.08 var(--display); }
+.chapter-words { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.chapter-name { width: 100%; font: 400 19px/1.08 var(--display); }
+/* a chapter's name on masking tape (js/art.js): it hangs a little into the tile's edges */
+.tape { display: block; width: auto; height: auto; max-width: 100%; max-height: 46px; filter: drop-shadow(0 2px 2px rgba(20, 12, 8, 0.32)); }
+.chapter-name .tape { max-width: calc(100% + 18px); max-height: 43px; margin: -4px 0 -1px -9px; }
 .chapter-count { font-size: 15px; line-height: 1.3; font-weight: 700; margin-top: 7px; }
 .chapter-soon { font-size: 13px; line-height: 1.35; }
 .chapter-down { position: absolute; z-index: 1; left: 14px; bottom: 14px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--tone); transition: transform 0.2s; }
@@ -303,6 +306,7 @@ ol.doors a:hover .door-name { text-decoration: underline; text-decoration-thickn
 .filter-name { display: block; font-weight: 600; color: var(--head); margin-bottom: 8px; }
 .results h2 { display: flex; align-items: center; gap: 12px; min-height: 60px; margin: 40px 0 6px; padding: 6px 18px 6px 10px; font-size: 26px; border-radius: 18px; background: var(--tone); color: #1d1512; }
 .results h2 .art { width: 48px; height: 48px; flex: none; }
+.results h2 .tape { flex: 0 1 auto; min-width: 0; }
 .thumb { flex: none; width: 52px; height: 52px; margin: 8px 14px 8px 0; border-radius: 14px; background: var(--tone); overflow: hidden; }
 .thumb .art { width: 100%; height: 100%; }
 .results h2:first-child { margin-top: 0; }
@@ -639,6 +643,8 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .recipe-top, main > h1 { display: block; padding: 0; }
   .recipe-top .recipe-head, .recipe-top .recipe-title { padding: 0; min-height: 0; }
   .results h2 { background: none; padding: 0; min-height: 0; }
+  .tape { display: none; }
+  .tape + .offscreen { position: static; width: auto; height: auto; clip-path: none; }
   body { font-size: 11pt; padding: 0; }
   .top, .skip, .actions, .panel, .kicker, .star, .status, .filter, .no-alcohol, .field, .row, .stack, details.help, .add-own, .remove, .pick-row, .when-boxes,
   .finish, .form, .drafts, .new-title, .preview-label, .keep-on, .guess-line, .count, .lede, .plan-note, .warn, .no-print,
