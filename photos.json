@@ -1,5 +1,9 @@
 {
   "pictures": {
+    "corn-relish-on-toast": {
+      "alt": "Spicy corn relish over mayo on toast, beside a second toast of shredded meat, black olives and jalapeño",
+      "size": [768, 1024]
+    },
     "omelette": {
       "alt": "A pale yellow rolled omelette with sliced green onion, on a speckled plate",
       "size": [768, 1024]
@@ -176,6 +180,7 @@
     }
   },
   "recipes": {
+    "spicy-corn-relish": ["corn-relish-on-toast"],
     "omelette": ["omelette"],
     "latkes": ["latkes", "latkes-up-close"],
     "charred-sprouts-with-bacon-and-dates": ["sprouts-in-the-pan", "steak-sprouts-and-mash"],
@@ -193,6 +198,11 @@
     "turkish-eggs": ["turkish-eggs-in-a-bowl", "turkish-eggs"],
     "french-onion-soup": ["french-onion-soup"],
     "mapo-tofu": ["mapo-tofu"]
+  },
+  "steps": {
+    "spicy-tuna-crispy-rice": {"rice-in-the-tray": "flatten with equal size baking sheet"},
+    "mashed-potatoes": {"mash-in-the-mixer": "Mix in cream and potatoes"},
+    "chimichurri": {"chimichurri": "in a bowl"}
   },
   "chapters": {
     "Noods & Rice": ["pasta-drying-on-a-chair", "ravioli-being-filled", "rigatoni-off-the-kitchenaid", "fresh-pasta-and-olive-oil", "hanging-the-pasta"],

@@ -22,7 +22,7 @@ const ICONS = {
   "#/browse": "M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z",
 };
 // and the same tones as the pages they open (js/app.js)
-const DOOR_TONES = { "#/draft": "lilac", "#/shopping": "mint", "#/prep": "sky", "#/cookin": "chili", "#/saved": "bubblegum", "#/browse": "butter" };
+const DOOR_TONES = { "#/draft": "lilac", "#/shopping": "peach", "#/prep": "sky", "#/cookin": "chili", "#/saved": "bubblegum", "#/browse": "butter" };
 const DOWN = "M6 9.5l6 6 6-6";
 const SEARCH = "M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z M15.5 15.5L20 20";
 const SHUFFLE = "M4 7h3.5c5 0 5 10 10 10H20 M17 14l3 3-3 3 M4 17h3.5c1.7 0 2.8-1.2 3.7-2.7 M13.3 9.3C14.2 8 15.2 7 17.5 7H20 M17 4l3 3-3 3";

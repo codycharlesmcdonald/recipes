@@ -5,7 +5,7 @@
 import { h, put, lineIcon } from "../dom.js";
 import { art, drawingOf, toneOf } from "../art.js";
 import { MEALS, TASTES, SITE_TITLE, chapterOf, photosOf, scanHrefs } from "../lib.js";
-import { photo, recipeRows, shareButton } from "../lists.js";
+import { photo, recipeRows, shareButton, handPage } from "../lists.js";
 import { tasteTest } from "./taste.js";
 import { daysMade, daysIn, monthWeeks, openingYear, steps, tally, views } from "../made.js";
 import * as state from "../state.js";
@@ -82,29 +82,23 @@ export function calendar(app, data, route) {
     when.length === 10 && !onSheet ? h("p", { class: "cal-under" }, say(when, { weekday: "long" })) : null,
   ];
 
-  // a handwritten page, down to its last line of writing
-  const written = ([src, of]) => {
-    const img = h("img", { src, width: "1100", height: "1525", loading: "lazy", decoding: "async", alt: "The handwritten page for " + of.join(" and ") });
-    img.style.aspectRatio = "1100 / " + Math.round(1525 * (data.ends[src] || 1));
-    return img;
-  };
-
   // A day with recipes on it is laid out like a page of the notebook (Cody, Dec 26, 2026), from top to bottom: the
   // best photograph, the recipes, the handwritten pages, then the other photographs. What a day has none of is left out.
+  // Two photographs hang together at the top: the second, alone under the pages, was too far from the first.
   const sheet = () => {
     const on = days.get(when).recipes, names = new Map();
     for (const r of on) for (const s of scanHrefs(r)) { const page = data.twins[s] || s; names.set(page, (names.get(page) || []).concat(r.title)); }
     const shots = [...new Map(on.flatMap(photosOf).concat(photosOf({ photos: data.dayPhotos[when] })).map((p) => [p.src, p])).values()];
-    const weekday = say(when, { weekday: "long" });
+    const weekday = say(when, { weekday: "long" }), pair = shots.length === 2;
     return h("article", { class: "sheet", "data-tone": toneOf(chapters(when)[0]) },
       h("div", { class: "sheet-strip" },
         h("p", {}, h("span", { class: "offscreen" }, weekday), ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => h("span", { "aria-hidden": "true", class: weekday.startsWith(d) ? "ringed" : null }, d))),
         h("div", {}, step(to.before, LEFT, "Before"), step(to.after, RIGHT, "After"))),
       h("h2", {}, nameOf(when)),
-      shots.length ? h("div", { class: "sheet-lead" }, photo(shots[0], false)) : null,
+      shots.length ? h("div", { class: "sheet-lead" }, shots.slice(0, pair ? 2 : 1).map((p) => photo(p, false))) : null,
       h("ul", { class: "sheet-list" }, on.map((r) => h("li", {}, h("a", { href: "#/r/" + r.id }, h("strong", {}, r.title), h("span", {}, chapterOf(r)))))),
-      names.size ? h("div", { class: "sheet-notes" }, [...names].map(written)) : null,
-      shots.length > 1 ? h("div", { class: "sheet-photos" }, shots.slice(1).map((p) => photo(p))) : null);
+      names.size ? h("div", { class: "sheet-notes" }, [...names].map(([src, of]) => handPage(src, "The handwritten page for " + of.join(" and "), data))) : null,
+      shots.length > 2 ? h("div", { class: "sheet-photos" }, shots.slice(1).map((p) => photo(p))) : null);
   };
 
   // a month: a square for each day, with the drawing of what was made, and under it the dishes by name

@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "spicy-corn-relish",
+  "version": 1,
+  "created": "2026-12-27T08:52:00Z",
+  "updated": "2026-12-27T08:52:00Z",
+  "title": "Spicy Corn Relish",
+  "section": "Staples",
+  "total_minutes": 30,
+  "total_minutes_estimated": true,
+  "active_minutes": 25,
+  "tags": [
+    "corn",
+    "relish",
+    "pickle",
+    "spicy",
+    "topping"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1",
+          "unit": "ear",
+          "name": "corn",
+          "note": ""
+        },
+        {
+          "qty": "1/3",
+          "unit": "cup",
+          "name": "apple cider vinegar",
+          "note": ""
+        },
+        {
+          "qty": "3",
+          "unit": "tablespoons",
+          "name": "water",
+          "note": ""
+        },
+        {
+          "qty": "3",
+          "unit": "tablespoons",
+          "name": "brown sugar",
+          "note": "raw"
+        },
+        {
+          "qty": "1/4",
+          "unit": "teaspoon",
+          "name": "kosher salt",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "cup",
+          "name": "yellow onion",
+          "note": "sliced"
+        },
+        {
+          "qty": "1",
+          "unit": "clove",
+          "name": "garlic",
+          "note": "sliced"
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "Thai chili",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "",
+          "name": "spicy pickle spears",
+          "note": "finely diced"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Boil the corn 3 minutes, pull, ice down, and cut from the cob",
+        "In a heavy pot, add the vinegar, sugar, water and salt, and bring to a boil",
+        "Stir until the sugar is dissolved, and add the onion",
+        "Reduce the heat to a simmer, 5 minutes",
+        "Add the garlic and Thai chili, and simmer another 5",
+        "Add the corn and pickle, and mix for 1 minute over the simmer",
+        "Remove and let cool, pack into a jar, and refrigerate"
+      ]
+    }
+  ]
+}

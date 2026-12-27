@@ -172,7 +172,8 @@ def photos(root, recipes):
     """Give each recipe named in <root>/photos.json its photographs, the best first: r["photos"] = [{src, w, h, alt}]. The
     pictures are docs/wholefameats/photos/<name>.webp. Returns the ids of the recipes with no photograph of the dish itself
     (a picture marked "dish": false is of something else, like the berries before the cobbler), and the photographs that
-    belong to a chapter, and to a day, and to no one recipe, as {chapter: [{src, w, h, alt}]} and {date: [...]}.
+    belong to a chapter, and to a day, and to no one recipe, as {chapter: [{src, w, h, alt}]} and {date: [...]}. One named
+    under "steps", with words from the step it shows, stands with that step ("step", counted from 0 through them all).
     No file means none."""
     path = os.path.join(root, "photos.json")
     if not os.path.exists(path):
@@ -192,6 +193,12 @@ def photos(root, recipes):
         if i not in by_id:
             sys.exit("photos.json: %s is not a recipe; nothing written" % i)
         by_id[i]["photos"] = ready(names)
+        steps = [s for g in by_id[i]["steps"] for s in g["items"]]
+        for name, words in book.get("steps", {}).get(i, {}).items():
+            at = [n for n, s in enumerate(steps) if words in s]
+            if name not in names[1:] or len(at) != 1:
+                sys.exit("photos.json: %s, on %s, has to be one of its photographs after the first, with words found in one step; nothing written" % (name, i))
+            by_id[i]["photos"][names.index(name)]["step"] = at[0]
         if any(book["pictures"][n].get("dish", True) for n in names):
             shown.add(i)
     chapters = book.get("chapters", {})

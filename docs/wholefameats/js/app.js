@@ -22,7 +22,7 @@ const FONT = "https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap
 const app = document.getElementById("app");
 const PAGES = { home, browse, saved, shopping, prep, draft, recipe, cookin, admin, calendar };
 // each page's own tone; Home and a recipe put on the tone of the dish they show
-const TONES = { browse: "butter", shopping: "mint", prep: "sky", cookin: "chili", saved: "bubblegum", draft: "lilac", calendar: "sage" };
+const TONES = { browse: "butter", shopping: "peach", prep: "sky", cookin: "chili", saved: "bubblegum", draft: "lilac", calendar: "butter" };
 let data = null;
 let words = ""; // the recipes as they came, to tell when newer ones have
 let leave = null; // what the page on show wants done when it is left (the recipe page lets go of the screen lock)

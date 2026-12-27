@@ -8,7 +8,7 @@ import { addToPlan } from "../plan.js";
 import { recipeFileText, recipeFileName } from "../recipe-format.js";
 import { recipeHead, recipeColumns } from "../recipe-view.js";
 import { isOwnId, plainId, twinOf, sameWords, recipeFileOf } from "../own.js";
-import { photo, starButton, shareButton } from "../lists.js";
+import { photo, handPage, starButton, shareButton } from "../lists.js";
 import * as state from "../state.js";
 import { SITE_TITLE } from "./home.js";
 import { notePanel } from "../notecard.js";
@@ -95,28 +95,26 @@ function wakeSwitch() {
   };
 }
 
-// The handwritten page or pages the recipe came from, behind a button at the foot of it. The pictures are only asked
-// for once it is pressed.
-function originalNote(r) {
+// The handwritten page or pages the recipe came from, across the foot of it on the recipe's own colour.
+function handwritten(r, data, tone) {
   const scans = scanHrefs(r);
   if (!scans.length) return null;
-  const pages = h("div", { class: "original-pages", hidden: true });
-  const page = (src, i) => {
-    const img = h("img", { src, width: "1100", height: "1525", alt: "The handwritten recipe for " + r.title + (scans.length > 1 ? ", page " + (i + 1) + " of " + scans.length : "") });
-    img.addEventListener("error", () => img.replaceWith(h("p", { class: "quiet" }, "This page did not load. Close the note and open it again when there is a signal.")));
-    return img;
-  };
-  const btn = h("button", { type: "button", "aria-expanded": "false" }, "See the original note");
-  const box = h("section", { class: "original" }, btn, pages);
-  btn.addEventListener("click", () => {
-    const open = pages.hidden;
-    pages.hidden = !open;
-    pages.replaceChildren(...(open ? scans.map(page) : []));
-    btn.setAttribute("aria-expanded", String(open));
-    btn.textContent = open ? "Close the original note" : "See the original note";
-    if (open) box.scrollIntoView({ block: "start" });
-  });
+  const pages = scans.map((src, i) => handPage(src, "The handwritten recipe for " + r.title + (scans.length > 1 ? ", page " + (i + 1) + " of " + scans.length : ""), data));
+  const box = h("section", { class: "hand bleed", "data-tone": tone, "aria-label": "The handwritten recipe" }, pages);
+  // no signal and never seen before: the page is left out, and with none left so is its colour
+  pages.forEach((img) => img.addEventListener("error", () => { img.remove(); if (!box.querySelector("img")) box.remove(); }));
   return box;
+}
+
+// The photographs that go with no one step, after the last of them: in threes, one across, then a large one with a small
+// one beside it. What is over comes first: one goes across, two are a pair.
+function plated(shots) {
+  const over = shots.length % 3;
+  return shots.map((p, i) => {
+    const img = photo(p);
+    img.className = ["across", "large", "small"][i < over ? i + over - 1 : (i - over) % 3];
+    return img;
+  });
 }
 
 export function recipe(app, data, route) {
@@ -138,7 +136,11 @@ export function recipe(app, data, route) {
   document.title = r.title + " | " + SITE_TITLE;
 
   const wake = wakeSwitch();
-  const cols = recipeColumns(r, { besideSteps: wake.el });
+  const shots = photosOf(r);
+  const cols = recipeColumns(r, { besideSteps: wake.el, shotOf: (n) => {
+    const with_ = shots.slice(1).filter((p) => p.step === n);
+    return with_.length ? h("div", { class: "step-photo" }, with_.map((p) => photo(p))) : null;
+  } });
   const left = cols.querySelector(".left");
   const list = left.querySelector(".ingredients");
   const fold = left.querySelector(".everything"); // the cookbook layout: the whole list is folded away above the steps
@@ -244,14 +246,15 @@ export function recipe(app, data, route) {
 
   status.textContent = takeWord() || ""; // "Added to your recipes", left by Draft
   app.className = "recipe";
-  const tone = toneOf(drawingOf(r)), shots = photosOf(r);
+  const tone = toneOf(drawingOf(r)), last = plated(shots.slice(1).filter((p) => p.step === undefined));
   wear(tone);
   put(app,
-    h("div", { class: "recipe-top bleed", "data-tone": tone }, art(drawingOf(r)), h("header", { class: "recipe-head" }, recipeHead(r), ownLines(r, data, askDelete)), actions, file ? said : shareSaid),
+    h("div", { class: "recipe-top bleed", "data-tone": tone }, art(drawingOf(r)), h("header", { class: "recipe-head" }, recipeHead(r), ownLines(r, data, askDelete)),
+      shots.length ? h("div", { class: "recipe-photo" + (shots[0].h > shots[0].w ? " tall" : "") }, photo(shots[0], false)) : null,
+      actions, file ? said : shareSaid),
     extra,
-    shots.length ? h("div", { class: "recipe-photo" }, photo(shots[0], false)) : null,
     cols,
-    shots.length > 1 ? h("div", { class: "recipe-photos" }, shots.slice(1).map((p) => photo(p))) : null,
-    originalNote(r));
+    last.length ? h("div", { class: "recipe-photos" }, last) : null,
+    handwritten(r, data, tone));
   return () => wake.stop();
 }

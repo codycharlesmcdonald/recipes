@@ -53,7 +53,7 @@ function amount(i) {
   return [i.qty, i.unit].filter(Boolean).join(" ");
 }
 
-export function recipeColumns(r, { preview = false, besideSteps = null } = {}) {
+export function recipeColumns(r, { preview = false, besideSteps = null, shotOf = () => null } = {}) {
   const head = preview ? "h3" : "h2", group = preview ? "h4" : "h3";
   const line = (i) => h("span", {}, amount(i) ? h("span", { class: "q" }, amount(i) + " ") : null, i.also ? alsoText(i) + " " : null,
     productHref(i) && !preview ? h("a", { href: productHref(i), target: "_blank", rel: "noopener" }, i.name) : i.name,
@@ -81,8 +81,11 @@ export function recipeColumns(r, { preview = false, besideSteps = null } = {}) {
     r.steps.length ? null : h("p", { class: "quiet" }, "No steps yet."),
     r.steps.map((g, k) => [
       g.section ? h(group, { class: "t3" }, g.section) : null,
-      h("ol", { class: "steps" }, g.items.map((s, n) => h("li", {}, uses ? taken(uses[r.steps.slice(0, k).reduce((m, x) => m + x.items.length, n)]) : null, preview ? s
-        : h("label", { class: "step-line" }, h("span", {}, s), h("input", { type: "checkbox" }))))),
+      h("ol", { class: "steps" }, g.items.map((s, n) => {
+        const at = r.steps.slice(0, k).reduce((m, x) => m + x.items.length, n); // counted from 0 through every group
+        return h("li", {}, uses ? taken(uses[at]) : null, preview ? s
+          : [h("label", { class: "step-line" }, h("span", {}, s), h("input", { type: "checkbox" })), shotOf(at)]);
+      })),
     ]),
     r.notes && r.notes.length ? [h(head, { class: "t2" }, "Tips"), h("ul", { class: "tips" }, r.notes.map((n) => h("li", {}, n)))] : null);
 

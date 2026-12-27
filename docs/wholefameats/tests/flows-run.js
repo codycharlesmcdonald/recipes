@@ -435,8 +435,20 @@ try {
     await go("#/r/larp-chicken-and-sticky-rice", "recipe");
     check("recipe: no line calls its time a guess", [text($(".meta span")), /guess|change that in Prep/i.test(text($(".recipe-head") || $(".recipe")))], [timeFacts(larp).ready + ".", false]);
     await go("#/r/latkes", "recipe");
-    check("recipe: its best photo is above the ingredients and the others are after the steps",
-      [$$(".recipe-photo img, .recipe .beside, .recipe-photos img").map((x) => x.getAttribute("src") || "steps"), !!$(".recipe-photos ~ .original")], [["photos/latkes.webp", "steps", "photos/latkes-up-close.webp"], !!$(".original")]);
+    const photoOrder = () => $$(".recipe-photo img, .recipe .beside, .step-photo img, .recipe-photos img, .hand").map((x) => x.getAttribute("src") || x.classList[0]);
+    check("recipe: its best photo is in its color, the others after the steps, and the handwritten page last",
+      [photoOrder(), $(".recipe-top .recipe-photo img").getAttribute("src"), $(".recipe").lastElementChild.className], [["photos/latkes.webp", "beside", "photos/latkes-up-close.webp", "hand"], "photos/latkes.webp", "hand bleed"]);
+    await go("#/r/spicy-tuna-crispy-rice", "recipe");
+    const tray = $(".step-photo").closest("li");
+    check("recipe: a photo that shows a step stands under that step, and the rest come after them all, one across, then a large and a small",
+      [$$(".step-photo").length, text(tray.querySelector(".step-line")).includes("flatten with equal size baking sheet"), $(".step-photo img").getAttribute("src"), $$(".recipe-photos img").map((x) => x.className)],
+      [1, true, "photos/rice-in-the-tray.webp", ["across", "large", "small"]]);
+    check("recipe: no photo is wider than the page lets it be", [app().scrollWidth <= win().innerWidth, $$(".recipe-photos img").every((x) => x.getBoundingClientRect().width > 40)], [true, true]);
+    const noShot = data.recipes.find((x) => !x.photos && x.scans), nothing = data.recipes.find((x) => !x.photos && !x.scans);
+    await go("#/r/" + noShot.id, "recipe");
+    const bare = [$$(".recipe-photo, .step-photo, .recipe-photos").length, $$(".hand img").length];
+    await go("#/r/" + nothing.id, "recipe");
+    check("recipe: one with no photo has only its page, and one with neither has neither", [bare, $$(".recipe-photo, .step-photo, .recipe-photos, .hand").length], [[0, noShot.scans.length], 0]);
     await go("#/r/no-such-recipe", "recipe");
     check("recipe: an unknown id is said plainly", text($("#app p")), "That recipe is not here.");
     await go("#/nowhere", "missing");
@@ -492,7 +504,8 @@ try {
     // every dated recipe has its handwritten page since Dec 27, 2026, so the page is asked for with those left out
     const aloof = document.createElement("div");
     calendar(aloof, { ...data, recipes: data.recipes.map((r) => ({ ...r, scans: undefined })) }, { arg: "2025-12-21" });
-    check("calendar: a day with no handwritten page has none", [...aloof.querySelectorAll(".sheet > *")].map((x) => x.className || x.tagName.toLowerCase()), ["sheet-strip", "h2", "sheet-lead", "sheet-list", "sheet-photos"]);
+    check("calendar: a day with no handwritten page has none", [...aloof.querySelectorAll(".sheet > *")].map((x) => x.className || x.tagName.toLowerCase()), ["sheet-strip", "h2", "sheet-lead", "sheet-list"]);
+    check("calendar: two photographs hang together at the top, none left alone under the pages", [aloof.querySelectorAll(".sheet-lead img").length, aloof.querySelectorAll(".sheet-photos").length], [2, 0]);
     const bare = Object.keys(data.made).find((d) => data.made[d].every((id) => { const r = data.recipes.find((x) => x.id === id); return !r.photos && r.scans; }));
     await go("#/calendar/" + bare, "calendar");
     check("calendar: and one with no photographs has none", parts(), ["sheet-strip", "h2", "sheet-list", "sheet-notes"]);
@@ -2001,24 +2014,22 @@ try {
       ["fixed", 844, 390, ["Draft", "Shopping", "Prep", "Cookin'", "Saved", "Browse"]]);
   });
 
-  await flow("the original note at the foot of a recipe", async () => {
+  await flow("the handwritten page at the foot of a recipe", async () => {
     wipe();
     const r = data.recipes.find((x) => (x.scans || []).length > 1);
     await open("#/r/" + r.id);
-    const pics = () => $$(".original-pages img");
-    const all = $$(".recipe > *");
-    check("original note: a button at the very foot of the recipe, closed, with no picture asked for", [all[all.length - 1].className, button("See the original note").getAttribute("aria-expanded"), pics().length], ["original", "false", 0]);
-    button("See the original note").click();
-    await until("the scans", () => pics().length === r.scans.length && pics().every((i) => i.complete && i.naturalWidth > 0), 8000);
-    check("original note: opens every page in order, each at its real shape", [pics().map((i) => i.getAttribute("src")), pics().every((i) => i.naturalWidth === 1100 && i.naturalHeight === 1525), pics()[1].alt],
-      [r.scans, true, "The handwritten recipe for " + r.title + ", page 2 of " + r.scans.length]);
-    check("original note: the pages fit the screen", app().scrollWidth <= app().clientWidth, true);
-    audit("original note open");
-    button("Close the original note").click();
-    check("original note: the same button puts it away", [pics().length, styleOf($(".original-pages")).display, button("See the original note").getAttribute("aria-expanded")], [0, "none", "false"]);
-    const none = data.recipes.find((x) => !x.scans);
-    await go("#/r/" + none.id, "recipe");
-    check("original note: a recipe with no scan has no button", $(".original"), null);
+    const pics = () => $$(".hand img");
+    check("handwritten page: every one, in order, each saying what it is", [pics().map((i) => i.getAttribute("src")), pics()[1].alt], [r.scans, "The handwritten recipe for " + r.title + ", page 2 of " + r.scans.length]);
+    pics().forEach((i) => { i.loading = "eager"; });
+    await until("the scans", () => pics().every((i) => i.complete && i.naturalWidth > 0), 8000);
+    check("handwritten page: down to its last line of writing, with none of it squeezed", pics().map((i) => {
+      const { width, height } = i.getBoundingClientRect(), end = data.ends[i.getAttribute("src")] || 1;
+      return [i.naturalWidth, i.naturalHeight, Math.abs(height / width - (1525 * end) / 1100) < 0.02];
+    }), r.scans.map(() => [1100, 1525, true]));
+    check("handwritten page: on the recipe's own color, and it fits the screen", [$(".hand").dataset.tone, app().scrollWidth <= app().clientWidth], [$(".recipe-top").dataset.tone, true]);
+    audit("handwritten page");
+    pics().forEach((i) => i.dispatchEvent(new (win().Event)("error")));
+    check("handwritten page: with none that load, nothing is left of it", $(".hand"), null);
   });
 
   await flow("note card, suggestions, the journal and admin", async () => {

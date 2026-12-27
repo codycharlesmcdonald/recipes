@@ -6,14 +6,21 @@ import { shortTime, chapterOf, MEALS } from "./lib.js";
 import { isStarred, setStar } from "./state.js";
 import { daysMark, ownMark } from "./recipe-view.js";
 
-// Share: the phone's own share sheet with the page's link, and where a browser has none, the link is copied. Returns the
-// button and the place under it where what happened is said. The link is one with a name and a picture of its own to show
-// in a message (tools/build.py, share_pages); words go along where that name does not say which page it is.
 // a photograph, asked for when it is about to be seen; its size is given so nothing moves when it arrives
 export function photo(p, lazy = true) {
   return h("img", { src: p.src, width: String(p.w), height: String(p.h), alt: p.alt, loading: lazy ? "lazy" : null, decoding: "async" });
 }
 
+// a handwritten page, down to its last line of writing (pages.json, through tools/build.py)
+export function handPage(src, alt, data) {
+  const img = h("img", { src, width: "1100", height: "1525", loading: "lazy", decoding: "async", alt });
+  img.style.aspectRatio = "1100 / " + Math.round(1525 * (data.ends[src] || data.ends[data.twins[src]] || 1));
+  return img;
+}
+
+// Share: the phone's own share sheet with the page's link, and where a browser has none, the link is copied. Returns the
+// button and the place under it where what happened is said. The link is one with a name and a picture of its own to show
+// in a message (tools/build.py, share_pages); words go along where that name does not say which page it is.
 export function shareButton(name, href, { words = "", withText = true } = {}) {
   const status = statusLine(), box = h("div", {});
   const link = () => {
