@@ -1,16 +1,16 @@
-/* Casey & Cody's Christmas, December 25, 2026: a page of its own, made to look like a photocopied zine on the green
-   paper of Cody's recipe notebook. Cody picked the look from a preview and said yes to it on Dec 26, 2026. --u is a 390th
+/* Casey & Cody's Christmas, December 25, 2026: a page of its own, made to look like a photocopied zine on colored
+   notebook paper: the site's own butter yellow (Cody asked for a color closer to the brand than green). Cody picked the look from a preview and said yes to it on Dec 26, 2026. --u is a 390th
    of the page's width on a phone, so everything keeps its place as the width changes. The same in light and dark.
    From top to bottom: the plate, the recipes, the handwritten pages, then the photographs (Cody's order). The sheet stops
    short of the edge of the screen (--edge) so that the rolls on the plate hang over it, whole. */
 @font-face { font-family: Capra; src: url("../fonts/caprasimo.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: Archivo; src: url("../fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-:root { color-scheme: light; --paper: #9fdcae; --desk: #7fc393; --ink: #1d1512; --red: #c42410; --u: calc(min(100vw, 760px) / 390); --row: calc(28 * var(--u)); --edge: calc(30 * var(--u)); }
+:root { color-scheme: light; --paper: #ffe08a; --desk: #e9bd4e; --ink: #1d1512; --red: #c42410; --u: calc(min(100vw, 760px) / 390); --row: calc(28 * var(--u)); --edge: calc(30 * var(--u)); }
 * { box-sizing: border-box; min-width: 0; margin: 0; }
 body { background: var(--desk); color: var(--ink); font: 600 16px/1.3 Archivo, system-ui, sans-serif; font-stretch: 80%; }
 img { display: block; max-width: none; height: auto; }
 .ground { overflow: clip; }
-.page { width: calc(100% - var(--edge)); max-width: calc(760px - var(--edge)); background: var(--paper); box-shadow: 2px 0 7px rgba(10, 30, 16, .34); position: relative; }
+.page { width: calc(100% - var(--edge)); max-width: calc(760px - var(--edge)); background: var(--paper); box-shadow: 2px 0 7px rgba(48, 30, 6, .34); position: relative; }
 .strip { display: flex; justify-content: space-between; align-items: end; padding: 24px 18px 10px; border-bottom: 1.6px solid; font-weight: 500; font-size: 15px; font-stretch: 88%; }
 .strip div { display: flex; gap: clamp(7px, 3vw, 14px); }
 .strip time { white-space: nowrap; }
@@ -18,7 +18,7 @@ img { display: block; max-width: none; height: auto; }
 .strip svg { position: absolute; left: -10px; top: -5px; width: 38px; height: 31px; overflow: visible; }
 .top { background: repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), rgba(29, 21, 18, .2) calc(var(--row) - 1px) var(--row)); height: calc(540 * var(--u)); position: relative; z-index: 1; }
 h1 { font: 400 calc(58 * var(--u))/calc(56 * var(--u)) Capra, Georgia, serif; letter-spacing: -.02em; color: var(--red); padding: calc(12 * var(--u)) 18px 0; }
-.plate { position: absolute; width: calc(452 * var(--u)); left: calc(-57 * var(--u)); top: calc(222 * var(--u)); transform: rotate(-14deg); filter: drop-shadow(0 10px 9px rgba(10, 30, 16, .42)); }
+.plate { position: absolute; width: calc(452 * var(--u)); left: calc(-57 * var(--u)); top: calc(222 * var(--u)); transform: rotate(-14deg); filter: drop-shadow(0 10px 9px rgba(48, 30, 6, .42)); }
 /* Save and Share, in the corner the title leaves free */
 .keep { position: absolute; z-index: 2; top: calc(8 * var(--u)); right: 8px; display: flex; flex-wrap: wrap; justify-content: flex-end; width: 152px; }
 .keep button { width: 46px; height: 46px; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -53,7 +53,7 @@ footer a:focus-visible { outline-color: #fff; outline-offset: -6px; }
 @media (min-width: 761px) { .page, footer a { margin: 0 auto; } }
 @media (min-width: 900px) {
   :root { --u: 1.18px; --edge: 0px; }
-  .page { width: calc(100% - 150px); max-width: 1120px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; box-shadow: 0 0 9px rgba(10, 30, 16, .34); }
+  .page { width: calc(100% - 150px); max-width: 1120px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; box-shadow: 0 0 9px rgba(48, 30, 6, .34); }
   .strip { grid-column: 1 / -1; font-size: 17px; }
   .top { grid-column: 1 / -1; height: 640px; --row: 40px; }
   h1 { font-size: 98px; line-height: 96px; padding-top: 34px; max-width: 600px; position: relative; z-index: 1; }
