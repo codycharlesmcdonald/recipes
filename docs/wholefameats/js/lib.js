@@ -255,8 +255,13 @@ export function shortTime(r) {
   return (r.total_minutes_estimated ? "about " : "") + totalText(r.total_minutes, daysOf(r));
 }
 
+export function alsoText(i) {
+  // the same amount another way, worked out by tools/grams.py: "(45 g)". Never one of Cody's own numbers.
+  return i.also ? "(" + i.also + ")" : "";
+}
+
 export function ingredientText(i) {
-  const amount = [i.qty, i.unit].filter(Boolean).join(" ");
+  const amount = [i.qty, i.unit, alsoText(i)].filter(Boolean).join(" ");
   return [amount, i.name].filter(Boolean).join(" ") + (i.note ? ", " + i.note : "");
 }
 

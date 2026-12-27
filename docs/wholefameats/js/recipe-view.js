@@ -3,7 +3,7 @@
 // own top heading, and the tick boxes are pictures of boxes, not controls, so Tab does not stop on them. A step's
 // number is its checkbox: tap it and the step is crossed off, and the number stays (Cody, Dec 26, 2026).
 import { h } from "./dom.js";
-import { timeFacts, daysLabel, productHref, SITE_TITLE } from "./lib.js";
+import { timeFacts, daysLabel, productHref, alsoText, SITE_TITLE } from "./lib.js";
 
 export function daysMark(r) {
   // The tag on a recipe that needs more than one day ("2-day recipe"), drawn the same way wherever a recipe's
@@ -52,7 +52,7 @@ function amount(i) {
 
 export function recipeColumns(r, { preview = false, besideSteps = null } = {}) {
   const head = preview ? "h3" : "h2", group = preview ? "h4" : "h3";
-  const line = (i) => h("span", {}, amount(i) ? h("span", { class: "q" }, amount(i) + " ") : null,
+  const line = (i) => h("span", {}, amount(i) ? h("span", { class: "q" }, amount(i) + " ") : null, i.also ? alsoText(i) + " " : null,
     productHref(i) && !preview ? h("a", { href: productHref(i), target: "_blank", rel: "noopener" }, i.name) : i.name,
     i.note ? h("span", { class: "n" }, ", " + i.note) : null);
   const ingredients = h("section", { class: "ingredients" }, h(head, { class: "t2" }, "Ingredients"),

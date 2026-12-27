@@ -71,7 +71,8 @@ export function parseIngredientLine(line) {
 }
 
 export function ingredientLine(i) {
-  return (i.aside ? JOKE + " " : "") + ingredientText(i);
+  // without the second amount: that one is worked out from the first, so it is not his to type or to keep in step
+  return (i.aside ? JOKE + " " : "") + ingredientText({ ...i, also: "" });
 }
 
 function groupsToText(groups, lineOf) {

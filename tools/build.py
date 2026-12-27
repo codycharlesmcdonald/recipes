@@ -10,6 +10,7 @@ total of 24 hours or more must say its days. The checks are tested by tools/test
 import datetime
 import glob
 import html
+import importlib.util
 import json
 import os
 import re
@@ -17,6 +18,15 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+def load_grams():
+    """tools/grams.py, by its path: python3 -I does not look in the script's own folder."""
+    spec = importlib.util.spec_from_file_location("grams", os.path.join(os.path.dirname(os.path.abspath(__file__)), "grams.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+with_also = load_grams().with_also
 LINK_RE = re.compile(r"^https://[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+(/[^\s\"<>]*)?\Z")
 SECTION_ORDER = ["Brekky", "Bites", "Soups & Salads", "Sammies & Burgs", "Noods & Rice", "Proteins", "Veggies & Sides", "Bread & Dough", "Sauce", "Staples", "Drinks", "Treats"]
 MAX_MINUTES = 20160  # two weeks
@@ -232,7 +242,7 @@ def main(root=ROOT):
                 r["pdf"] = pdf
             if r["id"] in pages:
                 r["scans"] = pages[r["id"]]
-            recipes.append(r)
+            recipes.append(with_also(r))    # grams beside the amounts, worked out here and kept out of the recipe files
     if bad:
         sys.exit("%d recipe file(s) failed; nothing written" % bad)
     recipes.sort(key=lambda r: (SECTION_ORDER.index(r.get("section")) if r.get("section") in SECTION_ORDER else len(SECTION_ORDER),

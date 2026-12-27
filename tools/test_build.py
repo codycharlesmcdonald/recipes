@@ -34,6 +34,7 @@ def load(name):
 
 build = load("build")
 make_pdf = load("make_pdf")
+grams = load("grams")
 
 DAYS_SHAPE = "days must be a whole number from 2 to 14 (leave it out for a recipe made the same day)"
 
@@ -502,6 +503,57 @@ class SharePages(unittest.TestCase):
             self.assertEqual(self.picture(address), (1200, 630), address)
         here = {build.SITE + "previews/" + n for n in os.listdir(os.path.join(self.SITE, "previews"))}
         self.assertEqual(here - shown, set())
+
+
+
+class Grams(unittest.TestCase):
+    """tools/grams.py: the same amount another way, always worked out and never kept in a recipe file."""
+
+    def also(self, qty, unit, name, note="", drinks=False):
+        return grams.also({"qty": qty, "unit": unit, "name": name, "note": note}, drinks)
+
+    def test_amounts_get_grams(self):
+        for want, item in (("46 g", ("3", "tablespoons", "warm milk")), ("7 g", ("2 1/4", "teaspoons", "active dry yeast")),
+                           ("170 g", ("12", "tablespoons", "unsalted butter")), ("170 g", ("1.5", "sticks", "salted butter")),
+                           ("180 g", ("1 1/2", "cups", "AP flour")), ("3.5 g", ("1 1/8", "teaspoons", "instant yeast")),
+                           ("118 g", ("1/2", "cup", "water")), ("350 g", ("350", "ml", "warm water")), ("907 g", ("2", "lb", "chicken thighs")),
+                           ("1,360 g", ("3", "lbs", "onions")), ("129 g", ("A half", "cup", "peanut butter"))):
+            self.assertEqual(self.also(*item), want, item)
+
+    def test_a_few_grams_get_spoons(self):
+        for want, item in (("2 1/4 teaspoons", ("7", "g", "active dry yeast")), ("about 1 1/2 teaspoons", ("5", "g", "instant yeast")),
+                           ("1/4 cup", ("50", "g", "sugar")), ("3 tablespoons", ("38", "g", "granulated sugar")), ("2 tablespoons", ("28", "g", "butter")),
+                           ("about 1/4 cup", ("28", "g", "flour"))):
+            self.assertEqual(self.also(*item), want, item)
+        self.assertEqual(self.also("325", "g", "AP flour"), "", "a real weight needs no cups")
+
+    def test_it_stays_out_where_a_weight_does_not_help(self):
+        for item in (("4", "", "eggs"), ("1", "pinch", "salt"), ("1", "teaspoon", "kosher salt"), ("1/2", "cup", "salt"), ("1", "teaspoon", "sugar"),
+                     ("1", "tablespoon", "dried oregano"), ("2 to 3", "tablespoons", "olive oil"), ("1+", "cups", "EVOO"), ("10", "cups", "water"),
+                     ("1", "cup", "something new"), ("50", "g", "granulated sugar", "1/4 cup"), ("1/4", "cup", "flour", "about 35 g"),
+                     ("1", "pint", "parmesan"), ("3", "cups", "sushi rice", "cooked")):
+            self.assertEqual(self.also(*item), "", item)
+        self.assertEqual(self.also("2", "oz", "vodka", drinks=True), "")
+
+    def test_every_name_in_the_table_has_a_weight(self):
+        self.assertEqual(set(grams.NAMES) - set(grams.CUP), set())
+        self.assertTrue(all(name == name.lower() for name in grams.KIND))
+
+    def test_no_recipe_file_holds_a_conversion(self):
+        for path in glob.glob(os.path.join(ROOT, "recipes", "*.json")):
+            with open(path, encoding="utf-8") as fh:
+                items = [i for g in json.load(fh)["ingredients"] for i in g["items"]]
+            self.assertFalse([i["name"] for i in items if "also" in i], path)
+
+    def test_one_that_came_with_a_file_is_worked_out_again(self):
+        r = recipe(ingredients=[{"section": "", "items": [{"qty": "2", "unit": "cups", "name": "flour", "note": "", "also": "120 g"},
+                                                          {"qty": "2", "unit": "", "name": "eggs", "note": "", "also": "100 g"}]}])
+        self.assertEqual([i.get("also") for i in grams.with_also(r)["ingredients"][0]["items"]], ["240 g", None])
+        self.assertEqual(r["ingredients"][0]["items"][0]["also"], "120 g", "the recipe handed in is left as it was")
+
+    def test_the_pdf_shows_it_after_the_amount(self):
+        r = recipe(ingredients=[{"section": "", "items": [{"qty": "2", "unit": "cups", "name": "flour", "note": "sifted"}]}])
+        self.assertIn('<span class="q">2 cups</span> (240 g) flour, sifted', make_pdf.build_html(r))
 
 
 if __name__ == "__main__":

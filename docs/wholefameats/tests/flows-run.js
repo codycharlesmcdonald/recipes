@@ -317,6 +317,10 @@ try {
       check("recipe: and one tap on it crosses the step off", [struck(), style(box).backgroundImage, box.labels[0] === steps[1].querySelector("label")], [["none", "line-through", "none"], "none", true]);
       hit.click();
     }
+    // grams stand beside the amount as he wrote it, and only there
+    await go("#/r/tortillas", "recipe");
+    check("recipe: grams stand beside the amount", $$(".ingredients ul.ing li").slice(0, 2).map((x) => [text(x), text(x.querySelector(".q"))]),
+      [["2 cups (240 g) AP flour", "2 cups"], ["1 tablespoon (12 g) baking powder", "1 tablespoon"]]);
     // an ingredient that names a product can link to that product's page; the rest of its line still ticks the box
     for (const r of data.recipes.filter((x) => x.ingredients.some((g) => g.items.some((i) => i.link)))) {
       await go("#/r/" + r.id, "recipe");

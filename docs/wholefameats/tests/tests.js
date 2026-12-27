@@ -1,4 +1,4 @@
-import { fold, slug, haystack, matches, minutesText, countText, chapterList, narrow, findMeals, savedItems, countMixed, MEALS, timeFacts, shortTime, ingredientText, amountText,
+import { fold, slug, haystack, matches, minutesText, countText, chapterList, narrow, findMeals, savedItems, countMixed, MEALS, timeFacts, shortTime, ingredientText, alsoText, amountText,
   mergedLines, shoppingLine, isoStamp, buildIcs, buildPlanIcs, icsFileName, planFileName,
   parseRoute, nameKey, browseState, browseHash, productHref, pdfHref, scanHrefs, MAX_MINUTES,
   daysOf, daysLabel, minDays, timePicked, timeChoice, BROWSE_TIMES, MAX_DAYS, totalText, DRINKS, isNoAlcohol } from "../js/lib.js";
@@ -61,6 +61,8 @@ check("empty search matches", matches(words, "  "), true);
 }
 
 check("ingredient text", ingredientText({ qty: "2", unit: "cloves", name: "garlic", note: "smashed" }), "2 cloves garlic, smashed");
+check("ingredient text: the same amount in grams, in brackets after the amount", ingredientText({ qty: "3", unit: "tablespoons", also: "46 g", name: "milk", note: "warm" }), "3 tablespoons (46 g) milk, warm");
+check("ingredient text: no second amount, no brackets", [alsoText({ qty: "2" }), alsoText({ also: "" })], ["", ""]);
 check("ingredient no amount", ingredientText({ qty: "", unit: "", name: "ice", note: "" }), "ice");
 check("shopping line", shoppingLine({ qty: "2", unit: "cloves", name: "garlic", note: "smashed" }), "Garlic (2 cloves)");
 check("shopping line bare", shoppingLine({ qty: "", unit: "", name: "sriracha", note: "x" }), "Sriracha");
@@ -172,6 +174,7 @@ check("parse a unit with nothing after it is a name", P("2 cups"), I("2", "", "c
 check("parse name starting with a digit and letters", P("7UP"), I("", "", "7UP"));
 check("parse strips a list bullet and extra spaces", P("  -   3   eggs "), I("3", "", "eggs"));
 check("parse joke line", P("Joke: 12 drummers drumming"), { qty: "", unit: "", name: "12 drummers drumming", note: "", aside: true });
+check("ingredient line: the grams stay out of the box he types in", ingredientLine({ qty: "3", unit: "tablespoons", also: "46 g", name: "milk", note: "" }), "3 tablespoons milk");
 check("ingredient line of a joke", ingredientLine({ qty: "", unit: "", name: "12 drummers drumming", note: "", aside: true }), "Joke: 12 drummers drumming");
 check("every parsed line reads back as it was typed", ["2 cloves garlic, smashed", "1 1/2 cups flour", "A couple green onions", "salt, to taste",
   "2 cups of flour", "pinch of salt", "1 (14 oz) can coconut milk", "5ish lime leaves"].filter((x) => ingredientText(P(x)) !== x), []);
@@ -808,6 +811,12 @@ check("own ids: a cut that would end on a hyphen does not", own.freeOwnId("x".re
 const unlinked = (x) => ({ ...x, ingredients: x.ingredients.map((g) => ({ ...g, items: g.items.map((i) => { const { link, ...rest } = i; return rest; }) })) });
 check("gate: every cookbook recipe comes through word for word (only the address, the PDF and a product's link are left behind)",
   data.recipes.filter((x) => JSON.stringify(gate(x).recipe) !== JSON.stringify({ ...clean(unlinked(x)), id: "" })).map((x) => x.id), []);
+check("gate: grams beside an amount are kept, as plain words", gate({ ...mine1(), ingredients: [{ section: "", items: [{ qty: "1", unit: "cup", name: "flour", note: "", also: " 120\ng " }] }] }).recipe.ingredients[0].items[0],
+  { qty: "1", unit: "cup", name: "flour", note: "", also: "120 g" });
+check("grams: some of the cookbook has them, no cocktail does, and no joke does", [
+  data.recipes.some((r) => r.ingredients.some((g) => g.items.some((i) => i.also))),
+  data.recipes.filter((r) => r.section === "Drinks" && !r.tags.includes("non-alcoholic") && r.ingredients.some((g) => g.items.some((i) => i.also))).length,
+  data.recipes.filter((r) => r.ingredients.some((g) => g.items.some((i) => i.aside && i.also))).length], [true, 0, 0]);
 check("gate: a link in a recipe file is never copied", gate({ ...mine1(), ingredients: [{ section: "", items: [{ qty: "", unit: "", name: "bread", note: "", link: "https://example.com/" }] }] }).recipe.ingredients[0].items[0],
   { qty: "", unit: "", name: "bread", note: "" });
 check("gate: one of his comes through as it is, in the files' key order", JSON.stringify(gate(mine1({ base: "pad-thai-baby" })).recipe), JSON.stringify(mine1({ base: "pad-thai-baby" })));

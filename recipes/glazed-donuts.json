@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "glazed-donuts",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-25T21:23:00Z",
-  "updated": "2026-12-25T21:23:00Z",
+  "updated": "2026-12-27T07:43:00Z",
   "title": "Glazed Donuts",
   "section": "Treats",
   "total_minutes": 120,

@@ -18,12 +18,17 @@ Chrome and its profile are not touched. Standard library only.
 """
 import argparse
 import html
+import importlib.util
 import json
 import os
 import re
 import subprocess
 import sys
 import tempfile
+
+_spec = importlib.util.spec_from_file_location("grams", os.path.join(os.path.dirname(os.path.abspath(__file__)), "grams.py"))
+grams = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(grams)
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PAGE_W, PAGE_H = 509.3, 679.1          # points asked for: the Paper Pro's portrait screen. Chrome writes 509.04 x 678.96.
@@ -104,6 +109,8 @@ def ingredient_line(item):
     out = ""
     if qty:
         out += '<span class="q">%s</span> ' % esc(qty)
+    if item.get("also"):
+        out += "(%s) " % esc(item["also"])
     out += esc(item["name"])
     if item.get("note"):
         out += ", " + esc(item["note"])
@@ -115,6 +122,7 @@ LAYOUTS = ("end", "after-ingredients", "none")     # where the ruled "Changes fo
 
 
 def build_html(r, changes="end"):
+    r = grams.with_also(r)
     footer = "%s, version %s" % (r["id"], r["version"])
     if any(c in footer for c in '"\\\n'):
         sys.exit("the recipe id cannot hold a quote, a backslash or a line break")

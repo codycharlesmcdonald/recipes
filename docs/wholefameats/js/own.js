@@ -19,7 +19,7 @@ export const MAX_ID = 60; // the longest plain id, as in tools/build.py
 // the stored value: raising one needs a new format, or an older page would drop what a newer page kept.
 export const LIMITS = {
   title: 200, section: 60, source: 200, headnote: 2000, yield: 200, time_text: 200, tags: 30, tag: 60,
-  groups: 30, group: 120, items: 300, qty: 60, unit: 60, name: 300, note: 300,
+  groups: 30, group: 120, items: 300, qty: 60, unit: 60, also: 60, name: 300, note: 300,
   stepGroups: 30, steps: 200, step: 4000, notes: 50, tip: 2000, version: 999999,
 };
 
@@ -83,7 +83,7 @@ function block(v) {
 }
 
 const NAMES = { title: "The title", section: "The chapter", source: "The credit", headnote: "The headnote", yield: "The serves line",
-  time_text: "The time in its own words", tag: "A tag", group: "A group name", qty: "An amount", unit: "A unit", name: "An ingredient",
+  time_text: "The time in its own words", tag: "A tag", group: "A group name", qty: "An amount", unit: "A unit", also: "A second amount", name: "An ingredient",
   note: "An ingredient's note", step: "A step", tip: "A tip" };
 const MANY = { tags: "tags", groups: "groups of ingredients", items: "ingredients", stepGroups: "groups of steps", steps: "steps", notes: "tips" };
 const tooLong = (k) => NAMES[k] + " is too long. The most the site keeps is " + LIMITS[k].toLocaleString("en-US") + " characters.";
@@ -139,6 +139,8 @@ export function cleanRecipe(x, nowIso) {
       if (!name) continue;
       const item = { qty: short("qty", line(field(i, "qty"))), unit: short("unit", line(field(i, "unit"))), name, note: short("note", line(field(i, "note"))) };
       if (field(i, "aside") === true) item.aside = true;
+      const also = short("also", line(field(i, "also")));
+      if (also) item.also = also;
       kept.push(item);
     }
     if (!kept.length) continue;

@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "french-onion-soup",
-  "version": 1,
+  "version": 2,
   "created": "2026-11-23T02:00:00Z",
-  "updated": "2026-11-23T02:00:00Z",
+  "updated": "2026-12-27T07:43:00Z",
   "title": "French Onion Soup",
   "section": "Soups & Salads",
   "total_minutes": 150,

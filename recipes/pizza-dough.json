@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "pizza-dough",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-25T21:07:00Z",
-  "updated": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-27T07:43:00Z",
   "title": "Pizza Dough",
   "section": "Bread & Dough",
   "total_minutes": 105,
