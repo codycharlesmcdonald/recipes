@@ -2,6 +2,7 @@
 // #/calendar/2026-12-05). A recipe stands on the date of its notebook page and a meal on its own; what this device's
 // What's cookin' holds is shown among them. Which day holds what is worked out in js/made.js. A day with a meal is the
 // meal's own page (MEALS in js/lib.js), so its square leads there and so does its older address here.
+import { dayNote } from "../daynote.js";
 import { h, put, lineIcon } from "../dom.js";
 import { art, drawingOf, toneOf } from "../art.js";
 import { MEALS, TASTES, SITE_TITLE, chapterOf, photosOf, scanHrefs } from "../lib.js";
@@ -96,7 +97,8 @@ export function calendar(app, data, route) {
         h("div", {}, step(to.before, LEFT, "Before"), step(to.after, RIGHT, "After"))),
       h("h2", {}, nameOf(when)),
       shots.length ? h("div", { class: "sheet-lead" }, shots.slice(0, pair ? 2 : 1).map((p) => photo(p, false))) : null,
-      h("ul", { class: "sheet-list" }, on.map((r) => h("li", {}, h("a", { href: "#/r/" + r.id }, h("strong", {}, r.title), h("span", {}, chapterOf(r)))))),
+      h("ul", { class: "sheet-list" }, on.map((r) => h("li", {}, h("a", { href: "#/r/" + r.id }, h("strong", {}, r.title), h("span", {}, chapterOf(r)), lineIcon(RIGHT))))),
+      dayNote(when, data.dayNotes[when]),
       names.size ? h("div", { class: "sheet-notes" }, [...names].map(([src, of]) => handPage(src, "The handwritten page for " + of.join(" and "), data))) : null,
       shots.length > 2 ? h("div", { class: "sheet-photos" }, shots.slice(1).map((p) => photo(p))) : null);
   };
@@ -131,7 +133,7 @@ export function calendar(app, data, route) {
       return h("li", {}, h("p", { class: "journal-dish" }, r ? h("a", { href: "#/r/" + r.id }, e.dish) : e.dish), e.notes ? h("p", { class: "journal-notes" }, e.notes) : null);
     }))] : null,
   ];
-  const day = () => (days.has(when) ? [onSheet ? sheet() : null, h("div", { class: "cal-open" }, dishes(days.get(when), true))] : h("p", { class: "empty" }, "Nothing written down for this day."));
+  const day = () => (days.has(when) ? [onSheet ? sheet() : null, h("div", { class: "cal-open" }, dishes(days.get(when), true), onSheet ? null : dayNote(when, data.dayNotes[when]))] : h("p", { class: "empty" }, "Nothing written down for this day."));
 
   document.title = nameOf(when) + " | " + SITE_TITLE;
   app.className = "calendar";

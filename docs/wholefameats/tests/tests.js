@@ -406,6 +406,25 @@ check("route: a date there never was is missing", ["#/calendar/2026-13", "#/cale
 check("route: an older link to a taste test opens its day, and no other day has one", [routeOf("#/taste/" + lib.TASTES[0]).slice(0, 2), routeOf("#/taste/2026-05-20")[0], routeOf("#/taste/")[0]], [["calendar", lib.TASTES[0]], "missing", "missing"]);
 
 // the calendar
+// Notes on days
+{
+  const held = deviceStore.get("notes", 1, null), [d, e] = ["2026-12-05", "2026-12-06"];
+  deviceStore.remove("notes");
+  const said = [state.dayNote(d), state.dayNote(d, "For everyone")];
+  state.setDayNote(d, " Mine ", "For everyone");
+  said.push(state.dayNote(d, "For everyone"), state.dayNote(e, "For everyone"));
+  state.setDayNote(d, "", "For everyone");
+  said.push(state.dayNote(d, "For everyone"));
+  state.setDayNote(d, "For everyone", "For everyone");
+  said.push(state.dayNote(d, "Changed since"));
+  check("notes: a day's own words go before the ones everyone sees, taken off they stay off, and the same words are not kept twice", said, ["", "For everyone", "Mine", "For everyone", "", "Changed since"]);
+  state.setDayNote(d, "x".repeat(3000));
+  check("notes: no longer than the box takes", state.dayNote(d).length, state.MAX_NOTE);
+  deviceStore.set("notes", 1, { [d]: 5, junk: "x", [e]: "ok" });
+  check("notes: anything damaged is left out", [state.dayNote(d), state.dayNote("junk"), state.dayNote(e)], ["", "", "ok"]);
+  if (held) deviceStore.set("notes", 1, held); else deviceStore.remove("notes");
+}
+
 const calDays = made.daysMade({ made: { "2026-03-01": ["b", "gone"], "2025-12-31": ["a"], "2026-02-30": ["a"] }, recipes: [{ id: "a" }, { id: "b" }], meals: [{ day: "2026-03-01" }, {}], tastes: ["2026-01-05"], journal: [{ date: "2026-03-01" }, { date: "" }, {}] });
 check("calendar: the days in order, without a day that never was, a recipe that is gone or an entry with no date",
   [...calDays].map(([d, x]) => [d, x.meals.length, x.recipes.map((r) => r.id), x.tastes.length, x.cooked.length]), [["2025-12-31", 0, ["a"], 0, 0], ["2026-01-05", 0, [], 1, 0], ["2026-03-01", 1, ["b"], 0, 1]]);

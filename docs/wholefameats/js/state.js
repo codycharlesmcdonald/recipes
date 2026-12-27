@@ -10,7 +10,7 @@ import { cleanMine, withRecipe } from "./own.js";
 
 // mine is his own recipes: a list of recipe files, newest first (see own.js). A page that finds it in a later
 // format than this one leaves it alone and says to reload.
-export const FORMAT = { stars: 1, shopping: 1, plan: 1, drafts: 1, eatAt: 1, mine: 1, journal: 1, admin: 1, hint: 1 };
+export const FORMAT = { stars: 1, shopping: 1, plan: 1, drafts: 1, eatAt: 1, mine: 1, journal: 1, admin: 1, hint: 1, notes: 1 };
 
 const list = (x) => (Array.isArray(x) ? x : []);
 
@@ -61,6 +61,19 @@ export function journal() {
 }
 export function addJournal(entry) { return store.put("journal", FORMAT.journal, [entry, ...journal().filter((e) => e.id !== entry.id)]); }
 export function deleteJournal(id) { return store.put("journal", FORMAT.journal, journal().filter((e) => e.id !== id)); }
+
+// Notes on days (js/daynote.js): { "2026-12-25": "words" }. "" is a note taken off here that everyone else still sees.
+export const MAX_NOTE = 2000;
+function notes() {
+  const kept = store.get("notes", FORMAT.notes, {});
+  return Object.fromEntries(Object.entries(kept && typeof kept === "object" && !Array.isArray(kept) ? kept : {})
+    .filter(([day, words]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && typeof words === "string").map(([day, words]) => [day, words.slice(0, MAX_NOTE)]));
+}
+export function dayNote(day, published = "") { const mine = notes(); return Object.hasOwn(mine, day) ? mine[day] : published; }
+export function setDayNote(day, words, published = "") {
+  const { [day]: _, ...rest } = notes(), now = words.trim().slice(0, MAX_NOTE);
+  return store.put("notes", FORMAT.notes, now === published ? rest : { ...rest, [day]: now });
+}
 
 // the admin switch on this device (pages/admin.js): true shows "Edit on GitHub" on cookbook recipes
 export function admin() { return store.get("admin", FORMAT.admin, false) === true; }

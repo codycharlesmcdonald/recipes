@@ -405,6 +405,24 @@ class Made(unittest.TestCase):
                     self.days(root, json.dumps(bad))
 
 
+class DayNotes(unittest.TestCase):
+    def notes(self, root, book):
+        with open(os.path.join(root, "day-notes.json"), "w", encoding="utf-8") as fh:
+            json.dump(book, fh)
+        return build.day_notes(root)
+
+    def test_the_notes_come_in_order_and_no_file_is_none(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.assertEqual(build.day_notes(root), {})
+            self.assertEqual(list(self.notes(root, {"2026-12-05": " Two sauces ", "2025-12-05": "One"}).items()), [("2025-12-05", "One"), ("2026-12-05", "Two sauces")])
+
+    def test_a_wrong_day_or_no_words_stops_the_build(self):
+        with tempfile.TemporaryDirectory() as root:
+            for bad in ({"12/5/26": "x"}, {"2026-02-30": "x"}, {"2026-12-05": " "}, {"2026-12-05": 3}):
+                with self.assertRaises(SystemExit, msg=str(bad)):
+                    self.notes(root, bad)
+
+
 class Meals(unittest.TestCase):
     """The meals in js/lib.js, against the page each has at its date."""
     SITE = os.path.join(ROOT, "docs", "wholefameats")

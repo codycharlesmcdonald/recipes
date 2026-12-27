@@ -509,7 +509,7 @@ try {
     const parts = () => $$(".sheet > *").map((x) => x.className || x.tagName.toLowerCase());
     await go("#/calendar/2025-12-25", "calendar");
     check("calendar: a day with recipes is a page: the best photo, the recipes, the handwritten pages, then the other photos",
-      [text($(".sheet h2")), parts()], ["December 25, 2025", ["sheet-strip", "h2", "sheet-lead", "sheet-list", "sheet-notes", "sheet-photos"]]);
+      [text($(".sheet h2")), parts()], ["December 25, 2025", ["sheet-strip", "h2", "sheet-lead", "sheet-list", "day-note", "sheet-notes", "sheet-photos"]]);
     check("calendar: a photograph of the day itself comes after those of its dishes", $$(".sheet-photos img").pop().getAttribute("src"), data.dayPhotos["2025-12-25"].at(-1).src);
     check("calendar: its recipes lead to theirs, and it says which day of the week it was",
       [$$(".sheet-list a").map((a) => a.getAttribute("href").slice(4)), text($(".sheet-strip .offscreen")), text($(".sheet .ringed"))], [data.made["2025-12-25"], "Thursday", "Th"]);
@@ -518,13 +518,31 @@ try {
     // every dated recipe has its handwritten page since Dec 27, 2026, so the page is asked for with those left out
     const aloof = document.createElement("div");
     calendar(aloof, { ...data, recipes: data.recipes.map((r) => ({ ...r, scans: undefined })) }, { arg: "2025-12-21" });
-    check("calendar: a day with no handwritten page has none", [...aloof.querySelectorAll(".sheet > *")].map((x) => x.className || x.tagName.toLowerCase()), ["sheet-strip", "h2", "sheet-lead", "sheet-list"]);
+    check("calendar: a day with no handwritten page has none", [...aloof.querySelectorAll(".sheet > *")].map((x) => x.className || x.tagName.toLowerCase()), ["sheet-strip", "h2", "sheet-lead", "sheet-list", "day-note"]);
     check("calendar: two photographs hang together at the top, none left alone under the pages", [aloof.querySelectorAll(".sheet-lead img").length, aloof.querySelectorAll(".sheet-photos").length], [2, 0]);
     const bare = Object.keys(data.made).find((d) => data.made[d].every((id) => { const r = data.recipes.find((x) => x.id === id); return !r.photos && r.scans; }));
     await go("#/calendar/" + bare, "calendar");
-    check("calendar: and one with no photographs has none", parts(), ["sheet-strip", "h2", "sheet-list", "sheet-notes"]);
+    check("calendar: and one with no photographs has none", parts(), ["sheet-strip", "h2", "sheet-list", "day-note", "sheet-notes"]);
     await go("#/calendar/2026-12-05", "calendar");
     check("calendar: two recipes from one handwritten page show it once", $$(".sheet-notes img").map((i) => i.alt), ["The handwritten page for Horseradish Cream Sauce (Sour) and Horseradish Cream Sauce (Hot)"]);
+    // a note on a day, kept on the device
+    const words = "Snowed in.\nTwo sauces, one winner.", type = (x) => { $("#day-note").value = x; button("Save").click(); };
+    button("Add a note").click();
+    check("note: the box opens empty, ready to type in", [$("#day-note").value, win().document.activeElement.id], ["", "day-note"]);
+    button("Cancel").click();
+    check("note: Cancel leaves nothing", [$(".note-words"), Boolean(button("Add a note"))], [null, true]);
+    button("Add a note").click();
+    type("  " + words + " ");
+    check("note: Save puts the words on the day, line by line, and says where they are kept", [$(".note-words").textContent, text($(".day-note .status"))], [words, "Saved on this device."]);
+    await go("#/calendar/" + TASTES[0], "calendar");
+    check("note: another day has none of it, and a day with no recipes takes one too", [$(".note-words"), Boolean(button("Add a note"))], [null, true]);
+    await reload();
+    await go("#/calendar/2026-12-05", "calendar");
+    check("note: it is there on the next visit", $(".note-words").textContent, words);
+    button("Edit note").click();
+    check("note: Edit starts from what it says", $("#day-note").value, words);
+    type("");
+    check("note: saved empty, it is gone", [$(".note-words"), text($(".day-note .status")), Boolean(button("Add a note"))], [null, "Note removed.", true]);
     await go("#/calendar/" + TASTES[0], "calendar");
     check("taste test: its day says his words, with no page after it", [text($(".cal-taste h3")), text($(".cal-taste p")), $$('#app a[href*="taste"]').length],
       ["I did a taste test this day!", "That\u2019s all I can tell you. It was some top secret shit, but it tasted good as hell.", 0]);

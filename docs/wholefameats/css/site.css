@@ -651,7 +651,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   body { font-size: 11pt; padding: 0; }
   .top, .skip, .actions, .panel, .kicker, .star, .status, .filter, .no-alcohol, .field, .row, .stack, details.help, .add-own, .remove, .pick-row, .when-boxes,
   .finish, .form, .drafts, .new-title, .preview-label, .keep-on, .guess-line, .count, .lede, .plan-note, .warn, .no-print,
-  .recipe-photo, .step-photo, .recipe-photos, .hand, .recipe-photo-was, .recipe-photos-was, .original, .chapter-lead, .chapter-photos, .own-line, .own-said, .share, .share-said, .cal-views, .own-ask, .mine-list, .newer, .note-panel, .suggest-panel, .admin-line, .journal-form,
+  .recipe-photo, .step-photo, .recipe-photos, .hand, .recipe-photo-was, .recipe-photos-was, .original, .chapter-lead, .chapter-photos, .own-line, .own-said, .share, .share-said, .day-note button, .day-note form, .cal-views, .own-ask, .mine-list, .newer, .note-panel, .suggest-panel, .admin-line, .journal-form,
   main[data-page="draft"] > h1 { display: none !important; }
   .print-only { display: block; }
   .recipe .ingredients[hidden] { display: block !important; } /* the shopping picker was open: the paper still gets the ingredients */
@@ -853,11 +853,17 @@ a.cal-day { color: #1d1512; font-weight: 700; }
 .sheet-lead { margin: 0 -58px 26px 40px; }
 .sheet-lead img { aspect-ratio: 5 / 4; object-fit: cover; transform: rotate(1.6deg); box-shadow: 0 10px 18px rgba(20, 12, 8, 0.34); }
 .sheet-list { list-style: none; margin: 0; padding: 0; }
-.sheet-list li { border-bottom: 1px solid rgba(29, 21, 18, 0.38); }
-.sheet-list a { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 13px 0 9px; color: var(--ink); text-decoration: none; }
+/* each recipe is on a strip of torn masking tape, so it is plain that it opens (Cody, Dec 27, 2026). The torn ends keep their
+   width and the middle stretches, however long the name is. */
+.sheet-list { display: grid; gap: 9px; max-width: 40rem; margin: 0 -8px; }
+.sheet-list a { display: grid; grid-template-columns: minmax(min-content, 1fr) auto 22px; align-items: center; gap: 10px; min-height: 58px; padding: 7px 26px 6px 24px; color: #1d1512; text-decoration: none; border-image: url(../tape/strip.webp) 0 92 0 62 fill / 0 34px 0 23px stretch; filter: drop-shadow(0 2px 2px rgba(20, 12, 8, 0.32)); transition: transform 0.15s ease; }
+.sheet-list li:nth-child(odd) a { transform: rotate(-0.5deg); }
+.sheet-list li:nth-child(even) a { transform: rotate(0.4deg); }
+.sheet-list a:hover { transform: translateX(3px); }
+.sheet-list svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .sheet-list strong { font: 400 clamp(24px, 6.6vw, 32px)/1.12 var(--display); text-wrap: balance; }
 .sheet-list a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.sheet-list span { flex: none; max-width: 38%; text-align: right; font-size: 15px; }
+.sheet-list span { max-width: 6.4em; text-align: right; font-size: 15px; line-height: 1.25; }
 .sheet-notes { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; margin: 30px -14px 0; }
 .sheet-notes img { flex: 1 1 280px; max-width: 460px; object-fit: cover; object-position: top; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.5) brightness(1.12); }
 .sheet-lead img + img { position: relative; width: 64%; aspect-ratio: auto; margin: -34px 0 0 -22px; transform: rotate(-2deg); }
@@ -865,6 +871,20 @@ a.cal-day { color: #1d1512; font-weight: 700; }
 .sheet-photos img { break-inside: avoid; margin-bottom: 14px; background: rgba(29, 21, 18, 0.08); transform: rotate(-1.4deg); box-shadow: 0 8px 15px rgba(20, 12, 8, 0.3); }
 .sheet-photos img:nth-child(even) { transform: rotate(1.2deg); }
 .sheet + .cal-open:empty { display: none; }
+/* a note on the day, in handwriting (js/daynote.js) */
+.day-note { margin: 22px 0 0; max-width: 36rem; }
+.day-note .note-words { margin: 0 0 8px; font: 400 23px/1.35 var(--hand); white-space: pre-line; color: var(--ink); }
+.day-note button { min-height: 46px; padding: 0 18px; border: 1.6px solid var(--ink); border-radius: 999px; background: none; color: var(--ink); font-weight: 600; }
+.day-note button:hover { background: rgba(29, 21, 18, 0.1); }
+.day-note .note-open { display: inline-flex; align-items: center; gap: 9px; }
+.day-note .note-open svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.day-note label { display: block; margin: 0 0 6px; font-weight: 600; color: var(--ink); }
+.day-note textarea { display: block; width: 100%; min-height: 132px; margin: 0 0 12px; padding: 10px 14px; border: 1.6px solid var(--ink); border-radius: 12px; background: #fffaf0; color: #1d1512; font: 400 23px/1.35 var(--hand); resize: vertical; }
+.day-note textarea::placeholder { color: #6b5c52; opacity: 1; }
+.day-note button.primary { background: var(--ink); color: var(--paper); }
+.day-note .status { margin: 8px 0 0; color: var(--ink); }
+.day-note .status:empty { display: none; }
+.sheet .day-note button.primary { color: #fff8f3; }
 /* the photographs of a chapter in Browse, those that belong to no one recipe, hung like the ones on a day */
 .chapter-lead { margin: 26px 8px 22px; }
 .chapter-lead img { aspect-ratio: 3 / 2; object-fit: cover; transform: rotate(1.2deg); }
@@ -873,11 +893,11 @@ a.cal-day { color: #1d1512; font-weight: 700; }
 .chapter-photos img:nth-child(even) { transform: rotate(1.2deg); }
 .chapter-lead img, .chapter-photos img { display: block; width: 100%; height: auto; box-shadow: 0 8px 15px rgba(20, 12, 8, 0.3); }
 @media (min-width: 900px) {
-  .sheet { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 44px; max-width: 64rem; margin-right: 44px; }
+  .sheet { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 44px; max-width: 64rem; margin-right: 44px; }
   .sheet > * { grid-column: 1 / -1; }
   .sheet h2 { margin: 26px 0 24px; font-size: 76px; }
-  .sheet:has(.sheet-lead) h2, .sheet:has(.sheet-lead) .sheet-list { grid-column: 1; }
-  .sheet .sheet-lead { grid-column: 2; grid-row: 2 / 4; margin: 34px -74px 20px 0; }
+  .sheet:has(.sheet-lead) h2, .sheet:has(.sheet-lead) .sheet-list, .sheet:has(.sheet-lead) .day-note { grid-column: 1; }
+  .sheet .sheet-lead { grid-column: 2; grid-row: 2 / 5; margin: 34px -74px 20px 0; }
   .sheet-photos { columns: 3 260px; }
   .sheet-photos:has(> :nth-child(4):last-child) { columns: 2; }  /* four in three columns leave a hole */
 }
@@ -911,6 +931,12 @@ a.cal-day { color: #1d1512; font-weight: 700; }
   .sheet-strip { margin: 0 -18px 0 calc(0px - var(--gutter)); padding: 4px 6px 4px var(--gutter); }
   .sheet-lead { margin: 0 -36px 22px 14px; }
   .sheet-notes { margin: 26px -8px 0; }
+}
+/* the smallest phones: the chapter goes under the name, which needs the whole strip */
+@media (max-width: 359px) {
+  .sheet-list a { grid-template-columns: minmax(0, 1fr) 22px; gap: 0 8px; padding: 9px 24px 8px; }
+  .sheet-list span { grid-column: 1; grid-row: 2; max-width: none; text-align: left; }
+  .sheet-list svg { grid-column: 2; grid-row: 1 / 3; }
 }
 
 /* ---------- the cookbook layout: what a step takes in stands to its left (uses.json), on a screen ---------- */
