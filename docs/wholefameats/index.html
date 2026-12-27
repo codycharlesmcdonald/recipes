@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15100e" media="(prefers-color-scheme: dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-x4apblS/2Xnt7oZeZD8u4UxaT3V6ZtVV/BqM7CCHmXw='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -51,6 +51,7 @@
 <link rel="modulepreload" href="js/pages/calendar.js">
 <link rel="modulepreload" href="js/pages/taste.js">
 <link rel="modulepreload" href="js/made.js">
+<link rel="modulepreload" href="js/back.js">
 <link rel="modulepreload" href="js/notecard.js">
 <link rel="modulepreload" href="js/suggest.js">
 <link rel="modulepreload" href="js/install.js">
@@ -74,6 +75,85 @@
   <p class="quiet">Loading the recipes.</p>
 </main>
 <noscript><p class="quiet">This page needs JavaScript to show the recipes.</p></noscript>
+<script>
+// Stands in until js/app.js runs, and only until then. Without it, one script that stalled, dropped, or came from another
+// release than the rest left "Loading the recipes." on show with a menu that did nothing (Cody's phone, Dec 27, 2026).
+// tools/stamp_sw.py writes this script's sum into the policy above, so run it after changing a letter here.
+(function () {
+  var app = document.getElementById("app"), KEY = "wholefameats.start", MOST = 3;
+  var seen = 0, still = 0, ticks = 0, busy = false, shown = false;
+  function up() { return document.documentElement.hasAttribute("data-up"); }
+  // how many times this visit has loaded the page again by itself, so a page that can never start does not go round for ever
+  function tries(n) {
+    try {
+      if (n === undefined) { var s = JSON.parse(sessionStorage.getItem(KEY)); return s && Date.now() - s.at < 180000 ? s.n : 0; }
+      if (n) sessionStorage.setItem(KEY, JSON.stringify({ n: n, at: Date.now() })); else sessionStorage.removeItem(KEY);
+    } catch (e) { return MOST; }
+    return n;
+  }
+  function say() {
+    if (shown || up()) return;
+    shown = true;
+    var p = document.createElement("p"), b = document.createElement("button");
+    p.className = "quiet"; p.setAttribute("role", "status");
+    p.textContent = "Still loading. The signal may be weak, and this page keeps trying.";
+    b.type = "button"; b.textContent = "Try again";
+    b.addEventListener("click", function () { again(true); });
+    app.replaceChildren(p, b);
+  }
+  // the name pressed is marked at once, and app.js opens the address it finds when it starts
+  function mark() {
+    if (up()) return;
+    document.querySelectorAll("#nav a").forEach(function (a) {
+      if (a.getAttribute("href") === location.hash.split("?")[0]) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+  }
+  // every file the page starts with, straight from the server, so none of them is a copy from an older release
+  function fresh() {
+    var list = [location.pathname, "js/app.js"];
+    document.querySelectorAll('link[rel="modulepreload"], link[rel="stylesheet"]').forEach(function (l) { if (!/^https?:/.test(l.getAttribute("href"))) list.push(l.getAttribute("href")); });
+    var all = Promise.all(list.map(function (name) {
+      return fetch(name, { cache: "reload" }).then(function (r) { if (!r.ok) throw new Error(name); return r.arrayBuffer(); });
+    }));
+    return Promise.race([all, new Promise(function (ok, no) { setTimeout(no, 25000); })]).then(function () { return true; }, function () { return false; });
+  }
+  // The page is only loaded again once the files are known to be there, or when the worker (sw.js) can hand it over with no
+  // signal at all: in a home screen app a page that fails to load has no way back. The second time round the worker is let
+  // go too, when the server does answer; app.js asks for it again as it starts.
+  function again(pressed) {
+    var n = tries(), sw = navigator.serviceWorker, held = Boolean(sw && sw.controller);
+    if (busy || up() || (n >= MOST && pressed !== true)) return;
+    busy = true;
+    fresh().then(function (ok) {
+      if (!ok || !held || !n) return ok || held;
+      return fetch("tests/index.html", { cache: "no-store" }).then(function (r) { return r.ok ? sw.getRegistration() : null; })
+        .then(function (reg) { return reg ? reg.unregister() : null; }).then(function () { return true; }, function () { return true; });
+    }).then(function (go) {
+      busy = false; still = 0;
+      if (!go || up()) return;
+      tries(Math.min(n + 1, MOST));
+      location.reload();
+    });
+  }
+  window.addEventListener("hashchange", mark);
+  window.addEventListener("online", again);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && shown) again(); });
+  window.addEventListener("error", function (e) {
+    if (up() || (e.target !== window && e.target.tagName !== "SCRIPT") || (e.filename && e.filename.indexOf(location.origin) !== 0)) return;
+    say();
+    setTimeout(again, 800);
+  }, true);
+  var clock = setInterval(function () {
+    if (up()) { clearInterval(clock); tries(0); return; }
+    var now = performance.getEntriesByType("resource").length;
+    still = now === seen ? still + 1 : 0;
+    seen = now;
+    ticks += 1;
+    if (ticks === 5) say();
+    if (still >= 9) { still = 0; again(); }
+  }, 1000);
+}());
+</script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

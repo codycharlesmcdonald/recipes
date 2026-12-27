@@ -21,7 +21,8 @@ export function ownMark(r) {
   return r && r.own === true ? h("span", { class: "yours" }, "Yours") : null;
 }
 
-export function recipeHead(r, { preview = false } = {}) {
+// place: the name of what the recipe leads back to, on the line above. The chapter is left out when it says the same.
+export function recipeHead(r, { preview = false, place = "" } = {}) {
   const facts = timeFacts(r);
   const meta = [];
   if (r.yield) meta.push(/^(serves|makes)/i.test(r.yield) ? r.yield : "Serves " + r.yield);
@@ -36,8 +37,7 @@ export function recipeHead(r, { preview = false } = {}) {
   return [
     preview
       ? (r.section ? h("p", { class: "kicker" }, r.section) : null)
-      : h("p", { class: "kicker" }, h("a", { href: "#/browse" }, "Browse"),
-        r.section ? [h("span", { class: "sep", "aria-hidden": "true" }, "/"), h("a", { href: "#/browse?chapter=" + encodeURIComponent(r.section) }, r.section)] : null),
+      : (r.section && r.section !== place ? h("p", { class: "kicker" }, h("a", { href: "#/browse?chapter=" + encodeURIComponent(r.section) }, r.section)) : null),
     // on paper, where the top row is not printed
     preview ? null : h("p", { class: "print-only book-line" }, (r.own === true ? "Your own recipe" : SITE_TITLE) + (r.section ? ", " + r.section : "")),
     h(preview ? "h2" : "h1", { class: "t1 recipe-title" }, r.title || "Untitled recipe"),

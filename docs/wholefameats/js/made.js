@@ -2,6 +2,15 @@
 // "2026-12-25", a month "2026-12" and a year "2026", so they sort as text and one is the start of the other.
 import { countText, realWhen } from "./lib.js";
 
+// "2026-12-25" as December 25, 2026, "2026-12" as December 2026, and a year as it is
+export const say = (when, how) => { const [y, m = 1, d = 1] = when.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-US", how); };
+const NAMES = {
+  4: (when) => when,
+  7: (when) => say(when, { month: "long", year: "numeric" }),
+  10: (when) => say(when, { month: "long", day: "numeric", year: "numeric" }),
+};
+export const nameOf = (when) => NAMES[when.length](when);
+
 const two = (n) => String(n).padStart(2, "0");
 
 // Every day with something on it, the earliest first: a Map of day -> { meals, recipes, tastes, cooked }.

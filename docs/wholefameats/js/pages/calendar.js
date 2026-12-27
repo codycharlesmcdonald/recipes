@@ -7,19 +7,12 @@ import { art, drawingOf, toneOf } from "../art.js";
 import { MEALS, TASTES, SITE_TITLE, chapterOf, photosOf, scanHrefs } from "../lib.js";
 import { photo, recipeRows, shareButton, handPage } from "../lists.js";
 import { tasteTest } from "./taste.js";
-import { daysMade, daysIn, monthWeeks, openingYear, steps, tally, views } from "../made.js";
+import { daysMade, daysIn, monthWeeks, nameOf, openingYear, say, steps, tally, views } from "../made.js";
 import * as state from "../state.js";
 import { today } from "./cookin.js";
 
 const LEFT = "M15 5l-7 7 7 7", RIGHT = "M9 5l7 7-7 7";
 const at = (when) => "#/calendar/" + when;
-const say = (when, how) => { const [y, m = 1, d = 1] = when.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-US", how); };
-const NAMES = {
-  4: (when) => when,
-  7: (when) => say(when, { month: "long", year: "numeric" }),
-  10: (when) => say(when, { month: "long", day: "numeric", year: "numeric" }),
-};
-const nameOf = (when) => NAMES[when.length](when);
 
 // what a day is drawn with: its meal, the chapter of each recipe on it, a taste test
 function chaptersOf(day, recipes) {

@@ -15,7 +15,7 @@
 
    The site is never shown inside a frame. The tests show it in one, and the tests pages themselves, and both must
    see the files as they are on the server, so neither is answered from here. */
-const VERSION = "982707a9bdc8";
+const VERSION = "d494db3a513f";
 const SHELL = "wholefameats-shell-" + VERSION;
 const DATA = "wholefameats-data";
 const WAIT_MS = 3000;
@@ -62,6 +62,7 @@ const FILES = [
   "tape/drinks.webp",
   "tape/treats.webp",
   "js/made.js",
+  "js/back.js",
   "js/pages/browse.js",
   "js/pages/cookin.js",
   "js/pages/draft.js",

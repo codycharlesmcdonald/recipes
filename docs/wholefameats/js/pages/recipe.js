@@ -7,6 +7,7 @@ import { addFromRecipe, realIngredients } from "../shopping-list.js";
 import { addToPlan } from "../plan.js";
 import { recipeFileText, recipeFileName } from "../recipe-format.js";
 import { recipeHead, recipeColumns } from "../recipe-view.js";
+import { backLink, wayBack } from "../back.js";
 import { isOwnId, plainId, twinOf, sameWords, recipeFileOf } from "../own.js";
 import { photo, handPage, starButton, shareButton } from "../lists.js";
 import * as state from "../state.js";
@@ -163,6 +164,7 @@ export function recipe(app, data, route) {
   }
   document.title = r.title + " | " + SITE_TITLE;
 
+  const way = wayBack(route.from, r, data.made);
   const wake = wakeSwitch();
   const shots = photosOf(r), isNew = NEW_LAYOUT.has(r.id);
   const cols = recipeColumns(r, { besideSteps: wake.el, shotOf: (n) => {
@@ -278,20 +280,22 @@ export function recipe(app, data, route) {
   wear(tone);
   if (!isNew) {
     put(app,
-      h("div", { class: "recipe-top bleed", "data-tone": tone }, art(drawingOf(r)), h("header", { class: "recipe-head" }, recipeHead(r), ownLines(r, data, askDelete)), actions, file ? said : shareSaid),
+      h("div", { class: "recipe-top bleed", "data-tone": tone }, art(drawingOf(r)), h("header", { class: "recipe-head" }, backLink(way), recipeHead(r, { place: way.name }), ownLines(r, data, askDelete)), actions, file ? said : shareSaid),
       extra,
       shots.length ? h("div", { class: "recipe-photo-was" }, photo(shots[0], false)) : null,
       cols,
+      h("p", { class: "back-foot" }, backLink(way)), // reached again after the last step
       shots.length > 1 ? h("div", { class: "recipe-photos-was" }, shots.slice(1).map((p) => photo(p))) : null,
       originalNote(r));
     return () => wake.stop();
   }
   put(app,
-    h("div", { class: "recipe-top bleed", "data-tone": tone }, art(drawingOf(r)), h("header", { class: "recipe-head" }, recipeHead(r), ownLines(r, data, askDelete)),
+    h("div", { class: "recipe-top bleed", "data-tone": tone }, art(drawingOf(r)), h("header", { class: "recipe-head" }, backLink(way), recipeHead(r, { place: way.name }), ownLines(r, data, askDelete)),
       shots.length ? h("div", { class: "recipe-photo" + (shots[0].h > shots[0].w ? " tall" : "") }, photo(shots[0], false)) : null,
       actions, file ? said : shareSaid),
     extra,
     cols,
+    h("p", { class: "back-foot" }, backLink(way)),
     last.length ? h("div", { class: "recipe-photos" }, last) : null,
     handwritten(r, data, tone));
   return () => wake.stop();

@@ -36,7 +36,7 @@ export function browse(app, data, route) {
   function changed() {
     if (picked.chapter !== DRINKS) picked.noAlcohol = false;
     // the address follows what is picked, without adding a step to Back for every letter typed
-    try { history.replaceState(null, "", browseHash(picked)); app.dataset.hash = location.hash; } catch { /* the list still narrows */ }
+    try { history.replaceState(history.state, "", browseHash(picked)); app.dataset.hash = location.hash; } catch { /* the list still narrows */ }
     draw();
   }
 
