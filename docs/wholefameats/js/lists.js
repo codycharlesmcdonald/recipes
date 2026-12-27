@@ -11,10 +11,16 @@ export function photo(p, lazy = true) {
   return h("img", { src: p.src, width: String(p.w), height: String(p.h), alt: p.alt, loading: lazy ? "lazy" : null, decoding: "async" });
 }
 
-// a handwritten page, down to its last line of writing (pages.json, through tools/build.py)
-export function handPage(src, alt, data) {
-  const img = h("img", { src, width: "1100", height: "1525", loading: "lazy", decoding: "async", alt });
-  img.style.aspectRatio = "1100 / " + Math.round(1525 * (data.ends[src] || data.ends[data.twins[src]] || 1));
+// a handwritten page, down to its last line of writing (pages.json, through tools/build.py). With ink, only the writing,
+// on whatever is behind it (ink/, from tools/ink.py), and the page itself where that never comes.
+export function handPage(src, alt, data, { ink = false } = {}) {
+  const img = h("img", { src: ink ? src.replace("notes/", "ink/") : src, width: "1100", height: "1525", loading: "lazy", decoding: "async", alt });
+  img.end = data.ends[src] || data.ends[data.twins[src]] || 1;
+  img.style.aspectRatio = "1100 / " + Math.round(1525 * img.end);
+  if (ink) {
+    img.dataset.ink = "true";
+    img.addEventListener("error", () => { if (img.dataset.ink === "true") setTimeout(() => { img.dataset.ink = "page"; img.src = src; }); });
+  }
   return img;
 }
 

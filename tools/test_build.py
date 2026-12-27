@@ -289,6 +289,11 @@ class WholeBuild(unittest.TestCase):
         ids = {os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, "recipes", "*.json"))}
         self.assertEqual(sorted(set(build.scans(ROOT)) - ids), [])
 
+    def test_every_scan_has_its_writing_alone_and_nothing_else_does(self):
+        # a recipe's page shows ink/, a day on the calendar the page itself; a new scan needs tools/ink.py run on it
+        site = os.path.join(ROOT, "docs", "wholefameats")
+        self.assertEqual(sorted(os.listdir(os.path.join(site, "ink"))), sorted(os.listdir(os.path.join(site, "notes"))))
+
     def test_the_real_pdf_folder_holds_only_pdfs_a_recipe_links_to(self):
         recipes = []
         for path in sorted(glob.glob(os.path.join(ROOT, "recipes", "*.json"))):

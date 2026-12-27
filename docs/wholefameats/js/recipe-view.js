@@ -6,6 +6,7 @@
 // has its amount where it first goes in, and its name alone where more of it does. The whole list is one tap away, for
 // the shop, and is on the paper. A recipe with nothing in uses.json, and anyone's own, keeps the list and the steps.
 import { h } from "./dom.js";
+import { tape } from "./art.js";
 import { timeFacts, daysLabel, productHref, alsoText, usesOf, SITE_TITLE } from "./lib.js";
 
 export function daysMark(r) {
@@ -36,8 +37,7 @@ export function recipeHead(r, { preview = false } = {}) {
   return [
     preview
       ? (r.section ? h("p", { class: "kicker" }, r.section) : null)
-      : h("p", { class: "kicker" }, h("a", { href: "#/browse" }, "Browse"),
-        r.section ? [h("span", { class: "sep", "aria-hidden": "true" }, "/"), h("a", { href: "#/browse?chapter=" + encodeURIComponent(r.section) }, r.section)] : null),
+      : r.section ? h("p", { class: "kicker" }, h("a", { href: "#/browse?chapter=" + encodeURIComponent(r.section) }, tape(r.section))) : null, // the chapter's own strip of tape
     // on paper, where the top row is not printed
     preview ? null : h("p", { class: "print-only book-line" }, (r.own === true ? "Your own recipe" : SITE_TITLE) + (r.section ? ", " + r.section : "")),
     h(preview ? "h2" : "h1", { class: "t1 recipe-title" }, r.title || "Untitled recipe"),
@@ -53,7 +53,7 @@ function amount(i) {
   return [i.qty, i.unit].filter(Boolean).join(" ");
 }
 
-export function recipeColumns(r, { preview = false, besideSteps = null, shotOf = () => null } = {}) {
+export function recipeColumns(r, { preview = false, besideSteps = null } = {}) {
   const head = preview ? "h3" : "h2", group = preview ? "h4" : "h3";
   const line = (i) => h("span", {}, amount(i) ? h("span", { class: "q" }, amount(i) + " ") : null, i.also ? alsoText(i) + " " : null,
     productHref(i) && !preview ? h("a", { href: productHref(i), target: "_blank", rel: "noopener" }, i.name) : i.name,
@@ -84,7 +84,7 @@ export function recipeColumns(r, { preview = false, besideSteps = null, shotOf =
       h("ol", { class: "steps" }, g.items.map((s, n) => {
         const at = r.steps.slice(0, k).reduce((m, x) => m + x.items.length, n); // counted from 0 through every group
         return h("li", {}, uses ? taken(uses[at]) : null, preview ? s
-          : [h("label", { class: "step-line" }, h("span", {}, s), h("input", { type: "checkbox" })), shotOf(at)]);
+          : [h("label", { class: "step-line" }, h("span", {}, s), h("input", { type: "checkbox" }))]);
       })),
     ]),
     r.notes && r.notes.length ? [h(head, { class: "t2" }, "Tips"), h("ul", { class: "tips" }, r.notes.map((n) => h("li", {}, n)))] : null);

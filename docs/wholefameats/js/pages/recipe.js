@@ -60,7 +60,7 @@ function shoppingPicker(r, close) {
       h("a", { href: "#/shopping" }, "See the shopping list"));
   });
   count();
-  return h("section", { class: "panel", "aria-label": "Add to shopping list" },
+  return h("section", { class: "panel", "aria-label": "Add to shopping list", tabindex: "-1" },
     h("h2", {}, "Add to shopping list"),
     h("p", { class: "quiet small" }, "Untick what you already have."),
     h("ul", { class: "ing" }, items.map((i, n) => h("li", {}, h("label", { class: "ing-line" }, boxes[n], h("span", {}, ingredientText(i)))))),
@@ -95,54 +95,20 @@ function wakeSwitch() {
   };
 }
 
-// The recipes on the new layout while Cody looks it over (Dec 27, 2026); the others keep the one before it, below. Once
-// Cody says yes, this set, before() and originalNote() go.
-const NEW_LAYOUT = new Set(["charred-sprouts-with-bacon-and-dates", "spicy-tuna-crispy-rice", "pickletini"]);
-
-// The handwritten page or pages the recipe came from, behind a button at the foot of it. The pictures are only asked
-// for once it is pressed.
-function originalNote(r) {
-  const scans = scanHrefs(r);
-  if (!scans.length) return null;
-  const pages = h("div", { class: "original-pages", hidden: true });
-  const page = (src, i) => {
-    const img = h("img", { src, width: "1100", height: "1525", alt: "The handwritten recipe for " + r.title + (scans.length > 1 ? ", page " + (i + 1) + " of " + scans.length : "") });
-    img.addEventListener("error", () => img.replaceWith(h("p", { class: "quiet" }, "This page did not load. Close the note and open it again when there is a signal.")));
-    return img;
-  };
-  const btn = h("button", { type: "button", "aria-expanded": "false" }, "See the original note");
-  const box = h("section", { class: "original" }, btn, pages);
-  btn.addEventListener("click", () => {
-    const open = pages.hidden;
-    pages.hidden = !open;
-    pages.replaceChildren(...(open ? scans.map(page) : []));
-    btn.setAttribute("aria-expanded", String(open));
-    btn.textContent = open ? "Close the original note" : "See the original note";
-    if (open) box.scrollIntoView({ block: "start" });
-  });
-  return box;
-}
-
-// The handwritten page or pages the recipe came from, across the foot of it on the recipe's own colour.
-function handwritten(r, data, tone) {
-  const scans = scanHrefs(r);
-  if (!scans.length) return null;
-  const pages = scans.map((src, i) => handPage(src, "The handwritten recipe for " + r.title + (scans.length > 1 ? ", page " + (i + 1) + " of " + scans.length : ""), data));
-  const box = h("section", { class: "hand bleed", "data-tone": tone, "aria-label": "The handwritten recipe" }, pages);
-  // no signal and never seen before: the page is left out, and with none left so is its colour
-  pages.forEach((img) => img.addEventListener("error", () => { img.remove(); if (!box.querySelector("img")) box.remove(); }));
-  return box;
-}
-
-// The photographs that go with no one step, after the last of them: in threes, one across, then a large one with a small
-// one beside it. What is over comes first: one goes across, two are a pair.
-function plated(shots) {
-  const over = shots.length % 3;
-  return shots.map((p, i) => {
-    const img = photo(p);
-    img.className = ["across", "large", "small"][i < over ? i + over - 1 : (i - over) % 3];
-    return img;
-  });
+// What stands beside the words in a computer window: the notebook page first, then a photograph and a page by turns, for as
+// far down as the words go. What is over goes across under them, and one page alone never does: it would fill the screen.
+function besideWords(r, hands, shots) {
+  const all = [hands[0], shots[0], hands[1], ...shots.slice(1), ...hands.slice(2)].filter(Boolean);
+  const uses = r.uses || [], items = r.ingredients.flatMap((g) => g.items), lines = (words, wide) => Math.ceil(words.length / wide) || 1;
+  const words = r.steps.flatMap((g) => g.items).reduce((sum, s, n) => {
+    const taken = (uses[n] || []).reduce((m, i) => m + 10 + 25 * lines(ingredientText(items[i]), 20), 0);
+    return sum + 26 + Math.max(taken, 42 + 26 * lines(s, 42));
+  }, 130);
+  const tall = (x) => 40 + (hands.includes(x) ? 50 + 660 * x.end : 540);
+  let n = 0, down = 0;
+  while (n < all.length && (n === 0 || down + tall(all[n]) * 0.6 < words)) { down += tall(all[n]); n += 1; }
+  if (all.length - n === 1 && hands.includes(all[n])) n += 1;
+  return [all.slice(0, n), all.slice(n)];
 }
 
 export function recipe(app, data, route) {
@@ -163,27 +129,29 @@ export function recipe(app, data, route) {
   }
   document.title = r.title + " | " + SITE_TITLE;
 
+  const tone = toneOf(drawingOf(r));
   const wake = wakeSwitch();
-  const shots = photosOf(r), isNew = NEW_LAYOUT.has(r.id);
-  const cols = recipeColumns(r, { besideSteps: wake.el, shotOf: (n) => {
-    const with_ = shots.slice(1).filter((p) => isNew && p.step === n);
-    return with_.length ? h("div", { class: "step-photo" }, with_.map((p) => photo(p))) : null;
-  } });
+  const cols = recipeColumns(r, { besideSteps: wake.el });
   const left = cols.querySelector(".left");
   const list = left.querySelector(".ingredients");
   const fold = left.querySelector(".everything"); // the cookbook layout: the whole list is folded away above the steps
-  if (!fold) left.classList.add("sticky");
 
+  // over the steps: the whole list and the way onto the shopping list, side by side. The picker opens in their place, so
+  // there is one list of ingredients on the page at a time.
   let picker = null;
-  const shop = h("button", { type: "button", "aria-expanded": "false", onclick: () => {
+  const need = h("div", { class: "need" });
+  const shop = h("button", { type: "button", class: "to-shop", "aria-expanded": "false", onclick: () => {
     const open = !picker;
     shop.setAttribute("aria-expanded", String(open));
     if (picker) { picker.remove(); picker = null; }
     else { picker = shoppingPicker(r, () => { shop.click(); shop.focus(); }); left.append(picker); }
-    if (fold) fold.hidden = open;
-    list.hidden = open || Boolean(fold && fold.querySelector("[aria-expanded=false]")); // one list of ingredients on the page at a time
-    if (open) picker.scrollIntoView({ block: "nearest" });
-  } }, h("span", {}, "Add to ", h("span", { class: "offscreen" }, "shopping "), "list")); // short, so the four fit one row on a phone
+    need.hidden = open;
+    list.hidden = open || Boolean(fold && fold.querySelector("[aria-expanded=false]"));
+    if (open) { picker.scrollIntoView({ block: "nearest" }); picker.focus({ preventScroll: true }); } // the button pressed has gone
+  } }, "Add to shopping list");
+  need.append(fold || list.querySelector("h2"), shop);
+  left.prepend(need);
+  if (!fold && !photosOf(r).length && !scanHrefs(r).length) left.classList.add("sticky"); // with no pictures it has a column to itself
   const planIt = h("button", { type: "button", onclick: () => {
     state.setPlan(addToPlan(state.plan(), r.id));
     location.hash = "#/prep";
@@ -215,8 +183,7 @@ export function recipe(app, data, route) {
   suggestBtn.addEventListener("click", () => toggle(suggestBtn, (close) => suggestPanel(r, close)));
   const github = state.admin() ? sourceEditHref(r) : "";
 
-  // his own recipe: its file, and Delete, answered in a line of their own right under the things to do with
-  // it (in a wide window that is the column beside the title, under the links that were pressed)
+  // his own recipe: its file, and Delete, answered in a line of their own right under the links that were pressed
   const status = statusLine();
   const copyHost = h("div", {});
   const askHost = h("div", {});
@@ -261,38 +228,41 @@ export function recipe(app, data, route) {
   // one of his own recipes is on this device alone: its link would open nothing for anyone else, its recipe file does
   const [share, shareSaid] = file ? [null, null] : shareButton(r.title, "r/" + r.id + "/");
 
-  const actions = h("div", { class: "actions" },
-    h("div", { class: "row main" }, starButton(r, { withText: true }), share, shop, planIt),
-    h("div", { class: "row minor" },
-      h("button", { type: "button", class: "linklike", onclick: () => window.print() }, "Print"),
-      pdf ? h("a", { href: pdf, target: "_blank", rel: "noopener" }, "Tablet PDF") : null,
-      cardBtn,
-      h("a", { href: "#/cookin?dish=" + r.id }, "We cooked this"),
-      suggestBtn,
-      github ? h("a", { href: github, target: "_blank", rel: "noopener" }, "Edit on GitHub") : null,
-      ownActions));
+  const arrived = statusLine();
+  arrived.textContent = takeWord() || ""; // "Added to your recipes", left by Draft
 
-  status.textContent = takeWord() || ""; // "Added to your recipes", left by Draft
-  app.className = "recipe";
-  const tone = toneOf(drawingOf(r)), last = plated(shots.slice(1).filter((p) => p.step === undefined));
+  // Version A, which Cody picked on Dec 27, 2026: in a computer window the words are on the left and the pictures on the
+  // right, two even columns from the title down. On a phone it is one column: the title and the best photograph on the
+  // recipe's color, the steps, the handwritten page, the other photographs, and last what else there is to do.
+  const shots = photosOf(r), lead = shots[0], scans = scanHrefs(r);
+  const hands = scans.map((src, i) => {
+    const alt = "The handwritten recipe for " + r.title + (scans.length > 1 ? ", page " + (i + 1) + " of " + scans.length : "");
+    const img = handPage(src, alt, data, { ink: true }), box = h("div", { class: "hand", "data-tone": tone }, img);
+    // no signal and never seen before: the page is left out, and so is its color
+    img.addEventListener("error", () => { if (img.dataset.ink !== "true") box.remove(); });
+    box.end = img.end;
+    return box;
+  });
+  const [side, more] = besideWords(r, hands, shots.slice(1).map((p) => h("div", { class: "shot" }, photo(p))));
+  app.className = "recipe" + (lead ? "" : scans.length ? " no-lead" : " no-pictures");
   wear(tone);
-  if (!isNew) {
-    put(app,
-      h("div", { class: "recipe-top bleed", "data-tone": tone }, art(drawingOf(r)), h("header", { class: "recipe-head" }, recipeHead(r), ownLines(r, data, askDelete)), actions, file ? said : shareSaid),
-      extra,
-      shots.length ? h("div", { class: "recipe-photo-was" }, photo(shots[0], false)) : null,
-      cols,
-      shots.length > 1 ? h("div", { class: "recipe-photos-was" }, shots.slice(1).map((p) => photo(p))) : null,
-      originalNote(r));
-    return () => wake.stop();
-  }
   put(app,
-    h("div", { class: "recipe-top bleed", "data-tone": tone }, art(drawingOf(r)), h("header", { class: "recipe-head" }, recipeHead(r), ownLines(r, data, askDelete)),
-      shots.length ? h("div", { class: "recipe-photo" + (shots[0].h > shots[0].w ? " tall" : "") }, photo(shots[0], false)) : null,
-      actions, file ? said : shareSaid),
-    extra,
-    cols,
-    last.length ? h("div", { class: "recipe-photos" }, last) : null,
-    handwritten(r, data, tone));
+    h("header", { class: "recipe-head bleed", "data-tone": tone }, recipeHead(r), ownLines(r, data, askDelete), file ? h("div", { class: "own-word" }, arrived) : null,
+      h("div", { class: "actions" }, h("div", { class: "row main" }, starButton(r, { withText: true }), share, planIt)), shareSaid),
+    h("div", { class: "recipe-art" }, art(drawingOf(r))),
+    lead ? h("div", { class: "recipe-lead" }, photo(lead, false)) : null,
+    h("div", { class: "recipe-words" }, cols),
+    side.length ? h("div", { class: "recipe-side" }, h("div", { class: "sticky" }, side)) : null,
+    more.length ? h("div", { class: "recipe-more of-" + Math.min(more.length, 4) }, more) : null,
+    h("div", { class: "recipe-end" },
+      h("div", { class: "actions" }, h("div", { class: "row minor" },
+        h("button", { type: "button", class: "linklike", onclick: () => window.print() }, "Print"),
+        pdf ? h("a", { href: pdf, target: "_blank", rel: "noopener" }, "Tablet PDF") : null,
+        cardBtn,
+        h("a", { href: "#/cookin?dish=" + r.id }, "We cooked this"),
+        suggestBtn,
+        github ? h("a", { href: github, target: "_blank", rel: "noopener" }, "Edit on GitHub") : null,
+        ownActions)),
+      file ? said : null, extra));
   return () => wake.stop();
 }

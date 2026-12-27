@@ -199,11 +199,6 @@
     "french-onion-soup": ["french-onion-soup"],
     "mapo-tofu": ["mapo-tofu"]
   },
-  "steps": {
-    "spicy-tuna-crispy-rice": {"rice-in-the-tray": "flatten with equal size baking sheet"},
-    "mashed-potatoes": {"mash-in-the-mixer": "Mix in cream and potatoes"},
-    "chimichurri": {"chimichurri": "in a bowl"}
-  },
   "chapters": {
     "Noods & Rice": ["pasta-drying-on-a-chair", "ravioli-being-filled", "rigatoni-off-the-kitchenaid", "fresh-pasta-and-olive-oil", "hanging-the-pasta"],
     "Veggies & Sides": ["knives-and-tomatoes", "fruit-on-the-table"],

@@ -367,13 +367,13 @@ try {
       check("recipe: and one tap on it crosses the step off", [struck(), style(box).backgroundImage, box.labels[0] === steps[1].querySelector("label")], [["none", "line-through", "none"], "none", true]);
       hit.click();
     }
-    check("recipe: in a computer window the ingredients start in the top third", $(".ingredients h2").getBoundingClientRect().top < 330, true);
+    check("recipe: in a computer window the ingredients start on the first screen, beside the steps", [$(".need h2").getBoundingClientRect().top < 560, $(".ingredients").getBoundingClientRect().right < $(".method").getBoundingClientRect().left], [true, true]);
     check("recipe: the ingredients column never scrolls inside itself", noInnerScroll($(".recipe .cols .left")), ["visible", true, true]);
     // a window shorter than the ingredient list
     frame.setAttribute("height", "500");
     await open("#/r/my--plain-thai");
     await until("the ingredients marked taller than the window", () => $(".recipe .cols .left").classList.contains("tall"));
-    win().scrollTo(0, 800);
+    win().scrollTo(0, 1100);
     await settled(() => Math.round($(".recipe .cols .left").getBoundingClientRect().bottom) === 500 - 16);
     const col = $(".recipe .cols .left").getBoundingClientRect();
     check("recipe: in a short window the ingredients ride up until their last line shows, then stay there beside the steps",
@@ -445,24 +445,27 @@ try {
     await open("#/r/larp-chicken-and-sticky-rice");
     await go("#/r/larp-chicken-and-sticky-rice", "recipe");
     check("recipe: no line calls its time a guess", [text($(".meta span")), /guess|change that in Prep/i.test(text($(".recipe-head") || $(".recipe")))], [timeFacts(larp).ready + ".", false]);
-    await go("#/r/latkes", "recipe");
-    check("recipe: its best photo is above the ingredients and the others are after the steps",
-      [$$(".recipe-photo-was img, .recipe .beside, .recipe-photos-was img").map((x) => x.getAttribute("src") || "steps"), !!$(".recipe-photos-was ~ .original")], [["photos/latkes.webp", "steps", "photos/latkes-up-close.webp"], !!$(".original")]);
-    await go("#/r/charred-sprouts-with-bacon-and-dates", "recipe");
-    check("recipe: its best photo is in its color, the others after the steps, and the handwritten page last",
-      [$$(".recipe-photo img, .recipe .beside, .step-photo img, .recipe-photos img, .hand").map((x) => x.getAttribute("src") || x.classList[0]), $(".recipe-top .recipe-photo img").getAttribute("src"), $(".recipe").lastElementChild.className],
-      [["photos/sprouts-in-the-pan.webp", "beside", "photos/steak-sprouts-and-mash.webp", "hand"], "photos/sprouts-in-the-pan.webp", "hand bleed"]);
+    // the page Cody picked: words on the left, pictures on the right, on the recipe's color
+    const shown = () => $$(".recipe-lead img, .recipe-words, .recipe-side img, .recipe-more img").map((x) => x.getAttribute("src") || "words");
+    const at = (x) => $(x).getBoundingClientRect(), even = () => [at(".recipe-lead"), at(".recipe-side")].every((b) => Math.round(b.left) > Math.round(at(".recipe-words").right) && Math.abs(b.width - at(".recipe-words").width) < 1);
+    await go("#/r/mashed-potatoes", "recipe");
+    check("recipe: the best photo is beside the title, and the handwritten page and the next photo are beside the steps, in two even columns",
+      [shown(), even(), at(".recipe-lead").top < at(".recipe-title").top, $(".recipe-art .art") !== null, styleOf($(".hand")).backgroundColor === "rgb(230, 203, 166)"],
+      [["photos/prime-rib-plate.webp", "words", "ink/mashed-potatoes-1.webp", "photos/mash-in-the-mixer.webp"], true, true, true, true]);
+    win().scrollTo(0, 900);
+    await settled(() => at(".recipe-side > .sticky").bottom > at(".recipe-lead").bottom);
+    check("recipe: scrolled down, the pictures keep to their own column, never over the photo above it", [at(".recipe-side > .sticky").top >= at(".recipe-side").top, at(".recipe-side > .sticky").bottom <= at(".recipe-side").bottom], [true, true]);
+    win().scrollTo(0, 0);
     await go("#/r/spicy-tuna-crispy-rice", "recipe");
-    const tray = $(".step-photo").closest("li");
-    check("recipe: a photo that shows a step stands under that step, and the rest come after them all, one across, then a large and a small",
-      [$$(".step-photo").length, text(tray.querySelector(".step-line")).includes("flatten with equal size baking sheet"), $(".step-photo img").getAttribute("src"), $$(".recipe-photos img").map((x) => x.className)],
-      [1, true, "photos/rice-in-the-tray.webp", ["across", "large", "small"]]);
-    check("recipe: no photo is wider than the page lets it be", [app().scrollWidth <= win().innerWidth, $$(".recipe-photos img").every((x) => x.getBoundingClientRect().width > 40)], [true, true]);
+    const tuna = data.recipes.find((x) => x.id === "spicy-tuna-crispy-rice"), everyOne = [...tuna.photos.map((p) => p.src), "words", ...tuna.scans.map((x) => x.replace("notes/", "ink/"))].sort();
+    check("recipe: with more pictures than words, the last ones go across under them, and every one is there once",
+      [[...shown()].sort(), $$(".recipe-more img").length, at(".recipe-more").top >= at(".recipe-words").bottom, app().scrollWidth <= win().innerWidth], [everyOne, 2, true, true]);
     const noShot = data.recipes.find((x) => !x.photos && x.scans), nothing = data.recipes.find((x) => !x.photos && !x.scans);
     await go("#/r/" + noShot.id, "recipe");
-    const bare = [$$(".recipe-photo-was, .step-photo, .recipe-photos-was").length, $$(".original").length];
+    check("recipe: with no photo yet, its drawing stands where the photo would, and its page is beside the steps",
+      [$(".recipe-lead"), at(".recipe-art").left > at(".recipe-head").right, shown()], [null, true, ["words", ...noShot.scans.map((x) => x.replace("notes/", "ink/"))]]);
     await go("#/r/" + nothing.id, "recipe");
-    check("recipe: one with no photo has only its page, and one with neither has neither", [bare, $$(".recipe-photo-was, .recipe-photos-was, .original, .hand").length], [[0, 1], 0]);
+    check("recipe: with neither, there is no empty column beside the steps", [shown(), $(".recipe-side"), Math.round(at(".recipe-words").width) === Math.round(at(".recipe-end").width)], [["words"], null, true]);
     await go("#/r/no-such-recipe", "recipe");
     check("recipe: an unknown id is said plainly", text($("#app p")), "That recipe is not here.");
     await go("#/nowhere", "missing");
@@ -659,7 +662,7 @@ try {
     check("shopping: joke lines are never offered", text($(".panel")).includes("drummers"), false);
     check("shopping: a tick in the picker does not cross the line out", win().getComputedStyle($(".panel ul.ing input:checked + span")).textDecorationLine, "none");
     check("shopping: the picker takes the place of the ingredient list, so there is one list on the page, not two",
-      [$(".panel").parentElement === $(".recipe .beside .left"), $(".ingredients").hidden && $(".everything").hidden, $$("ul.ing").filter((u) => u.getClientRects().length).length], [true, true, 1]);
+      [$(".panel").parentElement === $(".recipe .beside .left"), $(".ingredients").hidden && $(".need").hidden, $$("ul.ing").filter((u) => u.getClientRects().length).length], [true, true, 1]);
     boxes[0].click();
     check("shopping: unticking counts down", text($(".panel button.primary")), "Add " + (real.length - 1) + " to the shopping list");
     $(".panel button.primary").click();
@@ -668,7 +671,7 @@ try {
     $(".panel button.primary").click();
     check("shopping: adding the same again does not double it", text($(".panel .status")), (real.length - 1) + " were already on the list. See the shopping list");
     button("Close").click();
-    check("shopping: closing the picker brings the folded list back as it was", [$(".panel"), $(".everything").hidden, $(".ingredients").hidden, button("Add to shopping list").getAttribute("aria-expanded")], [null, false, true, "false"]);
+    check("shopping: closing the picker brings the folded list back as it was", [$(".panel"), $(".need").hidden, $(".ingredients").hidden, button("Add to shopping list").getAttribute("aria-expanded")], [null, false, true, "false"]);
     $(".everything button").click();
     button("Add to shopping list").click();
     const during = $(".ingredients").hidden;
@@ -1366,7 +1369,7 @@ try {
     const planIds = () => kept("plan", { items: [] }).items.map((x) => x.id);
     const shopNames = () => kept("shopping", []).map((x) => x.name);
     const draftTitles = () => kept("drafts", []).map((d) => d.fields.title);
-    const said = () => text($(".own-said .status"));
+    const said = () => text($(".own-said .status")), arrived = () => text($(".recipe-head .own-word .status"));
     const finishSaid = () => text($(".finish .status"));
     const ownRow = (href) => $$("ul.rows li").find((li) => li.querySelector(".row-link").getAttribute("href") === href) || null;
     const onPage = (hash) => until("the page " + hash, () => app().dataset.page === "recipe" && app().dataset.hash === hash);
@@ -1410,7 +1413,7 @@ try {
       await onPage("#/r/my--test-toast");
       const toast = mineNow()[0];
       check("yours: added, it opens on its own page, which says so and says where it is kept",
-        [win().location.hash, text($("h1")), said(), text($(".recipe-head .meta .yours")), text($(".own-line"))],
+        [win().location.hash, text($("h1")), arrived(), text($(".recipe-head .meta .yours")), text($(".own-line"))],
         ["#/r/my--test-toast", "Test Toast", "Added to your recipes. It is in Browse now, marked Yours.", "Yours",
           "This recipe is yours, not part of the cookbook. It is kept on this device, and a browser can clear what a site keeps, so the recipe file is the copy that lasts."]);
       check("yours: it is kept as a recipe file at an address of its own, and the draft it came from is gone",
@@ -1481,7 +1484,7 @@ try {
       button("Save changes").click();
       await onPage("#/r/my--test-toast");
       check("yours: saved, the page shows the change and says which version it is now; the star stays and the draft goes",
-        [said(), $$("ol.steps li").map(text), mineIds(), mineNow()[0].version, mineNow()[0].created === toast.created, starsNow().includes("my--test-toast"),
+        [arrived(), $$("ol.steps li").map(text), mineIds(), mineNow()[0].version, mineNow()[0].created === toast.created, starsNow().includes("my--test-toast"),
           kept("drafts", []).some((d) => d.origin && d.origin.id === "my--test-toast")],
         ["Saved your changes. This is version 2.", ["Toast the bread.", "Butter it well."], ["my--test-toast"], 2, true, true, false]);
 
@@ -1507,7 +1510,7 @@ try {
         ["Test Toast was changed again on this device while the question was open. Save this draft over that change too?", "Don't save", 4, "3 people", "draft"]);
       button("Yes, save over it").click();
       await onPage("#/r/my--test-toast");
-      check("yours: saved over it, it is the version after the one kept now, never a number already used", [said(), mineNow()[0].version, mineNow()[0].notes, "yield" in mineNow()[0]],
+      check("yours: saved over it, it is the version after the one kept now, never a number already used", [arrived(), mineNow()[0].version, mineNow()[0].notes, "yield" in mineNow()[0]],
         ["Saved your changes. This is version 5.", 5, ["Eat it hot."], false]);
 
       // the same title again: never over the one he has
@@ -1538,8 +1541,8 @@ try {
       check("yours: Delete asks first, inside the page, with the keyboard on Keep it",
         [text($(".own-said .ask-q")), text(focused())],
         ["Delete Test Toast from this device? It comes off Saved and out of the meal plan. Things from it on the shopping list stay. Without its recipe file it is gone for good.", "Keep it"]);
-      const asked = $(".own-said .ask").getBoundingClientRect(), things = $(".actions").getBoundingClientRect(), links = $(".row.minor").getBoundingClientRect();
-      check("yours: in a wide window the question opens in the column of the links, right under them, and the title's column keeps its width",
+      const asked = $(".own-said .ask").getBoundingClientRect(), things = $(".recipe-end").getBoundingClientRect(), links = $(".row.minor").getBoundingClientRect();
+      check("yours: in a wide window the question opens right under the links, and the title keeps its width",
         [win().innerWidth >= 1200, asked.left >= things.left - 1, asked.right <= things.right + 1, asked.top >= links.bottom - 1 && asked.top - links.bottom < 40,
           Math.abs($(".recipe-head").getBoundingClientRect().width - headWide) < 1],
         [true, true, true, true, true]);
@@ -1569,7 +1572,7 @@ try {
       check("yours: Download recipe file hands over a file the cookbook can take as it is",
         [said(), dlName, dl.id, ["own", "_words", "pdf", "base"].filter((k) => k in dl), dl.title, dlWords.endsWith("}\n")],
         ["Downloaded test-toast-2.json. Look in Downloads.", "test-toast-2.json", "test-toast-2", [], "Test Toast", true]);
-      check("yours: in a wide window what it says opens under the links too", $(".own-said .status").getBoundingClientRect().left >= $(".actions").getBoundingClientRect().left - 1, true);
+      { const word = $(".own-said .status").getBoundingClientRect(), links = $(".row.minor").getBoundingClientRect(); check("yours: in a wide window what it says opens under the links too", [word.left >= links.left - 1, word.top >= links.bottom - 1 && word.top - links.bottom < 40], [true, true]); }
       let copied = null;
       win().navigator.clipboard.writeText = async (t) => { copied = t; };
       button("Copy recipe file").click();
@@ -1717,7 +1720,7 @@ try {
       button("Add to your recipes").click();
       await onPage("#/r/my--pad-thai-baby");
       check("yours: a changed copy is kept beside the cookbook's as his version, and its page links to the cookbook's",
-        [said(), $$(".own-line").map(text)[1], $$(".own-line a").map((a) => a.getAttribute("href")), mineNow()[0].base, mineNow()[0].version, text($("h1"))],
+        [arrived(), $$(".own-line").map(text)[1], $$(".own-line a").map((a) => a.getAttribute("href")), mineNow()[0].base, mineNow()[0].version, text($("h1"))],
         ["Added to your recipes. It is in Browse now, marked Yours.", "It is your version of " + padThai.title + ", which is in the cookbook.", ["#/r/pad-thai-baby"], padThai.id,
           padThai.version + 1, padThai.title]);
       await go("#/r/pad-thai-baby", "recipe");
@@ -1960,7 +1963,8 @@ try {
     button("Add to shopping list").click();
     $(".panel button.primary").click();
     button("Close").click();
-    check("phone: a recipe's four buttons sit in one row", [$$(".actions .row.main button").length, new Set($$(".actions .row.main button").map((b) => Math.round(b.getBoundingClientRect().top))).size, $(".actions .row.main").scrollWidth <= $(".actions .row.main").clientWidth], [4, 1, true]);
+    { const list = $(".to-shop").getBoundingClientRect(), row = $(".actions .row.main").getBoundingClientRect(); check("phone: the way onto the shopping list is right over the steps, as wide as the page", [Math.round(list.width) === Math.round(row.width), list.height >= 43.5, list.bottom < $(".method").getBoundingClientRect().top], [true, true, true]); }
+    check("phone: a recipe's three buttons sit in one row", [$$(".actions .row.main button").length, new Set($$(".actions .row.main button").map((b) => Math.round(b.getBoundingClientRect().top))).size, $(".actions .row.main").scrollWidth <= $(".actions .row.main").clientWidth], [3, 1, true]);
     button("Plan a meal").click();
     await until("the prep page", () => app().dataset.page === "prep");
     await go("#/shopping", "shopping");
@@ -2046,42 +2050,30 @@ try {
       ["fixed", 844, 390, ["Draft", "Shopping", "Prep", "Cookin'", "Saved", "Browse"]]);
   });
 
-  await flow("the original note at the foot of a recipe", async () => {
-    wipe();
-    const r = data.recipes.find((x) => (x.scans || []).length > 1 && x.id !== "spicy-tuna-crispy-rice");
-    await open("#/r/" + r.id);
-    const pics = () => $$(".original-pages img");
-    const all = $$(".recipe > *");
-    check("original note: a button at the very foot of the recipe, closed, with no picture asked for", [all[all.length - 1].className, button("See the original note").getAttribute("aria-expanded"), pics().length], ["original", "false", 0]);
-    button("See the original note").click();
-    await until("the scans", () => pics().length === r.scans.length && pics().every((i) => i.complete && i.naturalWidth > 0), 8000);
-    check("original note: opens every page in order, each at its real shape", [pics().map((i) => i.getAttribute("src")), pics().every((i) => i.naturalWidth === 1100 && i.naturalHeight === 1525), pics()[1].alt],
-      [r.scans, true, "The handwritten recipe for " + r.title + ", page 2 of " + r.scans.length]);
-    check("original note: the pages fit the screen", app().scrollWidth <= app().clientWidth, true);
-    audit("original note open");
-    button("Close the original note").click();
-    check("original note: the same button puts it away", [pics().length, styleOf($(".original-pages")).display, button("See the original note").getAttribute("aria-expanded")], [0, "none", "false"]);
-    const none = data.recipes.find((x) => !x.scans);
-    await go("#/r/" + none.id, "recipe");
-    check("original note: a recipe with no scan has no button", $(".original"), null);
-  });
-
-  await flow("the handwritten page at the foot of a recipe", async () => {
+  await flow("the handwritten page of a recipe", async () => {
     wipe();
     const r = data.recipes.find((x) => x.id === "spicy-tuna-crispy-rice");
     await open("#/r/" + r.id);
-    const pics = () => $$(".hand img");
-    check("handwritten page: every one, in order, each saying what it is", [pics().map((i) => i.getAttribute("src")), pics()[1].alt], [r.scans, "The handwritten recipe for " + r.title + ", page 2 of " + r.scans.length]);
+    const pics = () => $$(".hand img"), inks = r.scans.map((x) => x.replace("notes/", "ink/"));
+    check("handwritten page: every one, in order, each saying what it is", [pics().map((i) => i.getAttribute("src")), pics()[1].alt], [inks, "The handwritten recipe for " + r.title + ", page 2 of " + r.scans.length]);
     pics().forEach((i) => { i.loading = "eager"; });
-    await until("the scans", () => pics().every((i) => i.complete && i.naturalWidth > 0), 8000);
-    check("handwritten page: down to its last line of writing, with none of it squeezed", pics().map((i) => {
-      const { width, height } = i.getBoundingClientRect(), end = data.ends[i.getAttribute("src")] || 1;
+    await until("the pages", () => pics().every((i) => i.complete && i.naturalWidth > 0), 8000);
+    const shape = () => pics().map((i) => {
+      const { width, height } = i.getBoundingClientRect(), end = data.ends[i.getAttribute("src").replace("ink/", "notes/")] || 1;
       return [i.naturalWidth, i.naturalHeight, Math.abs(height / width - (1525 * end) / 1100) < 0.02];
-    }), r.scans.map(() => [1100, 1525, true]));
-    check("handwritten page: on the recipe's own color, and it fits the screen", [$(".hand").dataset.tone, app().scrollWidth <= app().clientWidth], [$(".recipe-top").dataset.tone, true]);
+    });
+    check("handwritten page: down to its last line of writing, with none of it squeezed", shape(), r.scans.map(() => [1100, 1525, true]));
+    check("handwritten page: on the recipe's own color, and it fits the screen", [$$(".hand").map((x) => x.dataset.tone), app().scrollWidth <= app().clientWidth], [r.scans.map(() => $(".recipe-head").dataset.tone), true]);
     audit("handwritten page");
-    pics().forEach((i) => i.dispatchEvent(new (win().Event)("error")));
+    const fails = () => pics().forEach((i) => i.dispatchEvent(new (win().Event)("error")));
+    fails();
+    await until("the photographed pages", () => pics().every((i) => i.getAttribute("src").startsWith("notes/") && i.complete && i.naturalWidth > 0), 8000);
+    check("handwritten page: where the writing alone never comes, the page itself is shown, the same shape", [pics().map((i) => i.getAttribute("src")), shape()], [r.scans, r.scans.map(() => [1100, 1525, true])]);
+    fails();
     check("handwritten page: with none that load, nothing is left of it", $(".hand"), null);
+    const none = data.recipes.find((x) => !x.scans);
+    await go("#/r/" + none.id, "recipe");
+    check("handwritten page: a recipe with no page leaves no room for one", $(".hand"), null);
   });
 
   await flow("note card, suggestions, the journal and admin", async () => {
