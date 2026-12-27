@@ -168,6 +168,11 @@
     "turkish-eggs-in-a-bowl": {
       "alt": "Turkish eggs in a wide stoneware bowl: poached eggs on yogurt with chili butter, yellow tomatoes, dill and a slice of bread",
       "size": [768, 865]
+    },
+    "brooke-and-the-soup-crocks": {
+      "alt": "Brooke giving the camera the finger in the kitchen, with the soup crocks on the counter behind her",
+      "size": [720, 922],
+      "dish": false
     }
   },
   "recipes": {
@@ -195,6 +200,7 @@
     "Sauce": ["sauce-spoons"]
   },
   "days": {
-    "2025-12-25": ["christmas-groceries"]
+    "2025-12-25": ["christmas-groceries"],
+    "2026-01-11": ["brooke-and-the-soup-crocks"]
   }
 }
