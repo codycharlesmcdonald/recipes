@@ -40,7 +40,7 @@ NAMES = {
     "yogurt": "greek yogurt",
     "stock": "stock|chicken stock|beef stock|vegetable stock|low-sodium chicken broth|chicken broth",
     "wine": "red wine|chablis|pinot|dry white wine|dry italian white wine|pinot gris|pinot noir",
-    "olive oil": "evoo|nice evoo|good evoo|olive oil|olive oil (evoo)|shallot oil",
+    "olive oil": "extra virgin olive oil|nice extra virgin olive oil|good extra virgin olive oil|evoo|nice evoo|good evoo|olive oil|olive oil (evoo)|shallot oil",
     "oil": "neutral oil|vegetable oil|veg oil|veggie oil|canola oil|avocado oil|fry oil|canola or neutral oil|toasted sesame oil|oil",
     "butter": "butter|salted butter|unsalted butter|salted irish butter",
     "lard": "pork lard|lard",

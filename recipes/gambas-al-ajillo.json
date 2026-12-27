@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "gambas-al-ajillo",
-  "version": 3,
+  "version": 4,
   "created": "2026-12-25T21:07:00Z",
-  "updated": "2026-12-27T08:25:00Z",
+  "updated": "2026-12-27T10:23:00Z",
   "title": "Gambas al Ajillo",
   "section": "Bites",
   "total_minutes": 75,
@@ -28,7 +28,7 @@
         {
           "qty": "1",
           "unit": "cup",
-          "name": "good EVOO",
+          "name": "good extra virgin olive oil",
           "note": ""
         },
         {

@@ -685,6 +685,7 @@ check("search: a same-day recipe is not found by them", ["2 day", "two day", "da
 check("search: the word recipe leaves the list as it was, tagged or not", [finds(beans(2), "recipe"), finds(beans(undefined), "recipes"), narrow(data.recipes, { query: "recipe" }).length], [true, true, data.recipes.length]);
 check("search on the real recipes: 2 day, 2-day, two day and the tag typed whole each find the larp",
   ["2 day", "2-day", "two day", "2-day recipe"].map((q) => narrow(data.recipes, { query: q }).some((x) => x.id === larp.id)), Array(4).fill(true));
+check("search: the oil is written out for a guest, and EVOO still finds it", (() => { const r = { title: "Dressing", ingredients: [{ items: [{ name: "nice extra virgin olive oil" }] }], steps: [] }, plain = { ...r, ingredients: [{ items: [{ name: "olive oil" }] }] }; return [finds(r, "evoo"), finds(r, "olive oil"), finds(plain, "evoo")]; })(), [true, true, false]);
 check("search: a word that is only in a step finds nothing, because steps are not searched",
   finds({ ...beans(2), steps: [{ section: "", items: ["Soak the beans overnight."] }] }, "overnight"), false);
 

@@ -521,6 +521,13 @@ class Beside(unittest.TestCase):
                 json.dump(book, fh)
             return build.beside(root, [r]), r.get("uses")
 
+    def test_the_oil_is_written_out_in_every_list(self):
+        # Cody, Dec 27, 2026: not everybody knows what EVOO means in a list of ingredients. In the steps it can stay.
+        for path in glob.glob(os.path.join(ROOT, "recipes", "*.json")):
+            with open(path, encoding="utf-8") as fh:
+                items = [i for g in json.load(fh)["ingredients"] for i in g["items"]]
+            self.assertFalse([i for i in items if "evoo" in json.dumps(i).lower()], path)
+
     def test_no_ingredient_stands_in_a_list_without_a_step(self):
         # Cody, Dec 27, 2026: "Don't leave an ingredient in without tying it to a step." An aside is a joke, and not one.
         with open(os.path.join(ROOT, "docs", "wholefameats", "data", "recipes.json"), encoding="utf-8") as fh:

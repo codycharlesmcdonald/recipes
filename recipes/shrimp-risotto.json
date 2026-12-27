@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "shrimp-risotto",
-  "version": 3,
+  "version": 4,
   "created": "2026-12-25T19:30:00Z",
-  "updated": "2026-12-27T08:27:00Z",
+  "updated": "2026-12-27T10:23:00Z",
   "title": "Shrimp Risotto",
   "section": "Noods & Rice",
   "total_minutes": 60,
@@ -59,7 +59,7 @@
         {
           "qty": "",
           "unit": "",
-          "name": "EVOO",
+          "name": "extra virgin olive oil",
           "note": ""
         },
         {

@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "leek-tarte-and-dough",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-27T07:46:00Z",
-  "updated": "2026-12-27T07:46:00Z",
+  "updated": "2026-12-27T10:23:00Z",
   "title": "Leek Tarte & Dough",
   "section": "Bites",
   "total_minutes": 135,
@@ -36,7 +36,7 @@
         {
           "qty": "1/4",
           "unit": "cup",
-          "name": "EVOO",
+          "name": "extra virgin olive oil",
           "note": ""
         },
         {
@@ -59,7 +59,7 @@
         {
           "qty": "",
           "unit": "",
-          "name": "EVOO",
+          "name": "extra virgin olive oil",
           "note": ""
         },
         {

@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "hot-italian-mushroom-rigatoni",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-25T21:07:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-27T10:23:00Z",
   "title": "Hot Italian Mushroom Rigatoni",
   "section": "Noods & Rice",
   "total_minutes": 45,
@@ -28,7 +28,7 @@
         {
           "qty": "",
           "unit": "",
-          "name": "EVOO",
+          "name": "extra virgin olive oil",
           "note": ""
         },
         {

@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "halibut-crudo",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-25T21:07:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-27T10:23:00Z",
   "title": "Halibut Crudo",
   "section": "Bites",
   "total_minutes": 30,
@@ -28,7 +28,7 @@
         {
           "qty": "1 1/2",
           "unit": "tablespoons",
-          "name": "EVOO",
+          "name": "extra virgin olive oil",
           "note": "the nice one"
         },
         {

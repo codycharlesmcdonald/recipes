@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "chicken-parm",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-25T19:30:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-27T10:23:00Z",
   "title": "Chicken Parm",
   "section": "Proteins",
   "total_minutes": 60,
@@ -40,7 +40,7 @@
         {
           "qty": "",
           "unit": "",
-          "name": "EVOO",
+          "name": "extra virgin olive oil",
           "note": ""
         }
       ]

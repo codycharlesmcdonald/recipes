@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "larp-chicken-and-sticky-rice",
-  "version": 3,
+  "version": 4,
   "created": "2026-11-22T22:40:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-27T10:23:00Z",
   "title": "Larp Chicken & Sticky Rice",
   "section": "Proteins",
   "headnote": "This is my mom’s favorite Thai dish. It’s just really fuckin good. You do need a thai rice basket for this.",
@@ -80,7 +80,7 @@
         {
           "qty": "",
           "unit": "",
-          "name": "Rep pepper flakes",
+          "name": "red pepper flakes",
           "note": "to taste"
         }
       ]

@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "coq-au-vin",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-27T07:46:00Z",
-  "updated": "2026-12-27T07:46:00Z",
+  "updated": "2026-12-27T10:23:00Z",
   "title": "Coq au Vin",
   "section": "Proteins",
   "total_minutes": 90,
@@ -101,7 +101,7 @@
         {
           "qty": "1.5",
           "unit": "tablespoons",
-          "name": "EVOO",
+          "name": "extra virgin olive oil",
           "note": ""
         },
         {

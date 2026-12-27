@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "chicken-and-peaches-with-pan-sauce",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-25T19:30:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-27T10:23:00Z",
   "title": "Chicken & Peaches with Pan Sauce",
   "section": "Proteins",
   "total_minutes": 45,
@@ -30,7 +30,7 @@
         {
           "qty": "2",
           "unit": "tablespoons",
-          "name": "EVOO",
+          "name": "extra virgin olive oil",
           "note": ""
         },
         {

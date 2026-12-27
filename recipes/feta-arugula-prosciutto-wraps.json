@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "feta-arugula-prosciutto-wraps",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-25T19:30:00Z",
-  "updated": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-27T10:23:00Z",
   "title": "Feta Arugula Prosciutto Wraps",
   "section": "Sammies & Burgs",
   "total_minutes": 30,
@@ -47,7 +47,7 @@
         {
           "qty": "",
           "unit": "",
-          "name": "EVOO",
+          "name": "extra virgin olive oil",
           "note": ""
         },
         {

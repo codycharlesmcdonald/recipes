@@ -67,7 +67,7 @@ export function slug(title) {
 
 export function haystack(r) {
   const parts = [r.title, r.section || "", r.source || "", (r.tags || []).join(" ")];
-  for (const g of r.ingredients) for (const i of g.items) if (!i.aside) parts.push(i.name);
+  for (const g of r.ingredients) for (const i of g.items) if (!i.aside) parts.push(i.name, /extra virgin olive oil/i.test(i.name) ? "EVOO" : ""); // written out for a guest, still found by what Cody calls it
   // The tag's own words find a recipe that carries it: "2-day", "2 day", "2 days", "two day". They come from
   // the recipe's days and nothing else.
   const days = daysOf(r);
