@@ -6,8 +6,8 @@
    here, and the logic tests fail when it is out of date, so a change to any of those files changes this file
    too. The browser then fetches the new set in the background and this file checks it against VERSION before
    keeping any of it (a release landing part-way through would otherwise mix two), so a set is whole or not
-   there. The new version takes over the next time the site is opened, or from "Reload" on the line
-   js/install.js shows.
+   there. The new version takes over as soon as it is in when the page on show is untouched, else when a
+   page is turned, the next time the site is opened, or from "Reload" on the line js/install.js shows.
 
    The recipes (data/recipes.json) and the PDFs come from the network first, so a new recipe shows as soon as it
    is published, and from the copy kept here when there is no network, or after three seconds of a slow one.
@@ -15,7 +15,7 @@
 
    The site is never shown inside a frame. The tests show it in one, and the tests pages themselves, and both must
    see the files as they are on the server, so neither is answered from here. */
-const VERSION = "58738c7517e7";
+const VERSION = "f1a6a32dddd3";
 const SHELL = "wholefameats-shell-" + VERSION;
 const DATA = "wholefameats-data";
 const WAIT_MS = 3000;
@@ -106,9 +106,9 @@ self.addEventListener("activate", (ev) => {
     .then(() => self.clients.claim()));
 });
 
-// js/install.js asks for these. "skip-waiting": the person pressed Reload. "skip-waiting-if-alone": the site was
-// opened with this version waiting, so it takes over only if no other page of the site is open (one may be in
-// use); otherwise that page is told, and shows the Reload line instead.
+// js/install.js asks for these. "skip-waiting": the person pressed Reload. "skip-waiting-if-alone": nobody pressed
+// anything, so it takes over only if no other page of the site is open (one may be in use); otherwise the page
+// that asked is told, and shows the Reload line instead.
 self.addEventListener("message", (ev) => {
   if (ev.data === "skip-waiting") self.skipWaiting();
   if (ev.data === "skip-waiting-if-alone") {

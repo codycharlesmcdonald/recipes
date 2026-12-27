@@ -13,6 +13,9 @@ let ready = false; // a new version is waiting, or another page of the site has 
 let reloadOnChange = false; // this page asked for the new version, so it loads again once it takes over
 let asked = null; // the version that was already waiting when this page opened, asked to take over at once
 let onUpdate = null;
+let touched = false; // the page on show has been tapped or typed on since it opened, since a page was turned, or since coming back to it
+let byItself = false; // the version being asked for now is one nobody pressed Reload for
+let quiet = () => false; // app.js knows: would loading again lose anything that is on the page on show?
 let live = null; // where a screen reader hears that a new version is ready: on the page from the start, empty, so the words are heard when they come
 
 function tell() { for (const fn of waiting) fn(); }
@@ -44,10 +47,41 @@ function showLine() {
 function reloadNow() {
   const w = waitingWorker();
   if (!w) { location.reload(); return; }
-  if (reloadOnChange) return;
+  if (reloadOnChange && !byItself) return;
   reloadOnChange = true;
+  byItself = false;
   w.postMessage("skip-waiting");
   setTimeout(() => location.reload(), 10000);
+}
+
+// A new version, taken without being pressed for. Not while another page of the site is open (sw.js answers "not-alone"),
+// and not when it takes longer than ms: then the line shows instead.
+function takeOver(w, ms) {
+  asked = w;
+  reloadOnChange = true;
+  byItself = true;
+  touched = false;
+  w.postMessage("skip-waiting-if-alone");
+  setTimeout(() => {
+    // still not taking over (or a newer version came in over it): the line, and no loading again later
+    if (reloadOnChange && w.state !== "activating" && w.state !== "activated") { reloadOnChange = false; showLine(); }
+  }, ms);
+}
+
+// A new version came in while a page is on show. Untouched, at its top and with nothing on it to lose, the page loads
+// again from it by itself, so one ordinary reload is enough to see what is new (Cody, Dec 26, 2026, on a page that
+// would not refresh). Otherwise the line says so, and turning to another page brings it in.
+function cameIn(w) {
+  if (reloadOnChange) return;
+  if (!touched && window.scrollY < 200 && quiet()) takeOver(w, 4000); else showLine();
+}
+
+// app.js turned to another page of the site: nothing is half done on it yet, so a version that is ready comes in now.
+export function pageTurned() {
+  touched = false;
+  if (!ready || reloadOnChange || !state.keeping()) return;
+  const w = waitingWorker();
+  if (w) takeOver(w, 1500); else location.reload();
 }
 
 // Opened with a new version already waiting (fetched on an earlier visit): it takes over now, before anything
@@ -62,38 +96,39 @@ function takeOverAtStart(reg) {
   const w = reg.waiting;
   if (!w || w.state !== "installed" || !navigator.serviceWorker.controller) return;
   if (performance.now() > 3000) { showLine(); return; }
-  asked = w;
-  reloadOnChange = true;
-  w.postMessage("skip-waiting-if-alone");
-  setTimeout(() => {
-    // still not taking over (or a newer version came in over it): the line, and no loading again later
-    if (reloadOnChange && w.state !== "activating" && w.state !== "activated") { reloadOnChange = false; showLine(); }
-  }, Math.max(0, 4000 - performance.now()));
+  takeOver(w, Math.max(0, 4000 - performance.now()));
 }
 
 function watch(reg) {
   registration = reg;
   const sw = navigator.serviceWorker;
   // register() answers once any version being fetched as the page opened has finished: one waiting now, other
-  // than the one asked to take over at start-up, came in during this visit, and the line says so
+  // than the one asked to take over at start-up, came in during this visit
   const w = waitingWorker();
-  if (w && w !== asked && sw.controller) showLine();
+  if (w && w !== asked && sw.controller) cameIn(w);
   reg.addEventListener("updatefound", () => {
     const n = reg.installing;
-    if (n) n.addEventListener("statechange", () => { if (n.state === "installed" && sw.controller) showLine(); });
+    if (n) n.addEventListener("statechange", () => { if (n.state === "installed" && sw.controller) cameIn(n); });
   });
   // a home screen app can stay open for days, and the browser only looks for a new version when a page loads
-  let last = Date.now();
+  whenBack(() => { touched = false; reg.update().catch(() => {}); });
+}
+
+// Back to a page that was out of sight for a minute or more: another app was on show, or the phone was locked.
+export function whenBack(fn) {
+  let left = 0;
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState !== "visible" || Date.now() - last < 30 * 60 * 1000) return;
-    last = Date.now();
-    reg.update().catch(() => {});
+    if (document.visibilityState !== "visible") { left = Date.now(); return; }
+    if (left && Date.now() - left >= 60 * 1000) fn();
+    left = 0;
   });
 }
 
 // Set up once, at start-up: the offer can come before the home page is drawn.
-export function setUp() {
+export function setUp(nothingToLose) {
   listen();
+  quiet = nothingToLose;
+  for (const kind of ["pointerdown", "keydown", "input"]) document.addEventListener(kind, () => { touched = true; }, { capture: true, passive: true });
   // The worker is left out inside a frame (the page-by-page tests run the site in one), and browsers only allow
   // it on https or this computer, which is when navigator has it.
   if (!("serviceWorker" in navigator) || window.top !== window) return;
@@ -106,7 +141,8 @@ export function setUp() {
   let had = Boolean(sw.controller);
   sw.addEventListener("controllerchange", () => {
     if (!had) { had = true; return; }
-    if (reloadOnChange) location.reload(); else showLine();
+    // tapped or typed on in the moment between asking and now: what is on screen stays, and the line shows
+    if (reloadOnChange && !(byItself && touched)) location.reload(); else { reloadOnChange = false; showLine(); }
   });
   sw.addEventListener("message", (e) => {
     if (e.data !== "not-alone") return;

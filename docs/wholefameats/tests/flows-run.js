@@ -513,6 +513,39 @@ try {
     await open("#/");
   });
 
+  await flow("coming back to it", async () => {
+    // an app left open while a recipe was changed: out of sight, two minutes, and back
+    const asked = win().fetch, now = win().Date.now, NEW = "Pad Thai, Baby, Changed";
+    let served = 0;
+    const away = async (minutes) => {
+      let seen = "hidden";
+      Object.defineProperty(doc(), "visibilityState", { configurable: true, get: () => seen });
+      fire(doc(), "visibilitychange");
+      win().Date.now = () => now.call(win().Date) + minutes * 60000;
+      seen = "visible";
+      fire(doc(), "visibilitychange");
+      win().Date.now = now;
+      await sleep(60);
+    };
+    const release = () => { win().fetch = async (...a) => (String(a[0]).endsWith("data/recipes.json")
+      ? (served += 1, new Response(JSON.stringify({ ...data, recipes: data.recipes.map((r) => (r.id === "pad-thai-baby" ? { ...r, title: NEW } : r)) }))) : asked.apply(win(), a)); };
+    await open("#/browse?q=pad+thai+baby");
+    release();
+    await away(0.5);
+    check("back: after half a minute nothing is asked for", [served, rowTitles()], [0, [padThai.title]]);
+    await away(2);
+    check("back: after two minutes a list is drawn again with what was published since", [served, rowTitles(), win().location.hash], [1, [NEW], "#/browse?q=pad+thai+baby"]);
+    await open("#/r/pad-thai-baby");
+    $("ul.ing input").click();
+    served = 0;
+    release();
+    await away(2);
+    check("back: a recipe with something ticked stays as it was left, tick and all", [served, text($("h1")), $("ul.ing input").checked], [1, padThai.title, true]);
+    await go("#/browse?q=pad+thai+baby", "browse");
+    check("back: and the next page has what is new", rowTitles(), [NEW]);
+    await open("#/");
+  });
+
   await flow("shopping", async () => {
     await go("#/shopping", "shopping");
     check("shopping: a plain line when the list is empty", text($(".empty")).startsWith("Nothing on the list."), true);

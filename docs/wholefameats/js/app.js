@@ -1,10 +1,10 @@
 // Start-up and the addresses. Each page is drawn by its own module in pages/; the pure logic is in lib.js,
 // recipe-format.js, own.js, shopping-list.js and plan.js; what is kept on the device goes through store.js.
-import { h, watchSticky, takeWord } from "./dom.js";
+import { h, watchSticky, takeWord, wordLeft } from "./dom.js";
 import { haystack, parseRoute } from "./lib.js";
 import { wear } from "./art.js";
 import { joinData } from "./own.js";
-import { myRecipes, myRecipesNewer } from "./state.js";
+import { keeping, myRecipes, myRecipesNewer } from "./state.js";
 import { home, SITE_TITLE } from "./pages/home.js";
 import { browse } from "./pages/browse.js";
 import { saved } from "./pages/saved.js";
@@ -15,7 +15,7 @@ import { recipe } from "./pages/recipe.js";
 import { cookin } from "./pages/cookin.js";
 import { admin } from "./pages/admin.js";
 import { calendar } from "./pages/calendar.js";
-import { setUp as setUpInstall, updateLine, whenUpdate } from "./install.js";
+import { pageTurned, setUp as setUpInstall, updateLine, whenBack, whenUpdate } from "./install.js";
 
 const FONT = "https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap";
 
@@ -24,6 +24,7 @@ const PAGES = { home, browse, saved, shopping, prep, draft, recipe, cookin, admi
 // each page's own tone; Home and a recipe put on the tone of the dish they show
 const TONES = { browse: "butter", shopping: "mint", prep: "sky", cookin: "chili", saved: "bubblegum", draft: "lilac", calendar: "sage" };
 let data = null;
+let words = ""; // the recipes as they came, to tell when newer ones have
 let leave = null; // what the page on show wants done when it is left (the recipe page lets go of the screen lock)
 let unstick = null;
 let first = true;
@@ -73,25 +74,61 @@ function route() {
   first = false;
 }
 
+// The recipes as the server has them now, or as kept on the phone. True when they are not the ones held already.
+async function load() {
+  const res = await fetch("data/recipes.json", { cache: "no-cache" });
+  if (!res.ok) throw new Error("status " + res.status);
+  const got = await res.text();
+  if (got === words) return false;
+  const fresh = JSON.parse(got);
+  for (const r of fresh.recipes) r._words = haystack(r);
+  data = fresh;
+  words = got;
+  return true;
+}
+
+// Nothing on the page on show would be lost by drawing it again: a list, or a recipe with nothing ticked or opened on
+// it, with no half typed words, in a browser that keeps what the site saves.
+function nothingToLose() {
+  const at = document.activeElement;
+  if (!keeping() || (at && at.matches("input:not([type=checkbox], [type=radio]), textarea, select") && at.value)) return false;
+  if (["home", "browse", "saved", "calendar"].includes(app.dataset.page)) return true;
+  return app.dataset.page === "recipe" && !app.querySelector("input:checked, .panel, .recipe-extra > *, .own-ask > *, .original-pages > *");
+}
+
+function drawAgain() {
+  const y = window.scrollY;
+  route();
+  window.scrollTo(0, y);
+}
+
+// A home screen app can stay open for days. Coming back to it brings in the recipes published since: the page on show
+// is drawn again with them at the same place, or, when something on it would be lost, the next page has them.
+async function freshen() {
+  try { if (await load() && nothingToLose()) drawAgain(); } catch { /* no signal: what is here carries on */ }
+}
+
 async function start() {
+  const began = performance.now();
   try {
-    const res = await fetch("data/recipes.json", { cache: "no-cache" });
-    if (!res.ok) throw new Error("status " + res.status);
-    data = await res.json();
-    for (const r of data.recipes) r._words = haystack(r);
+    await load();
   } catch (e) {
     app.replaceChildren(h("p", {}, "The recipes did not load. Check the connection and reload."));
     return;
   }
   document.getElementById("skip").addEventListener("click", (e) => { e.preventDefault(); app.focus(); });
-  window.addEventListener("hashchange", route);
+  window.addEventListener("hashchange", () => {
+    const word = wordLeft(); // said on the page being turned to, and gone if that were loaded again
+    route();
+    if (!word) pageTurned();
+  });
+  whenBack(freshen);
+  // answered from the kept copy, because the network was slow (sw.js waits three seconds): asked once more
+  if (performance.now() - began > 2900) setTimeout(freshen, 8000);
   // Back from another page (a PDF, another site) can bring this one back as it was left, with its old stars: the
   // pages that show them are drawn again, at the same place.
   window.addEventListener("pageshow", (e) => {
-    if (!e.persisted || !["home", "browse", "saved"].includes(app.dataset.page)) return;
-    const y = window.scrollY;
-    route();
-    window.scrollTo(0, y);
+    if (e.persisted && ["home", "browse", "saved"].includes(app.dataset.page)) drawAgain();
   });
   route();
   // The note cards' handwriting face, from Google Fonts. Asked for here, once the page is drawn, and not by a link
@@ -106,5 +143,5 @@ whenUpdate(() => {
   const line = updateLine();
   if (line) app.prepend(line);
 });
-setUpInstall();
+setUpInstall(nothingToLose);
 start();

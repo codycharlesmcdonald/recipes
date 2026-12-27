@@ -94,6 +94,7 @@ export async function copyWithFallback(text, status, host, okMessage) {
 let word = null;
 export function leaveWord(text) { word = text; }
 export function takeWord() { const w = word; word = null; return w; }
+export function wordLeft() { return word !== null; }
 
 export function download(fileName, text, type) {
   const url = URL.createObjectURL(new Blob([text], { type }));
