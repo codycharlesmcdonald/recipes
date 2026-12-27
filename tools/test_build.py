@@ -454,6 +454,38 @@ class Meals(unittest.TestCase):
                 self.assertEqual([p for p in parts if p in (b"EXIF", b"XMP ")], [], name)
 
 
+class Photos(unittest.TestCase):
+    """photos.json and pages.json, against the pictures they name."""
+    SITE = os.path.join(ROOT, "docs", "wholefameats")
+
+    def book(self, name):
+        with open(os.path.join(ROOT, name), encoding="utf-8") as fh:
+            return json.load(fh)
+
+    def test_every_photo_is_named_used_and_the_size_it_says_and_holds_nothing_a_camera_wrote(self):
+        book = self.book("photos.json")
+        here = {n[:-5] for n in os.listdir(os.path.join(self.SITE, "photos"))}
+        self.assertEqual(here, set(book["pictures"]))
+        self.assertEqual(here, {n for names in book["recipes"].values() for n in names})
+        for name, said in book["pictures"].items():
+            self.assertTrue(said["alt"].strip(), name)
+            with open(os.path.join(self.SITE, "photos", name + ".webp"), "rb") as fh:
+                data = fh.read()
+            self.assertLess(len(data), 400000, name)
+            self.assertEqual(data[12:16], b"VP8 ", name)  # the plain kind of WebP: a picture and nothing else
+            self.assertEqual(int.from_bytes(data[4:8], "little") + 8, len(data), name)
+            self.assertEqual(20 + int.from_bytes(data[16:20], "little") + int.from_bytes(data[16:20], "little") % 2, len(data), name)
+            self.assertEqual([int.from_bytes(data[26:28], "little") & 0x3FFF, int.from_bytes(data[28:30], "little") & 0x3FFF], said["size"], name)
+
+    def test_where_the_writing_ends_is_said_only_of_pages_that_are_there(self):
+        for name, part in self.book("pages.json").items():
+            self.assertTrue(os.path.exists(os.path.join(self.SITE, "notes", name + ".webp")), name)
+            self.assertTrue(0.2 < part < 1, name)
+
+    def test_a_page_two_recipes_share_stands_once(self):
+        self.assertEqual(build.twins(ROOT), {"notes/horseradish-cream-sauce-sour-1.webp": "notes/horseradish-cream-sauce-hot-1.webp"})
+
+
 class SharePages(unittest.TestCase):
     """What a message shows for a link: the name and picture in the page as the server sends it."""
     SITE = os.path.join(ROOT, "docs", "wholefameats")

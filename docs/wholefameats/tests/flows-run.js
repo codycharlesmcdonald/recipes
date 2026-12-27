@@ -398,6 +398,9 @@ try {
     await open("#/r/larp-chicken-and-sticky-rice");
     await go("#/r/larp-chicken-and-sticky-rice", "recipe");
     check("recipe: no line calls its time a guess", [text($(".meta span")), /guess|change that in Prep/i.test(text($(".recipe-head") || $(".recipe")))], [timeFacts(larp).ready + ".", false]);
+    await go("#/r/latkes", "recipe");
+    check("recipe: its best photo is above the ingredients and the others are after the steps",
+      [$$(".recipe-photo img, .recipe .cols, .recipe-photos img").map((x) => x.getAttribute("src") || "cols"), !!$(".recipe-photos ~ .original")], [["photos/latkes.webp", "cols", "photos/latkes-up-close.webp"], !!$(".original")]);
     await go("#/r/no-such-recipe", "recipe");
     check("recipe: an unknown id is said plainly", text($("#app p")), "That recipe is not here.");
     await go("#/nowhere", "missing");
@@ -441,6 +444,18 @@ try {
     await open("#/calendar/2026-12-24");
     check("calendar: the arrow to a day with a meal leads to its page", $$("a.cal-step").map((a) => a.getAttribute("href")).filter((x) => !x.startsWith("#")), [MEALS[0].href]);
     check("calendar: a day with nothing on it says so", text($(".empty")), "Nothing written down for this day.");
+    const parts = () => $$(".sheet > *").map((x) => x.className || x.tagName.toLowerCase());
+    await go("#/calendar/2025-12-25", "calendar");
+    check("calendar: a day with recipes is a page: the best photo, the recipes, the handwritten pages, then the other photos",
+      [text($(".sheet h2")), parts()], ["December 25, 2025", ["sheet-strip", "h2", "sheet-lead", "sheet-list", "sheet-notes", "sheet-photos"]]);
+    check("calendar: its recipes lead to theirs, and it says which day of the week it was",
+      [$$(".sheet-list a").map((a) => a.getAttribute("href").slice(4)), text($(".sheet-strip .offscreen")), text($(".sheet .ringed"))], [data.made["2025-12-25"], "Thursday", "Th"]);
+    await until("its pictures", () => $$(".sheet img").every((i) => { i.loading = "eager"; return i.complete && i.naturalWidth; }));
+    check("calendar: every picture on it has words for who cannot see it", $$(".sheet img").filter((i) => !i.alt.trim()).length, 0);
+    await go("#/calendar/2025-12-21", "calendar");
+    check("calendar: what a day has none of is left out", parts(), ["sheet-strip", "h2", "sheet-lead", "sheet-list"]);
+    await go("#/calendar/2026-12-05", "calendar");
+    check("calendar: two recipes from one handwritten page show it once", $$(".sheet-notes img").map((i) => i.alt), ["The handwritten page for Horseradish Cream Sauce (Sour) and Horseradish Cream Sauce (Hot)"]);
     await go("#/calendar/" + TASTES[0], "calendar");
     check("taste test: its day says his words, with no page after it", [text($(".cal-taste h3")), text($(".cal-taste p")), $$('#app a[href*="taste"]').length],
       ["I did a taste test this day!", "That\u2019s all I can tell you. It was some top secret shit, but it tasted good as hell.", 0]);

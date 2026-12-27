@@ -114,6 +114,51 @@ def scans(root):
     return {i: [path for _n, path in sorted(pages)] for i, pages in found.items()}
 
 
+def twins(root):
+    """The scans that are the same page as another recipe's (two recipes written on one page), each with the one that
+    stands for both, so a day that holds both shows the page once."""
+    folder, first, same = os.path.join(root, "docs", "wholefameats", "notes"), {}, {}
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        with open(os.path.join(folder, name), "rb") as fh:
+            one = first.setdefault(fh.read(), name)
+        if one != name:
+            same["notes/" + name] = "notes/" + one
+    return same
+
+
+def ends(root):
+    """How far down each handwritten page the writing goes, as a part of its height (<root>/pages.json), so a day on the
+    calendar leaves out the empty lines under it. A page that is not named is shown whole."""
+    path = os.path.join(root, "pages.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        return {"notes/%s.webp" % k: v for k, v in json.load(fh).items()}
+
+
+def photos(root, recipes):
+    """Give each recipe named in <root>/photos.json its photographs, the best first: r["photos"] = [{src, w, h, alt}]. The
+    pictures are docs/wholefameats/photos/<name>.webp. Returns the ids of the recipes with no photograph of the dish itself
+    (a picture marked "dish": false is of something else, like the berries before the cobbler). No file means none."""
+    path = os.path.join(root, "photos.json")
+    if not os.path.exists(path):
+        return [r["id"] for r in recipes]
+    with open(path, encoding="utf-8") as fh:
+        book = json.load(fh)
+    by_id, shown, folder = {r["id"]: r for r in recipes}, set(), os.path.join(root, "docs", "wholefameats", "photos")
+    for i, names in book["recipes"].items():
+        if i not in by_id:
+            sys.exit("photos.json: %s is not a recipe; nothing written" % i)
+        for name in names:
+            if name not in book["pictures"] or not os.path.exists(os.path.join(folder, name + ".webp")):
+                sys.exit("photos.json: there is no picture %s; nothing written" % name)
+        by_id[i]["photos"] = [{"src": "photos/%s.webp" % n, "w": book["pictures"][n]["size"][0], "h": book["pictures"][n]["size"][1],
+                               "alt": book["pictures"][n]["alt"]} for n in names]
+        if any(book["pictures"][n].get("dish", True) for n in names):
+            shown.add(i)
+    return [r["id"] for r in recipes if r["id"] not in shown]
+
+
 def coming_soon(root, recipes):
     """The dishes named in <root>/coming-soon.json (chapter: [titles]) that have no recipe yet, as a list of
     {"title", "section"}. A dish written as {"title", "tags"} keeps its tags ("non-alcoholic" is the one Home reads). Home shows them greyed out. One whose recipe has since been added, by the same title, is left
@@ -248,12 +293,16 @@ def main(root=ROOT):
     recipes.sort(key=lambda r: (SECTION_ORDER.index(r.get("section")) if r.get("section") in SECTION_ORDER else len(SECTION_ORDER),
                                 r["title"].lower()))
     coming, days = coming_soon(root, recipes), made(root, recipes)
+    unseen, same = photos(root, recipes), twins(root)
     out = os.path.join(root, "docs", "wholefameats", "data", "recipes.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
-        json.dump({"sections": SECTION_ORDER, "recipes": recipes, "coming": coming, "made": days}, fh, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"sections": SECTION_ORDER, "recipes": recipes, "coming": coming, "made": days, "twins": same, "ends": ends(root)}, fh, ensure_ascii=False, separators=(",", ":"))
         fh.write("\n")
     print("%d recipes -> %s (%d with a PDF)" % (len(recipes), out, sum(1 for r in recipes if r.get("pdf"))))
+    if "--no-photo" in sys.argv:
+        print("\n".join("  " + r["title"] for r in recipes if r["id"] in unseen))
+    print("%d of them have no photograph of the dish yet (--no-photo names them)" % len(unseen))
     bare, gone = share_pages(root, recipes)
     if bare and os.path.isdir(os.path.join(root, "docs", "wholefameats", "previews")):
         print("Note: no picture to share in docs/wholefameats/previews for: %s." % ", ".join(bare))

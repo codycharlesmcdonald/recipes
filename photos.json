@@ -1,0 +1,82 @@
+{
+  "pictures": {
+    "omelette": {
+      "alt": "A pale yellow rolled omelette with sliced green onion, on a speckled plate",
+      "size": [768, 1024]
+    },
+    "latkes": {
+      "alt": "A browned potato cake under sour cream, chili crisp and shallot crisps, in a dark blue bowl",
+      "size": [768, 1024]
+    },
+    "latkes-up-close": {
+      "alt": "The same potato cake up close, from above",
+      "size": [768, 1024]
+    },
+    "sprouts-in-the-pan": {
+      "alt": "Charred sprouts, dates and bacon steaming in the pan",
+      "size": [915, 1400]
+    },
+    "steak-sprouts-and-mash": {
+      "alt": "A plate of charred sprouts, steak, and mashed potatoes with sour cream and shallot crisps",
+      "size": [768, 1024]
+    },
+    "prime-rib-plate": {
+      "alt": "Mashed potatoes with sour cream and shallot crisps beside charred sprouts, prime rib, chimichurri and roasted shallots",
+      "size": [1400, 1344]
+    },
+    "mash-in-the-mixer": {
+      "alt": "Mashed potatoes in the bowl of a stand mixer",
+      "size": [1050, 1400]
+    },
+    "chimichurri": {
+      "alt": "Chimichurri in a steel bowl on a cutting board, beside a knife",
+      "size": [1346, 1400]
+    },
+    "crispy-rice": {
+      "alt": "A row of crispy rice with spicy tuna, cucumber, jalapeño and green onion on a black plate",
+      "size": [768, 717]
+    },
+    "crispy-rice-cucumber": {
+      "alt": "Crispy rice with spicy mayo, sliced cucumber and jalapeño, and curls of green onion",
+      "size": [1024, 768]
+    },
+    "crispy-rice-in-hand": {
+      "alt": "A piece of crispy rice with spicy tuna and avocado, held up to the light",
+      "size": [768, 635]
+    },
+    "spicy-tuna-cucumber-cups": {
+      "alt": "The spicy tuna in cups cut from cucumber",
+      "size": [768, 716]
+    },
+    "crispy-rice-from-above": {
+      "alt": "Six pieces of crispy rice on a long black plate, from above",
+      "size": [768, 1024]
+    },
+    "pickles": {
+      "alt": "A person on a green leather couch holding up two packs of Grillo’s pickles",
+      "size": [928, 1400],
+      "dish": false
+    },
+    "shrimp-chef": {
+      "alt": "A shrimp in a chef’s hat, holding a spatula",
+      "size": [1200, 900],
+      "dish": false
+    },
+    "raspberries": {
+      "alt": "A handful of raspberries in front of the bush",
+      "size": [768, 1024],
+      "dish": false
+    }
+  },
+  "recipes": {
+    "omelette": ["omelette"],
+    "latkes": ["latkes", "latkes-up-close"],
+    "charred-sprouts-with-bacon-and-dates": ["sprouts-in-the-pan", "steak-sprouts-and-mash"],
+    "mashed-potatoes": ["prime-rib-plate", "mash-in-the-mixer"],
+    "chimichurri": ["chimichurri"],
+    "spicy-tuna-crispy-rice": ["crispy-rice", "crispy-rice-cucumber", "crispy-rice-in-hand", "spicy-tuna-cucumber-cups", "crispy-rice-from-above"],
+    "pickletini": ["pickles"],
+    "seared-shrimp-and-cauliflower-puree": ["shrimp-chef"],
+    "berry-cobbler": ["raspberries"]
+  }
+}

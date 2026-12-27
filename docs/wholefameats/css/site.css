@@ -66,7 +66,7 @@
 [data-tone="plain"] { --tone: #ddd5ce; }
 /* A field of tone from one side of the screen to the other. Everything in it is ink, buttons too. */
 .bleed { background: var(--tone); box-shadow: 0 0 0 100vmax var(--tone); clip-path: inset(0 -100vmax 2px); }
-.bleed, button.chapter, .thumb, .cal-on {
+.bleed, button.chapter, .thumb, .cal-on, .sheet {
   --paper: var(--tone); --surface: #ffffff; --ink: #1d1512; --ink-soft: #3b2c25; --head: #1d1512; --line: rgba(29, 21, 18, 0.2); --rule: rgba(29, 21, 18, 0.35);
   --control: #1d1512; --accent: #1d1512; --accent-fill: #1d1512; --on-accent: #ffffff; --tint: rgba(255, 255, 255, 0.45); --warn: #1d1512;
   color: var(--ink);
@@ -641,7 +641,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   body { font-size: 11pt; padding: 0; }
   .top, .skip, .actions, .panel, .kicker, .star, .status, .filter, .no-alcohol, .field, .row, .stack, details.help, .add-own, .remove, .pick-row, .when-boxes,
   .finish, .form, .drafts, .new-title, .preview-label, .keep-on, .guess-line, .count, .lede, .plan-note, .warn, .no-print,
-  .own-line, .own-said, .share, .share-said, .cal-views, .own-ask, .mine-list, .newer, .original, .note-panel, .suggest-panel, .admin-line, .journal-form,
+  .recipe-photo, .recipe-photos, .own-line, .own-said, .share, .share-said, .cal-views, .own-ask, .mine-list, .newer, .original, .note-panel, .suggest-panel, .admin-line, .journal-form,
   main[data-page="draft"] > h1 { display: none !important; }
   .print-only { display: block; }
   .recipe .ingredients[hidden] { display: block !important; } /* the shopping picker was open: the paper still gets the ingredients */
@@ -705,6 +705,11 @@ a.button { display: inline-flex; align-items: center; justify-content: center; m
 a.button:hover { background: var(--head); }
 
 /* ---------- the handwritten page a recipe came from, at the foot of it ---------- */
+/* the photographs of a recipe: the best under its title, the rest after the steps */
+.recipe-photo { margin: 28px 0 4px; }
+.recipe-photo img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; border-radius: 18px; }
+.recipe-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; max-width: 46rem; margin-top: 36px; }
+.recipe-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
 .original { margin: 32px 0 8px; scroll-margin-top: 76px; }
 .original-pages { display: grid; gap: 16px; max-width: 40rem; margin-top: 16px; }
 .original-pages[hidden] { display: none; }
@@ -807,3 +812,44 @@ a.cal-day { color: #1d1512; font-weight: 700; }
 .cal-tcd a { display: block; }
 .cal-tcd img { display: block; width: min(62vw, 270px); height: auto; }
 .cal-tcd a.button { display: inline-flex; min-height: 54px; padding: 0 32px; border: 0; border-radius: 999px; background: #e10000; color: #fff; font-size: 19px; }
+
+/* A day with recipes on it, as a page of the notebook in the colour of the day (pages/calendar.js). The sheet stops short
+   of the edge of a phone so the photograph can hang over it, like the plate on the Christmas page. */
+.sheet { position: relative; max-width: 47rem; margin-top: 22px; padding: 0 30px 34px; background: var(--tone); box-shadow: 0 1px 8px rgba(20, 12, 8, 0.38); font-size: 17px; }
+.sheet-strip { display: flex; align-items: center; justify-content: space-between; margin: 0 -30px; padding: 8px 18px 6px 30px; border-bottom: 1.6px solid var(--ink); }
+.sheet-strip p { display: flex; gap: clamp(7px, 2.6vw, 15px); margin: 0; font-size: 15px; }
+.sheet-strip > div { display: flex; }
+.ringed { position: relative; }
+.ringed::after { content: ""; position: absolute; inset: -4px -8px -5px; border: 2px solid var(--ink); border-radius: 52% 48% 55% 45% / 58% 52% 48% 42%; transform: rotate(-7deg); }
+.sheet h2 { margin: 18px 0 20px; font: 400 clamp(44px, 12.6vw, 84px)/0.98 var(--display); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+.sheet img { display: block; width: 100%; height: auto; }
+.sheet-lead { margin: 0 -58px 26px 40px; }
+.sheet-lead img { aspect-ratio: 5 / 4; object-fit: cover; transform: rotate(1.6deg); box-shadow: 0 10px 18px rgba(20, 12, 8, 0.34); }
+.sheet-list { list-style: none; margin: 0; padding: 0; }
+.sheet-list li { border-bottom: 1px solid rgba(29, 21, 18, 0.38); }
+.sheet-list a { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 13px 0 9px; color: var(--ink); text-decoration: none; }
+.sheet-list strong { font: 400 clamp(24px, 6.6vw, 32px)/1.12 var(--display); text-wrap: balance; }
+.sheet-list a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.sheet-list span { flex: none; max-width: 38%; text-align: right; font-size: 15px; }
+.sheet-notes { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; margin: 30px -14px 0; }
+.sheet-notes img { flex: 1 1 280px; max-width: 460px; object-fit: cover; object-position: top; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.5) brightness(1.12); }
+.sheet-photos { columns: 2 280px; column-gap: 26px; margin: 34px 0 0; }
+.sheet-photos img { break-inside: avoid; margin-bottom: 26px; background: rgba(29, 21, 18, 0.08); transform: rotate(-1.4deg); box-shadow: 0 8px 15px rgba(20, 12, 8, 0.3); }
+.sheet-photos img:nth-child(even) { transform: rotate(1.2deg); }
+.sheet + .cal-open:empty { display: none; }
+@media (min-width: 900px) {
+  .sheet { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 44px; max-width: 64rem; margin-right: 44px; }
+  .sheet > * { grid-column: 1 / -1; }
+  .sheet h2 { margin: 26px 0 24px; font-size: 76px; }
+  .sheet:has(.sheet-lead) h2, .sheet:has(.sheet-lead) .sheet-list { grid-column: 1; }
+  .sheet .sheet-lead { grid-column: 2; grid-row: 2 / 4; margin: 34px -74px 20px 0; }
+  .sheet-photos { columns: 3 260px; }
+}
+@media (max-width: 720px) {
+  .recipe-photo { margin: 22px calc(0px - var(--gutter)) 4px; }
+  .recipe-photo img { aspect-ratio: 4 / 3; border-radius: 0; }
+  .sheet { margin: 18px 10px 0 calc(0px - var(--gutter)); padding: 0 18px 30px var(--gutter); }
+  .sheet-strip { margin: 0 -18px 0 calc(0px - var(--gutter)); padding: 4px 6px 4px var(--gutter); }
+  .sheet-lead { margin: 0 -36px 22px 14px; }
+  .sheet-notes { margin: 26px -8px 0; }
+}

@@ -173,6 +173,11 @@ export function scanHrefs(r) {
   return Array.isArray(r.scans) ? r.scans.filter((x) => typeof x === "string" && /^notes\/[a-z0-9-]+-\d+\.webp$/.test(x)) : [];
 }
 
+// a recipe's photographs, the best first (photos.json, through tools/build.py), only the site's own files in photos/
+export function photosOf(r) {
+  return Array.isArray(r.photos) ? r.photos.filter((p) => p && typeof p.src === "string" && /^photos\/[a-z0-9-]+\.webp$/.test(p.src)) : [];
+}
+
 export function pdfHref(r) {
   // the tablet PDF link, only when it is one of the site's own files in pdf/
   return typeof r.pdf === "string" && /^pdf\/[a-z0-9-]+-v\d+\.pdf$/.test(r.pdf) ? r.pdf : null;

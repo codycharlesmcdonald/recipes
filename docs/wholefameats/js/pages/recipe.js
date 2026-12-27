@@ -1,14 +1,14 @@
 // A recipe: ticking ingredients, numbered steps to check off, and the things to do with it. One of his own recipes also
 // has its recipe file to copy or download, and can be deleted from the device.
 import { h, put, statusLine, ask, copyWithFallback, download, takeWord } from "../dom.js";
-import { chapterOf, ingredientText, countText, pdfHref, scanHrefs } from "../lib.js";
+import { chapterOf, ingredientText, countText, pdfHref, photosOf, scanHrefs } from "../lib.js";
 import { art, drawingOf, toneOf, wear } from "../art.js";
 import { addFromRecipe, realIngredients } from "../shopping-list.js";
 import { addToPlan } from "../plan.js";
 import { recipeFileText, recipeFileName } from "../recipe-format.js";
 import { recipeHead, recipeColumns } from "../recipe-view.js";
 import { isOwnId, plainId, twinOf, sameWords, recipeFileOf } from "../own.js";
-import { starButton, shareButton } from "../lists.js";
+import { photo, starButton, shareButton } from "../lists.js";
 import * as state from "../state.js";
 import { SITE_TITLE } from "./home.js";
 import { notePanel } from "../notecard.js";
@@ -242,12 +242,14 @@ export function recipe(app, data, route) {
 
   status.textContent = takeWord() || ""; // "Added to your recipes", left by Draft
   app.className = "recipe";
-  const tone = toneOf(drawingOf(r));
+  const tone = toneOf(drawingOf(r)), shots = photosOf(r);
   wear(tone);
   put(app,
     h("div", { class: "recipe-top bleed", "data-tone": tone }, art(drawingOf(r)), h("header", { class: "recipe-head" }, recipeHead(r), ownLines(r, data, askDelete)), actions, file ? said : shareSaid),
     extra,
+    shots.length ? h("div", { class: "recipe-photo" }, photo(shots[0], false)) : null,
     cols,
+    shots.length > 1 ? h("div", { class: "recipe-photos" }, shots.slice(1).map((p) => photo(p))) : null,
     originalNote(r));
   return () => wake.stop();
 }
