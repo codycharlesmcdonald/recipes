@@ -62,7 +62,7 @@
 [data-tone="lagoon"] { --tone: #57d5c7; }
 [data-tone="bubblegum"] { --tone: #ffa6cf; }
 [data-tone="sage"] { --tone: #b7d0a8; }
-[data-tone="secret"] { --tone: #d8c0a0; }
+[data-tone="secret"] { --tone: #ff8b00; }
 [data-tone="plain"] { --tone: #ddd5ce; }
 /* A field of tone from one side of the screen to the other. Everything in it is ink, buttons too. */
 .bleed { background: var(--tone); box-shadow: 0 0 0 100vmax var(--tone); clip-path: inset(0 -100vmax 2px); }
@@ -807,10 +807,13 @@ a.cal-day { color: #1d1512; font-weight: 700; }
   .cal-more { right: 4px; font-size: 11px; }
 }
 
-/* a taste test's day (js/pages/taste.js): the can, Cody's words, and the way to The Creative Dept */
+/* a taste test's day (js/pages/taste.js): the can, Cody's words, and the way to The Creative Department in its own
+   orange and red */
 .cal-taste { display: flex; gap: 20px; align-items: flex-start; }
 .cal-taste .thumb { width: 92px; height: 92px; margin: 4px 0 0; border-radius: 22px; }
 .cal-taste h3 { margin: 0 0 12px; font: 400 clamp(26px, 7.4vw, 36px)/1.12 var(--display); color: var(--head); text-wrap: balance; }
 .cal-taste p { margin: 0 0 18px; font-size: 19px; line-height: 1.45; }
-.cal-taste-logo { display: inline-block; }
-.cal-taste-logo img { display: block; width: auto; height: 48px; }
+.cal-tcd { display: grid; justify-items: center; gap: 24px; margin-top: 14px; padding: 34px 24px 32px; border-radius: 28px; background: #ff8b00; }
+.cal-tcd a { display: block; }
+.cal-tcd img { display: block; width: min(62vw, 270px); height: auto; }
+.cal-tcd a.button { display: inline-flex; min-height: 54px; padding: 0 32px; border: 0; border-radius: 999px; background: #e10000; color: #fff; font-size: 19px; }

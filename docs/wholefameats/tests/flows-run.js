@@ -429,8 +429,10 @@ try {
     await go("#/calendar/" + TASTES[0], "calendar");
     check("taste test: its day says his words, with no page after it", [text($(".cal-taste h3")), text($(".cal-taste p")), $$('#app a[href*="taste"]').length],
       ["I did a taste test this day!", "That\u2019s all I can tell you. It was some top secret shit, but it tasted good as hell.", 0]);
-    check("taste test: the button is there only with an address to go to, and the logo is a picture that is there",
-      [$$(".cal-taste .button").map((a) => [text(a), a.href]), $$(".cal-taste-logo img").length], [TCD.site ? [["Drink TCD", new URL(TCD.site).href]] : [], TCD.logo ? 1 : 0]);
+    await until("the logo", () => $(".cal-tcd img").complete);
+    check("taste test: the button and the logo go to The Creative Department, and the logo is a picture that is there",
+      [$$(".cal-tcd a").map((a) => [text(a) || a.querySelector("img").alt, a.href]), $(".cal-tcd img").naturalWidth, $(".cal-tcd img").naturalHeight],
+      [[[TCD.name, TCD.site], ["Drink TCD", TCD.site]], TCD.width, TCD.height]);
     await go("#/taste/" + TASTES[0], "calendar");
     check("taste test: an older link opens its day", text($(".cal-taste h3")), "I did a taste test this day!");
   });
@@ -1832,7 +1834,7 @@ try {
     for (const [hash, page] of hashes) {
       await go(hash, page);
       if (doc().documentElement.scrollWidth > 390) wide.push(hash + " is " + doc().documentElement.scrollWidth + " wide");
-      for (const el of $$("button, #nav a, ol.doors a, ul.chapters a, a.row-link, .cal-views a, a.cal-step, a.cal-month, a.cal-day, .home-year .button, .cal-taste .button, select, textarea, input:not([type=checkbox]), summary, ul.ing label, ul.shop label, label.check, label.switch, .row.minor a")) {
+      for (const el of $$("button, #nav a, ol.doors a, ul.chapters a, a.row-link, .cal-views a, a.cal-step, a.cal-month, a.cal-day, .home-year .button, .cal-tcd a, select, textarea, input:not([type=checkbox]), summary, ul.ing label, ul.shop label, label.check, label.switch, .row.minor a")) {
         const box = el.getBoundingClientRect();
         if (box.width && box.height < 43.5) small.push(hash + " " + (text(el) || el.id || el.type).slice(0, 30) + " is " + Math.round(box.height));
       }
