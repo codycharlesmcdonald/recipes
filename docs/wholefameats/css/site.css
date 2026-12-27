@@ -888,12 +888,13 @@ a.cal-day { color: #1d1512; font-weight: 700; }
 .sheet-list strong { font: 400 clamp(24px, 6.6vw, 32px)/1.12 var(--display); text-wrap: balance; }
 .sheet-list a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .sheet-list span { max-width: 6.4em; text-align: right; font-size: 15px; line-height: 1.25; }
-.sheet-notes { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; margin: 30px -14px 0; }
-.sheet-notes img { flex: 1 1 280px; max-width: 460px; object-fit: cover; object-position: top; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.5) brightness(1.12); }
+/* each handwritten page is a sheet of paper of its own, cut off after its last line (pile() in pages/calendar.js) */
+.sheet-notes, .sheet-photos { display: flex; flex-direction: column; gap: 14px; margin: 30px 0 0; }
+.pile { display: contents; }
+.pile img { object-fit: cover; object-position: top; background: #f6f3ee; box-shadow: 0 6px 14px rgba(20, 12, 8, 0.3); transform: rotate(-0.4deg); }
+.pile img:nth-child(even) { transform: rotate(0.5deg); }
+.sheet-photos { margin-top: 22px; }
 .sheet-lead img + img { position: relative; width: 64%; aspect-ratio: auto; margin: -34px 0 0 -22px; transform: rotate(-2deg); }
-.sheet-photos { columns: 2 280px; column-gap: 16px; margin: 22px 0 0; }
-.sheet-photos img { break-inside: avoid; margin-bottom: 14px; background: rgba(29, 21, 18, 0.08); transform: rotate(-1.4deg); box-shadow: 0 8px 15px rgba(20, 12, 8, 0.3); }
-.sheet-photos img:nth-child(even) { transform: rotate(1.2deg); }
 .sheet + .cal-open:empty { display: none; }
 /* a note on the day, in handwriting (js/daynote.js) */
 .day-note { margin: 22px 0 0; max-width: 36rem; }
@@ -916,20 +917,27 @@ a.cal-day { color: #1d1512; font-weight: 700; }
 .chapter-photos img { break-inside: avoid; margin-bottom: 14px; transform: rotate(-1.4deg); }
 .chapter-photos img:nth-child(even) { transform: rotate(1.2deg); }
 .chapter-lead img, .chapter-photos img { display: block; width: 100%; height: auto; box-shadow: 0 8px 15px rgba(20, 12, 8, 0.3); }
-@media (min-width: 900px) {
+@media (min-width: 721px) {
   .sheet { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 44px; max-width: 64rem; margin-right: 44px; }
   .sheet > * { grid-column: 1 / -1; }
-  .sheet h2 { margin: 26px 0 24px; font-size: 76px; }
+  .sheet h2 { margin: 26px 0 24px; font-size: clamp(50px, 6.9vw, 76px); }
   .sheet:has(.sheet-lead) h2, .sheet:has(.sheet-lead) .sheet-list, .sheet:has(.sheet-lead) .day-note { grid-column: 1; }
   .sheet .sheet-lead { grid-column: 2; grid-row: 2 / 5; margin: 34px -74px 20px 0; }
-  .sheet-photos { columns: 3 260px; }
-  .sheet-photos:has(> :nth-child(4):last-child) { columns: 2; }  /* four in three columns leave a hole */
+  .sheet-notes, .sheet-photos { flex-direction: row; gap: 18px; }
+  .pile { display: flex; flex-direction: column; gap: 16px; flex: 1 1 0; min-width: 0; }
+  .sheet:is(:has(.beside-title), :has(.alone)) { grid-template-rows: auto auto auto auto 1fr; }
+  .sheet > .alone { grid-column: 1; grid-row: 5; }
+  .sheet:has(.alone) .sheet-lead { grid-row: 2 / 6; align-self: start; }
+  .sheet:has(.beside-title) > :is(h2, .sheet-list, .day-note) { grid-column: 1; }
+  .sheet .beside-title { display: contents; }
+  .beside-title > .pile { grid-column: 1; grid-row: 5; margin-top: 26px; }
+  .beside-title > .pile-after { grid-column: 2; grid-row: 2 / 6; margin-top: 34px; }
 }
 @media (max-width: 720px) {
   .sheet { margin: 18px 10px 0 calc(0px - var(--gutter)); padding: 0 18px 30px var(--gutter); }
   .sheet-strip { margin: 0 -18px 0 calc(0px - var(--gutter)); padding: 4px 6px 4px var(--gutter); }
   .sheet-lead { margin: 0 -36px 22px 14px; }
-  .sheet-notes { margin: 26px -8px 0; }
+  .sheet-notes { margin: 26px -6px 0; }
 }
 /* the smallest phones: the chapter goes under the name, which needs the whole strip */
 @media (max-width: 359px) {

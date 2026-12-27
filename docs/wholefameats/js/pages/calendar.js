@@ -8,7 +8,7 @@ import { art, drawingOf, toneOf } from "../art.js";
 import { MEALS, TASTES, SITE_TITLE, chapterOf, photosOf, scanHrefs } from "../lib.js";
 import { photo, recipeRows, shareButton, handPage } from "../lists.js";
 import { tasteTest } from "./taste.js";
-import { daysMade, daysIn, monthWeeks, openingYear, steps, tally, views } from "../made.js";
+import { daysMade, daysIn, monthWeeks, openingYear, pack, steps, tally, views } from "../made.js";
 import * as state from "../state.js";
 import { today } from "./cookin.js";
 
@@ -21,6 +21,21 @@ const NAMES = {
   10: (when) => say(when, { month: "long", day: "numeric", year: "numeric" }),
 };
 const nameOf = (when) => NAMES[when.length](when);
+
+// Pictures laid close in columns (Cody, Dec 27, 2026: "You can tighten those up. You could even isolate them."): each
+// handwritten page is a sheet of its own, stains and all, and each column is as wide as makes them all end level.
+// things = [{img, tall: its height over its width, of: whose it is}]. On a phone they are one column, in the order given.
+function pile(things, columns, lead = 0) {
+  const place = pack(things.map((x) => x.tall), things.map((x) => x.of), columns, lead);
+  things.forEach(({ img }, i) => { img.style.order = i; });
+  return Array.from({ length: columns }, (_, c) => {
+    const here = things.filter((x, i) => place[i] === c);
+    if (!here.length) return null;
+    const col = h("div", { class: c ? "pile pile-after" : "pile" }, here.map((x) => x.img));
+    if (!lead) col.style.flexGrow = (100 / here.reduce((sum, x) => sum + x.tall + 0.03, 0)).toFixed(2);
+    return col;
+  });
+}
 
 // what a day is drawn with: its meal, the chapter of each recipe on it, a taste test
 function chaptersOf(day, recipes) {
@@ -86,11 +101,14 @@ export function calendar(app, data, route) {
   // A day with recipes on it is laid out like a page of the notebook (Cody, Dec 26, 2026), from top to bottom: the
   // best photograph, the recipes, the handwritten pages, then the other photographs. What a day has none of is left out.
   // Two photographs hang together at the top: the second, alone under the pages, was too far from the first.
+  // With no photograph the pages go up beside the title, where it would be: 0.68 and 0.146 a recipe is how far down the
+  // title and the list come, over the width of a column.
   const sheet = () => {
     const on = days.get(when).recipes, names = new Map();
     for (const r of on) for (const s of scanHrefs(r)) { const page = data.twins[s] || s; names.set(page, (names.get(page) || []).concat(r.title)); }
     const shots = [...new Map(on.flatMap(photosOf).concat(photosOf({ photos: data.dayPhotos[when] })).map((p) => [p.src, p])).values()];
     const weekday = say(when, { weekday: "long" }), pair = shots.length === 2;
+    const pages = [...names].map(([src, of]) => { const img = handPage(src, "The handwritten page for " + of.join(" and "), data); return { img, tall: img.end * 1525 / 1100, of: of[0] }; });
     return h("article", { class: "sheet", "data-tone": toneOf(chapters(when)[0]) },
       h("div", { class: "sheet-strip" },
         h("p", {}, h("span", { class: "offscreen" }, weekday), ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => h("span", { "aria-hidden": "true", class: weekday.startsWith(d) ? "ringed" : null }, d))),
@@ -99,8 +117,9 @@ export function calendar(app, data, route) {
       shots.length ? h("div", { class: "sheet-lead" }, shots.slice(0, pair ? 2 : 1).map((p) => photo(p, false))) : null,
       h("ul", { class: "sheet-list" }, on.map((r) => h("li", {}, h("a", { href: "#/r/" + r.id }, h("strong", {}, r.title), h("span", {}, chapterOf(r)), lineIcon(RIGHT))))),
       dayNote(when, data.dayNotes[when]),
-      names.size ? h("div", { class: "sheet-notes" }, [...names].map(([src, of]) => handPage(src, "The handwritten page for " + of.join(" and "), data))) : null,
-      shots.length > 2 ? h("div", { class: "sheet-photos" }, shots.slice(1).map((p) => photo(p))) : null);
+      pages.length ? h("div", { class: "sheet-notes" + (!shots.length ? " beside-title" : pages.length === 1 ? " alone" : "") },
+        shots.length ? pile(pages, Math.min(pages.length, 2)) : pile(pages, 2, 0.68 + 0.146 * on.length)) : null,
+      shots.length > 2 ? h("div", { class: "sheet-photos" }, pile(shots.slice(1).map((p) => ({ img: photo(p), tall: p.h / p.w, of: p.src })), shots.length > 5 ? 3 : 2)) : null);
   };
 
   // a month: a square for each day, with the drawing of what was made, and under it the dishes by name
@@ -138,5 +157,5 @@ export function calendar(app, data, route) {
   document.title = nameOf(when) + " | " + SITE_TITLE;
   app.className = "calendar";
   put(app, h("h1", {}, "Calendar"), head, when.length === 4 ? yearGrid(days, when, now, data.recipes) : when.length === 7 ? month() : day(),
-    when.length === 10 && days.has(when) && days.get(when).tastes.length + days.get(when).recipes.length ? null : h("p", { class: "quiet small cal-about" }, "Recipes are on the date written on their notebook page. What you add to ", h("a", { href: "#/cookin" }, "What's cookin'"), " shows here too, on this device."));
+    when.length === 10 && days.has(when) && days.get(when).tastes.length + days.get(when).recipes.length ? null : h("p", { class: "quiet small cal-about" }, "What you add to ", h("a", { href: "#/cookin" }, "What's cookin'"), " shows here too, on this device."));
 }

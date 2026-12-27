@@ -71,3 +71,24 @@ export function views(days, when) {
   const month = when.length >= 7 ? when.slice(0, 7) : last ? last.slice(0, 7) : when + "-01";
   return { year: when.slice(0, 4), month, day: when.length === 10 ? when : last || month + "-01" };
 }
+
+// Which column each picture of a day goes in, so that the columns end as near to level as they can and the pages of one
+// recipe keep together: ends = the height of each over its width, owners = whose page it is, lead = what already stands
+// over the first column, over its width. Every way is tried: the fullest day has seven pages.
+export function pack(ends, owners, columns, lead = 0) {
+  let best = null, least = Infinity;
+  const way = new Array(ends.length).fill(0);
+  for (let k = 0; k < columns ** Math.min(ends.length, 9); k += 1) {
+    const down = new Array(columns).fill(0);
+    let apart = 0;
+    down[0] = lead;
+    for (let i = 0, rest = k; i < ends.length; i += 1, rest = Math.floor(rest / columns)) {
+      way[i] = i < 9 ? rest % columns : down.indexOf(Math.min(...down));
+      down[way[i]] += ends[i] + 0.03; // and the space under it
+      if (i && owners[i] === owners[i - 1] && way[i] !== way[i - 1]) apart += 1;
+    }
+    const cost = Math.max(...down) - Math.min(...down) + 0.055 * apart + 0.03 * (lead ? 0 : way[0]);
+    if (cost < least - 1e-9) { least = cost; best = [...way]; }
+  }
+  return best || [];
+}

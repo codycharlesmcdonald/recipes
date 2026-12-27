@@ -430,6 +430,11 @@ check("calendar: the days in order, without a day that never was, a recipe that 
   [...calDays].map(([d, x]) => [d, x.meals.length, x.recipes.map((r) => r.id), x.tastes.length, x.cooked.length]), [["2025-12-31", 0, ["a"], 0, 0], ["2026-01-05", 0, [], 1, 0], ["2026-03-01", 1, ["b"], 0, 1]]);
 check("calendar: what a year, a month and a day hold, in words", ["2026", "2026-03", "2026-01", "2025-12-31", "2027"].map((x) => made.tally(calDays, x)),
   ["1 meal, 1 recipe, 1 taste test and 1 from your journal", "1 meal, 1 recipe and 1 from your journal", "1 taste test", "1 recipe", "Nothing yet"]);
+check("calendar: pages are shared out so the columns end as level as they can, and one recipe's pages keep together",
+  [made.pack([1.39, 0.86, 0.46, 1.08, 1.39], ["eggs", "eggs", "port", "oil", "crudo"], 2), made.pack([1.4], ["eggs"], 1), made.pack([1.4], ["eggs"], 2, 1.1), made.pack([], [], 2)],
+  [[0, 0, 0, 1, 1], [0], [1], []]);
+check("calendar: more pages than any day has yet still come out close to level",
+  (() => { const ends = Array.from({ length: 14 }, (_, i) => 0.4 + (i % 5) * 0.25), way = made.pack(ends, ends.map((_, i) => i), 2), down = [0, 0]; way.forEach((c, i) => { down[c] += ends[i]; }); return [way.length, Math.abs(down[0] - down[1]) < 1]; })(), [14, true]);
 check("calendar: a month in weeks from Sunday", [made.monthWeeks("2026-12").map((w) => w.length), made.monthWeeks("2026-12")[0], made.monthWeeks("2026-02").length, made.monthWeeks("2028-02").flat().filter(Boolean).length],
   [[7, 7, 7, 7, 7], ["", "", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05"], 4, 29]);
 check("calendar: it opens on the last year with something in it", [made.openingYear(calDays, "2026-06-01"), made.openingYear(calDays, "2027-01-02"), made.openingYear(new Map(), "2027-01-02")], ["2026", "2026", "2027"]);

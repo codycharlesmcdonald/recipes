@@ -513,7 +513,21 @@ try {
     await go("#/calendar/2025-12-25", "calendar");
     check("calendar: a day with recipes is a page: the best photo, the recipes, the handwritten pages, then the other photos",
       [text($(".sheet h2")), parts()], ["December 25, 2025", ["sheet-strip", "h2", "sheet-lead", "sheet-list", "day-note", "sheet-notes", "sheet-photos"]]);
-    check("calendar: a photograph of the day itself comes after those of its dishes", $$(".sheet-photos img").pop().getAttribute("src"), data.dayPhotos["2025-12-25"].at(-1).src);
+    const inOrder = (where) => $$(where + " img").sort((a, b) => a.style.order - b.style.order).map((i) => i.getAttribute("src"));
+    check("calendar: a photograph of the day itself comes after those of its dishes", inOrder(".sheet-photos").at(-1), data.dayPhotos["2025-12-25"].at(-1).src);
+    // the pages and the photographs lie in columns with nothing left empty (Cody, Dec 27, 2026)
+    const box = (x) => x.getBoundingClientRect(), piles = (where) => $$(where + " .pile").map((p) => [...p.children].map(box));
+    const level = (where) => { const ends = piles(where).map((p) => Math.max(...p.map((b) => b.bottom))); return Math.max(...ends) - Math.min(...ends) < 24; };
+    const across = (where) => Math.round(Math.max(...piles(where).flat().map((b) => b.right)) - Math.min(...piles(where).flat().map((b) => b.left)) - box($(where)).width) > -6;
+    const close = (where) => piles(where).every((p) => p.every((b, i) => !i || b.top - p[i - 1].bottom < 20));
+    await go("#/calendar/2026-09-11", "calendar");
+    const eggs = data.recipes.find((r) => r.id === "turkish-eggs").scans;
+    check("calendar: the handwritten pages of a full day lie in two columns that end level, close together, edge to edge",
+      [piles(".sheet-notes").map((p) => p.length).sort(), level(".sheet-notes"), across(".sheet-notes"), close(".sheet-notes"), inOrder(".sheet-notes").slice(0, 2)], [[2, 3], true, true, true, eggs]);
+    check("calendar: each is its own sheet, stains and all", [styleOf($(".pile img")).filter, styleOf($(".pile img")).mixBlendMode, styleOf($(".pile img")).boxShadow === "none"], ["none", "normal", false]);
+    await go("#/calendar/2025-11-23", "calendar");
+    check("calendar: its other photographs end level too", [$$(".sheet-photos img").length, level(".sheet-photos"), across(".sheet-photos"), close(".sheet-photos")], [4, true, true, true]);
+    await go("#/calendar/2025-12-25", "calendar");
     check("calendar: its recipes lead to theirs, and it says which day of the week it was",
       [$$(".sheet-list a").map((a) => a.getAttribute("href").slice(4)), text($(".sheet-strip .offscreen")), text($(".sheet .ringed"))], [data.made["2025-12-25"], "Thursday", "Th"]);
     await until("its pictures", () => $$(".sheet img").every((i) => { i.loading = "eager"; return i.complete && i.naturalWidth; }));
@@ -525,7 +539,13 @@ try {
     check("calendar: two photographs hang together at the top, none left alone under the pages", [aloof.querySelectorAll(".sheet-lead img").length, aloof.querySelectorAll(".sheet-photos").length], [2, 0]);
     const bare = Object.keys(data.made).find((d) => data.made[d].every((id) => { const r = data.recipes.find((x) => x.id === id); return !r.photos && r.scans; }));
     await go("#/calendar/" + bare, "calendar");
-    check("calendar: and one with no photographs has none", parts(), ["sheet-strip", "h2", "sheet-list", "day-note", "sheet-notes"]);
+    check("calendar: and one with no photographs has none", parts(), ["sheet-strip", "h2", "sheet-list", "day-note", "sheet-notes beside-title"]);
+    await go("#/calendar/2026-06-27", "calendar");
+    check("calendar: with none, the pages go up beside the title, and the rest go on under the list",
+      [Math.abs(box($(".pile-after")).top - box($(".sheet h2")).top) < 20, box($(".pile-after")).left > box($(".sheet-list")).right, box($(".pile")).top > box($(".day-note")).bottom, $$(".pile img").length], [true, true, true, 7]);
+    await go("#/calendar/2026-12-05", "calendar");
+    await go("#/calendar/2025-12-21", "calendar");
+    check("calendar: one page stands right under the list, beside the photograph", [$(".sheet-notes").classList.contains("alone"), box($(".sheet-notes")).top < box($(".sheet-lead")).bottom, box($(".sheet-notes img")).right < box($(".sheet-lead")).left], [true, true, true]);
     await go("#/calendar/2026-12-05", "calendar");
     check("calendar: two recipes from one handwritten page show it once", $$(".sheet-notes img").map((i) => i.alt), ["The handwritten page for Horseradish Cream Sauce (Sour) and Horseradish Cream Sauce (Hot)"]);
     // a note on a day, kept on the device
