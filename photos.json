@@ -86,6 +86,66 @@
     "horseradish-cream-on-the-roast": {
       "alt": "White horseradish cream over a slice of rib roast, beside charred carrots",
       "size": [960, 720]
+    },
+    "roast-chicken": {
+      "alt": "A butterflied chicken roasted golden with herbs, in a cast iron pan",
+      "size": [758, 461]
+    },
+    "roast-chicken-before-the-oven": {
+      "alt": "The butterflied chicken seasoned and raw in cast iron, with rosemary, thyme and oregano around it",
+      "size": [768, 779]
+    },
+    "roast-chicken-and-pasta-dough": {
+      "alt": "The roasted chicken in its pan on the stove, with a wide sheet of pasta dough rolled out behind it",
+      "size": [1024, 768]
+    },
+    "homemade-rigatoni": {
+      "alt": "Homemade rigatoni dusted with flour on a sheet pan",
+      "size": [768, 870],
+      "dish": false
+    },
+    "pasta-drying-on-a-chair": {
+      "alt": "Fresh ribbons of pasta drying over a cloth on the back of a chair",
+      "size": [1088, 721],
+      "dish": false
+    },
+    "ravioli-being-filled": {
+      "alt": "Squares of fresh pasta dough on a board, each with a spoon of white cheese filling, and a fork pressing one shut",
+      "size": [1400, 928],
+      "dish": false
+    },
+    "hanging-the-pasta": {
+      "alt": "Hands stretching a ribbon of pasta before hanging it with the others over a cloth",
+      "size": [928, 1400],
+      "dish": false
+    },
+    "fresh-pasta-and-olive-oil": {
+      "alt": "A pile of cut fresh pasta on a cloth, beside a tin of olive oil and a rolling pin",
+      "size": [1088, 721],
+      "dish": false
+    },
+    "knives-and-tomatoes": {
+      "alt": "A leather knife roll, a steel pan, bowls of small tomatoes, and shallots, garlic and cabbage on a board",
+      "size": [1024, 768],
+      "dish": false
+    },
+    "fruit-on-the-table": {
+      "alt": "Bowls of oranges, lemons and apples on a wooden table, with marigolds and tulips",
+      "size": [591, 594],
+      "dish": false
+    },
+    "turkish-eggs": {
+      "alt": "A bowl of Turkish eggs on white yogurt with chili butter and dill, beside tomato toast and sliced roast beef",
+      "size": [717, 445]
+    },
+    "sauce-spoons": {
+      "alt": "Three steel sauce spoons in three sizes on a wooden board",
+      "size": [768, 512],
+      "dish": false
+    },
+    "chimichurri-on-steak": {
+      "alt": "Sliced steak under two spoonfuls of green chimichurri, on a blue plate with a hammered fork",
+      "size": [1265, 1400]
     }
   },
   "recipes": {
@@ -93,13 +153,21 @@
     "latkes": ["latkes", "latkes-up-close"],
     "charred-sprouts-with-bacon-and-dates": ["sprouts-in-the-pan", "steak-sprouts-and-mash"],
     "mashed-potatoes": ["prime-rib-plate", "mash-in-the-mixer"],
-    "chimichurri": ["chimichurri"],
+    "chimichurri": ["chimichurri-on-steak", "chimichurri"],
     "spicy-tuna-crispy-rice": ["crispy-rice", "crispy-rice-cucumber", "crispy-rice-in-hand", "spicy-tuna-cucumber-cups", "rice-in-the-tray"],
     "pickletini": ["pickletini", "pickletini-and-titos", "pickles"],
     "seared-shrimp-and-cauliflower-puree": ["shrimp-chef"],
     "berry-cobbler": ["raspberries"],
     "tangzhong-dinner-rolls": ["rolls-brushed-with-butter"],
     "roasted-carrots": ["carrots-on-whipped-feta"],
-    "horseradish-cream-sauce-hot": ["horseradish-cream-on-the-roast"]
+    "horseradish-cream-sauce-hot": ["horseradish-cream-on-the-roast"],
+    "herb-roasted-chicken": ["roast-chicken", "roast-chicken-before-the-oven", "roast-chicken-and-pasta-dough"],
+    "hot-italian-mushroom-rigatoni": ["homemade-rigatoni"],
+    "turkish-eggs": ["turkish-eggs"]
+  },
+  "chapters": {
+    "Noods & Rice": ["pasta-drying-on-a-chair", "ravioli-being-filled", "fresh-pasta-and-olive-oil", "hanging-the-pasta"],
+    "Veggies & Sides": ["knives-and-tomatoes", "fruit-on-the-table"],
+    "Sauce": ["sauce-spoons"]
   }
 }

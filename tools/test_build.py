@@ -466,7 +466,10 @@ class Photos(unittest.TestCase):
         book = self.book("photos.json")
         here = {n[:-5] for n in os.listdir(os.path.join(self.SITE, "photos"))}
         self.assertEqual(here, set(book["pictures"]))
-        self.assertEqual(here, {n for names in book["recipes"].values() for n in names})
+        self.assertEqual(here, {n for of in ("recipes", "chapters") for names in book[of].values() for n in names})
+        with open(os.path.join(self.SITE, "data", "recipes.json"), encoding="utf-8") as fh:
+            around = json.load(fh)["chapterPhotos"]
+        self.assertEqual({c: [p["src"][7:-5] for p in shots] for c, shots in around.items()}, book["chapters"])
         for name, said in book["pictures"].items():
             self.assertTrue(said["alt"].strip(), name)
             with open(os.path.join(self.SITE, "photos", name + ".webp"), "rb") as fh:
@@ -496,6 +499,19 @@ class Beside(unittest.TestCase):
             with open(os.path.join(root, "uses.json"), "w", encoding="utf-8") as fh:
                 json.dump(book, fh)
             return build.beside(root, [r]), r.get("uses")
+
+    def test_no_ingredient_stands_in_a_list_without_a_step(self):
+        # Cody, Dec 27, 2026: "Don't leave an ingredient in without tying it to a step." An aside is a joke, and not one.
+        with open(os.path.join(ROOT, "docs", "wholefameats", "data", "recipes.json"), encoding="utf-8") as fh:
+            recipes = json.load(fh)["recipes"]
+        loose = {}
+        for r in recipes:
+            items, used = [i for g in r["ingredients"] for i in g["items"]], {n for step in r.get("uses", []) for n in step}
+            left = [i["name"] for n, i in enumerate(items) if n not in used and not i.get("aside")]
+            if left:
+                loose[r["id"]] = left
+        # the rest of this one is lost to time, and its page says so
+        self.assertEqual(set(loose), {"phyllis-turners-chicken-spaghetti"}, loose)
 
     def test_names_become_places_in_the_list(self):
         self.assertEqual(self.built({"soup": [["leek"], ["salt", "salt#2"], []]}), ([], [[1], [0, 2], []]))

@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "gambas-al-ajillo",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-25T21:07:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-27T08:25:00Z",
   "title": "Gambas al Ajillo",
   "section": "Bites",
   "total_minutes": 75,
@@ -24,12 +24,6 @@
           "unit": "pounds",
           "name": "shrimp",
           "note": "20-25 count"
-        },
-        {
-          "qty": "1",
-          "unit": "stick",
-          "name": "salted butter",
-          "note": "divided"
         },
         {
           "qty": "1",
@@ -110,7 +104,6 @@
   "notes": [
     "Pull each shrimp as it turns into a C shape.",
     "It’s better to reuse 1 pan than run 2 at a time. It moves quick.",
-    "Bigger shrimp are easier to dress, and there are fewer of them. Try 20-25s instead of 40-45s.",
-    "The notebook lists the butter but doesn’t say when it goes in."
+    "Bigger shrimp are easier to dress, and there are fewer of them. Try 20-25s instead of 40-45s."
   ]
 }

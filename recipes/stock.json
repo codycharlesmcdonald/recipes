@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "stock",
-  "version": 1,
+  "version": 2,
   "created": "2026-11-23T02:00:00Z",
-  "updated": "2026-11-23T02:00:00Z",
+  "updated": "2026-12-27T08:27:00Z",
   "title": "Stock",
   "section": "Staples",
   "total_minutes": 1200,
@@ -59,7 +59,7 @@
         "Simmer",
         "Strain and refrigerate",
         "Skim",
-        "Reduce"
+        "Reduce, then salt to taste"
       ]
     }
   ]

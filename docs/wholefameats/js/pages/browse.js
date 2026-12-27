@@ -4,8 +4,8 @@
 // that need more than one day) and nowhere else, so Back and a reload come back to the same list, and the
 // plain Browse link always shows every recipe.
 import { h, put } from "../dom.js";
-import { narrow, findMeals, chapterList, chapterOf, countMixed, browseState, browseHash, timePicked, timeChoice, BROWSE_TIMES, DRINKS } from "../lib.js";
-import { recipeRows } from "../lists.js";
+import { narrow, findMeals, chapterList, chapterOf, countMixed, browseState, browseHash, timePicked, timeChoice, BROWSE_TIMES, DRINKS, photosOf } from "../lib.js";
+import { recipeRows, photo } from "../lists.js";
 import { art, toneOf } from "../art.js";
 import { SITE_TITLE } from "./home.js";
 
@@ -56,10 +56,16 @@ export function browse(app, data, route) {
         : "Nothing matches that. Try one word, like an ingredient, or take a filter off."));
       return;
     }
+    // One whole chapter is laid out in the order of a day on the calendar: its best photograph, the recipes, then the
+    // others. These are the photographs that belong to no one recipe (photos.json, "chapters").
+    const whole = picked.chapter && !picked.query.trim() && !timeChoice(picked) && !picked.noAlcohol;
+    const shots = whole ? photosOf({ photos: data.chapterPhotos[picked.chapter] }) : [];
     for (const c of chapters) {
       const list = found.filter((r) => chapterOf(r) === c);
-      if (list.length) results.append(h("h2", { "data-tone": toneOf(c) }, art(c), c), recipeRows(list));
+      if (list.length) results.append(h("h2", { "data-tone": toneOf(c) }, art(c), c),
+        shots.length ? h("div", { class: "chapter-lead" }, photo(shots[0], false)) : "", recipeRows(list));
     }
+    if (shots.length > 1) results.append(h("div", { class: "chapter-photos" }, shots.slice(1).map((p) => photo(p))));
   }
 
   app.className = "";

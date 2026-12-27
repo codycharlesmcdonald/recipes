@@ -284,6 +284,37 @@
   ["grated parm"],
   []
  ],
+ "gambas-al-ajillo": [
+  ["shrimp"],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  ["good EVOO"],
+  ["garlic"],
+  ["red pepper flakes", "smoked paprika"],
+  ["shrimp", "kosher salt"],
+  ["lemon"],
+  ["parsley", "cilantro"]
+ ],
+ "garlic-bread": [
+  ["garlic"],
+  ["EVOO", "salt and pepper"],
+  [],
+  ["shallot"],
+  ["EVOO#2"],
+  [],
+  [],
+  ["salted Irish butter"],
+  [],
+  [],
+  ["baguette"],
+  ["salted Irish butter"],
+  [],
+  []
+ ],
  "garlic-chili-green-beans": [
   ["green beans", "fry oil"],
   [],
@@ -614,6 +645,19 @@
   [],
   []
  ],
+ "pork-larb": [
+  ["pig’s ears"],
+  ["sticky rice"],
+  ["fish sauce", "limes", "Thai chilis", "long green chili", "garlic", "ginger", "cilantro"],
+  ["sticky rice"],
+  ["pig’s ears"],
+  ["canola oil", "pig’s ears"],
+  ["ground pork"],
+  ["mint", "Thai basil", "cilantro#2"],
+  [],
+  ["shallot", "sticky rice"],
+  ["white cabbage"]
+ ],
  "porto-tonico": [
   ["dry white port", "Fever-Tree tonic water"],
   ["lemon"]
@@ -699,6 +743,15 @@
   [],
   []
  ],
+ "shrimp-risotto": [
+  ["mushrooms", "thyme", "EVOO"],
+  ["shallot"],
+  ["vegetable stock"],
+  ["roasted garlic", "arborio rice"],
+  ["vegetable stock"],
+  ["lemon", "parmesan", "green onion", "lemon juice", "salt", "pepper"],
+  ["shrimp", "green onion"]
+ ],
  "simple-bangin-burgers": [
   ["hamburger", "Ritz crackers", "barbecue sauce", "shredded cheddar cheese", "minced yellow onion", "garlic", "minced bacon"],
   []
@@ -760,6 +813,17 @@
   ["shallot", "beef stock"],
   ["cognac"],
   ["butter#2"]
+ ],
+ "stock": [
+  ["scraps"],
+  [],
+  [],
+  [],
+  ["leeks", "onions"],
+  [],
+  [],
+  [],
+  ["salt"]
  ],
  "tangzhong-dinner-rolls": [
   ["water", "bread flour"],

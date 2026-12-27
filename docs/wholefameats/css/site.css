@@ -642,7 +642,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   body { font-size: 11pt; padding: 0; }
   .top, .skip, .actions, .panel, .kicker, .star, .status, .filter, .no-alcohol, .field, .row, .stack, details.help, .add-own, .remove, .pick-row, .when-boxes,
   .finish, .form, .drafts, .new-title, .preview-label, .keep-on, .guess-line, .count, .lede, .plan-note, .warn, .no-print,
-  .recipe-photo, .recipe-photos, .own-line, .own-said, .share, .share-said, .cal-views, .own-ask, .mine-list, .newer, .original, .note-panel, .suggest-panel, .admin-line, .journal-form,
+  .recipe-photo, .recipe-photos, .chapter-lead, .chapter-photos, .own-line, .own-said, .share, .share-said, .cal-views, .own-ask, .mine-list, .newer, .original, .note-panel, .suggest-panel, .admin-line, .journal-form,
   main[data-page="draft"] > h1 { display: none !important; }
   .print-only { display: block; }
   .recipe .ingredients[hidden] { display: block !important; } /* the shopping picker was open: the paper still gets the ingredients */
@@ -839,6 +839,13 @@ a.cal-day { color: #1d1512; font-weight: 700; }
 .sheet-photos img { break-inside: avoid; margin-bottom: 26px; background: rgba(29, 21, 18, 0.08); transform: rotate(-1.4deg); box-shadow: 0 8px 15px rgba(20, 12, 8, 0.3); }
 .sheet-photos img:nth-child(even) { transform: rotate(1.2deg); }
 .sheet + .cal-open:empty { display: none; }
+/* the photographs of a chapter in Browse, those that belong to no one recipe, hung like the ones on a day */
+.chapter-lead { margin: 26px 8px 22px; }
+.chapter-lead img { aspect-ratio: 3 / 2; object-fit: cover; transform: rotate(1.2deg); }
+.chapter-photos { columns: 2 260px; column-gap: 26px; max-width: 46rem; margin: 44px 8px 10px; }
+.chapter-photos img { break-inside: avoid; margin-bottom: 26px; transform: rotate(-1.4deg); }
+.chapter-photos img:nth-child(even) { transform: rotate(1.2deg); }
+.chapter-lead img, .chapter-photos img { display: block; width: 100%; height: auto; box-shadow: 0 8px 15px rgba(20, 12, 8, 0.3); }
 @media (min-width: 900px) {
   .sheet { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 44px; max-width: 64rem; margin-right: 44px; }
   .sheet > * { grid-column: 1 / -1; }

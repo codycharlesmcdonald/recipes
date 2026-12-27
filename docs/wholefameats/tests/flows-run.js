@@ -246,6 +246,14 @@ try {
     check("browse: nothing found is said plainly", [rowTitles(), text($(".results .empty"))], [[], "Nothing matches that. Try one word, like an ingredient, or take a filter off."]);
     type($("#search"), "");
     button("Drinks").click();
+    check("browse: a chapter with no photographs of its own shows none", $$(".results img").length, 0);
+    button("Noods & Rice").click();
+    const noods = data.chapterPhotos["Noods & Rice"].map((p) => p.src), inOrder = () => $$(".results > h2, .results .chapter-lead img, .results > .rows, .results .chapter-photos img").map((x) => x.getAttribute("src") || x.tagName);
+    check("browse: one with photographs has its best one, the recipes, then the others, like a day on the calendar", [noods.length > 1, inOrder()], [true, ["H2", noods[0], "UL"].concat(noods.slice(1))]);
+    type($("#search"), "rigatoni");
+    check("browse: and only the recipes while something is looked for", [inOrder(), rowTitles().length > 0], [["H2", "UL"], true]);
+    type($("#search"), "");
+    button("Drinks").click();
     check("browse: narrow by chapter", [rowTitles(), button("Drinks").getAttribute("aria-pressed"), button("All").getAttribute("aria-pressed")],
       [narrow(data.recipes, { chapter: "Drinks" }).map((r) => r.title), "true", "false"]);
     $("#no-alcohol").click();
@@ -480,7 +488,10 @@ try {
     await until("its pictures", () => $$(".sheet img").every((i) => { i.loading = "eager"; return i.complete && i.naturalWidth; }));
     check("calendar: every picture on it has words for who cannot see it", $$(".sheet img").filter((i) => !i.alt.trim()).length, 0);
     await go("#/calendar/2025-12-21", "calendar");
-    check("calendar: what a day has none of is left out", parts(), ["sheet-strip", "h2", "sheet-lead", "sheet-list"]);
+    check("calendar: a day with no handwritten page has none", parts(), ["sheet-strip", "h2", "sheet-lead", "sheet-list", "sheet-photos"]);
+    const bare = Object.keys(data.made).find((d) => data.made[d].every((id) => { const r = data.recipes.find((x) => x.id === id); return !r.photos && r.scans; }));
+    await go("#/calendar/" + bare, "calendar");
+    check("calendar: and one with no photographs has none", parts(), ["sheet-strip", "h2", "sheet-list", "sheet-notes"]);
     await go("#/calendar/2026-12-05", "calendar");
     check("calendar: two recipes from one handwritten page show it once", $$(".sheet-notes img").map((i) => i.alt), ["The handwritten page for Horseradish Cream Sauce (Sour) and Horseradish Cream Sauce (Hot)"]);
     await go("#/calendar/" + TASTES[0], "calendar");

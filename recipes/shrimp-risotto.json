@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "shrimp-risotto",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-25T19:30:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-27T08:27:00Z",
   "title": "Shrimp Risotto",
   "section": "Noods & Rice",
   "total_minutes": 60,
@@ -116,8 +116,8 @@
         "Put the stock in a saucepot on low to get a start on heating",
         "When the shallots are clear, add the garlic and rice. Toast till all are golden",
         "Scoop in the stock by 1/2 cup increments, stirring constantly",
-        "When tender and creamy, toss in the zest and parm, and finish with lemon juice by the drop, to taste",
-        "Shrimp last. Sear them and toss on top with the shrooms"
+        "When tender and creamy, kill the heat, toss in the zest, parm and most of the green onion, and finish with lemon juice by the drop, salt and pepper, to taste",
+        "Shrimp last. Sear them and toss on top with the shrooms and the rest of the green onion"
       ]
     }
   ],

@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "garlic-bread",
-  "version": 2,
+  "version": 3,
   "created": "2026-11-23T02:00:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-27T08:27:00Z",
   "title": "Garlic Bread",
   "section": "Bread & Dough",
   "total_minutes": 55,
@@ -39,10 +39,16 @@
           "note": "divided"
         },
         {
-          "qty": "1/4",
+          "qty": "",
+          "unit": "",
+          "name": "EVOO",
+          "note": "a drizzle, for the garlic"
+        },
+        {
+          "qty": "1/2",
           "unit": "cup",
           "name": "EVOO",
-          "note": "plus a drizzle"
+          "note": "for the shallots"
         },
         {
           "qty": "",
@@ -94,8 +100,5 @@
         "Broil until brown and top with shallot crisps"
       ]
     }
-  ],
-  "notes": [
-    "The list says 1/4 cup EVOO, written over 1/2. The shallot step still says 1/2 cup."
   ]
 }
