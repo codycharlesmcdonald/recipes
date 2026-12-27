@@ -435,9 +435,12 @@ try {
     await go("#/r/larp-chicken-and-sticky-rice", "recipe");
     check("recipe: no line calls its time a guess", [text($(".meta span")), /guess|change that in Prep/i.test(text($(".recipe-head") || $(".recipe")))], [timeFacts(larp).ready + ".", false]);
     await go("#/r/latkes", "recipe");
-    const photoOrder = () => $$(".recipe-photo img, .recipe .beside, .step-photo img, .recipe-photos img, .hand").map((x) => x.getAttribute("src") || x.classList[0]);
+    check("recipe: its best photo is above the ingredients and the others are after the steps",
+      [$$(".recipe-photo-was img, .recipe .beside, .recipe-photos-was img").map((x) => x.getAttribute("src") || "steps"), !!$(".recipe-photos-was ~ .original")], [["photos/latkes.webp", "steps", "photos/latkes-up-close.webp"], !!$(".original")]);
+    await go("#/r/charred-sprouts-with-bacon-and-dates", "recipe");
     check("recipe: its best photo is in its color, the others after the steps, and the handwritten page last",
-      [photoOrder(), $(".recipe-top .recipe-photo img").getAttribute("src"), $(".recipe").lastElementChild.className], [["photos/latkes.webp", "beside", "photos/latkes-up-close.webp", "hand"], "photos/latkes.webp", "hand bleed"]);
+      [$$(".recipe-photo img, .recipe .beside, .step-photo img, .recipe-photos img, .hand").map((x) => x.getAttribute("src") || x.classList[0]), $(".recipe-top .recipe-photo img").getAttribute("src"), $(".recipe").lastElementChild.className],
+      [["photos/sprouts-in-the-pan.webp", "beside", "photos/steak-sprouts-and-mash.webp", "hand"], "photos/sprouts-in-the-pan.webp", "hand bleed"]);
     await go("#/r/spicy-tuna-crispy-rice", "recipe");
     const tray = $(".step-photo").closest("li");
     check("recipe: a photo that shows a step stands under that step, and the rest come after them all, one across, then a large and a small",
@@ -446,9 +449,9 @@ try {
     check("recipe: no photo is wider than the page lets it be", [app().scrollWidth <= win().innerWidth, $$(".recipe-photos img").every((x) => x.getBoundingClientRect().width > 40)], [true, true]);
     const noShot = data.recipes.find((x) => !x.photos && x.scans), nothing = data.recipes.find((x) => !x.photos && !x.scans);
     await go("#/r/" + noShot.id, "recipe");
-    const bare = [$$(".recipe-photo, .step-photo, .recipe-photos").length, $$(".hand img").length];
+    const bare = [$$(".recipe-photo-was, .step-photo, .recipe-photos-was").length, $$(".original").length];
     await go("#/r/" + nothing.id, "recipe");
-    check("recipe: one with no photo has only its page, and one with neither has neither", [bare, $$(".recipe-photo, .step-photo, .recipe-photos, .hand").length], [[0, noShot.scans.length], 0]);
+    check("recipe: one with no photo has only its page, and one with neither has neither", [bare, $$(".recipe-photo-was, .recipe-photos-was, .original, .hand").length], [[0, 1], 0]);
     await go("#/r/no-such-recipe", "recipe");
     check("recipe: an unknown id is said plainly", text($("#app p")), "That recipe is not here.");
     await go("#/nowhere", "missing");
@@ -2014,9 +2017,29 @@ try {
       ["fixed", 844, 390, ["Draft", "Shopping", "Prep", "Cookin'", "Saved", "Browse"]]);
   });
 
+  await flow("the original note at the foot of a recipe", async () => {
+    wipe();
+    const r = data.recipes.find((x) => (x.scans || []).length > 1 && x.id !== "spicy-tuna-crispy-rice");
+    await open("#/r/" + r.id);
+    const pics = () => $$(".original-pages img");
+    const all = $$(".recipe > *");
+    check("original note: a button at the very foot of the recipe, closed, with no picture asked for", [all[all.length - 1].className, button("See the original note").getAttribute("aria-expanded"), pics().length], ["original", "false", 0]);
+    button("See the original note").click();
+    await until("the scans", () => pics().length === r.scans.length && pics().every((i) => i.complete && i.naturalWidth > 0), 8000);
+    check("original note: opens every page in order, each at its real shape", [pics().map((i) => i.getAttribute("src")), pics().every((i) => i.naturalWidth === 1100 && i.naturalHeight === 1525), pics()[1].alt],
+      [r.scans, true, "The handwritten recipe for " + r.title + ", page 2 of " + r.scans.length]);
+    check("original note: the pages fit the screen", app().scrollWidth <= app().clientWidth, true);
+    audit("original note open");
+    button("Close the original note").click();
+    check("original note: the same button puts it away", [pics().length, styleOf($(".original-pages")).display, button("See the original note").getAttribute("aria-expanded")], [0, "none", "false"]);
+    const none = data.recipes.find((x) => !x.scans);
+    await go("#/r/" + none.id, "recipe");
+    check("original note: a recipe with no scan has no button", $(".original"), null);
+  });
+
   await flow("the handwritten page at the foot of a recipe", async () => {
     wipe();
-    const r = data.recipes.find((x) => (x.scans || []).length > 1);
+    const r = data.recipes.find((x) => x.id === "spicy-tuna-crispy-rice");
     await open("#/r/" + r.id);
     const pics = () => $$(".hand img");
     check("handwritten page: every one, in order, each saying what it is", [pics().map((i) => i.getAttribute("src")), pics()[1].alt], [r.scans, "The handwritten recipe for " + r.title + ", page 2 of " + r.scans.length]);

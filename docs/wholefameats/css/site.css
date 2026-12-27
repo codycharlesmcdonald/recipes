@@ -642,7 +642,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   body { font-size: 11pt; padding: 0; }
   .top, .skip, .actions, .panel, .kicker, .star, .status, .filter, .no-alcohol, .field, .row, .stack, details.help, .add-own, .remove, .pick-row, .when-boxes,
   .finish, .form, .drafts, .new-title, .preview-label, .keep-on, .guess-line, .count, .lede, .plan-note, .warn, .no-print,
-  .recipe-photo, .step-photo, .recipe-photos, .hand, .chapter-lead, .chapter-photos, .own-line, .own-said, .share, .share-said, .cal-views, .own-ask, .mine-list, .newer, .note-panel, .suggest-panel, .admin-line, .journal-form,
+  .recipe-photo, .step-photo, .recipe-photos, .hand, .recipe-photo-was, .recipe-photos-was, .original, .chapter-lead, .chapter-photos, .own-line, .own-said, .share, .share-said, .cal-views, .own-ask, .mine-list, .newer, .note-panel, .suggest-panel, .admin-line, .journal-form,
   main[data-page="draft"] > h1 { display: none !important; }
   .print-only { display: block; }
   .recipe .ingredients[hidden] { display: block !important; } /* the shopping picker was open: the paper still gets the ingredients */
@@ -720,6 +720,15 @@ a.button:hover { background: var(--head); }
 .recipe-photos .across { grid-column: 1 / -1; width: calc(100% + var(--gutter)); margin-left: calc(0px - var(--gutter)); max-height: 104vw; object-fit: cover; object-position: 50% 65%; }
 .recipe-photos .small { grid-column: 1; }
 .recipe-photos .large { grid-column: 2; width: calc(100% + var(--gutter)); }
+/* the layout before that one, for the recipes still on it (NEW_LAYOUT in js/pages/recipe.js) */
+.recipe-photo-was { margin: 28px 0 4px; }
+.recipe-photo-was img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; border-radius: 18px; }
+.recipe-photos-was { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; max-width: 46rem; margin-top: 36px; }
+.recipe-photos-was img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
+.original { margin: 32px 0 8px; scroll-margin-top: 76px; }
+.original-pages { display: grid; gap: 16px; max-width: 40rem; margin-top: 16px; }
+.original-pages[hidden] { display: none; }
+.original-pages img { display: block; width: 100%; height: auto; border-radius: 10px; background: #fff; }
 /* the handwritten pages, on the recipe's colour, as if written on it */
 .hand { display: flex; flex-wrap: wrap; gap: 20px 44px; align-items: flex-start; margin-top: 34px; padding: 26px 0 34px; }
 .hand img { flex: 1 1 380px; min-width: 0; max-width: 560px; height: auto; object-fit: cover; object-position: top; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.5) brightness(1.12); }
@@ -886,6 +895,8 @@ a.cal-day { color: #1d1512; font-weight: 700; }
   .recipe-top > .recipe-photo { grid-column: 3; }
 }
 @media (max-width: 720px) {
+  .recipe-photo-was { margin: 22px calc(0px - var(--gutter)) 4px; }
+  .recipe-photo-was img { aspect-ratio: 4 / 3; border-radius: 0; }
   .hand img { flex: none; width: calc(100% + 20px); max-width: none; margin: 0 -10px; }
   .sheet { margin: 18px 10px 0 calc(0px - var(--gutter)); padding: 0 18px 30px var(--gutter); }
   .sheet-strip { margin: 0 -18px 0 calc(0px - var(--gutter)); padding: 4px 6px 4px var(--gutter); }

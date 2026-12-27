@@ -95,6 +95,34 @@ function wakeSwitch() {
   };
 }
 
+// The recipes on the new layout while Cody looks it over (Dec 27, 2026); the others keep the one before it, below. Once
+// Cody says yes, this set, before() and originalNote() go.
+const NEW_LAYOUT = new Set(["charred-sprouts-with-bacon-and-dates", "spicy-tuna-crispy-rice", "pickletini"]);
+
+// The handwritten page or pages the recipe came from, behind a button at the foot of it. The pictures are only asked
+// for once it is pressed.
+function originalNote(r) {
+  const scans = scanHrefs(r);
+  if (!scans.length) return null;
+  const pages = h("div", { class: "original-pages", hidden: true });
+  const page = (src, i) => {
+    const img = h("img", { src, width: "1100", height: "1525", alt: "The handwritten recipe for " + r.title + (scans.length > 1 ? ", page " + (i + 1) + " of " + scans.length : "") });
+    img.addEventListener("error", () => img.replaceWith(h("p", { class: "quiet" }, "This page did not load. Close the note and open it again when there is a signal.")));
+    return img;
+  };
+  const btn = h("button", { type: "button", "aria-expanded": "false" }, "See the original note");
+  const box = h("section", { class: "original" }, btn, pages);
+  btn.addEventListener("click", () => {
+    const open = pages.hidden;
+    pages.hidden = !open;
+    pages.replaceChildren(...(open ? scans.map(page) : []));
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "Close the original note" : "See the original note";
+    if (open) box.scrollIntoView({ block: "start" });
+  });
+  return box;
+}
+
 // The handwritten page or pages the recipe came from, across the foot of it on the recipe's own colour.
 function handwritten(r, data, tone) {
   const scans = scanHrefs(r);
@@ -136,9 +164,9 @@ export function recipe(app, data, route) {
   document.title = r.title + " | " + SITE_TITLE;
 
   const wake = wakeSwitch();
-  const shots = photosOf(r);
+  const shots = photosOf(r), isNew = NEW_LAYOUT.has(r.id);
   const cols = recipeColumns(r, { besideSteps: wake.el, shotOf: (n) => {
-    const with_ = shots.slice(1).filter((p) => p.step === n);
+    const with_ = shots.slice(1).filter((p) => isNew && p.step === n);
     return with_.length ? h("div", { class: "step-photo" }, with_.map((p) => photo(p))) : null;
   } });
   const left = cols.querySelector(".left");
@@ -248,6 +276,16 @@ export function recipe(app, data, route) {
   app.className = "recipe";
   const tone = toneOf(drawingOf(r)), last = plated(shots.slice(1).filter((p) => p.step === undefined));
   wear(tone);
+  if (!isNew) {
+    put(app,
+      h("div", { class: "recipe-top bleed", "data-tone": tone }, art(drawingOf(r)), h("header", { class: "recipe-head" }, recipeHead(r), ownLines(r, data, askDelete)), actions, file ? said : shareSaid),
+      extra,
+      shots.length ? h("div", { class: "recipe-photo-was" }, photo(shots[0], false)) : null,
+      cols,
+      shots.length > 1 ? h("div", { class: "recipe-photos-was" }, shots.slice(1).map((p) => photo(p))) : null,
+      originalNote(r));
+    return () => wake.stop();
+  }
   put(app,
     h("div", { class: "recipe-top bleed", "data-tone": tone }, art(drawingOf(r)), h("header", { class: "recipe-head" }, recipeHead(r), ownLines(r, data, askDelete)),
       shots.length ? h("div", { class: "recipe-photo" + (shots[0].h > shots[0].w ? " tall" : "") }, photo(shots[0], false)) : null,
