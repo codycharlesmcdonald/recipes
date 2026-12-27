@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "id": "chocolate-chip-cookies",
+  "version": 1,
+  "created": "2026-12-27T07:33:00Z",
+  "updated": "2026-12-27T07:33:00Z",
+  "title": "Chocolate Chip Cookies",
+  "section": "Treats",
+  "total_minutes": 40,
+  "total_minutes_estimated": true,
+  "active_minutes": 20,
+  "tags": [
+    "cookies",
+    "chocolate",
+    "baking"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "salted butter",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "granulated sugar",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "name": "brown sugar",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "",
+          "name": "egg",
+          "note": ""
+        },
+        {
+          "qty": "1",
+          "unit": "teaspoon",
+          "name": "Trader Joe’s bourbon vanilla extract",
+          "note": ""
+        },
+        {
+          "qty": "1 1/2",
+          "unit": "cups",
+          "name": "AP flour",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "teaspoon",
+          "name": "baking soda",
+          "note": ""
+        },
+        {
+          "qty": "1/4",
+          "unit": "teaspoon",
+          "name": "baking powder",
+          "note": ""
+        },
+        {
+          "qty": "1/2",
+          "unit": "teaspoon",
+          "name": "sea salt",
+          "note": "Maldon"
+        },
+        {
+          "qty": "1",
+          "unit": "cup",
+          "name": "semisweet mini chocolate chips",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Cream the butter and both sugars",
+        "Beat in the egg and vanilla",
+        "Mix in the flour, baking soda, baking powder and salt",
+        "Fold in the chocolate chips",
+        "Bake at 350° for 17 minutes, or until the bottoms brown"
+      ]
+    }
+  ]
+}

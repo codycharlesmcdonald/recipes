@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "hot-toddy-ginger",
+  "version": 1,
+  "created": "2026-12-27T07:33:00Z",
+  "updated": "2026-12-27T07:33:00Z",
+  "title": "Hot Toddy (Ginger)",
+  "section": "Drinks",
+  "total_minutes": 5,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "cocktail",
+    "bourbon",
+    "ginger",
+    "lemon",
+    "honey",
+    "hot"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "1/2",
+          "unit": "packet",
+          "name": "Trader Joe’s ginger drink mix",
+          "note": ""
+        },
+        {
+          "qty": "1 1/2",
+          "unit": "oz",
+          "name": "Freeland bourbon",
+          "note": ""
+        },
+        {
+          "qty": "3/4",
+          "unit": "tablespoon",
+          "name": "lemon juice",
+          "note": "about 1/4 of a lemon"
+        },
+        {
+          "qty": "2",
+          "unit": "tablespoons",
+          "name": "honey",
+          "note": ""
+        },
+        {
+          "qty": "6",
+          "unit": "oz",
+          "name": "hot water",
+          "note": "or enough to fill the mug"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Add everything except the hot water to a mug",
+        "Pour in the hot water last and stir it all together"
+      ]
+    }
+  ]
+}

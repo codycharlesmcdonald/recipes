@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "id": "mojito",
+  "version": 1,
+  "created": "2026-12-27T07:33:00Z",
+  "updated": "2026-12-27T07:33:00Z",
+  "title": "Mojito",
+  "section": "Drinks",
+  "total_minutes": 5,
+  "total_minutes_estimated": true,
+  "active_minutes": 5,
+  "tags": [
+    "cocktail",
+    "rum",
+    "lime",
+    "mint"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "qty": "8–10",
+          "unit": "",
+          "name": "mint leaves",
+          "note": ""
+        },
+        {
+          "qty": "3/4",
+          "unit": "oz",
+          "name": "lime juice",
+          "note": ""
+        },
+        {
+          "qty": "3/4",
+          "unit": "oz",
+          "name": "simple syrup",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "oz",
+          "name": "white rum",
+          "note": ""
+        },
+        {
+          "qty": "",
+          "unit": "",
+          "name": "ice",
+          "note": ""
+        },
+        {
+          "qty": "2",
+          "unit": "oz",
+          "name": "club soda",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": "",
+      "items": [
+        "Muddle the mint with the lime juice and simple syrup",
+        "Add the rum and ice and shake",
+        "Strain over fresh ice and top with the club soda"
+      ]
+    }
+  ]
+}
