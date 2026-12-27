@@ -870,30 +870,13 @@ a.cal-day { color: #1d1512; font-weight: 700; }
 .chapter-photos img:nth-child(even) { transform: rotate(1.2deg); }
 .chapter-lead img, .chapter-photos img { display: block; width: 100%; height: auto; box-shadow: 0 8px 15px rgba(20, 12, 8, 0.3); }
 @media (min-width: 900px) {
-  /* On a computer the sheet runs the width of the page under the names at the top, and everything on it stands in the
-     same two columns: the date and the dishes beside the best photograph, the handwritten pages, the other photographs. */
-  .sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 44px; max-width: none; padding-bottom: 44px; }
+  .sheet { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 44px; max-width: 64rem; margin-right: 44px; }
   .sheet > * { grid-column: 1 / -1; }
   .sheet h2 { margin: 26px 0 24px; font-size: 76px; }
   .sheet:has(.sheet-lead) h2, .sheet:has(.sheet-lead) .sheet-list { grid-column: 1; }
-  .sheet .sheet-lead { grid-column: 2; grid-row: 2 / 4; margin: 34px 0 20px; }
-  .sheet-notes { display: grid; grid-template-columns: subgrid; gap: 34px 44px; margin: 30px 0 0; }
-  .sheet-notes img { max-width: none; }
-  .sheet-photos { columns: auto; display: grid; grid-template-columns: subgrid; gap: 34px 44px; margin: 34px 0 0; }
-  .sheet-photos img { margin: 0; aspect-ratio: 1; object-fit: cover; }
-  /* a day with one handwritten page: beside the date, or under it with the photograph down the other column */
-  .sheet:not(:has(.sheet-lead)):has(.sheet-notes > :only-child) :is(h2, .sheet-list) { grid-column: 1; }
-  .sheet:not(:has(.sheet-lead)) .sheet-notes:has(> :only-child) { grid-column: 2; grid-row: 2 / 4; }
-  .sheet:has(.sheet-lead):has(.sheet-notes > :only-child) { grid-template-rows: auto auto auto 1fr; }
-  .sheet:has(.sheet-lead) .sheet-notes:has(> :only-child) { grid-column: 1; }
-  .sheet:has(.sheet-notes > :only-child) .sheet-lead { grid-row: 2 / 5; margin-bottom: 0; }
-  .sheet:has(.sheet-notes > :only-child) .sheet-lead img:only-child { aspect-ratio: 4 / 5; }
-  /* two photographs: one over the other beside a single page, side by side over several */
-  .sheet .sheet-lead img + img { width: 100%; aspect-ratio: 5 / 4; margin: 34px 0 0; transform: rotate(-1.4deg); }
-  .sheet:has(.sheet-lead > :nth-child(2)):not(:has(.sheet-notes > :only-child)) :is(h2, .sheet-list) { grid-column: 1 / -1; }
-  .sheet:has(.sheet-lead > :nth-child(2)):not(:has(.sheet-notes > :only-child)) .sheet-list { grid-row: 3; }
-  .sheet:has(.sheet-lead > :nth-child(2)):not(:has(.sheet-notes > :only-child)) .sheet-lead { grid-column: 1 / -1; grid-row: 4; display: grid; grid-template-columns: subgrid; }
-  .sheet:has(.sheet-lead > :nth-child(2)):not(:has(.sheet-notes > :only-child)) .sheet-lead img { margin: 0; aspect-ratio: 1; object-position: 50% 15%; }
+  .sheet .sheet-lead { grid-column: 2; grid-row: 2 / 4; margin: 34px -74px 20px 0; }
+  .sheet-photos { columns: 3 260px; }
+  .sheet-photos:has(> :nth-child(4):last-child) { columns: 2; }  /* four in three columns leave a hole */
 }
 /* with room for it, the photograph stands beside the title and what to do with the recipe */
 @media (min-width: 721px) {
