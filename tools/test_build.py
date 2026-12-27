@@ -488,7 +488,8 @@ class Photos(unittest.TestCase):
             self.assertTrue(0.2 < part < 1, name)
 
     def test_a_page_two_recipes_share_stands_once(self):
-        self.assertEqual(build.twins(ROOT), {"notes/horseradish-cream-sauce-sour-1.webp": "notes/horseradish-cream-sauce-hot-1.webp"})
+        self.assertEqual(build.twins(ROOT), {"notes/horseradish-cream-sauce-sour-1.webp": "notes/horseradish-cream-sauce-hot-1.webp",
+                                             "notes/shallot-crisps-and-oil-1.webp": "notes/roasted-garlic-1.webp"})
 
 
 class Beside(unittest.TestCase):

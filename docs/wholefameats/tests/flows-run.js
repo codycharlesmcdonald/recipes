@@ -8,6 +8,7 @@ import { dateValue, defaultDay } from "../js/plan.js";
 import { NOT_KEPT } from "../js/state.js";
 import { joinData, sameWords } from "../js/own.js";
 import { TCD } from "../js/pages/taste.js";
+import { calendar } from "../js/pages/calendar.js";
 
 const frame = document.getElementById("site");
 const lines = [];
@@ -488,8 +489,10 @@ try {
       [$$(".sheet-list a").map((a) => a.getAttribute("href").slice(4)), text($(".sheet-strip .offscreen")), text($(".sheet .ringed"))], [data.made["2025-12-25"], "Thursday", "Th"]);
     await until("its pictures", () => $$(".sheet img").every((i) => { i.loading = "eager"; return i.complete && i.naturalWidth; }));
     check("calendar: every picture on it has words for who cannot see it", $$(".sheet img").filter((i) => !i.alt.trim()).length, 0);
-    await go("#/calendar/2025-12-21", "calendar");
-    check("calendar: a day with no handwritten page has none", parts(), ["sheet-strip", "h2", "sheet-lead", "sheet-list", "sheet-photos"]);
+    // every dated recipe has its handwritten page since Dec 27, 2026, so the page is asked for with those left out
+    const aloof = document.createElement("div");
+    calendar(aloof, { ...data, recipes: data.recipes.map((r) => ({ ...r, scans: undefined })) }, { arg: "2025-12-21" });
+    check("calendar: a day with no handwritten page has none", [...aloof.querySelectorAll(".sheet > *")].map((x) => x.className || x.tagName.toLowerCase()), ["sheet-strip", "h2", "sheet-lead", "sheet-list", "sheet-photos"]);
     const bare = Object.keys(data.made).find((d) => data.made[d].every((id) => { const r = data.recipes.find((x) => x.id === id); return !r.photos && r.scans; }));
     await go("#/calendar/" + bare, "calendar");
     check("calendar: and one with no photographs has none", parts(), ["sheet-strip", "h2", "sheet-list", "sheet-notes"]);
