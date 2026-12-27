@@ -483,6 +483,7 @@ try {
     await go("#/calendar/2025-12-25", "calendar");
     check("calendar: a day with recipes is a page: the best photo, the recipes, the handwritten pages, then the other photos",
       [text($(".sheet h2")), parts()], ["December 25, 2025", ["sheet-strip", "h2", "sheet-lead", "sheet-list", "sheet-notes", "sheet-photos"]]);
+    check("calendar: a photograph of the day itself comes after those of its dishes", $$(".sheet-photos img").pop().getAttribute("src"), data.dayPhotos["2025-12-25"].at(-1).src);
     check("calendar: its recipes lead to theirs, and it says which day of the week it was",
       [$$(".sheet-list a").map((a) => a.getAttribute("href").slice(4)), text($(".sheet-strip .offscreen")), text($(".sheet .ringed"))], [data.made["2025-12-25"], "Thursday", "Th"]);
     await until("its pictures", () => $$(".sheet img").every((i) => { i.loading = "eager"; return i.complete && i.naturalWidth; }));

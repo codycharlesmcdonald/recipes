@@ -172,10 +172,11 @@ def photos(root, recipes):
     """Give each recipe named in <root>/photos.json its photographs, the best first: r["photos"] = [{src, w, h, alt}]. The
     pictures are docs/wholefameats/photos/<name>.webp. Returns the ids of the recipes with no photograph of the dish itself
     (a picture marked "dish": false is of something else, like the berries before the cobbler), and the photographs that
-    belong to a chapter and to no one recipe, as {chapter: [{src, w, h, alt}]}. No file means none."""
+    belong to a chapter, and to a day, and to no one recipe, as {chapter: [{src, w, h, alt}]} and {date: [...]}.
+    No file means none."""
     path = os.path.join(root, "photos.json")
     if not os.path.exists(path):
-        return [r["id"] for r in recipes], {}
+        return [r["id"] for r in recipes], {}, {}
     with open(path, encoding="utf-8") as fh:
         book = json.load(fh)
     by_id, shown, folder = {r["id"]: r for r in recipes}, set(), os.path.join(root, "docs", "wholefameats", "photos")
@@ -197,7 +198,8 @@ def photos(root, recipes):
     for chapter in chapters:
         if chapter not in SECTION_ORDER:
             sys.exit("photos.json: %s is not a chapter; nothing written" % chapter)
-    return [r["id"] for r in recipes if r["id"] not in shown], {c: ready(names) for c, names in chapters.items()}
+    return ([r["id"] for r in recipes if r["id"] not in shown], {c: ready(names) for c, names in chapters.items()},
+            {d: ready(names) for d, names in book.get("days", {}).items()})
 
 
 def coming_soon(root, recipes):
@@ -334,11 +336,11 @@ def main(root=ROOT):
     recipes.sort(key=lambda r: (SECTION_ORDER.index(r.get("section")) if r.get("section") in SECTION_ORDER else len(SECTION_ORDER),
                                 r["title"].lower()))
     coming, days = coming_soon(root, recipes), made(root, recipes)
-    (unseen, around), same, astray = photos(root, recipes), twins(root), beside(root, recipes)
+    (unseen, around, that_day), same, astray = photos(root, recipes), twins(root), beside(root, recipes)
     out = os.path.join(root, "docs", "wholefameats", "data", "recipes.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
-        json.dump({"sections": SECTION_ORDER, "recipes": recipes, "coming": coming, "made": days, "twins": same, "ends": ends(root), "chapterPhotos": around}, fh, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"sections": SECTION_ORDER, "recipes": recipes, "coming": coming, "made": days, "twins": same, "ends": ends(root), "chapterPhotos": around, "dayPhotos": that_day}, fh, ensure_ascii=False, separators=(",", ":"))
         fh.write("\n")
     print("%d recipes -> %s (%d with a PDF)" % (len(recipes), out, sum(1 for r in recipes if r.get("pdf"))))
     if "--no-photo" in sys.argv:

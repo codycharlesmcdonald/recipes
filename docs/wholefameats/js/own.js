@@ -282,5 +282,5 @@ export function joinData(book, mine) {
     .map((r) => ({ ...r, own: true, _words: haystack(r).concat("yours") }))
     .sort((a, b) => { const x = a.title.toLowerCase(), y = b.title.toLowerCase(); return x < y ? -1 : x > y ? 1 : a.id < b.id ? -1 : 1; });
   return { sections: book.sections, book: cookbook, recipes: cookbook.concat(own), coming: Array.isArray(book.coming) ? book.coming : [],
-    ...Object.fromEntries(["made", "twins", "ends", "chapterPhotos"].map((k) => [k, book[k] && typeof book[k] === "object" ? book[k] : {}])) };
+    ...Object.fromEntries(["made", "twins", "ends", "chapterPhotos", "dayPhotos"].map((k) => [k, book[k] && typeof book[k] === "object" ? book[k] : {}])) };
 }

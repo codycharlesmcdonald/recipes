@@ -94,7 +94,7 @@ export function calendar(app, data, route) {
   const sheet = () => {
     const on = days.get(when).recipes, names = new Map();
     for (const r of on) for (const s of scanHrefs(r)) { const page = data.twins[s] || s; names.set(page, (names.get(page) || []).concat(r.title)); }
-    const shots = [...new Map(on.flatMap(photosOf).map((p) => [p.src, p])).values()];
+    const shots = [...new Map(on.flatMap(photosOf).concat(photosOf({ photos: data.dayPhotos[when] })).map((p) => [p.src, p])).values()];
     const weekday = say(when, { weekday: "long" });
     return h("article", { class: "sheet", "data-tone": toneOf(chapters(when)[0]) },
       h("div", { class: "sheet-strip" },

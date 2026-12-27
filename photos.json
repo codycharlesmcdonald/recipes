@@ -150,6 +150,24 @@
     "french-onion-soup": {
       "alt": "Crocks of French onion soup on a foil-lined pan, piled with grated cheese before the broiler",
       "size": [1080, 979]
+    },
+    "mapo-tofu": {
+      "alt": "A bowl of mapo tofu, soft tofu and ground pork in red chili sauce, under curls of green onion",
+      "size": [1400, 1307]
+    },
+    "rigatoni-off-the-kitchenaid": {
+      "alt": "Brooke cutting rigatoni as it comes off the KitchenAid, over a floured sheet pan of finished pieces",
+      "size": [768, 799],
+      "dish": false
+    },
+    "christmas-groceries": {
+      "alt": "The groceries and new kitchen gear for Christmas 2025 on a wooden counter: potatoes, brussels sprouts, dates, bacon, wine, cream, parmesan, shallots and garlic, with a carbon steel pan, cutting boards and a zester",
+      "size": [1400, 1039],
+      "dish": false
+    },
+    "turkish-eggs-in-a-bowl": {
+      "alt": "Turkish eggs in a wide stoneware bowl: poached eggs on yogurt with chili butter, yellow tomatoes, dill and a slice of bread",
+      "size": [768, 865]
     }
   },
   "recipes": {
@@ -167,12 +185,16 @@
     "horseradish-cream-sauce-hot": ["horseradish-cream-on-the-roast"],
     "herb-roasted-chicken": ["roast-chicken", "roast-chicken-before-the-oven", "roast-chicken-and-pasta-dough"],
     "hot-italian-mushroom-rigatoni": ["homemade-rigatoni"],
-    "turkish-eggs": ["turkish-eggs"],
-    "french-onion-soup": ["french-onion-soup"]
+    "turkish-eggs": ["turkish-eggs-in-a-bowl", "turkish-eggs"],
+    "french-onion-soup": ["french-onion-soup"],
+    "mapo-tofu": ["mapo-tofu"]
   },
   "chapters": {
-    "Noods & Rice": ["pasta-drying-on-a-chair", "ravioli-being-filled", "fresh-pasta-and-olive-oil", "hanging-the-pasta"],
+    "Noods & Rice": ["pasta-drying-on-a-chair", "ravioli-being-filled", "rigatoni-off-the-kitchenaid", "fresh-pasta-and-olive-oil", "hanging-the-pasta"],
     "Veggies & Sides": ["knives-and-tomatoes", "fruit-on-the-table"],
     "Sauce": ["sauce-spoons"]
+  },
+  "days": {
+    "2025-12-25": ["christmas-groceries"]
   }
 }

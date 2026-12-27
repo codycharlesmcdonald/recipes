@@ -853,6 +853,7 @@ a.cal-day { color: #1d1512; font-weight: 700; }
   .sheet:has(.sheet-lead) h2, .sheet:has(.sheet-lead) .sheet-list { grid-column: 1; }
   .sheet .sheet-lead { grid-column: 2; grid-row: 2 / 4; margin: 34px -74px 20px 0; }
   .sheet-photos { columns: 3 260px; }
+  .sheet-photos:has(> :nth-child(4):last-child) { columns: 2; }  /* four in three columns leave a hole */
 }
 @media (max-width: 720px) {
   .recipe-photo { margin: 22px calc(0px - var(--gutter)) 4px; }

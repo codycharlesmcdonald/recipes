@@ -466,10 +466,12 @@ class Photos(unittest.TestCase):
         book = self.book("photos.json")
         here = {n[:-5] for n in os.listdir(os.path.join(self.SITE, "photos"))}
         self.assertEqual(here, set(book["pictures"]))
-        self.assertEqual(here, {n for of in ("recipes", "chapters") for names in book[of].values() for n in names})
+        self.assertEqual(here, {n for of in ("recipes", "chapters", "days") for names in book[of].values() for n in names})
         with open(os.path.join(self.SITE, "data", "recipes.json"), encoding="utf-8") as fh:
-            around = json.load(fh)["chapterPhotos"]
-        self.assertEqual({c: [p["src"][7:-5] for p in shots] for c, shots in around.items()}, book["chapters"])
+            built = json.load(fh)
+        for of, put in (("chapters", "chapterPhotos"), ("days", "dayPhotos")):
+            self.assertEqual({k: [p["src"][7:-5] for p in shots] for k, shots in built[put].items()}, book[of])
+        self.assertLessEqual(set(book["days"]), set(built["made"]))  # a day with no recipe has no page to show one on
         for name, said in book["pictures"].items():
             self.assertTrue(said["alt"].strip(), name)
             with open(os.path.join(self.SITE, "photos", name + ".webp"), "rb") as fh:
