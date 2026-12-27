@@ -10,6 +10,7 @@ import { totalText, isoStamp, chapterList, minDays, slug, countText, MAX_MINUTES
 import { CHAPTERS, JOKE, emptyFields, totalMinutes, timeProblem, draftFromRecipe, draftChanged, nothingToKeep, draftProblems,
   recipeFileText, recipeFileName, daysFromField, daysField, daysWords, daysProblem } from "../recipe-format.js";
 import { recipeHead, recipeColumns } from "../recipe-view.js";
+import { stepAside } from "../back.js";
 import { OWN_MARK, MAX_OWN, MAX_FILES, TOO_BIG, isOwnId, plainId, cleanRecipe, sameWords, sameWordsIn, recipeFileOf, readRecipeFile, ownFromDraft, joinData } from "../own.js";
 import { recipeRows } from "../lists.js";
 import * as state from "../state.js";
@@ -116,7 +117,7 @@ export function draft(app, data, route) {
     if (sameAsSite(d) || behindSite(d)) { // kept by an earlier visit although nothing in it is his own
       state.deleteDraft(d.id);
       d = draftFromRecipe(siteOf(d), null, Date.now());
-      history.replaceState(null, "", "#/draft?copy=" + d.origin.id);
+      history.replaceState(history.state, "", "#/draft?copy=" + d.origin.id);
     }
     opened = true;
   } else if (route.query.has("copy")) {
@@ -125,7 +126,7 @@ export function draft(app, data, route) {
     let mine = state.drafts().find((x) => x.origin && x.origin.id === r.id && !x.separate) || null;
     if (mine && (sameAsSite(mine) || behindSite(mine))) { state.deleteDraft(mine.id); mine = null; }
     d = mine || draftFromRecipe(r, null, Date.now()); // a copy he already changed is carried on with; a new one waits for its first change
-    if (mine) { history.replaceState(null, "", "#/draft/" + mine.id); }
+    if (mine) { history.replaceState(history.state, "", "#/draft/" + mine.id); }
     opened = true;
   } else {
     d = { id: null, touched: 0, separate: false, fields: emptyFields() };
@@ -311,7 +312,7 @@ export function draft(app, data, route) {
   }
 
   function setAddress(hash) {
-    history.replaceState(null, "", hash);
+    history.replaceState(history.state, "", hash);
     app.dataset.hash = location.hash;
   }
 
@@ -350,6 +351,7 @@ export function draft(app, data, route) {
     if (result === "kept") {
       if (d.id) state.deleteDraft(d.id);
       leaveWord(editing ? "Saved your changes. This is version " + p.recipe.version + "." : "Added to your recipes. It is in Browse now, marked Yours.");
+      stepAside();
       location.replace("#/r/" + id); // Back leads to where he was before the draft, not to a draft that is gone
       return;
     }

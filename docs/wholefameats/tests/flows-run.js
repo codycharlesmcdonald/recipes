@@ -159,6 +159,92 @@ const rowTitles = () => $$("ul.rows .row-link .t").map(text);
 const doorCounts = () => Object.fromEntries($$("ol.doors a").map((a) => [text(a.querySelector(".door-name")), text(a.querySelector(".door-count"))]));
 
 try {
+  await flow("start", async () => {
+    // The page on a signal that lets it down: written into a frame of its own, where what it asks for is answered here and
+    // its waits are a tenth as long. "Loading the recipes." with a menu that did nothing was where it ended (Dec 27, 2026).
+    const page = (await fetch("../index.html").then((x) => x.text())).replace(/(href|src)="(css|js|fonts|icons|manifest)/g, '$1="../$2');
+    const book = await fetch("../data/recipes.json").then((x) => x.text());
+    const f = document.createElement("iframe");
+    f.width = 390; f.height = 700; f.title = "The page as it starts";
+    document.body.append(f);
+    const one = (sel) => f.contentDocument.querySelector(sel), said = () => text(one("#app")), page_ = () => one("#app").dataset.page || null;
+    const press = (label) => [...f.contentDocument.querySelectorAll("#app button")].find((b) => text(b) === label).click();
+    const start = async (ask, { kept = "", script = "app.js" } = {}) => {
+      await new Promise((res) => { f.addEventListener("load", res, { once: true }); f.src = "about:blank"; });
+      const w = f.contentWindow, real = w.setTimeout.bind(w);
+      w.document.open();
+      w.fetch = ask;
+      w.setTimeout = (fn, ms, ...more) => real(fn, ms / 10, ...more);
+      Object.defineProperty(w, "caches", { configurable: true, value: { match: async () => (kept ? new Response(kept) : undefined) } });
+      w.document.write(page.replace('src="../js/app.js"', 'src="../js/' + script + '"'));
+      w.document.close();
+    };
+    const never = () => new Promise(() => {}), given = async () => new Response(book);
+
+    let answer = never;
+    await start(() => answer());
+    await until("it to say it is slow", () => /^Still loading/.test(said()));
+    check("start: with no answer it says so, and has a button", [said(), page_()], ["Still loading the recipes. The signal may be weak, and this page keeps trying.Try again", null]);
+    one('#nav a[href="#/browse"]').click();
+    await until("the name pressed", () => one("#app h1"));
+    check("start: the menu works before the recipes are in", [text(one("#app h1")), one("#nav a[aria-current]").getAttribute("href"), f.contentWindow.location.hash], ["Browse", "#/browse", "#/browse"]);
+    answer = given;
+    press("Try again");
+    await until("Browse", () => page_() === "browse");
+    check("start: Try again brings in the recipes, on the page that was pressed for", f.contentDocument.querySelectorAll(".results a").length > 100, true);
+
+    let asked = 0;
+    await start(() => { asked += 1; return asked < 3 ? Promise.reject(new TypeError("no signal")) : given(); });
+    await until("the recipes, by themselves", () => page_());
+    check("start: a connection that drops is tried again by itself", [asked, page_()], [3, "home"]);
+
+    await start(never, { kept: book });
+    await until("the kept recipes", () => page_());
+    check("start: with no answer the copy kept on the device is shown", [page_(), one("#app button") !== null], ["home", true]);
+
+    await start(() => Promise.reject(new TypeError("no signal")), { script: "not-here.js" });
+    await until("it to say so", () => /^Still loading/.test(said()));
+    one('#nav a[href="#/saved"]').click();
+    await until("the name pressed", () => one("#nav a[aria-current]"));
+    check("start: when a script never comes the page still says so, keeps its button, and marks the name pressed",
+      [said(), one("#nav a[aria-current]").getAttribute("href")], ["Still loading. The signal may be weak, and this page keeps trying.Try again", "#/saved"]);
+    f.remove();
+  });
+
+  await flow("back", async () => {
+    const backs = () => $$("a.back").map(text);
+    await open("#/calendar/2026-06-27");
+    win().scrollTo(0, 240);
+    const y = Math.round(win().scrollY);
+    $('main a[href^="#/r/"]').click();
+    await until("the recipe", () => app().dataset.page === "recipe");
+    check("back: a recipe opened from a date names it, over the title and after the last step", backs(), ["Back to June 27, 2026", "Back to June 27, 2026"]);
+    check("back: and starts at its top", win().scrollY, 0);
+    await reload();
+    check("back: a reload keeps it", backs()[0], "Back to June 27, 2026");
+    await open("#/calendar/2026-06-27");
+    win().scrollTo(0, 240);
+    $('main a[href^="#/r/"]').click();
+    await until("the recipe", () => app().dataset.page === "recipe");
+    $$("a.back")[1].click();
+    await until("the date", () => app().dataset.page === "calendar");
+    check("back: it leads to the date, at the same spot", [win().location.hash, Math.abs(win().scrollY - y) < 3], ["#/calendar/2026-06-27", true]);
+
+    await open("#/browse");
+    button("Drinks").click();
+    $('.results a[href^="#/r/"]').click();
+    await until("the recipe", () => app().dataset.page === "recipe");
+    check("back: from a chapter, by its name, over the chapter's own strip of tape", [backs()[0], $$(".kicker .tape").length, $("a.back").getBoundingClientRect().bottom <= $(".kicker").getBoundingClientRect().top + 1], ["Back to Drinks", 1, true]);
+    $("a.back").click();
+    await until("Browse", () => app().dataset.page === "browse");
+    check("back: to the same chapter", win().location.hash, "#/browse?chapter=Drinks");
+
+    await open("#/r/mapo-tofu");
+    check("back: a link straight to a recipe offers the day it was made", [backs()[0].startsWith("Go to "), hrefOf("a.back").startsWith("#/calendar/")], [true, true]);
+    await open("#/r/grilled-cheese");
+    check("back: and Browse when it has no day", [backs()[0], hrefOf("a.back")], ["Go to Browse", "#/browse"]);
+  });
+
   await flow("home", async () => {
     await open("#/");
     check("home: six doors, in order", $$("ol.doors a .door-name").map(text), ["Draft", "Shopping", "Prep", "What's cookin'?", "Saved", "Browse"]);

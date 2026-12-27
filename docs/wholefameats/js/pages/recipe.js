@@ -7,6 +7,7 @@ import { addFromRecipe, realIngredients } from "../shopping-list.js";
 import { addToPlan } from "../plan.js";
 import { recipeFileText, recipeFileName } from "../recipe-format.js";
 import { recipeHead, recipeColumns } from "../recipe-view.js";
+import { backLink, wayBack } from "../back.js";
 import { isOwnId, plainId, twinOf, sameWords, recipeFileOf } from "../own.js";
 import { photo, handPage, starButton, shareButton } from "../lists.js";
 import * as state from "../state.js";
@@ -103,7 +104,7 @@ function besideWords(r, hands, shots) {
   const words = r.steps.flatMap((g) => g.items).reduce((sum, s, n) => {
     const taken = (uses[n] || []).reduce((m, i) => m + 10 + 25 * lines(ingredientText(items[i]), 20), 0);
     return sum + 26 + Math.max(taken, 42 + 26 * lines(s, 42));
-  }, 130);
+  }, 200);
   const tall = (x) => 40 + (hands.includes(x) ? 776 * x.end : 560);
   let n = 0, down = 0;
   while (n < all.length && (n === 0 || down + tall(all[n]) * 0.6 < words)) { down += tall(all[n]); n += 1; }
@@ -130,6 +131,7 @@ export function recipe(app, data, route) {
   document.title = r.title + " | " + SITE_TITLE;
 
   const tone = toneOf(drawingOf(r));
+  const way = wayBack(route.from, r, data.made);
   const wake = wakeSwitch();
   const cols = recipeColumns(r, { besideSteps: wake.el });
   const left = cols.querySelector(".left");
@@ -247,11 +249,11 @@ export function recipe(app, data, route) {
   app.className = "recipe" + (lead ? "" : scans.length ? " no-lead" : " no-pictures");
   wear(tone);
   put(app,
-    h("header", { class: "recipe-head bleed", "data-tone": tone }, recipeHead(r), ownLines(r, data, askDelete), file ? h("div", { class: "own-word" }, arrived) : null,
+    h("header", { class: "recipe-head bleed", "data-tone": tone }, backLink(way), recipeHead(r), ownLines(r, data, askDelete), file ? h("div", { class: "own-word" }, arrived) : null,
       h("div", { class: "actions" }, h("div", { class: "row main" }, starButton(r, { withText: true }), share, planIt)), shareSaid),
     h("div", { class: "recipe-art" }, art(drawingOf(r))),
     lead ? h("div", { class: "recipe-lead" }, photo(lead, false)) : null,
-    h("div", { class: "recipe-words" }, cols),
+    h("div", { class: "recipe-words" }, cols, h("p", { class: "back-foot" }, backLink(way))), // reached again after the last step
     side.length ? h("div", { class: "recipe-side" }, h("div", { class: "sticky" }, side)) : null,
     more.length ? h("div", { class: "recipe-more of-" + Math.min(more.length, 4) }, more) : null,
     h("div", { class: "recipe-end" },

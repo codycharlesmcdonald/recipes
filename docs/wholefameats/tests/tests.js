@@ -14,6 +14,7 @@ import { makeStore, PREFIX } from "../js/store.js";
 import * as own from "../js/own.js";
 import { localOnly } from "./local-only.js";
 import * as install from "../js/install.js";
+import { fromPage, placeName, wayBack } from "../js/back.js";
 import { home } from "../js/pages/home.js";
 import { art, drawingOf, toneOf } from "../js/art.js";
 import * as state from "../js/state.js";
@@ -1142,6 +1143,26 @@ check("the manifest opens the site on its own, from its own folder, with icons f
 const pageText = await fetch("../index.html").then((x) => x.text());
 check("the page names the iPhone's home screen icon, and it is there",
   [/<link rel="apple-touch-icon" href="icons\/icon-180.png">/.test(pageText), (await fetch("../icons/icon-180.png")).ok], [true, true]);
+// The page's own script stands in when js/app.js does not start. The browser runs it only while the policy names its sum.
+const inline = [...pageText.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+const sumOf = async (words) => btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(words)))));
+check("the page has one script of its own, and its policy names it (if not: python3 -I -B tools/stamp_sw.py)",
+  [inline.length, (pageText.match(/'sha256-([^']*)'/) || [])[1]], [1, await sumOf(inline[0] || "")]);
+const appText = await fetch("../js/app.js").then((x) => x.text());
+check("app.js looks for the kept recipes where the worker keeps them",
+  (appText.match(/const KEPT = "([^"]+)"/) || [])[1], (swText.match(/const DATA = "([^"]+)"/) || [])[1]);
+
+// The way back from a recipe
+const spot = { origin: "https://x.com", pathname: "/wholefameats/" };
+check("back: every page of the site has a name to go back by", ["#/", "#/browse", "#/browse?chapter=Drinks&alcohol=no", "#/browse?q=tofu", "#/browse?q=something+quite+long+to+look+for", "#/saved", "#/shopping", "#/prep", "#/cookin", "#/draft/abc", "#/calendar", "#/calendar/2026", "#/calendar/2026-05", "#/calendar/2026-05-26", "#/r/a", "#/r/gone", "#/admin", "#/nowhere"]
+  .map((x) => placeName(x, [{ id: "a", title: "Aioli" }])),
+  ["Home", "Browse", "Drinks", "your search for tofu", "your search", "Saved", "Shopping", "Prep", "Cookin'", "Draft", "the calendar", "2026", "May 2026", "May 26, 2026", "Aioli", "", "", ""]);
+check("back: a meal's own page is known by its address, and no other page is",
+  ["https://x.com/wholefameats/12-25-26/", "https://x.com/wholefameats/", "https://x.com/wholefameats/r/aioli/", "https://y.com/wholefameats/12-25-26/", "https://x.com/other/12-25-26/", ""].map((x) => fromPage(x, spot)),
+  [{ href: "12-25-26/", name: "December 25, 2026" }, null, null, null, null, null]);
+check("back: with nowhere behind it, the last day it was made, else Browse",
+  [wayBack(null, { id: "a" }, { "2026-01-02": ["a"], "2026-03-04": ["b", "a"], "2026-05-06": ["b"] }), wayBack(null, { id: "a" }, {})].map((x) => [x.words, x.href]),
+  [["Go to March 4, 2026", "#/calendar/2026-03-04"], ["Go to Browse", "#/browse"]]);
 check("nothing from another site is asked for in the page's head (it would hold up the site on a weak signal)",
   [...pageText.matchAll(/<(?:link|script)\b[^>]*>/g)].map((m) => m[0]).filter((tag) => /(?:href|src)="https?:/.test(tag) && !/rel="preconnect"/.test(tag)), []);
 

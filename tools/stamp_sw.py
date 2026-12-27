@@ -1,4 +1,5 @@
-"""Write the version of the site's own files into docs/wholefameats/sw.js (its VERSION line).
+"""Write the version of the site's own files into docs/wholefameats/sw.js (its VERSION line), and the sum of the page's
+one inline script into its Content-Security-Policy (index.html), without which the browser would not run it.
 
     python3 -I -B tools/stamp_sw.py           # write it
     python3 -I -B tools/stamp_sw.py --check   # exit 1, saying so, when it is out of date
@@ -10,6 +11,7 @@ number in the browser and fails when the two differ, so a stale VERSION never sh
 from what the server hands it, keeping a new version only when they agree. The recipes and the PDFs are not in
 it: they are fetched fresh, not kept as part of a version.
 """
+import base64
 import hashlib
 import os
 import re
@@ -44,7 +46,30 @@ def version(site, names):
     return h.hexdigest()[:12]
 
 
+INLINE = re.compile(r"<script>(.*?)</script>", re.S)
+POLICY = re.compile(r"'sha256-[^']*'")
+
+
+def policy(page):
+    """index.html with the sum of its inline script in its policy. There is one such script, and one place for it."""
+    scripts = INLINE.findall(page)
+    if len(scripts) != 1 or len(POLICY.findall(page)) != 1:
+        raise SystemExit("index.html should have one inline script and one 'sha256-...' in its policy")
+    digest = base64.b64encode(hashlib.sha256(scripts[0].encode("utf-8")).digest()).decode("ascii")
+    return POLICY.sub("'sha256-%s'" % digest, page)
+
+
 def main(argv):
+    page_file = os.path.join(SITE, "index.html")
+    with open(page_file, encoding="utf-8", newline="") as f:
+        page = f.read()
+    if policy(page) != page:
+        if "--check" in argv:
+            print("index.html's policy does not name its inline script: run python3 -I -B tools/stamp_sw.py")
+            return 1
+        with open(page_file, "w", encoding="utf-8", newline="") as f:
+            f.write(policy(page))
+        print("index.html's policy names its inline script")
     with open(SW, encoding="utf-8") as f:
         text = f.read()
     m = VERSION_LINE.search(text)

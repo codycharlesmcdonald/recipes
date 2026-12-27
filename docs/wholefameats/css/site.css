@@ -137,7 +137,12 @@ p { margin: 0 0 12px; }
 .kicker { margin: 0 0 10px; font-size: 15px; color: var(--ink-soft); }
 .kicker a { color: inherit; display: inline-block; padding: 13px 0; margin: -13px 0; }
 .kicker a:hover { color: var(--accent); }
-.kicker .sep { margin: 0 8px; color: var(--control); }
+/* the way back from a recipe: over its title, and again after its last step */
+a.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-right: 10px; margin-left: -6px; font: 600 16px/1.25 var(--sans); color: var(--head); text-decoration: none; overflow-wrap: anywhere; }
+a.back:hover { text-decoration: underline; text-underline-offset: 3px; }
+a.back .line-icon { width: 22px; height: 22px; flex: none; }
+.recipe-head > a.back { margin-top: -12px; margin-bottom: 8px; }
+.back-foot { margin: 20px 0 0; }
 
 /* ---------- controls: everything pressed or typed into is 44px tall with the same edge ---------- */
 button {
@@ -606,7 +611,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .tape { display: none; }
   .tape + .offscreen { position: static; width: auto; height: auto; clip-path: none; }
   body { font-size: 11pt; padding: 0; }
-  .top, .skip, .actions, .panel, .kicker, .star, .status, .filter, .no-alcohol, .field, .row, .stack, details.help, .add-own, .remove, .pick-row, .when-boxes,
+  .top, .skip, .actions, .panel, .kicker, a.back, .back-foot, .star, .status, .filter, .no-alcohol, .field, .row, .stack, details.help, .add-own, .remove, .pick-row, .when-boxes,
   .finish, .form, .drafts, .new-title, .preview-label, .keep-on, .guess-line, .count, .lede, .plan-note, .warn, .no-print,
   .recipe-lead, .recipe-side, .recipe-more, .recipe-end, .to-shop, .own-word, .hand, .chapter-lead, .chapter-photos, .own-line, .own-said, .share, .share-said, .day-note button, .day-note form, .cal-views, .own-ask, .mine-list, .newer, .note-panel, .suggest-panel, .admin-line, .journal-form,
   main[data-page="draft"] > h1 { display: none !important; }
