@@ -146,6 +146,10 @@
     "chimichurri-on-steak": {
       "alt": "Sliced steak under two spoonfuls of green chimichurri, on a blue plate with a hammered fork",
       "size": [1265, 1400]
+    },
+    "french-onion-soup": {
+      "alt": "Crocks of French onion soup on a foil-lined pan, piled with grated cheese before the broiler",
+      "size": [1080, 979]
     }
   },
   "recipes": {
@@ -163,7 +167,8 @@
     "horseradish-cream-sauce-hot": ["horseradish-cream-on-the-roast"],
     "herb-roasted-chicken": ["roast-chicken", "roast-chicken-before-the-oven", "roast-chicken-and-pasta-dough"],
     "hot-italian-mushroom-rigatoni": ["homemade-rigatoni"],
-    "turkish-eggs": ["turkish-eggs"]
+    "turkish-eggs": ["turkish-eggs"],
+    "french-onion-soup": ["french-onion-soup"]
   },
   "chapters": {
     "Noods & Rice": ["pasta-drying-on-a-chair", "ravioli-being-filled", "fresh-pasta-and-olive-oil", "hanging-the-pasta"],
