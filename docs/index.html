@@ -6,7 +6,9 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow">
 <title>Pants On My Head</title>
+<link rel="preload" href="permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face { font-family: "Permanent Marker"; src: url(permanent-marker.woff2) format("woff2"); font-display: swap; }
   /* Design H, Doodle in color (Cody's pick, Dec 8): the pants doodle, marker type,
      the two apps filled with their band colors. Home page only; the apps keep their own look. */
   :root {
@@ -17,7 +19,7 @@
     --taper: #3b6e8f;
     --credit: #2f7d5b;
     --media: #f2b134;
-    --marker: "Marker Felt", "Chalkboard SE", "Comic Neue", -apple-system, sans-serif;
+    --marker: "Permanent Marker", "Marker Felt", "Chalkboard SE", "Comic Neue", -apple-system, sans-serif;
     --hand: "Chalkboard SE", "Marker Felt", "Comic Neue", -apple-system, sans-serif;
   }
   * { box-sizing: border-box; }
@@ -28,7 +30,7 @@
   a { color: inherit; text-decoration: none; }
   .mast { text-align: center; }
   .doodle { display: block; width: 170px; height: auto; margin: 0 auto 6px; }
-  h1 { font: 700 clamp(44px, 9vw, 72px)/1.05 var(--marker); color: var(--eats); margin: 0 0 10px; transform: rotate(-2deg); }
+  h1 { font: 400 clamp(44px, 9vw, 72px)/1.05 var(--marker); color: var(--eats); margin: 0 0 10px; transform: rotate(-2deg); }
   h1 .w3 { color: var(--taper); }
   .intro { color: var(--soft); font-size: 20px; margin: 0 0 36px; }
   .things { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px 24px; }
@@ -37,21 +39,21 @@
      The torn ends keep their shape and the middle stretches. */
   .b-eats { grid-column: 1 / -1; text-align: center; }
   .b-eats a { display: block; }
-  .tape { display: grid; place-items: center; height: clamp(92px, 21vw, 148px); margin: 0 -8px; padding: 0 0 4px; border-image: url(tape.webp) 0 109 0 74 fill / 0 clamp(50px, 14vw, 98px) 0 clamp(34px, 9.5vw, 67px) stretch; color: #1d1512; font: 700 clamp(30px, 10vw, 80px)/1 var(--marker); white-space: nowrap; transform: rotate(-1.6deg); filter: drop-shadow(0 3px 3px rgba(43, 43, 51, 0.38)); transition: transform 0.15s ease; }
+  .tape { display: grid; place-items: center; height: clamp(92px, 21vw, 148px); margin: 0 -8px; padding: 0 clamp(8px, 2.4vw, 18px) 4px 0; border-image: url(tape.webp) 0 109 0 74 fill / 0 clamp(50px, 14vw, 98px) 0 clamp(34px, 9.5vw, 67px) stretch; color: #1d1512; font: 400 clamp(24px, 8.5vw, 68px)/1 var(--marker); white-space: nowrap; transform: rotate(-1.6deg); filter: drop-shadow(0 3px 3px rgba(43, 43, 51, 0.38)); transition: transform 0.15s ease; }
   .b-eats a:hover .tape, .b-eats a:focus-visible .tape { transform: rotate(0deg) scale(1.015); }
-  .b-eats .what { max-width: 34rem; margin: 14px auto 0; color: var(--soft); opacity: 1; }
+  .b-eats .what { max-width: 34rem; margin: 14px auto 0; color: var(--soft); opacity: 1; text-wrap: balance; }
   /* the two apps, side by side */
   .app a { display: block; height: 100%; padding: 20px 22px 22px; background: var(--band); color: #fff; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); transition: transform 0.15s ease, box-shadow 0.15s ease; }
   .b-credit a { transform: rotate(-0.8deg); }
   .b-taper a { transform: rotate(0.8deg); }
   .app a:hover, .app a:focus-visible { transform: rotate(0deg) translate(-2px, -2px); box-shadow: 9px 9px 0 var(--ink); outline: none; }
   .app img { display: block; width: 76px; height: 76px; margin-bottom: 14px; border: 2px solid var(--ink); border-radius: 18px; }
-  .name { display: block; font: 700 30px/1.15 var(--marker); }
+  .name { display: block; font: 400 30px/1.15 var(--marker); }
   .b-taper { --band: var(--taper); }
   .b-credit { --band: var(--credit); }
   /* Mostly Media: the newest posts, filled in daily by tools/mostly_media.py */
   .mm { margin-top: 64px; }
-  .mm h2 { font: 700 clamp(30px, 6vw, 40px)/1.15 var(--marker); color: var(--taper); margin: 0 0 6px; }
+  .mm h2 { font: 400 clamp(30px, 6vw, 40px)/1.15 var(--marker); color: var(--taper); margin: 0 0 6px; }
   .mm h2 a:hover { color: var(--eats); }
   .mm-intro { color: var(--soft); margin: 0 0 20px; }
   .mm-posts { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
@@ -62,7 +64,7 @@
   .mm-posts a:hover .post-title { color: var(--eats); }
   .post { display: block; }
   .post time { display: block; color: var(--soft); font-size: 15px; }
-  .post-title { display: block; font: 700 22px/1.2 var(--marker); margin: 2px 0 4px; }
+  .post-title { display: block; font: 400 22px/1.2 var(--marker); margin: 2px 0 4px; }
   .post-sub { display: block; color: var(--soft); font-size: 16px; }
   .mm-all { margin: 16px 0 24px; }
   .mm-all a { color: var(--taper); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
@@ -75,21 +77,23 @@
 <div class="bands" aria-hidden="true"><i style="background:var(--eats)"></i><i style="background:var(--taper)"></i><i style="background:var(--credit)"></i><i style="background:var(--media)"></i></div>
 <main>
   <header class="mast">
-    <svg class="doodle" viewBox="0 0 200 150" role="img" aria-label="A drawing of a pair of pants worn as a hat">
+    <svg class="doodle" viewBox="0 0 200 178" role="img" aria-label="A smiling face wearing a pair of pants upside down on its head, like a hat">
       <g fill="none" stroke="#33302b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="100" cy="112" r="30" fill="#fff"/>
-        <circle cx="90" cy="108" r="2.5" fill="#33302b"/><circle cx="110" cy="108" r="2.5" fill="#33302b"/>
-        <path d="M88 122 q12 9 24 0"/>
-        <path d="M66 92 L74 30 L100 24 L126 30 L134 92 L110 90 L102 52 L98 52 L90 90 Z" fill="#7aa6d6"/>
-        <path d="M74 38 L126 38"/><path d="M100 24 L100 38"/>
-        <path d="M60 18 q-10 -6 -4 -14 M140 18 q10 -6 4 -14"/>
+        <circle cx="100" cy="142" r="31" fill="#fff"/>
+        <circle cx="90" cy="144" r="2.5" fill="#33302b"/><circle cx="110" cy="144" r="2.5" fill="#33302b"/>
+        <path d="M88 156 q12 9 24 0"/>
+        <path d="M67 116 C62 92 58 56 48 16 L78 9 C82 36 90 58 100 75 C110 58 118 36 122 9 L152 16 C142 56 138 92 133 116 Q100 128 67 116 Z" fill="#7aa6d6"/>
+        <path d="M66 114 Q100 126 134 114 L135 127 Q100 140 65 127 Z" fill="#7aa6d6"/>
+        <path d="M50 26 L80 19 M120 19 L150 26 M100 75 L100 120 M77 118 L76 130 M123 118 L124 130"/>
+        <path d="M63 98 q13 1 16 18 M137 98 q-13 1 -16 18"/>
+        <path d="M36 40 q-10 4 -8 14 M164 40 q10 4 8 14"/>
       </g>
     </svg>
     <h1>Pants On My <span class="w3">Head</span></h1>
     <p class="intro">A few small things I made.</p>
   </header>
   <ul class="things">
-    <li class="b-eats"><a href="wholefameats/"><span class="tape">whole fam eats</span><span class="what">Family recipes, a cooking journal, shopping lists and cook planning.</span></a></li>
+    <li class="b-eats"><a href="wholefameats/"><span class="tape">Whole Fam Eats</span><span class="what">Family recipes, a cooking journal, shopping lists and cook planning.</span></a></li>
     <li class="app b-credit"><a href="credit/"><img src="credit/icons/icon-180.png" width="180" height="180" alt=""><span class="name">Credit</span><span class="what">A credit score tracker and a plain guide. Your numbers stay on your device.</span></a></li>
     <li class="app b-taper"><a href="taper/"><img src="taper/icons/icon-180.png" width="180" height="180" alt=""><span class="name">Taper</span><span class="what">A bad habit tracker for doing bad things less.</span></a></li>
   </ul>
