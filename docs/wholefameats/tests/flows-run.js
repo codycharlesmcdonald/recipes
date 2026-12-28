@@ -2,7 +2,7 @@
 // and reads what the page shows. Loaded only by flows.js, and only on this computer (see local-only.js),
 // because it empties and fills the site's own storage. Run with tools/run_tests.py <site> tests/flows.html
 import { browseHash, haystack, narrow, chapterList, chapterOf, mergedLines, daysLabel, shortTime, totalText, timeFacts, slug, isNoAlcohol, countText, MEALS, TASTES } from "../js/lib.js";
-import { realIngredients } from "../js/shopping-list.js";
+import { realIngredients, rows } from "../js/shopping-list.js";
 import { draftFromRecipe, recipeFromDraft, recipeFileText } from "../js/recipe-format.js";
 import { dateValue, defaultDay } from "../js/plan.js";
 import { NOT_KEPT } from "../js/state.js";
@@ -788,11 +788,16 @@ try {
     $(".panel button.primary").click();
     await go("#/shopping", "shopping");
     const wanted = real.slice(1).concat(realIngredients(burgers));
+    // the lines the page should show, in its own order: what both recipes share, then each recipe's own
+    const wantedItems = [[padThai, real.slice(1)], [burgers, realIngredients(burgers)]].flatMap(([r, all]) => all.map((i, n) => ({ key: r.id + n, recipeId: r.id, recipeTitle: r.title, name: i.name, qty: i.qty || "", unit: i.unit || "", got: false })));
+    const lines = rows(wantedItems).sort((a, b) => (b.from.length > 1) - (a.from.length > 1));
     const items = () => $$("ul.shop li");
     const said = () => text($("#app .right > .status"));
-    check("shopping: grouped by recipe, each heading a link back", $$(".shop-group h2 a").map((a) => [text(a), a.getAttribute("href")]),
-      [["Pad Thai, Baby", "#/r/pad-thai-baby"], ["Simple Bangin Burgers", "#/r/simple-bangin-burgers"]]);
-    check("shopping: the things added are on the list", [items().length, text(items()[0].querySelector(".nm")), text(items()[0].querySelector(".amt"))], [wanted.length, "Garlic", "2 cloves"]);
+    check("shopping: what both need first, then grouped by recipe, each heading a link back", [text($(".shop-group h2")), $$(".shop-group h2 a").map((a) => [text(a), a.getAttribute("href")])],
+      ["Combined", [["Pad Thai, Baby", "#/r/pad-thai-baby"], ["Simple Bangin Burgers", "#/r/simple-bangin-burgers"]]]);
+    check("shopping: the things added are on the list", [items().length, text(items()[0].querySelector(".nm")), text(items()[0].querySelector(".amt"))], [lines.length, "Garlic", "4 cloves"]);
+    check("shopping: the same thing from two recipes is one line, with both names under it", [items().filter((li) => text(li.querySelector(".nm")) === "Garlic").length, text(items()[0].querySelector(".from")), lines.length < wanted.length],
+      [1, "Pad Thai, Baby \u00b7 Simple Bangin Burgers", true]);
     check("shopping: Copy list is the main action, the one filled button, and it is a button, not a link",
       [$$("#app .primary").map((b) => [b.tagName, text(b)]), button("Copy list").getAttribute("aria-disabled"), button("Copy list").title], [[["BUTTON", "Copy list"]], null, ""]);
     check("shopping: Copy list comes before the list in the page, and sits to its right in a computer window",
@@ -804,21 +809,22 @@ try {
     Object.defineProperty(win().navigator, "clipboard", { configurable: true, value: { writeText: async (words) => { copied = words; } } });
     button("Copy list").click();
     await settled(() => copied !== null && said());
-    check("shopping: Copy list copies what is left to get, one per line, the same thing from two recipes once with both amounts",
-      [copied, mergedLines(wanted).includes("Garlic (2 cloves + 2 cloves)"), mergedLines(wanted).length < wanted.length], [mergedLines(wanted).join("\n"), true, true]);
+    check("shopping: Copy list copies what is left to get, one per line, the same thing from two recipes once, added up",
+      [copied, mergedLines(wanted).includes("Garlic (4 cloves)"), mergedLines(wanted).length < wanted.length], [mergedLines(wanted).join("\n"), true, true]);
     check("shopping: and says how many, and what to do next, naming no app", said(), "Copied " + mergedLines(wanted).length + ". Paste it wherever you keep your list.");
     items()[1].querySelector("input").click();
-    check("shopping: tick one as got", [items()[1].className, text($(".count"))], ["got", (wanted.length - 1) + " to get, 1 got. Kept on this device."]);
+    check("shopping: tick one as got", [items()[1].className, text($(".count"))], ["got", (lines.length - 1) + " to get, 1 got. Kept on this device."]);
     copied = null;
     button("Copy list").click();
     await settled(() => copied !== null);
-    check("shopping: a ticked thing is not copied", copied, mergedLines(wanted.filter((_, n) => n !== 1)).join("\n"));
+    const untold = mergedLines(wantedItems.filter((x) => !lines[1].keys.includes(x.key))).join("\n");
+    check("shopping: a ticked thing is not copied", copied, untold);
     win().navigator.clipboard.writeText = async () => { throw new Error("refused by the test"); };
     button("Copy list").click();
     await settled(() => $(".copybox"));
     check("shopping: where the browser will not copy, the list is put in a box to copy by hand, and the page says so",
       [$(".copybox") && $(".copybox").value, said(), focused() === $(".copybox")],
-      [mergedLines(wanted.filter((_, n) => n !== 1)).join("\n"), "This browser would not copy. The text is in the box below: select it and copy it.", true]);
+      [untold, "This browser would not copy. The text is in the box below: select it and copy it.", true]);
     // pressed twice before the browser has answered the first press: still one box
     let refusals = 0;
     win().navigator.clipboard.writeText = async () => { refusals += 1; throw new Error("refused by the test"); };
@@ -828,12 +834,12 @@ try {
     check("shopping: Copy list pressed twice where copying is refused leaves one box, not two", [refusals, $$(".copybox").length, focused() === $(".copybox")], [2, 1, true]);
     delete win().navigator.clipboard; // the browser's own again
     button("Clear ticked").click();
-    check("shopping: clear ticked", [items().length, said()], [wanted.length - 1, "Took 1 off the list."]);
+    check("shopping: clear ticked", [items().length, said()], [lines.length - 1, "Took 1 off the list."]);
     type($("#own-item"), "Paper towels");
     $("form.add-own").requestSubmit();
     // its heading is not "Your own": that is what the site calls the recipes he adds
     check("shopping: something of his own, in its own group at the end, under a heading no recipe could have", [items().length, text($$(".shop-group h2").pop()), text(items().pop().querySelector(".nm")), $("#own-item").value],
-      [wanted.length, "Not from a recipe", "Paper towels", ""]);
+      [lines.length, "Not from a recipe", "Paper towels", ""]);
     type($("#own-item"), "🧄");
     $("form.add-own").requestSubmit();
     type($("#own-item"), "🍋");
@@ -844,17 +850,17 @@ try {
     items().pop().querySelector("button.remove").click();
     items()[0].querySelector("button.remove").click();
     check("shopping: remove one, and the keyboard stays in the list, on the thing that moved up", [items().length, said(), focused() === items()[0].querySelector("button.remove")],
-      [wanted.length - 1, "Removed garlic.", true]);
+      [lines.length - 1, "Removed garlic.", true]);
     await reload();
-    check("shopping: kept on the device across a reload", items().length, wanted.length - 1);
+    check("shopping: kept on the device across a reload", items().length, lines.length - 1);
     audit("shopping");
     await go("#/", "home");
-    check("home: the shopping count", doorCounts().Shopping, (wanted.length - 1) + " to get");
+    check("home: the shopping count", doorCounts().Shopping, (lines.length - 1) + " to get");
     await go("#/shopping", "shopping");
     button("Clear all").click();
-    check("shopping: clearing all asks first, inside the page", [text($(".ask-q")), items().length], ["Clear the whole list?", wanted.length - 1]);
+    check("shopping: clearing all asks first, inside the page", [text($(".ask-q")), items().length], ["Clear the whole list?", lines.length - 1]);
     button("Keep it").click();
-    check("shopping: kept", [$(".ask"), items().length], [null, wanted.length - 1]);
+    check("shopping: kept", [$(".ask"), items().length], [null, lines.length - 1]);
     button("Clear all").click();
     button("Yes, clear it").click();
     check("shopping: cleared, and the keyboard is on the add box", [items().length, said(), button("Clear all").closest(".stack").hidden, focused() === $("#own-item")], [0, "The list is empty.", true, true]);

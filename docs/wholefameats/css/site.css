@@ -417,6 +417,12 @@ ul.shop label { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: ce
 ul.shop .thing { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, auto) minmax(12px, 1fr) minmax(0, auto); align-items: baseline; column-gap: 10px; }
 ul.shop .nm { font-weight: 600; overflow-wrap: anywhere; }
 ul.shop .amt { color: var(--ink-soft); text-align: right; overflow-wrap: anywhere; }
+ul.shop .from { grid-column: 1 / -1; font-size: 14px; line-height: 1.35; color: var(--ink-soft); }
+/* amounts that do not add up to one ("28 g + 1.5 tablespoons") get their own line on a phone */
+@media (max-width: 600px) {
+  ul.shop .sum .leader { display: none; }
+  ul.shop .sum .nm, ul.shop .sum .amt { grid-column: 1 / -1; text-align: left; }
+}
 ul.shop li.got .thing { text-decoration: line-through; color: var(--ink-soft); }
 ul.shop li.got .nm { font-weight: 400; }
 ul.shop li.got .leader { visibility: hidden; }
@@ -658,6 +664,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .shop-group h2 { font-size: 13pt; margin: 10pt 0 2pt; }
   ul.shop .thing { display: block; }
   ul.shop .leader { display: none; }
+  ul.shop .from { display: block; font-size: 9pt; }
   ol.timeline li { padding-bottom: 10pt; break-inside: avoid; }
   ol.timeline .what { font-size: 13pt; }
   .preview { border-top: 0; padding-top: 0; }

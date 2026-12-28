@@ -272,20 +272,63 @@ function capital(text) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+// The units whose amounts can be added up, each as one of it and as more than one. A "part" is left out on
+// purpose: a part in one drink is not the size of a part in the next.
+const ADDS = [["", ""], ["cup", "cups"], ["tablespoon", "tablespoons"], ["teaspoon", "teaspoons"], ["oz", "oz", "ounce", "ounces"],
+  ["lb", "lb", "lbs", "pound", "pounds"], ["g", "g"], ["kg", "kg"], ["ml", "ml"], ["pint", "pints"], ["quart", "quarts"], ["clove", "cloves"],
+  ["sprig", "sprigs"], ["stalk", "stalks"], ["slice", "slices"], ["stick", "sticks"], ["head", "heads"], ["bunch", "bunches"], ["can", "cans"],
+  ["shot", "shots"], ["dash", "dashes"], ["pinch", "pinches"], ["splash", "splashes"]];
+
+function numberOf(qty) {
+  // "2", "1.5", "1/2" and "1 1/2" as a top and a bottom; anything else ("2 to 3", "Pinch") is not a number to add
+  const m = /^(?:(\d+) )?(\d+)\/([1-9]\d*)$/.exec(qty);
+  if (m) return { top: Number(m[1] || 0) * Number(m[3]) + Number(m[2]), bottom: Number(m[3]), slash: true };
+  return /^\d+(\.\d{1,3})?$/.test(qty) ? { top: Math.round(Number(qty) * 1000), bottom: 1000, slash: false } : null;
+}
+
+function totalOf(numbers) {
+  // the sum written the way the amounts were: "1 1/4" when one of them had a slash, "2.5" when none did. A sum no
+  // spoon or cup measures (1/3 and 1/4 make 7/12) is not given.
+  const bottom = numbers.reduce((b, n) => b * n.bottom, 1), top = numbers.reduce((t, n) => t + n.top * (bottom / n.bottom), 0);
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a), by = gcd(top, bottom), t = top / by, b = bottom / by;
+  if (!Number.isSafeInteger(top) || !Number.isSafeInteger(bottom)) return "";
+  if (!numbers.some((n) => n.slash)) return String(Number((t / b).toFixed(3)));
+  if (![1, 2, 3, 4, 8].includes(b)) return "";
+  return [Math.floor(t / b) || "", t % b ? (t % b) + "/" + b : ""].filter(Boolean).join(" ");
+}
+
+export function addedUp(items) {
+  // one thing's amounts from every place that asks for it, in as few words as is true: 2 cloves and 4 cloves are
+  // "6 cloves", a cup and 2 tablespoons stay "1 cup + 2 tablespoons", and one with no amount beside them is "some"
+  const kinds = [];
+  for (const i of items) {
+    const text = amountText(i);
+    if (!text) continue;
+    const unit = ADDS.find((u) => u.includes(String(i.unit || "").toLowerCase())), number = unit ? numberOf(String(i.qty || "")) : null;
+    const same = number && kinds.find((k) => k.unit === unit);
+    if (same) { same.texts.push(text); same.numbers.push(number); }
+    else kinds.push({ unit: number ? unit : null, texts: [text], numbers: [number] });
+  }
+  if (!kinds.length) return "";
+  const words = kinds.flatMap((k) => {
+    const total = k.texts.length > 1 ? totalOf(k.numbers) : "";
+    if (!total) return k.texts;
+    return [[total, k.numbers.reduce((s, n) => s + n.top / n.bottom, 0) > 1 ? k.unit[1] : k.unit[0]].filter(Boolean).join(" ")];
+  });
+  return words.concat(items.some((i) => !amountText(i)) ? ["some"] : []).join(" + ");
+}
+
 export function mergedLines(items) {
-  // one line per thing to buy. The same ingredient from two recipes is shown once with both amounts:
-  // "Garlic (2 cloves + 4 cloves)". An item with no amount beside one with an amount adds "some".
-  const order = [], byName = new Map();
+  // one line per thing to buy. The same ingredient from two recipes is shown once, its amounts added up where the
+  // units match: "Garlic (6 cloves)", "Butter (1 cup + 2 tablespoons)".
+  const byName = new Map();
   for (const i of items) {
     const key = nameKey(i.name);
-    if (!byName.has(key)) { byName.set(key, { name: capital(String(i.name).trim()), amounts: [], bare: 0 }); order.push(key); }
-    const amount = amountText(i);
-    if (amount) byName.get(key).amounts.push(amount); else byName.get(key).bare += 1;
+    if (byName.has(key)) byName.get(key).push(i); else byName.set(key, [i]);
   }
-  return order.map((key) => {
-    const g = byName.get(key);
-    if (!g.amounts.length) return g.name;
-    return g.name + " (" + g.amounts.concat(g.bare ? ["some"] : []).join(" + ") + ")";
+  return [...byName.values()].map((same) => {
+    const name = capital(String(same[0].name).trim()), amount = addedUp(same);
+    return amount ? name + " (" + amount + ")" : name;
   });
 }
 

@@ -1,5 +1,5 @@
 import { fold, slug, haystack, matches, minutesText, countText, chapterList, narrow, findMeals, savedItems, countMixed, MEALS, timeFacts, shortTime, ingredientText, alsoText, amountText,
-  mergedLines, shoppingLine, isoStamp, buildIcs, buildPlanIcs, icsFileName, planFileName,
+  mergedLines, addedUp, shoppingLine, isoStamp, buildIcs, buildPlanIcs, icsFileName, planFileName,
   parseRoute, nameKey, browseState, browseHash, productHref, pdfHref, scanHrefs, photosOf, usesOf, MAX_MINUTES,
   daysOf, daysLabel, minDays, timePicked, timeChoice, BROWSE_TIMES, MAX_DAYS, totalText, DRINKS, isNoAlcohol } from "../js/lib.js";
 import * as lib from "../js/lib.js";
@@ -7,7 +7,7 @@ import * as made from "../js/made.js";
 import { parseIngredientLine, ingredientLine, parseIngredients, parseSteps, parseTips, emptyFields, fieldsFromRecipe, totalMinutes, timeProblem, fieldsBlank,
   draftFromRecipe, draftChanged, nothingToKeep, recipeFromDraft, draftProblems, recipeFileText, recipeFileName, cleanDraft,
   daysFromField, daysField, daysWords, daysProblem, CHAPTERS } from "../js/recipe-format.js";
-import { addFromRecipe, addOwn, setGot, removeItem, clearTicked, counts, groups, copyLines, realIngredients, cleanList, OWN_TITLE } from "../js/shopping-list.js";
+import { addFromRecipe, addOwn, setGot, removeItem, clearTicked, counts, groups, rows, copyLines, realIngredients, cleanList, OWN_TITLE, SHARED_TITLE } from "../js/shopping-list.js";
 import { emptyPlan, addToPlan, removeFromPlan, setPlanMinutes, usableMinutes, realTime, cleanPlan, planEntries, longestMinutes, planLines, startWhen,
   mealMsOf, dateValue, defaultDay, planDay } from "../js/plan.js";
 import { makeStore, PREFIX } from "../js/store.js";
@@ -267,7 +267,15 @@ check("more than two weeks is refused", draftProblems({ id: "d7", fields: { ...f
 // shopping: merged amounts and the running list
 check("amount text drops a trailing of", amountText({ qty: "2 handfuls of", unit: "" }), "2 handfuls");
 check("merge the same ingredient from two recipes", mergedLines([{ name: "garlic", qty: "2", unit: "cloves" }, { name: "eggs", qty: "4 (ish)", unit: "" },
-  { name: "Garlic", qty: "4", unit: "cloves" }]), ["Garlic (2 cloves + 4 cloves)", "Eggs (4 (ish))"]);
+  { name: "Garlic", qty: "4", unit: "cloves" }]), ["Garlic (6 cloves)", "Eggs (4 (ish))"]);
+const sum = (...all) => addedUp(all.map(([qty, unit = ""]) => ({ qty, unit, name: "x" })));
+check("amounts add up where the units match", [sum(["1", "cup"], ["1/4", "cup"]), sum(["1/2", "teaspoon"], ["1/2", "teaspoon"]), sum(["1", "tablespoon"], ["1.5", "tablespoons"]), sum(["28", "g"], ["28", "g"]), sum(["2"], ["3"]), sum(["1/8", "teaspoon"], ["1/4", "teaspoon"])],
+  ["1 1/4 cups", "1 teaspoon", "2.5 tablespoons", "56 g", "5", "3/8 teaspoon"]);
+check("a pound is a pound however it is written", [sum(["1/2", "lb"], ["1", "pound"]), sum(["2", "lbs"], ["3", "pounds"]), sum(["8", "ounces"], ["4", "oz"])], ["1 1/2 lb", "5 lb", "12 oz"]);
+check("different units stay as they are, in the order asked for", sum(["28", "g"], ["1.5", "tablespoons"], ["28", "g"]), "56 g + 1.5 tablespoons");
+check("what is not a number is never added", [sum(["2 to 3", "cloves"], ["2", "cloves"]), sum(["Pinch"], ["1", "teaspoon"]), sum(["2", "parts"], ["1", "part"])], ["2 to 3 cloves + 2 cloves", "Pinch + 1 teaspoon", "2 parts + 1 part"]);
+check("a sum no cup measures is left as the two amounts", sum(["1/3", "cup"], ["1/4", "cup"]), "1/3 cup + 1/4 cup");
+check("one amount alone reads as it was written", [sum(["1.50", "cups"]), sum(["2 handfuls of"]), sum([""])], ["1.50 cups", "2 handfuls", ""]);
 check("merge with and without an amount", mergedLines([{ name: "Butter", qty: "", unit: "" }, { name: "butter", qty: "1", unit: "tablespoon" }]), ["Butter (1 tablespoon + some)"]);
 check("merge two without amounts", mergedLines([{ name: "Butter", qty: "", unit: "" }, { name: "butter", qty: "", unit: "" }]), ["Butter"]);
 check("merge nothing", mergedLines([]), []);
@@ -281,10 +289,20 @@ check("ticked things are not copied", copyLines(list), ["Pad Thai rice sticks (1
 let again = addFromRecipe(list, padThai, realIngredients(padThai).slice(1, 2));
 check("adding it again puts it back on the to-get side, once", [again.added, again.already, again.list.length, counts(again.list).got], [0, 1, 3, 0]);
 again = addOwn(addFromRecipe(again.list, burgers, realIngredients(burgers).filter((x) => x.name === "garlic")).list, "  Paper   towels ");
-check("the same thing from two recipes is copied once with both amounts", copyLines(again.list), ["Pad Thai rice sticks (12 oz)", "Garlic (2 cloves + 2 cloves)", "Fish sauce (4 tablespoons)", "Paper towels"]);
+check("the same thing from two recipes is copied once, added up", copyLines(again.list), ["Pad Thai rice sticks (12 oz)", "Garlic (4 cloves)", "Fish sauce (4 tablespoons)", "Paper towels"]);
 check("with everything ticked there is nothing to copy", copyLines(again.list.map((x) => ({ ...x, got: true }))), []);
 again = addFromRecipe(again.list, padThai, realIngredients(padThai).slice(3, 4));
-check("groups by recipe, his own last", groups(again.list).map((g) => [g.title, g.items.length]), [["Pad Thai, Baby", 4], ["Simple Bangin Burgers", 1], [OWN_TITLE, 1]]);
+check("groups: what two recipes share first, then by recipe, his own last", groups(again.list).map((g) => [g.title, g.items.length]), [[SHARED_TITLE, 1], ["Pad Thai, Baby", 3], [OWN_TITLE, 1]]);
+const both = rows(again.list).find((r) => r.name === "garlic");
+check("the shared line says the total and where it is from", [both.amount, both.from.map((f) => f.title), both.keys.length], ["4 cloves", ["Pad Thai, Baby", "Simple Bangin Burgers"], 2]);
+check("one tick gets it for both, and the count is of lines", [counts(again.list), counts(setGot(again.list, both.keys, true))], [{ toGet: 5, got: 0 }, { toGet: 4, got: 1 }]);
+check("taken off, it goes for both", removeItem(again.list, both.keys).some((x) => x.name === "garlic"), false);
+const half = setGot(again.list, both.keys[0], true);
+check("some already got, and more asked for since: two lines, and only the rest is copied", [rows(half).filter((r) => r.name === "garlic").map((r) => [r.amount, r.got]), copyLines(half).filter((x) => x.startsWith("Garlic"))],
+  [[["2 cloves", true], ["2 cloves", false]], ["Garlic (2 cloves)"]]);
+const coq = data.recipes.find((x) => x.id === "coq-au-vin"), pot = addFromRecipe([], coq, realIngredients(coq));
+check("a recipe that asks for the same thing twice is counted twice, on one line, under its own name", [pot.already, rows(pot.list).filter((r) => r.name === "butter").map((r) => r.amount), groups(pot.list).map((g) => g.title)], [0, ["56 g + 1.5 tablespoons"], ["Coq au Vin"]]);
+check("and adding it again adds nothing", [addFromRecipe(pot.list, coq, realIngredients(coq)).added, addFromRecipe(pot.list, coq, realIngredients(coq)).list.length], [0, pot.list.length]);
 check("an empty own item adds nothing", addOwn(again.list, "   ").added, 0);
 check("remove one", removeItem(again.list, again.list[0].key).length, again.list.length - 1);
 check("clear ticked", clearTicked(setGot(again.list, again.list[0].key, true)).length, again.list.length - 1);
