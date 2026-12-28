@@ -381,6 +381,12 @@
     $("#reports-due-scores").hidden = !due.length || !has;
     $("#reports-due-scores-text").textContent = due.length ? dueWords(due) : "";
 
+    const kept = state.imports.length, pulled = state.pulls.length;
+    $("#reports-saved").hidden = has || !(kept || pulled);
+    $("#reports-saved-text").textContent = kept
+      ? plural(kept, "report", "reports") + (kept === 1 ? " is" : " are") + " saved in Reports."
+      : plural(pulled, "report pull", "report pulls") + (pulled === 1 ? " is" : " are") + " logged in Reports.";
+
     const backup = C.backupDue(state, day);
     $("#backup-nudge").hidden = !backup;
     if (backup) {
@@ -1023,10 +1029,13 @@
     return navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
   }
 
+  // With no section in the address: Reports when reports are all that's saved, else Scores. boot.js agrees.
+  const home = () => (!state.scores.length && (state.imports.length || state.pulls.length) ? "reports" : "scores");
+
   // The address says which section is showing (#reports) and, on a guide page, which part of it (#learn/bands).
   function showView() {
     const parts = location.hash.slice(1).split("/");
-    const next = VIEWS.includes(parts[0]) ? parts[0] : "scores";
+    const next = VIEWS.includes(parts[0]) ? parts[0] : parts[0] ? "scores" : home();
     const moved = next !== view;
     view = next;
     root.setAttribute("data-view", view);

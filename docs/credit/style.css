@@ -224,6 +224,7 @@ textarea { display: block; resize: vertical; line-height: 1.4; }
 /* ---------- reminders at the top of a page ---------- */
 .nudge { display: flex; gap: 12px; margin: 0 0 6px; padding: 4px 0 10px; border-bottom: 1px solid var(--hair); }
 .nudge > .ic { color: var(--limit); width: 22px; height: 22px; margin-top: 1px; }
+#reports-saved > .ic { color: var(--good); }
 .nudge .tinted { margin: 10px 0 8px; }
 .nudge .link { min-height: 36px; padding: 4px 0; }
 .nudge .link .ic { width: 16px; height: 16px; }

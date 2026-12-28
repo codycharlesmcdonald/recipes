@@ -6,13 +6,16 @@
   var root = document.documentElement;
   var views = ["scores", "reports", "utilization", "learn", "protect", "fix", "settings"];
   var want = location.hash.slice(1).split("/")[0];
-  root.setAttribute("data-view", views.indexOf(want) >= 0 ? want : "scores");
-  var none = true;
+  var none = true, reports = false;
   try {
     var saved = JSON.parse(localStorage.getItem("credit"));
     none = !(saved && Array.isArray(saved.scores) && saved.scores.length);
+    reports = !!saved && [saved.imports, saved.pulls].some(function (list) { return Array.isArray(list) && list.length > 0; });
   } catch (e) {
     none = true;
   }
+  // Opened with no section in the address: Reports when that's all there is so far, so a saved report never
+  // looks lost behind the welcome. showView in app.js makes the same choice.
+  root.setAttribute("data-view", views.indexOf(want) >= 0 ? want : !want && none && reports ? "reports" : "scores");
   if (none) root.classList.add("no-scores");
 })();
