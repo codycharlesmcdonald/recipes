@@ -486,7 +486,7 @@
       const done = w.days.filter(d => d.key !== today);
       const use = done.length ? done : w.days;
       const limits = w.days.map(d => d.limit).filter(v => v !== null);
-      return { key: w.key, value: mean(use.map(d => d.count)), limit: limits.length ? mean(limits) : null };
+      return { key: w.key, value: mean(use.map(d => d.count)), net: mean(use.map(d => netOf(d.count, d.key))), limit: limits.length ? mean(limits) : null };
     });
   }
 
@@ -603,6 +603,8 @@
     const hasAvg = r.days.some(d => d.avg !== null);
     $("#day-title").textContent = cap(state.unit) + " per day";
     const items = [{ key: "bar", label: cap(state.unit) }];
+    const hasOff = r.days.some(d => d.count && takenOff(d.key));
+    if (hasOff) items.push({ key: "ghost", label: "Offset" });
     if (hasAvg) items.push({ key: "avg", label: "7-day average" });
     if (hasLimit) items.push({ key: "limit", label: "Daily limit" });
     legend(items);
@@ -626,16 +628,18 @@
       rows: p => {
         const rows = [{ key: "bar", value: String(p.value), label: unitWord(p.value) }];
         if (p.avg !== null) rows.push({ key: "avg", value: one(p.avg), label: "7-day average" });
-        if (p.off) rows.push({ key: null, value: String(p.net), label: "after offset" });
+        if (p.off) rows.push({ key: "ghost", value: String(p.net), label: "after offset" });
         if (p.limit !== null) rows.push({ key: "limit", value: String(p.limit), label: "limit" });
         return rows;
       }
     });
 
     const head = ["Day", cap(state.unit), "7-day avg"];
+    if (hasOff) head.push("After offset");
     if (hasLimit) head.push("Limit");
     table("#day-table", head, r.days.slice().reverse().map(d => {
       const row = [shortDay(d.key), String(d.count), d.avg === null ? "" : one(d.avg)];
+      if (hasOff) row.push(String(netOf(d.count, d.key)));
       if (hasLimit) row.push(d.limit === null ? "" : String(d.limit));
       return row;
     }));
@@ -645,9 +649,14 @@
     const weeks = byWeek(r.days, r.today);
     const hasLimit = weeks.some(w => w.limit !== null);
     $("#day-title").textContent = "Average per day, by week";
-    legend(hasLimit ? [{ key: "bar", label: "Average per day" }, { key: "limit", label: "Average limit" }] : []);
+    const hasOff = weeks.some(w => w.net < w.value);
+    const items = [{ key: "bar", label: "Average per day" }];
+    if (hasOff) items.push({ key: "ghost", label: "Offset" });
+    if (hasLimit) items.push({ key: "limit", label: "Average limit" });
+    legend(items);
     const points = weeks.map(w => ({
       value: w.value,
+      net: w.net,
       limit: w.limit,
       avg: null,
       title: "Week of " + F.monthDay.format(dateOf(w.key)),
@@ -662,14 +671,17 @@
       label: "Average " + state.unit + " per day for each week since " + longDay(r.start) + ". Show the numbers below the chart for every value.",
       rows: p => {
         const rows = [{ key: "bar", value: one(p.value), label: "a day on average" }];
+        if (p.net < p.value) rows.push({ key: "ghost", value: one(p.net), label: "after offset" });
         if (p.limit !== null) rows.push({ key: "limit", value: one(p.limit), label: "average limit" });
         return rows;
       }
     });
     const head = ["Week of", "Per day"];
+    if (hasOff) head.push("After offset");
     if (hasLimit) head.push("Limit");
     table("#day-table", head, weeks.slice().reverse().map(w => {
       const row = [F.monthDay.format(dateOf(w.key)), one(w.value)];
+      if (hasOff) row.push(one(w.net));
       if (hasLimit) row.push(w.limit === null ? "" : one(w.limit));
       return row;
     }));
@@ -709,7 +721,8 @@
   }
 
   // ---------- one column chart, drawn as SVG ----------
-  // points: { value, limit, avg, title, tick }. Columns for value, a step line for limit, a line for avg.
+  // points: { value, net, limit, avg, title, tick }. Columns for value, a step line for limit, a line for avg.
+  // When an offset took some off, the column is solid up to net and the rest, up to value, is a dashed outline.
 
   const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -785,8 +798,15 @@
     const barW = Math.min(cigs ? 14 : 24, Math.max(1, band - 2));
     const bars = o.points.map((p, i) => {
       if (!(p.value > 0)) return null;
-      const h = (p.value / sc.top) * PH;
       const x = LEFT + band * i + (band - barW) / 2;
+      const solid = p.net === undefined ? p.value : p.net;
+      const h = (solid / sc.top) * PH;
+      if (solid < p.value) {
+        const gap = solid > 0 ? 2 : 0, thin = barW < 6, inset = thin ? 0 : 0.75;
+        const top = y(p.value) + inset, gh = Math.max(1, y(solid) - gap - inset - top);
+        svgEl("rect", { x: x + inset, y: top, width: barW - inset * 2, height: gh, rx: thin ? 0 : 2, class: "ghost" + (thin ? " thin" : "") }, svg);
+      }
+      if (!(solid > 0)) return null;
       if (cigs) return cigBar(x, TOP + PH - h, barW, h, PH, svg);
       return svgEl("path", { d: barPath(x, TOP + PH - h, barW, h), class: "bar" }, svg);
     });

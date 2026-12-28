@@ -284,6 +284,7 @@ figcaption { margin-bottom: 10px; }
 
 .key { display: inline-block; flex: none; }
 .key-bar { width: 10px; height: 10px; border-radius: 2px; background: var(--bar); }
+.key-ghost { width: 10px; height: 10px; border-radius: 2px; border: 1.5px dashed var(--bar); background: var(--track); }
 .key-avg, .key-limit { width: 14px; height: 2px; border-radius: 1px; }
 .key-avg { background: var(--avg); }
 .key-limit { background: var(--limit); }
@@ -298,6 +299,9 @@ figcaption { margin-bottom: 10px; }
 .baseline { stroke: var(--axis); stroke-width: 1; }
 .bar { fill: var(--bar); }
 .bar.on { opacity: 0.72; }
+/* what an offset took off the day: still part of the real count, so it's there, but hollow */
+.ghost { fill: var(--track); fill-opacity: 0.55; stroke: var(--bar); stroke-width: 1.5; stroke-dasharray: 3 2.5; }
+.ghost.thin { stroke: none; fill-opacity: 1; }
 /* cigarette columns, when the unit is cigs */
 .cig-paper { fill: #ffffff; stroke: var(--axis); stroke-width: 0.75; }
 .cig-filter { fill: #dc9a52; }
