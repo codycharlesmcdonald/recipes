@@ -194,10 +194,11 @@ def scan(im, name=""):
             if foot and off and m > .33 * w4 * h4 and min(w4, h4) > 5:
                 c[l4 == i] = 0
     for cx in (slice(0, 70), slice(W - 70, W)):                       # and above the first line, in the top corners
-        c = k[:34, cx]
+        c = k[:44, cx]
         n4, l4, s4, _ = cv2.connectedComponentsWithStats((c > .1).astype(np.uint8), connectivity=8)
         for i in range(1, n4):
-            if s4[i][1] <= 8 and s4[i][1] + s4[i][3] < 34:
+            x, y, w4, h4, _ = s4[i]
+            if y + h4 < 44 and (y <= 8 or (x + w4 >= 48 if cx.start else x <= 22)):
                 c[cv2.dilate((l4 == i).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0] = 0
     k[y0:y1, x0:x1] = letters
 
