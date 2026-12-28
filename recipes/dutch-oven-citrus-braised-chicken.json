@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "dutch-oven-citrus-braised-chicken",
-  "version": 3,
+  "version": 4,
   "created": "2026-12-25T21:20:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Dutch Oven Citrus Braised Chicken",
   "section": "Proteins",
   "total_minutes": 60,
@@ -119,7 +119,7 @@
         "Whisk everything for the sauce together in a 10-inch Dutch oven",
         "Pat the chicken dry and nestle it in the sauce",
         "Baste the chicken, then nestle in the shallot and tomatoes",
-        "Cover and cook on low for 35 minutes",
+        "Cover and cook on low for 35 minutes, until the chicken pulls apart easily with a fork",
         "Pull the shallot, then pull the bones and shred the chicken with a fork",
         "Return to the heat and cook over medium, uncovered, stirring until it reaches the moisture you want, then pull it",
         "Stir in the vinegar evenly, then salt and pepper as needed"

@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "chicken-and-dumplings",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-25T21:07:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Chicken & Dumplings",
   "section": "Soups & Salads",
   "total_minutes": 150,
@@ -158,11 +158,11 @@
       "section": "Stew",
       "items": [
         "In a big Dutch oven, brown the chicken in the oil over medium-high in 2 batches, 3 minutes on the skin and 2 minutes on the meat. Save your fat",
-        "Melt the butter, then add the carrots, celery, onion and salt. Cook over medium-high about 7 minutes",
-        "Stir in the flour",
+        "Melt the butter, then add the carrots, celery, onion and salt. Cook over medium-high about 7 minutes, until the onion is soft",
+        "Stir in the flour until none of it looks dry",
         "Whisk in the sherry and scrape up the bottom",
         "Add the broth, cream, thyme, bay leaves and chicken",
-        "Cover and simmer until the chicken is fully cooked, about 1 hour",
+        "Cover and simmer until the chicken is fully cooked and pulls off the bone easily, about 1 hour",
         "Transfer the chicken and discard the bay leaves",
         "Let the sauce settle and skim the fat out",
         "Shred the chicken, pull the bones, and add it back in"

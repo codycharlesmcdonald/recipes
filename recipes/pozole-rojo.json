@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "pozole-rojo",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-25T21:07:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Pozole Rojo",
   "section": "Soups & Salads",
   "total_minutes": 165,
@@ -163,7 +163,7 @@
         "When the pork is tender, pull the bundle and add the garlic cloves and onion to the blender",
         "Add the oregano, salt and 1 cup of the pork broth and blend, scraping down the sides and adding more broth until smooth",
         "Strain through a fine mesh strainer back into the Dutch oven, pressing with a spatula to extract all the puree",
-        "Add the hominy and return to a simmer about 20 minutes, salting to taste",
+        "Add the hominy and return to a simmer about 20 minutes, until the hominy is tender, salting to taste",
         "Serve with the garnishes"
       ]
     }

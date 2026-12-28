@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "herb-oil",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-25T21:07:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Herb Oil",
   "section": "Staples",
   "total_minutes": 80,
@@ -42,7 +42,7 @@
         "Transfer the herbs to a food processor",
         "Add the oil and blend on the highest setting 2 to 3 minutes. It should feel warm, and steam when opened",
         "Line a fine strainer with cheesecloth and set it over a large mixing bowl",
-        "Let the oil drip and drain naturally, about 60 minutes"
+        "Let the oil drip and drain naturally, about 60 minutes, until it stops dripping"
       ]
     }
   ],

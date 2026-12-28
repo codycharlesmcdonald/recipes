@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "mapo-tofu",
-  "version": 2,
+  "version": 3,
   "created": "2026-11-23T02:00:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Mapo Tofu",
   "section": "Proteins",
   "total_minutes": 25,
@@ -117,10 +117,10 @@
     {
       "section": "",
       "items": [
-        "Heat oil in wok over medium heat",
+        "Heat oil in wok over medium heat, until it shimmers",
         "Add in garlic, onion whites and dried chili and cook (30 sec) till fragrant",
-        "Add pork and cook (2 min)",
-        "Add bean paste and stir in (1 min)",
+        "Add pork and cook until there’s no pink left (2 min)",
+        "Add bean paste and stir in until the oil turns red (1 min)",
         "Add chicken stock",
         "Add oyster sauce, dark soy, sugar, ground Sichuan pepper, stir to cook (2 min)",
         "Mix in corn starch slurry until thickened (2 min)",

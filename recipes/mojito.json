@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "mojito",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-27T07:33:00Z",
-  "updated": "2026-12-27T07:33:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Mojito",
   "section": "Drinks",
   "total_minutes": 5,
@@ -63,7 +63,7 @@
       "section": "",
       "items": [
         "Muddle the mint with the lime juice and simple syrup",
-        "Add the rum and ice and shake",
+        "Add the rum and ice and shake until cold",
         "Strain over fresh ice and top with the club soda"
       ]
     }

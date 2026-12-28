@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "white-bolognese",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-25T21:07:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "White Bolognese",
   "section": "Noods & Rice",
   "total_minutes": 150,
@@ -114,15 +114,15 @@
     {
       "section": "",
       "items": [
-        "Hydrate the chanterelles in the 3 cups of water for 90 minutes, and keep the water",
+        "Hydrate the chanterelles in the 3 cups of water for 90 minutes, until soft all the way through, and keep the water",
         "Stir the bouillon into the boiling water to make a stock",
-        "Sweat the mirepoix on medium",
+        "Sweat the mirepoix on medium until soft and see-through",
         "Mix the beef and sausage, add them, and brown on high",
         "Add the wine and reduce until almost dry",
         "Do the same with the stock",
         "Add the chanterelles and fill with their liquid to cover the meat halfway, about 1 cup",
         "Simmer until the sauce is loose but not soupy, fold in the cream, kill the heat, and cover",
-        "Make the pasta, using the remaining mushroom water in the pot",
+        "Make the pasta, using the remaining mushroom water in the pot, until it’s tender with a little bite left",
         "Fold the pasta into the sauce with some of its water, and serve topped with parmesan"
       ]
     }

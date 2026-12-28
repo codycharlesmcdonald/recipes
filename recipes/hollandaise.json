@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "hollandaise",
-  "version": 1,
+  "version": 2,
   "created": "2026-11-23T02:00:00Z",
-  "updated": "2026-11-23T02:00:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Hollandaise",
   "section": "Sauce",
   "headnote": "Richest mother sauce.",
@@ -59,7 +59,7 @@
       "items": [
         "Bain-marie on stove",
         "Mix in yolks, vinegar, salt, lemon juice",
-        "Whisk over bain-marie, steaming, couple min",
+        "Whisk over bain-marie, steaming, couple min, until it starts to thicken",
         "Gradually spoon in bain-marie water",
         "Whisk until light in color and holds a figure 8 drizzle",
         "Mix in as much clarified butter as possible without splitting. We want mayo consistency"

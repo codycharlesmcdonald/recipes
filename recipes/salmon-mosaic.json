@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "salmon-mosaic",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-27T07:46:00Z",
-  "updated": "2026-12-27T07:46:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Salmon Mosaic",
   "section": "Bites",
   "total_minutes": 840,
@@ -55,7 +55,7 @@
       "items": [
         "Remove the skin from the salmon loin and cut it into pieces 3/4 inch thick",
         "Pour the salt and sugar into a baking pan and coat the salmon well",
-        "Cure in the fridge for 30 minutes",
+        "Cure in the fridge for 30 minutes, until the outside feels firm",
         "Rinse the salmon with cold water and pat dry with paper towels",
         "Toast the nori over the stove flame until crisp, blitz it into a fine powder, and coat a baking tray with it",
         "Roll the salmon pieces in the nori individually, and lay them on top of each other in plastic wrap",

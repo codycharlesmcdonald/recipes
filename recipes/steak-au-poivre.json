@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "steak-au-poivre",
-  "version": 3,
+  "version": 4,
   "created": "2026-12-25T19:30:00Z",
-  "updated": "2026-12-27T10:23:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Steak au Poivre",
   "section": "Proteins",
   "total_minutes": 180,
@@ -77,10 +77,10 @@
       "items": [
         "Crush the peppercorns to a finer texture",
         "Dry the steaks with a paper towel and rub generously with the peppercorn. Let stand 2 to 3 hours",
-        "In a cast iron that fits 2 steaks comfortably, sauté with the oil and butter, with the heat just below the smoke point",
+        "In a cast iron that fits 2 steaks comfortably, sauté with the oil and butter until both sides have a dark crust, with the heat just below the smoke point",
         "Move the steaks to a rack over a sheet pan to drip, and pour the excess fat into a jar to cool",
         "Sauté the shallots until translucent, pour in the stock, and reduce to a thin syrup",
-        "Add the cognac and reduce about 2 minutes to burn off the alcohol",
+        "Add the cognac and reduce about 2 minutes to burn off the alcohol, until the sharp smell is gone",
         "Kill the heat, fortify with the softened butter, and pour over the plated steak"
       ]
     }

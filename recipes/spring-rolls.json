@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "spring-rolls",
-  "version": 2,
+  "version": 3,
   "created": "2026-11-22T22:40:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Fuckin Spring Rolls",
   "section": "Bites",
   "headnote": "This is the one. I won’t sugar coat it; this is a bitch to make, so make a lot. Recruit friends, make a day of it. This will get you remembered.",
@@ -70,8 +70,8 @@
     {
       "section": "Preparation",
       "items": [
-        "Cook ground turkey",
-        "Soak bean starch noodles",
+        "Cook ground turkey until there’s no pink left",
+        "Soak bean starch noodles until they’re soft and bendy",
         "Prep all veggies",
         "Microwave noodles and chop to 1\"",
         "Mix all ingredients (not eggs, wraps) in a bowl"
@@ -80,7 +80,7 @@
     {
       "section": "Cook",
       "items": [
-        "Heat 1\" of oil in a large pan/wok",
+        "Heat 1\" of oil in a large pan/wok, until a scrap of wrap sizzles right away",
         "Put a dollop of mixture in a wrap and roll up tight, sealing with egg (too tight and they will burst; too little egg and the roll can come undone in the pan; don’t make more than 10 ahead of cooking, they'll dry out and break)",
         "slide in oil from the side of the pan",
         "use tongs to flip when the bottom is brown",

@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "tortillas",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-25T21:14:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Tortillas",
   "section": "Bread & Dough",
   "yield": "Makes 10",
@@ -59,7 +59,7 @@
       "items": [
         "Mix the flour, baking powder and salt",
         "Work the lard into the dough with your fingers",
-        "Add the hot water in splashes, mixing with a wooden spoon",
+        "Add the hot water in splashes, mixing with a wooden spoon until the dough comes together",
         "Rest 10 minutes",
         "Divide into 10 balls",
         "Roll the balls around on a floured surface",

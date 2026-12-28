@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "whiskey-sour",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-25T19:30:00Z",
-  "updated": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Whiskey Sour",
   "section": "Drinks",
   "total_minutes": 5,
@@ -51,8 +51,8 @@
     {
       "section": "",
       "items": [
-        "Dry shake everything without ice",
-        "Add ice and shake"
+        "Dry shake everything without ice, until foamy",
+        "Add ice and shake until cold"
       ]
     }
   ]

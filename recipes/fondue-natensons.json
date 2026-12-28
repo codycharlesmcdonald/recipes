@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "fondue-natensons",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-25T21:07:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Fondue (Natensons’)",
   "section": "Bites",
   "total_minutes": 25,
@@ -87,8 +87,8 @@
       "section": "",
       "items": [
         "Bring the wine and lemon juice to a boil",
-        "Add the cheese by the handful, stirring constantly",
-        "When the cheese bubbles, mix in the corn starch and kirsch, about 3 minutes",
+        "Add the cheese by the handful, stirring constantly and letting each one melt before the next",
+        "When the cheese bubbles, mix in the corn starch and kirsch, about 3 minutes, until smooth and thick",
         "Spice to taste"
       ]
     }

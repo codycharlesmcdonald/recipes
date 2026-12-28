@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "gambas-al-ajillo",
-  "version": 4,
+  "version": 5,
   "created": "2026-12-25T21:07:00Z",
-  "updated": "2026-12-27T10:23:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Gambas al Ajillo",
   "section": "Bites",
   "total_minutes": 75,
@@ -80,7 +80,7 @@
     {
       "section": "Dress head-on shrimp",
       "items": [
-        "If frozen, soak about 45 minutes in a large container",
+        "If frozen, soak about 45 minutes in a large container, until they’re thawed and bend easily",
         "Drain, and place the shrimp in an iced bowl",
         "Using crab shears, take the head horn off without clipping the eyes and antennae",
         "Slide the hook under the spine on the head side of the shell, and clip along the spine until you pass the last segment with legs",
@@ -92,10 +92,10 @@
     {
       "section": "Cook",
       "items": [
-        "In a carbon steel pan, warm the EVOO on medium-low",
-        "Add the garlic and cook about 30 seconds",
+        "In a carbon steel pan, warm the EVOO on medium-low, until a slice of garlic sizzles gently",
+        "Add the garlic and cook about 30 seconds, until fragrant",
         "Add the red pepper flakes and the smoked paprika",
-        "Add the shrimp, season generously with kosher salt, and cook 2 minutes per side",
+        "Add the shrimp, season generously with kosher salt, and cook 2 minutes per side, until pink and curled into a C",
         "Add the lemon slices and baste with a spoon",
         "Kill the heat and finish with the parsley and cilantro. Swirl, don’t toss"
       ]

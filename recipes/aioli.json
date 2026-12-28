@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "aioli",
-  "version": 2,
+  "version": 3,
   "created": "2026-11-23T02:00:00Z",
-  "updated": "2026-12-27T10:23:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Aioli",
   "section": "Sauce",
   "total_minutes": 25,
@@ -68,7 +68,7 @@
     {
       "section": "",
       "items": [
-        "Remove crust and soak bread in milk for 5 min",
+        "Remove crust and soak bread in milk for 5 min, until it’s soft all the way through",
         "Smash garlic into pestle and mortar",
         "Strain milk in cloth",
         "Plop bread in mortar and smash until it’s a fine paste. Took me ~5 min",

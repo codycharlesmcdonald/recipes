@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "egg-salad",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-25T21:31:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Egg Salad",
   "section": "Sammies & Burgs",
   "total_minutes": 35,
@@ -72,7 +72,7 @@
     {
       "section": "",
       "items": [
-        "Hard boil the eggs in a 6-quart pot with the vinegar and the pinch of salt, about 12 minutes",
+        "Hard boil the eggs in a 6-quart pot with the vinegar and the pinch of salt, about 12 minutes, until the yolks are firm all the way through",
         "Rinse, then peel counterclockwise under running water",
         "Chop the eggs and mix in the mayo, mustard and salt",
         "Taste for salt and top with paprika"

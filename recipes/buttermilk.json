@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "buttermilk",
-  "version": 1,
+  "version": 2,
   "created": "2026-11-22T22:40:00Z",
-  "updated": "2026-11-22T22:40:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Buttermilk",
   "section": "Staples",
   "source": "Cody",
@@ -39,7 +39,7 @@
       "section": "Preparation",
       "items": [
         "Stir in 1 cup of whole milk with 1 tbsp white distilled vinegar",
-        "Let rest for 10 minutes"
+        "Let rest for 10 minutes, until it thickens and curdles a little"
       ]
     }
   ],

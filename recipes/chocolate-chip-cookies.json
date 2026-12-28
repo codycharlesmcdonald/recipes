@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "chocolate-chip-cookies",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-27T07:33:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Chocolate Chip Cookies",
   "section": "Treats",
   "total_minutes": 40,
@@ -85,9 +85,9 @@
     {
       "section": "",
       "items": [
-        "Cream the butter and both sugars",
+        "Cream the butter and both sugars until light and fluffy",
         "Beat in the egg and vanilla",
-        "Mix in the flour, baking soda, baking powder and salt",
+        "Mix in the flour, baking soda, baking powder and salt, just until no dry flour is left",
         "Fold in the chocolate chips",
         "Bake at 350° for 17 minutes, or until the bottoms brown"
       ]
