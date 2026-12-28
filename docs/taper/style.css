@@ -236,6 +236,20 @@ html:not(.first-run) #welcome { display: none; }
 .missed label { color: var(--ink-2); }
 #missed-toggle { margin-top: 8px; }
 
+/* Offsets: the good thing that counts against the bad one */
+.tinted.wide { display: flex; width: 100%; margin-top: 12px; }
+.credit-form { margin-top: 12px; }
+.credit-form #credit-n { width: 5.5em; }
+.credit-form label[for="credit-at"] { flex-basis: 100%; margin-bottom: -4px; }
+.credits .credit { color: var(--good); }
+.credits .credit.picked { font-weight: 650; }
+.credits .times { align-items: center; }
+.credits .off { color: var(--ink-2); font-size: 15px; }
+.credits .buttons { margin-top: 6px; }
+.offset-note { margin-top: 8px; }
+#offset-what { flex: 1 1 8em; min-width: 0; max-width: 12em; }
+#credit-note { margin-bottom: 4px; }
+
 /* Over time */
 /* the range picker is an iOS segmented control */
 .range { display: flex; padding: 2px; margin: 0 0 22px; border-radius: 10px; background: var(--grid); }
