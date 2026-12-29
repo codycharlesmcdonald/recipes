@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "tortillas",
-  "version": 3,
+  "version": 4,
   "created": "2026-12-25T21:14:00Z",
-  "updated": "2026-12-28T17:54:00Z",
+  "updated": "2026-12-29T07:16:00Z",
   "title": "Tortillas",
   "section": "Bread & Dough",
   "yield": "Makes 10",
@@ -63,7 +63,7 @@
         "Rest 10 minutes",
         "Divide into 10 balls",
         "Roll the balls around on a floured surface",
-        "Wait 10 minutes",
+        "Wait 10 minutes, until a ball stays flat when you press it",
         "Roll them flat in a gallon ziploc",
         "Toast on medium-low until spotted, flipping often"
       ]
