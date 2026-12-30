@@ -2201,7 +2201,7 @@ try {
 
     button("Suggest a change").click();
     const mail = () => decodeURIComponent($(".suggest-panel a.button").getAttribute("href"));
-    check("suggest: starts from the recipe's title, in an email to Cody", [$("#s-text").value, mail().startsWith("mailto:cody@pantsonmyhead.com?subject=Whole Fam Eats suggestion: " + r.title + ", title")], [r.title, true]);
+    check("suggest: starts from the recipe's title, in an email to food@", [$("#s-text").value, mail().startsWith("mailto:food@pantsonmyhead.com?subject=Whole Fam Eats suggestion: " + r.title + ", title")], [r.title, true]);
     pick($("#s-part"), "Steps");
     check("suggest: the steps, numbered, when Steps is picked", $("#s-text").value.startsWith("1. "), true);
     type($("#s-text"), "1. Less garlic.");

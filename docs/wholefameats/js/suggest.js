@@ -5,7 +5,7 @@
 import { h } from "./dom.js";
 import { ingredientText, SITE_TITLE } from "./lib.js";
 
-export const SUGGEST_TO = "cody@pantsonmyhead.com";
+export const SUGGEST_TO = "food@pantsonmyhead.com";
 export const PARTS = ["Title", "Ingredients", "Steps", "Tips"];
 
 export function partText(r, part) {
