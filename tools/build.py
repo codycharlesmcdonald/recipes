@@ -299,9 +299,10 @@ SHARE_IMAGE = """<meta property="og:image" content="{site}previews/{file}">
 
 
 def preview(root, r):
-    """The picture a shared recipe shows: a photograph of the dish, previews/<id>.jpg, or its chapter's card."""
+    """The picture a shared recipe shows: a photograph of the dish, previews/<id>.jpg, its chapter's card, or for
+    one with no chapter the site's own picture."""
     card = "card-%s.png" % re.sub(r"[^a-z0-9]+", "-", (r.get("section") or "").lower()).strip("-")
-    for name in (r["id"] + ".jpg", card):
+    for name in (r["id"] + ".jpg", card, "home.jpg"):
         if os.path.exists(os.path.join(root, "docs", "wholefameats", "previews", name)):
             return name
     return ""
@@ -314,7 +315,7 @@ def share_pages(root, recipes):
     for r in recipes:
         file, title = preview(root, r), html.escape(r["title"])
         chapter = html.escape(r.get("section") or "")  # a recipe may have none
-        alt = title if file.endswith(".jpg") else "A drawing for " + chapter
+        alt = "Whole Fam Eats" if file == "home.jpg" else title if file.endswith(".jpg") else "A drawing for " + chapter
         page = SHARE_PAGE.format(site=SITE, id=r["id"], title=title, about="A recipe from Whole Fam Eats" + (": " + chapter if chapter else ""),
                                  image=SHARE_IMAGE.format(site=SITE, file=file, alt=alt) if file else "")
         if not file:

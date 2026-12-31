@@ -111,7 +111,9 @@ check("slug runs to one hyphen, ends trimmed", slug("  Pad Thai,   Baby  "), "pa
 check("slug of only symbols is empty", slug("!!! ???"), "");
 check("slug stops at 60 with no hyphen at the end", slug("a".repeat(59) + " bcd"), "a".repeat(59));
 check("slug matches the ids in use (the spring rolls were named by hand, and the sprouts kept their link when Cody renamed them)",
-  data.recipes.filter((x) => slug(x.title) !== x.id).map((x) => x.id), ["spring-rolls", "charred-sprouts-with-bacon-and-dates"]);
+  data.recipes.filter((x) => !x.from && slug(x.title) !== x.id).map((x) => x.id), ["spring-rolls", "charred-sprouts-with-bacon-and-dates"]);
+check("slug: a recipe shared with the fam has its title and twelve letters and digits after it, and its first name is one short line",
+  data.recipes.filter((x) => x.from).filter((x) => { const m = /^(.+)-[0-9a-f]{12}$/.exec(x.id); return !(m && (slug(x.title) || "recipe").startsWith(m[1]) && fam.firstName(x.from) === x.from); }).map((x) => x.id), []);
 
 // the several-event calendar file: Pad Thai (1 hour) and Larp (1 day), eating 2026-11-30 02:30 UTC
 const plan2 = buildPlanIcs({ events: [{ id: "pad-thai-baby", title: "Pad Thai, Baby", totalMinutes: 60 },
@@ -194,7 +196,8 @@ check("an untouched line keeps the item it came from", parseIngredients("2 forkf
   [{ section: "", items: [kept, I("2", "", "forkfuls Mama Lil’s peppers")] }]);
 
 // the draft form: a recipe into the boxes and back, on every recipe the site has
-const clean = (x) => { const c = JSON.parse(JSON.stringify(x)); delete c.pdf; delete c.scans; delete c.photos; delete c.uses; delete c._words; return c; };
+// what the site adds to a recipe is not part of its words, and nor is who shared it: a copy of it is the copier's own
+const clean = (x) => { const c = JSON.parse(JSON.stringify(x)); delete c.pdf; delete c.from; delete c.scans; delete c.photos; delete c.uses; delete c._words; return c; };
 const NOW = "2030-01-02T03:04:05Z";
 check("round trip: every recipe comes back the same, key for key",
   data.recipes.filter((x) => JSON.stringify(recipeFromDraft(draftFromRecipe(x, "d1", 0), NOW)) !== JSON.stringify(clean(x))).map((x) => x.id), []);
@@ -491,7 +494,7 @@ check("browse address and back, with awkward letters", (() => {
 check("no part of the logic tells one device or browser from another", ["isIosDevice", "storageCanLapse", "shortcutUrl", "SHORTCUT_NAME"].filter((name) => name in lib), []);
 
 // the tablet PDF link is only ever one of the site's own files
-check("pdf link: the site's own file", data.recipes.every((x) => pdfHref(x) === x.pdf && x.pdf), true);
+check("pdf link: the site's own file", data.recipes.every((x) => (x.from && !x.pdf) || (pdfHref(x) === x.pdf && x.pdf)), true); // one shared with the fam goes live first and gets its PDF after
 check("pdf link: anything else is no link", [{ pdf: "javascript:alert(1)" }, { pdf: "https://example.com/a.pdf" }, { pdf: "pdf/../x.pdf" }, { pdf: "/pdf/a-v1.pdf" }, { pdf: 5 }, {}].map(pdfHref),
   [null, null, null, null, null, null]);
 
@@ -826,7 +829,7 @@ check("no file of the site or its tests asks for an address that starts at the s
 if (site.how === "every file in the folder") {
   const pdfs = site.files.filter((x) => x.startsWith("pdf/") && x.endsWith(".pdf")).sort();
   check("the pdf folder holds nothing left over from an earlier version (first list), and every recipe has its own PDF there (second list names any that needs tools/make_pdf.py run on it)",
-    [pdfs.filter((x) => !data.recipes.some((r) => r.pdf === x)), data.recipes.filter((r) => !pdfs.includes(r.pdf)).map((r) => r.id)], [[], []]);
+    [pdfs.filter((x) => !data.recipes.some((r) => r.pdf === x)), data.recipes.filter((r) => !(r.from && !r.pdf) && !pdfs.includes(r.pdf)).map((r) => r.id)], [[], []]);
   const notes = site.files.filter((x) => x.startsWith("notes/")).sort();
   check("the notes folder holds the scans the recipes list, and nothing else", notes, data.recipes.flatMap((r) => r.scans || []).sort());
 } else {

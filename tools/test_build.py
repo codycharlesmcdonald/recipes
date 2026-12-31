@@ -536,7 +536,7 @@ class Beside(unittest.TestCase):
         for r in recipes:
             items, used = [i for g in r["ingredients"] for i in g["items"]], {n for step in r.get("uses", []) for n in step}
             left = [i["name"] for n, i in enumerate(items) if n not in used and not i.get("aside")]
-            if left:
+            if left and not (r.get("from") and "uses" not in r):  # one shared with the fam goes live as it was written
                 loose[r["id"]] = left
         # the rest of this one is lost to time, and its page says so
         self.assertEqual(set(loose), {"phyllis-turners-chicken-spaghetti"}, loose)
@@ -604,6 +604,9 @@ class SharePages(unittest.TestCase):
         self.assertEqual((bare, gone), (["toast"], []))
         self.assertIn('<meta property="og:title" content="Toast &amp; &quot;Jam&quot;">', page)
         self.assertNotIn("og:image", page)
+
+    def test_a_recipe_with_no_chapter_and_no_picture_shows_the_sites_own(self):
+        self.assertEqual(build.preview(ROOT, {"id": "shared-toast-0b09f51ff34e", "title": "Toast"}), "home.jpg")
 
     def test_every_picture_is_the_right_size_and_says_nothing_about_where_it_was_taken(self):
         pages = [("index.html",), ("calendar", "index.html")] + [tuple(os.path.relpath(p, self.SITE).split(os.sep))

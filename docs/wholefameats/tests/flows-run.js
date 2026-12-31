@@ -261,7 +261,7 @@ try {
     check("home: each chapter's name is on its strip of tape, inside its tile", tapes.map((i) => {
       const a = i.getBoundingClientRect(), b = i.closest("button.chapter").getBoundingClientRect();
       return [text(i.closest(".chapter-name")), i.naturalHeight, a.left >= b.left && a.right <= b.right + 0.5, a.height > 0];
-    }), allChapters.map((c) => [c, 138, true, true]));
+    }), allChapters.filter((c) => data.sections.includes(c)).map((c) => [c, 138, true, true])); // "Other" has no strip: Cody never wrote one
     check("home: every strip is one height, so the letters are one size", new Set(tapes.map((i) => i.getBoundingClientRect().height)).size, 1);
     tapes[0].dispatchEvent(new (win().Event)("error"));
     const first = $("ul.chapters .chapter-name");
@@ -326,7 +326,7 @@ try {
     const chapters = allChapters.filter((c) => data.recipes.some((r) => chapterOf(r) === c));
     check("browse: every recipe", rowTitles(), data.recipes.map((r) => r.title));
     check("browse: by his chapters", $$(".results h2").map(text), chapters);
-    check("browse: each on its strip of tape", $$(".results h2").map((x) => x.querySelectorAll(".tape").length), chapters.map(() => 1));
+    check("browse: each on its strip of tape", $$(".results h2").map((x) => x.querySelectorAll(".tape").length), chapters.map((c) => (data.sections.includes(c) ? 1 : 0)));
     check("browse: marked in the navigation", $$("#nav a[aria-current]").map(text), ["Browse"]);
     check("browse: the top row is back on every page but home", win().getComputedStyle($(".top")).display === "none", false);
     type($("#search"), "peanut");
