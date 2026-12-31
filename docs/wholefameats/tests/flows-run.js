@@ -1137,7 +1137,7 @@ try {
     check("draft: left alone, it is the same recipe file", JSON.stringify(JSON.parse($("#recipe-file").value)) === JSON.stringify(clean(rolls)), true);
     check("draft: a guessed time is said to be a guess", text($("#takes")).includes("This number is a guess that came with the recipe."), true);
     check("draft: the copy note says what happens to the recipe", text($(".note p")),
-      "This is a copy of " + rolls.title + " from the cookbook. Added to your recipes, it is your version, kept on this device beside the cookbook's. Tick the box if it has become a different recipe.");
+      "This is a copy of " + rolls.title + " from the cookbook. Share with fam keeps it as your version, on this device, beside the cookbook's. Tick the box if it has become a different recipe.");
     await go("#/", "home");
     check("home: a copy with nothing changed is not a draft yet", doorCounts().Draft, "1 draft");
     await go("#/draft?copy=spring-rolls", "draft");
@@ -1814,7 +1814,7 @@ try {
       await until("the copy", () => app().dataset.page === "draft" && $("#f-title"));
       check("yours: a copy of a cookbook recipe says it is kept beside the cookbook's, and with no version of his own yet there is nothing to warn about",
         [text($(".note p")), text($("label[for=f-separate]")), text($(".finish h2")), $(".finish p.warn").hidden],
-        ["This is a copy of " + padThai.title + " from the cookbook. Added to your recipes, it is your version, kept on this device beside the cookbook's. Tick the box if it has become a different recipe.",
+        ["This is a copy of " + padThai.title + " from the cookbook. Share with fam keeps it as your version, on this device, beside the cookbook's. Tick the box if it has become a different recipe.",
           "Make this a separate recipe", "Share with fam", true]);
       button("Share with fam").click();
       check("yours: unchanged, there is nothing to add", finishSaid(), "Nothing is changed, so there is nothing to add. The cookbook already has this recipe.");

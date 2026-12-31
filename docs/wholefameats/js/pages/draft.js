@@ -439,9 +439,9 @@ export function draft(app, data, route) {
         : h("div", { class: "note" }, h("p", {}, "This draft was made from your recipe " + o.title + ", which is no longer on this device. Adding it puts it back."));
     }
     return there
-      ? h("div", { class: "note" }, h("p", {}, "This is a copy of ", link(there), " from the cookbook. Added to your recipes, it is your version, kept on this device beside the cookbook's. Tick the box if it has become a different recipe."),
+      ? h("div", { class: "note" }, h("p", {}, "This is a copy of ", link(there), " from the cookbook. Share with fam keeps it as your version, on this device, beside the cookbook's. Tick the box if it has become a different recipe."),
         box("Make this a separate recipe"))
-      : h("div", { class: "note" }, h("p", {}, "This is a copy of " + o.title + ", which is no longer in the cookbook. Added to your recipes, it is a recipe of your own."));
+      : h("div", { class: "note" }, h("p", {}, "This is a copy of " + o.title + ", which is no longer in the cookbook. Share with fam keeps it as a recipe of your own, on this device."));
   }
 
   function mineSection() {

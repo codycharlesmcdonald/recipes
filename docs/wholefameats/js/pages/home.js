@@ -55,7 +55,7 @@ export function home(app, data) {
   const nCooked = state.journal().length;
 
   const doors = [
-    ["Draft", "#/draft", "Write a recipe in the cookbook's format and add it to your recipes.", nDrafts ? countText(nDrafts, "draft", "drafts") : "No drafts"],
+    ["Draft", "#/draft", "Write a recipe of your own, then tap Share with fam.", nDrafts ? countText(nDrafts, "draft", "drafts") : "No drafts"],
     ["Shopping", "#/shopping", "One running list. Add to it from any recipe.", toGet ? toGet + " to get" : "Nothing to get"],
     ["Prep", "#/prep", "Pick what you're cooking and when you eat. Get the start times and a calendar file.", planned ? planned + " planned" : "Nothing planned"],
     ["What's cookin'?", "#/cookin", "A journal of what you cooked, when, and how it went.", nCooked ? countText(nCooked, "entry", "entries") : "Nothing yet"],
