@@ -1037,7 +1037,7 @@ try {
     check("draft: no drafts yet, so no list", $(".drafts"), null);
     check("draft: a finished draft is added to his recipes, and the recipe file is still there to take it further",
       [text($(".finish h2")), $$(".finish button.primary").map(text), [...$(".finish .row").querySelectorAll("button")].map(text), text($(".finish")).includes("It goes in the recipes folder.")],
-      ["Add it to your recipes", ["Add to your recipes"], ["Add to your recipes", "Download recipe file", "Copy recipe file"], true]);
+      ["Share with fam", ["Share with fam"], ["Share with fam", "Download recipe file", "Copy recipe file"], true]);
     check("draft: the form says the total time is required", text($("fieldset.time legend")), "Total time, start to finish (every recipe needs one)");
     check("draft: that some browsers clear what is kept is said to everyone, as a fact, with the one thing that always works",
       text($(".lapse")), "Some browsers clear what a site keeps on a device after a week or so without a visit. To keep a draft for good, download its recipe file.");
@@ -1514,14 +1514,14 @@ try {
       if (win().navigator.storage) win().navigator.storage.persist = () => { persisted += 1; return win().Promise.resolve(true); };
       check("yours: Draft adds a finished draft to his recipes, with one main button, and says what that does",
         [text($(".finish h2")), $$(".finish button.primary").map(text), text($(".finish p")), $("#f-title").value],
-        ["Add it to your recipes", ["Add to your recipes"],
-          "Adding it puts the recipe into the site. It shows in Browse beside the cookbook's recipes, marked Yours, and you can star it, shop for it and plan it. It is kept on this device, and nobody else sees it.",
+        ["Share with fam", ["Share with fam"],
+          "For now, this saves the recipe on this device, and nobody else sees it. To get it to everyone, send Cody the recipe file. Here, it shows in Browse beside the cookbook's recipes, marked Yours, and you can star it, shop for it and plan it.",
           "Test Toast"]);
-      const buttonRow = button("Add to your recipes").closest(".row");
+      const buttonRow = button("Share with fam").closest(".row");
       const airUnder = Math.round($(".finish .lasts").getBoundingClientRect().top - buttonRow.getBoundingClientRect().bottom);
       check("yours: the line under the three buttons has air above it, as the buttons have above them", [airUnder >= 12 && airUnder <= 20, text($(".finish .lasts")).startsWith("The recipe file is the copy that lasts")],
         [true, true]);
-      button("Add to your recipes").click();
+      button("Share with fam").click();
       await onPage("#/r/my--test-toast");
       const toast = mineNow()[0];
       check("yours: added, it opens on its own page, which says so and says where it is kept",
@@ -1629,7 +1629,7 @@ try {
       const twoHash = await newDraft("Test Toast");
       check("yours: a new draft with the title of one of his says it is kept beside it, not over it", text($(".finish p.warn")),
         "You already have a recipe called Test Toast. Added, this one is kept beside it, not over it. Change the title to tell them apart.");
-      button("Add to your recipes").click();
+      button("Share with fam").click();
       await onPage("#/r/my--test-toast-2");
       check("yours: added at an address of its own; the browser is asked once to keep what the site saves",
         [mineIds(), win().navigator.storage ? persisted : 1, twoHash !== win().location.hash], [["my--test-toast-2", "my--test-toast"], 1, true]);
@@ -1637,8 +1637,8 @@ try {
       await until("his recipe as a draft", () => app().dataset.page === "draft" && $("#f-title"));
       $("#f-separate").click();
       await until("the separate copy's own address", () => /^#\/draft\/[a-z0-9]+$/.test(win().location.hash));
-      check("yours: marked as a separate recipe, it is added, not saved over", [text($(".finish h2")), $$(".finish button.primary").map(text)], ["Add it to your recipes", ["Add to your recipes"]]);
-      button("Add to your recipes").click();
+      check("yours: marked as a separate recipe, it is added, not saved over", [text($(".finish h2")), $$(".finish button.primary").map(text)], ["Share with fam", ["Share with fam"]]);
+      button("Share with fam").click();
       check("yours: one that reads word for word like one of his is not added, with a link to it",
         [finishSaid(), $(".finish .status a").getAttribute("href"), mineIds().length, app().dataset.page],
         ["Not added. You already have this recipe, word for word: Test Toast.", "#/r/my--test-toast-2", 2, "draft"]);
@@ -1793,7 +1793,7 @@ try {
         $("#f-separate").click();
         await until("the separate copy's own address", () => /^#\/draft\/[a-z0-9]+$/.test(win().location.hash));
         const idsNow = mineIds();
-        button("Add to your recipes").click();
+        button("Share with fam").click();
         check("yours: a separate copy, word for word, of a cookbook recipe whose address is not its title's slug is not added, with a link to it",
           [finishSaid(), hrefOf(".finish .status a"), mineIds(), app().dataset.page],
           ["Not added. This reads word for word like " + unslugged.title + " in the cookbook. Change something first.", "#/r/" + unslugged.id, idsNow, "draft"]);
@@ -1813,14 +1813,14 @@ try {
       check("yours: a copy of a cookbook recipe says it is kept beside the cookbook's, and with no version of his own yet there is nothing to warn about",
         [text($(".note p")), text($("label[for=f-separate]")), text($(".finish h2")), $(".finish p.warn").hidden],
         ["This is a copy of " + padThai.title + " from the cookbook. Added to your recipes, it is your version, kept on this device beside the cookbook's. Tick the box if it has become a different recipe.",
-          "Make this a separate recipe", "Add it to your recipes", true]);
-      button("Add to your recipes").click();
+          "Make this a separate recipe", "Share with fam", true]);
+      button("Share with fam").click();
       check("yours: unchanged, there is nothing to add", finishSaid(), "Nothing is changed, so there is nothing to add. The cookbook already has this recipe.");
       $("#f-separate").click();
       await until("the separate copy's own address", () => /^#\/draft\/[a-z0-9]+$/.test(win().location.hash));
       check("yours: marked separate with the cookbook's title, it says it would be kept beside it", text($(".finish p.warn")),
         "The cookbook has a recipe called " + padThai.title + ". Added, this one is kept beside it as your version. Change the title to make it a recipe of its own.");
-      button("Add to your recipes").click();
+      button("Share with fam").click();
       check("yours: a word-for-word copy of a cookbook recipe is not added, with a link to it",
         [finishSaid(), $(".finish .status a").getAttribute("href"), mineIds().includes("my--pad-thai-baby")],
         ["Not added. This reads word for word like " + padThai.title + " in the cookbook. Change something first.", "#/r/pad-thai-baby", false]);
@@ -1829,7 +1829,7 @@ try {
       await until("the copy's own address", () => /^#\/draft\/[a-z0-9]+$/.test(win().location.hash));
       check("yours: a changed copy's file still goes into the cookbook in place of the recipe", text($("details.help p")),
         "This is " + padThai.id + ".json, version " + (padThai.version + 1) + ". It is a changed copy of " + padThai.title + ". If it goes into the cookbook, it replaces " + padThai.title + " there.");
-      button("Add to your recipes").click();
+      button("Share with fam").click();
       await onPage("#/r/my--pad-thai-baby");
       check("yours: a changed copy is kept beside the cookbook's as his version, and its page links to the cookbook's",
         [arrived(), $$(".own-line").map(text)[1], $$(".own-line a").map((a) => a.getAttribute("href")), mineNow()[0].base, mineNow()[0].version, text($("h1"))],
@@ -1875,7 +1875,7 @@ try {
       proto.setItem = function () { throw new (win().DOMException)("no room", "QuotaExceededError"); };
       const mineWas = localStorage.getItem("grub.mine");
       try {
-        button("Add to your recipes").click();
+        button("Share with fam").click();
         check("yours: with no room left for it nothing changes, and the draft stays",
           [finishSaid(), localStorage.getItem("grub.mine") === mineWas, app().dataset.page, draftTitles().includes("Full Toast")],
           ["Not added. There is no room left for it on this device. The draft is still here. Download the recipe file to keep it, or delete a recipe or a draft you no longer need and try again.", true, "draft", true]);
@@ -1905,7 +1905,7 @@ try {
       }
       check("yours: a newer format is never read; every page says to reload, and Prep keeps his planned recipes in the plan though it cannot show them",
         newerSaid, [["home", newer, 0], ["browse", newer, 0], ["recipe", newer, 0], ["prep", newer, 0], [[padThai.id], [padThai.id, "my--planned-toast"]], ["draft", newer, 0]]);
-      button("Add to your recipes").click();
+      button("Share with fam").click();
       check("yours: and nothing is written over it", [finishSaid(), localStorage.getItem("grub.mine")],
         ["Not added. A newer version of this site has been used in this browser. Reload the page and try again. The draft is still here.", JSON.stringify({ v: 2, data: { later: true } })]);
       store("mine", [{ ...dl, id: "my--planned-toast", title: "Planned Toast" }]);
@@ -1915,7 +1915,7 @@ try {
 
       // 200 is the most a device keeps
       store("mine", Array.from({ length: 200 }, (_, n) => ({ ...dl, id: "my--cap-" + n, title: "Cap " + n })));
-      button("Add to your recipes").click();
+      button("Share with fam").click();
       check("yours: no more than 200 on one device", [finishSaid(), mineNow().length],
         ["Not added. This device already holds 200 of your recipes, the most the site keeps. Delete one you no longer need, or download this one's recipe file.", 200]);
 
@@ -1925,7 +1925,7 @@ try {
       check("yours: a damaged entry is left out and the rest still show", $$("ul.rows .yours").map((m) => text(m.closest("li").querySelector(".t"))), ["Whole"]);
       localStorage.setItem("grub.mine", "not a stored value");
       await go(fullHash, "draft");
-      button("Add to your recipes").click();
+      button("Share with fam").click();
       await onPage("#/r/my--full-toast");
       check("yours: a stored value that is not his recipes at all is replaced by the next one added", mineIds(), ["my--full-toast"]);
     } finally {
@@ -2032,7 +2032,7 @@ try {
       type($("#f-ingredients"), "1 slice bread");
       type($("#f-steps"), "Toast it.");
       check("not kept: Draft does not say an added recipe is kept", text($(".finish p")).endsWith(NOT_KEPT), true);
-      button("Add to your recipes").click();
+      button("Share with fam").click();
       check("not kept: added for the visit only, said plainly, with a link to it, and the draft stays",
         [text($(".finish .status")), $(".finish .status a").getAttribute("href"), app().dataset.page, $("#f-title").value],
         ["This browser is not letting the site save anything, so the recipe is in the site only until the page is closed or reloaded. The draft is still here. Download the recipe file to keep it. See the recipe",

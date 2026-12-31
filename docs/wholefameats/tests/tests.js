@@ -1016,7 +1016,7 @@ check("join: a cookbook recipe never takes one of his addresses, and nothing is 
   [["pad-thai-baby", false], ["my--toast", true]]);
 check("join: with none of his, the site is the cookbook", own.joinData(book, []).recipes.length === data.recipes.length && own.joinData(book, null).recipes.length === data.recipes.length, true);
 
-// what Add to your recipes keeps from a draft
+// what Share with fam keeps from a draft
 const toastDraft = { id: "d40", touched: 0, separate: false, fields: { ...emptyFields(), title: "Test Toast", minutes: "50", ingredients: "2 slices bread", steps: "Toast it." } };
 const fromNew = own.ownFromDraft(toastDraft, NOW, data.recipes, []);
 check("from draft: a new one asks for its title's slug, version 1, nothing to replace",

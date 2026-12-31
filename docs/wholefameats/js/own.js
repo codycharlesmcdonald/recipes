@@ -255,7 +255,7 @@ export function withRecipe(all, recipe, { wanted = "", replace = "" } = {}) {
 }
 
 export function ownFromDraft(draft, nowIso, book, mine) {
-  // What Add to your recipes keeps from a draft: { recipe, wanted, replace, editing, stored }.
+  // What Share with fam keeps from a draft: { recipe, wanted, replace, editing, stored }.
   // A draft opened from one of the visitor's recipes (and not marked separate) replaces it at its address, one
   // version past the later of the stored one and the one it was made from. A copy of a cookbook recipe wants
   // the cookbook's id and is one version past the cookbook's. A new draft or a separate one wants the title's

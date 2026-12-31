@@ -25,7 +25,7 @@ let flash = ""; // one line to show on the list of drafts after a draft was dele
 
 const link = (r) => h("a", { href: "#/r/" + r.id }, r.title);
 
-// What Add to your recipes says when it could not keep the recipe, after "Not added. " or "Not saved. ".
+// What Share with fam says when it could not keep the recipe, after "Not added. " or "Not saved. ".
 const NOT_KEPT_BECAUSE = {
   full: "There is no room left for it on this device. The draft is still here. Download the recipe file to keep it, or delete a recipe or a draft you no longer need and try again.",
   many: "This device already holds " + MAX_OWN + " of your recipes, the most the site keeps. Delete one you no longer need, or download this one's recipe file.",
@@ -108,7 +108,7 @@ export function draft(app, data, route) {
   // A draft of one that has gone is added again, at the address it had.
   const editingOwn = () => Boolean(d.origin) && !d.separate && isOwnId(d.origin.id) && Boolean(siteOf(d));
   const copyOfBook = () => Boolean(d.origin) && !d.separate && !isOwnId(d.origin.id);
-  // what Add to your recipes would keep, and its recipe file: for the file the address is the plain id again
+  // what Share with fam would keep, and its recipe file: for the file the address is the plain id again
   const planned = (mine) => ownFromDraft(d, isoStamp(Date.now()), data.book, mine);
   let d = null, opened = false; // opened: this page is about one draft (saved, or a copy of a recipe), not the list
   if (route.arg) {
@@ -274,11 +274,14 @@ export function draft(app, data, route) {
     preview.replaceChildren(...recipeHead(recipe, { preview: true }).filter(Boolean), recipeColumns(recipe, { preview: true }));
 
     const editing = editingOwn();
-    say(finishHead, editing ? "Save your changes" : "Add it to your recipes");
+    // Cody named it Share with fam (Dec 30, 2026). Until recipes really go to everyone, the words under it say where
+    // the recipe goes.
+    say(finishHead, editing ? "Save your changes" : "Share with fam");
     say(finishLead, (editing ? "Saving puts these changes into your recipe. "
-      : "Adding it puts the recipe into the site. It shows in Browse beside the cookbook's recipes, marked Yours, and you can star it, shop for it and plan it. ")
-      + (kept ? "It is kept on this device, and nobody else sees it." : state.NOT_KEPT));
-    say(addButton, editing ? "Save changes" : "Add to your recipes");
+      : kept ? "For now, this saves the recipe on this device, and nobody else sees it. To get it to everyone, send Cody the recipe file. " : "")
+      + (kept ? editing ? "It is kept on this device, and nobody else sees it."
+        : "Here, it shows in Browse beside the cookbook's recipes, marked Yours, and you can star it, shop for it and plan it." : state.NOT_KEPT));
+    say(addButton, editing ? "Save changes" : "Share with fam");
 
     const problems = draftProblems(d, { timeUnread: timeUnread() });
     needed.textContent = problems.length ? "No recipe file yet. " + problems.join(" ") : "Nothing is missing. The recipe file is ready.";
@@ -364,7 +367,7 @@ export function draft(app, data, route) {
   }
 
   function add(agreed = null) {
-    // Add to your recipes, or Save changes: everything that stops it is said before anything is written.
+    // Share with fam, or Save changes: everything that stops it is said before anything is written.
     // agreed is the stored recipe he said yes to saving over ({ version, updated }), once he has been asked.
     read();
     const editing = editingOwn();
