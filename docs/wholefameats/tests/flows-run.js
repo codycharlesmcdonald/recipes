@@ -6,7 +6,7 @@ import { realIngredients, rows } from "../js/shopping-list.js";
 import { draftFromRecipe, recipeFromDraft, recipeFileText } from "../js/recipe-format.js";
 import { dateValue, defaultDay } from "../js/plan.js";
 import { NOT_KEPT } from "../js/state.js";
-import { joinData, sameWords } from "../js/own.js";
+import { joinData, sameWords, SAVED_NOT_SENT } from "../js/own.js";
 import { TCD } from "../js/pages/taste.js";
 import { calendar } from "../js/pages/calendar.js";
 
@@ -1526,8 +1526,10 @@ try {
       const toast = mineNow()[0];
       check("yours: added, it opens on its own page, which says so and says where it is kept",
         [win().location.hash, text($("h1")), arrived(), text($(".recipe-head .meta .yours")), text($(".own-line"))],
-        ["#/r/my--test-toast", "Test Toast", "Added to your recipes. It is in Browse now, marked Yours.", "Yours",
+        ["#/r/my--test-toast", "Test Toast", SAVED_NOT_SENT, "Yours",
           "This recipe is yours, not part of the cookbook. It is kept on this device, and a browser can clear what a site keeps, so the recipe file is the copy that lasts."]);
+      check("yours: just shared, the page says it has gone to nobody yet, with the file that gets it to Cody one press away",
+        [/hasn't gone to anyone yet/.test(arrived()), $$(".own-word button").map(text)], [true, ["Copy recipe file"]]);
       check("yours: it is kept as a recipe file at an address of its own, and the draft it came from is gone",
         [mineIds(), toast.title, toast.version, toast.section, toast.tags, ["own", "_words", "pdf", "base"].filter((k) => k in toast), draftTitles().includes("Test Toast")],
         [["my--test-toast"], "Test Toast", 1, "Snacks", ["toast", "bread"], [], false]);
@@ -1833,7 +1835,7 @@ try {
       await onPage("#/r/my--pad-thai-baby");
       check("yours: a changed copy is kept beside the cookbook's as his version, and its page links to the cookbook's",
         [arrived(), $$(".own-line").map(text)[1], $$(".own-line a").map((a) => a.getAttribute("href")), mineNow()[0].base, mineNow()[0].version, text($("h1"))],
-        ["Added to your recipes. It is in Browse now, marked Yours.", "It is your version of " + padThai.title + ", which is in the cookbook.", ["#/r/pad-thai-baby"], padThai.id,
+        [SAVED_NOT_SENT, "It is your version of " + padThai.title + ", which is in the cookbook.", ["#/r/pad-thai-baby"], padThai.id,
           padThai.version + 1, padThai.title]);
       await go("#/r/pad-thai-baby", "recipe");
       check("yours: the cookbook's page says he has a version of his own, with a link to it, and has no Delete",

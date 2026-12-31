@@ -11,6 +11,8 @@ import { slug, haystack, minDays, MAX_MINUTES, MAX_DAYS } from "./lib.js";
 import { recipeFromDraft } from "./recipe-format.js";
 
 export const OWN_MARK = "my--";
+// Said on a recipe's page right after Share with fam, for as long as sharing is done by hand: nobody should think it went out
+export const SAVED_NOT_SENT = "Saved on this device. It hasn't gone to anyone yet. To share it with everyone, copy the recipe file and text it to Cody.";
 export const MAX_OWN = 200; // recipes kept on one device
 export const MAX_FILE_CHARS = 200000; // the words of one recipe file
 export const MAX_FILES = 25; // files read from one pick

@@ -11,7 +11,7 @@ import { CHAPTERS, JOKE, emptyFields, totalMinutes, timeProblem, draftFromRecipe
   recipeFileText, recipeFileName, daysFromField, daysField, daysWords, daysProblem } from "../recipe-format.js";
 import { recipeHead, recipeColumns } from "../recipe-view.js";
 import { stepAside } from "../back.js";
-import { OWN_MARK, MAX_OWN, MAX_FILES, TOO_BIG, isOwnId, plainId, cleanRecipe, sameWords, sameWordsIn, recipeFileOf, readRecipeFile, ownFromDraft, joinData } from "../own.js";
+import { OWN_MARK, SAVED_NOT_SENT, MAX_OWN, MAX_FILES, TOO_BIG, isOwnId, plainId, cleanRecipe, sameWords, sameWordsIn, recipeFileOf, readRecipeFile, ownFromDraft, joinData } from "../own.js";
 import { SHARE_TO, MAX_FROM, sendToFam } from "../fam.js";
 import { recipeRows } from "../lists.js";
 import * as state from "../state.js";
@@ -349,7 +349,7 @@ export function draft(app, data, route) {
     return recipeFileOf(planned(ownList()).recipe);
   }
 
-  function keep(p, word = "Added to your recipes. It is in Browse now, marked Yours.") {
+  function keep(p, word = SAVED_NOT_SENT) {
     // the one write: { result, id } from state.keepMyRecipe, said in the status line, or on the recipe's page
     const editing = Boolean(p.stored);
     const { result, id } = state.keepMyRecipe(p.recipe, { wanted: p.wanted, replace: p.replace });
