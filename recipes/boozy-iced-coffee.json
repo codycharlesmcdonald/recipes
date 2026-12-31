@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "boozy-iced-coffee",
-  "version": 1,
+  "version": 2,
   "created": "2026-11-22T22:40:00Z",
-  "updated": "2026-11-22T22:40:00Z",
+  "updated": "2026-12-27T10:23:00Z",
   "title": "Boozy Iced Coffee",
   "section": "Drinks",
   "source": "Cody",
@@ -30,7 +30,7 @@
         {
           "qty": "6",
           "unit": "tablespoons",
-          "name": "Kalua",
+          "name": "Kahlúa",
           "note": ""
         },
         {

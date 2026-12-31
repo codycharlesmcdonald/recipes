@@ -1,9 +1,8 @@
-// Shopping: one running list, grouped by the recipe each thing came from. The list lives here, in the site.
+// Shopping: one running list, grouped by the recipe each thing came from, with what two recipes share added up on one line. The list lives here, in the site.
 // The way out of it is Copy list: the things still to get as plain lines, to paste wherever a list is kept.
 // The page reads in the order it is used: what to do with the list first (so Copy list is at the top on a
 // phone and early for the keyboard), then the list, then a box to add something.
 import { h, put, crossIcon, statusLine, copyWithFallback, ask } from "../dom.js";
-import { amountText } from "../lib.js";
 import { addOwn, setGot, removeItem, clearTicked, counts, groups, copyLines } from "../shopping-list.js";
 import * as state from "../state.js";
 import { SITE_TITLE } from "./home.js";
@@ -28,7 +27,7 @@ export function shopping(app, data) {
     const before = state.shopping(), after = clearTicked(before);
     state.setShopping(after);
     draw();
-    status.textContent = before.length === after.length ? "Nothing is ticked." : "Took " + (before.length - after.length) + " off the list.";
+    status.textContent = before.length === after.length ? "Nothing is ticked." : "Took " + counts(before).got + " off the list.";
     if (!after.length) own.focus({ preventScroll: true });
   } }, "Clear ticked");
   const clearAll = h("button", { type: "button", onclick: () => {
@@ -73,9 +72,10 @@ export function shopping(app, data) {
       h("h2", {}, g.recipeId && here(g.recipeId) ? h("a", { href: "#/r/" + g.recipeId }, g.title) : g.title),
       h("ul", { class: "shop" }, g.items.map((x) => h("li", { class: x.got ? "got" : null, "data-key": x.key },
         h("label", {},
-          h("input", { type: "checkbox", checked: x.got, onchange: (e) => { state.setShopping(setGot(state.shopping(), x.key, e.target.checked)); redrawKeeping(x.key); } }),
-          h("span", { class: "thing" }, h("span", { class: "nm" }, x.name.charAt(0).toUpperCase() + x.name.slice(1)),
-            amountText(x) ? [h("span", { class: "leader", "aria-hidden": "true" }), h("span", { class: "amt" }, " " + amountText(x))] : null)),
+          h("input", { type: "checkbox", checked: x.got, onchange: (e) => { state.setShopping(setGot(state.shopping(), x.keys, e.target.checked)); redrawKeeping(x.key); } }),
+          h("span", { class: x.amount.includes(" + ") ? "thing sum" : "thing" }, h("span", { class: "nm" }, x.name.charAt(0).toUpperCase() + x.name.slice(1)),
+            x.amount ? [h("span", { class: "leader", "aria-hidden": "true" }), h("span", { class: "amt" }, " " + x.amount)] : null,
+            x.from.length > 1 ? h("span", { class: "from" }, " " + x.from.map((f) => f.title).join(" \u00b7 ")) : null)),
         h("button", { type: "button", class: "icon-btn remove", "aria-label": "Remove " + x.name, title: "Remove", onclick: () => remove(x) }, crossIcon())))))));
   }
 
@@ -84,7 +84,7 @@ export function shopping(app, data) {
     // it when this was the last, or the add box when the list is now empty
     const keys = [...body.querySelectorAll("li[data-key]")].map((li) => li.dataset.key);
     const at = keys.indexOf(x.key);
-    state.setShopping(removeItem(state.shopping(), x.key));
+    state.setShopping(removeItem(state.shopping(), x.keys));
     draw();
     status.textContent = "Removed " + x.name + ".";
     const left = [...body.querySelectorAll("li[data-key] button.remove")];
@@ -95,9 +95,11 @@ export function shopping(app, data) {
   function redrawKeeping(key) {
     // after a tick the list is drawn again; put the keyboard back on the box that was ticked. What the status
     // line said was about the list before the tick ("Everything is ticked", "Copied 14"), so it is emptied.
+    // The line it is on now can stand for more than it did: ticked, it joins what was already got of the same thing.
     draw();
     status.textContent = "";
-    for (const li of body.querySelectorAll("li[data-key]")) if (li.dataset.key === key) li.querySelector("input").focus({ preventScroll: true });
+    const now = groups(state.shopping()).flatMap((g) => g.items).find((x) => x.keys.includes(key));
+    for (const li of body.querySelectorAll("li[data-key]")) if (now && li.dataset.key === now.key) li.querySelector("input").focus({ preventScroll: true });
   }
 
   app.className = "";

@@ -172,9 +172,8 @@ def photos(root, recipes):
     """Give each recipe named in <root>/photos.json its photographs, the best first: r["photos"] = [{src, w, h, alt}]. The
     pictures are docs/wholefameats/photos/<name>.webp. Returns the ids of the recipes with no photograph of the dish itself
     (a picture marked "dish": false is of something else, like the berries before the cobbler), and the photographs that
-    belong to a chapter, and to a day, and to no one recipe, as {chapter: [{src, w, h, alt}]} and {date: [...]}. One named
-    under "steps", with words from the step it shows, stands with that step ("step", counted from 0 through them all).
-    No file means none."""
+    belong to a chapter, and to a day, and to no one recipe, as {chapter: [{src, w, h, alt}]} and {date: [...]}. No file
+    means none."""
     path = os.path.join(root, "photos.json")
     if not os.path.exists(path):
         return [r["id"] for r in recipes], {}, {}
@@ -193,12 +192,6 @@ def photos(root, recipes):
         if i not in by_id:
             sys.exit("photos.json: %s is not a recipe; nothing written" % i)
         by_id[i]["photos"] = ready(names)
-        steps = [s for g in by_id[i]["steps"] for s in g["items"]]
-        for name, words in book.get("steps", {}).get(i, {}).items():
-            at = [n for n, s in enumerate(steps) if words in s]
-            if name not in names[1:] or len(at) != 1:
-                sys.exit("photos.json: %s, on %s, has to be one of its photographs after the first, with words found in one step; nothing written" % (name, i))
-            by_id[i]["photos"][names.index(name)]["step"] = at[0]
         if any(book["pictures"][n].get("dish", True) for n in names):
             shown.add(i)
     chapters = book.get("chapters", {})
@@ -227,6 +220,30 @@ def coming_soon(root, recipes):
     return [d for d in dishes if d["title"].strip().lower() not in have]
 
 
+def real_day(name, day):
+    """Stops the build when a day in the file called name is not a date as the site writes them."""
+    try:
+        real = datetime.date.fromisoformat(day).isoformat() == day
+    except ValueError:
+        real = False
+    if not real:
+        sys.exit("%s: %s is not a date written like 2026-12-25; nothing written" % (name, day))
+
+
+def day_notes(root):
+    """The notes in <root>/day-notes.json ({"2026-12-05": "words"}) that everyone sees on a day's page. No file means none."""
+    path = os.path.join(root, "day-notes.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        notes = json.load(fh)
+    for day, words in notes.items():
+        real_day("day-notes.json", day)
+        if not isinstance(words, str) or not words.strip():
+            sys.exit("day-notes.json: %s has no words; nothing written" % day)
+    return {day: notes[day].strip() for day in sorted(notes)}
+
+
 def made(root, recipes):
     """The days in <root>/made.json ({"2026-12-05": [ids]}), the dates on the recipes' notebook pages, earliest first.
     The calendar shows them. No file means none."""
@@ -237,12 +254,7 @@ def made(root, recipes):
         days = json.load(fh)
     have = {r["id"] for r in recipes}
     for day, ids in days.items():
-        try:
-            real = datetime.date.fromisoformat(day).isoformat() == day
-        except ValueError:
-            real = False
-        if not real:
-            sys.exit("made.json: %s is not a date written like 2026-12-25; nothing written" % day)
+        real_day("made.json", day)
         for i in ids:
             if i not in have:
                 sys.exit("made.json: %s, on %s, is not a recipe; nothing written" % (i, day))
@@ -342,12 +354,12 @@ def main(root=ROOT):
         sys.exit("%d recipe file(s) failed; nothing written" % bad)
     recipes.sort(key=lambda r: (SECTION_ORDER.index(r.get("section")) if r.get("section") in SECTION_ORDER else len(SECTION_ORDER),
                                 r["title"].lower()))
-    coming, days = coming_soon(root, recipes), made(root, recipes)
+    coming, days, notes = coming_soon(root, recipes), made(root, recipes), day_notes(root)
     (unseen, around, that_day), same, astray = photos(root, recipes), twins(root), beside(root, recipes)
     out = os.path.join(root, "docs", "wholefameats", "data", "recipes.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
-        json.dump({"sections": SECTION_ORDER, "recipes": recipes, "coming": coming, "made": days, "twins": same, "ends": ends(root), "chapterPhotos": around, "dayPhotos": that_day}, fh, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"sections": SECTION_ORDER, "recipes": recipes, "coming": coming, "made": days, "twins": same, "ends": ends(root), "chapterPhotos": around, "dayPhotos": that_day, "dayNotes": notes}, fh, ensure_ascii=False, separators=(",", ":"))
         fh.write("\n")
     print("%d recipes -> %s (%d with a PDF)" % (len(recipes), out, sum(1 for r in recipes if r.get("pdf"))))
     if "--no-photo" in sys.argv:

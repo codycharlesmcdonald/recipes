@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "peruvian-aji-sauce",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-25T19:30:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Peruvian Aji Sauce",
   "section": "Sauce",
   "total_minutes": 10,
@@ -87,7 +87,7 @@
     {
       "section": "",
       "items": [
-        "Blend it up"
+        "Blend it up until smooth"
       ]
     }
   ]

@@ -1,5 +1,5 @@
 import { fold, slug, haystack, matches, minutesText, countText, chapterList, narrow, findMeals, savedItems, countMixed, MEALS, timeFacts, shortTime, ingredientText, alsoText, amountText,
-  mergedLines, shoppingLine, isoStamp, buildIcs, buildPlanIcs, icsFileName, planFileName,
+  mergedLines, addedUp, shoppingLine, isoStamp, buildIcs, buildPlanIcs, icsFileName, planFileName,
   parseRoute, nameKey, browseState, browseHash, productHref, pdfHref, scanHrefs, photosOf, usesOf, MAX_MINUTES,
   daysOf, daysLabel, minDays, timePicked, timeChoice, BROWSE_TIMES, MAX_DAYS, totalText, DRINKS, isNoAlcohol } from "../js/lib.js";
 import * as lib from "../js/lib.js";
@@ -7,7 +7,7 @@ import * as made from "../js/made.js";
 import { parseIngredientLine, ingredientLine, parseIngredients, parseSteps, parseTips, emptyFields, fieldsFromRecipe, totalMinutes, timeProblem, fieldsBlank,
   draftFromRecipe, draftChanged, nothingToKeep, recipeFromDraft, draftProblems, recipeFileText, recipeFileName, cleanDraft,
   daysFromField, daysField, daysWords, daysProblem, CHAPTERS } from "../js/recipe-format.js";
-import { addFromRecipe, addOwn, setGot, removeItem, clearTicked, counts, groups, copyLines, realIngredients, cleanList, OWN_TITLE } from "../js/shopping-list.js";
+import { addFromRecipe, addOwn, setGot, removeItem, clearTicked, counts, groups, rows, copyLines, realIngredients, cleanList, OWN_TITLE, SHARED_TITLE } from "../js/shopping-list.js";
 import { emptyPlan, addToPlan, removeFromPlan, setPlanMinutes, usableMinutes, realTime, cleanPlan, planEntries, longestMinutes, planLines, startWhen,
   mealMsOf, dateValue, defaultDay, planDay } from "../js/plan.js";
 import { makeStore, PREFIX } from "../js/store.js";
@@ -267,7 +267,15 @@ check("more than two weeks is refused", draftProblems({ id: "d7", fields: { ...f
 // shopping: merged amounts and the running list
 check("amount text drops a trailing of", amountText({ qty: "2 handfuls of", unit: "" }), "2 handfuls");
 check("merge the same ingredient from two recipes", mergedLines([{ name: "garlic", qty: "2", unit: "cloves" }, { name: "eggs", qty: "4 (ish)", unit: "" },
-  { name: "Garlic", qty: "4", unit: "cloves" }]), ["Garlic (2 cloves + 4 cloves)", "Eggs (4 (ish))"]);
+  { name: "Garlic", qty: "4", unit: "cloves" }]), ["Garlic (6 cloves)", "Eggs (4 (ish))"]);
+const sum = (...all) => addedUp(all.map(([qty, unit = ""]) => ({ qty, unit, name: "x" })));
+check("amounts add up where the units match", [sum(["1", "cup"], ["1/4", "cup"]), sum(["1/2", "teaspoon"], ["1/2", "teaspoon"]), sum(["1", "tablespoon"], ["1.5", "tablespoons"]), sum(["28", "g"], ["28", "g"]), sum(["2"], ["3"]), sum(["1/8", "teaspoon"], ["1/4", "teaspoon"])],
+  ["1 1/4 cups", "1 teaspoon", "2.5 tablespoons", "56 g", "5", "3/8 teaspoon"]);
+check("a pound is a pound however it is written", [sum(["1/2", "lb"], ["1", "pound"]), sum(["2", "lbs"], ["3", "pounds"]), sum(["8", "ounces"], ["4", "oz"])], ["1 1/2 lb", "5 lb", "12 oz"]);
+check("different units stay as they are, in the order asked for", sum(["28", "g"], ["1.5", "tablespoons"], ["28", "g"]), "56 g + 1.5 tablespoons");
+check("what is not a number is never added", [sum(["2 to 3", "cloves"], ["2", "cloves"]), sum(["Pinch"], ["1", "teaspoon"]), sum(["2", "parts"], ["1", "part"])], ["2 to 3 cloves + 2 cloves", "Pinch + 1 teaspoon", "2 parts + 1 part"]);
+check("a sum no cup measures is left as the two amounts", sum(["1/3", "cup"], ["1/4", "cup"]), "1/3 cup + 1/4 cup");
+check("one amount alone reads as it was written", [sum(["1.50", "cups"]), sum(["2 handfuls of"]), sum([""])], ["1.50 cups", "2 handfuls", ""]);
 check("merge with and without an amount", mergedLines([{ name: "Butter", qty: "", unit: "" }, { name: "butter", qty: "1", unit: "tablespoon" }]), ["Butter (1 tablespoon + some)"]);
 check("merge two without amounts", mergedLines([{ name: "Butter", qty: "", unit: "" }, { name: "butter", qty: "", unit: "" }]), ["Butter"]);
 check("merge nothing", mergedLines([]), []);
@@ -281,10 +289,20 @@ check("ticked things are not copied", copyLines(list), ["Pad Thai rice sticks (1
 let again = addFromRecipe(list, padThai, realIngredients(padThai).slice(1, 2));
 check("adding it again puts it back on the to-get side, once", [again.added, again.already, again.list.length, counts(again.list).got], [0, 1, 3, 0]);
 again = addOwn(addFromRecipe(again.list, burgers, realIngredients(burgers).filter((x) => x.name === "garlic")).list, "  Paper   towels ");
-check("the same thing from two recipes is copied once with both amounts", copyLines(again.list), ["Pad Thai rice sticks (12 oz)", "Garlic (2 cloves + 2 cloves)", "Fish sauce (4 tablespoons)", "Paper towels"]);
+check("the same thing from two recipes is copied once, added up", copyLines(again.list), ["Pad Thai rice sticks (12 oz)", "Garlic (4 cloves)", "Fish sauce (4 tablespoons)", "Paper towels"]);
 check("with everything ticked there is nothing to copy", copyLines(again.list.map((x) => ({ ...x, got: true }))), []);
 again = addFromRecipe(again.list, padThai, realIngredients(padThai).slice(3, 4));
-check("groups by recipe, his own last", groups(again.list).map((g) => [g.title, g.items.length]), [["Pad Thai, Baby", 4], ["Simple Bangin Burgers", 1], [OWN_TITLE, 1]]);
+check("groups: what two recipes share first, then by recipe, his own last", groups(again.list).map((g) => [g.title, g.items.length]), [[SHARED_TITLE, 1], ["Pad Thai, Baby", 3], [OWN_TITLE, 1]]);
+const both = rows(again.list).find((r) => r.name === "garlic");
+check("the shared line says the total and where it is from", [both.amount, both.from.map((f) => f.title), both.keys.length], ["4 cloves", ["Pad Thai, Baby", "Simple Bangin Burgers"], 2]);
+check("one tick gets it for both, and the count is of lines", [counts(again.list), counts(setGot(again.list, both.keys, true))], [{ toGet: 5, got: 0 }, { toGet: 4, got: 1 }]);
+check("taken off, it goes for both", removeItem(again.list, both.keys).some((x) => x.name === "garlic"), false);
+const half = setGot(again.list, both.keys[0], true);
+check("some already got, and more asked for since: two lines, and only the rest is copied", [rows(half).filter((r) => r.name === "garlic").map((r) => [r.amount, r.got]), copyLines(half).filter((x) => x.startsWith("Garlic"))],
+  [[["2 cloves", true], ["2 cloves", false]], ["Garlic (2 cloves)"]]);
+const coq = data.recipes.find((x) => x.id === "coq-au-vin"), pot = addFromRecipe([], coq, realIngredients(coq));
+check("a recipe that asks for the same thing twice is counted twice, on one line, under its own name", [pot.already, rows(pot.list).filter((r) => r.name === "butter").map((r) => r.amount), groups(pot.list).map((g) => g.title)], [0, ["56 g + 1.5 tablespoons"], ["Coq au Vin"]]);
+check("and adding it again adds nothing", [addFromRecipe(pot.list, coq, realIngredients(coq)).added, addFromRecipe(pot.list, coq, realIngredients(coq)).list.length], [0, pot.list.length]);
 check("an empty own item adds nothing", addOwn(again.list, "   ").added, 0);
 check("remove one", removeItem(again.list, again.list[0].key).length, again.list.length - 1);
 check("clear ticked", clearTicked(setGot(again.list, again.list[0].key, true)).length, again.list.length - 1);
@@ -407,11 +425,35 @@ check("route: a date there never was is missing", ["#/calendar/2026-13", "#/cale
 check("route: an older link to a taste test opens its day, and no other day has one", [routeOf("#/taste/" + lib.TASTES[0]).slice(0, 2), routeOf("#/taste/2026-05-20")[0], routeOf("#/taste/")[0]], [["calendar", lib.TASTES[0]], "missing", "missing"]);
 
 // the calendar
+// Notes on days
+{
+  const held = deviceStore.get("notes", 1, null), [d, e] = ["2026-12-05", "2026-12-06"];
+  deviceStore.remove("notes");
+  const said = [state.dayNote(d), state.dayNote(d, "For everyone")];
+  state.setDayNote(d, " Mine ", "For everyone");
+  said.push(state.dayNote(d, "For everyone"), state.dayNote(e, "For everyone"));
+  state.setDayNote(d, "", "For everyone");
+  said.push(state.dayNote(d, "For everyone"));
+  state.setDayNote(d, "For everyone", "For everyone");
+  said.push(state.dayNote(d, "Changed since"));
+  check("notes: a day's own words go before the ones everyone sees, taken off they stay off, and the same words are not kept twice", said, ["", "For everyone", "Mine", "For everyone", "", "Changed since"]);
+  state.setDayNote(d, "x".repeat(3000));
+  check("notes: no longer than the box takes", state.dayNote(d).length, state.MAX_NOTE);
+  deviceStore.set("notes", 1, { [d]: 5, junk: "x", [e]: "ok" });
+  check("notes: anything damaged is left out", [state.dayNote(d), state.dayNote("junk"), state.dayNote(e)], ["", "", "ok"]);
+  if (held) deviceStore.set("notes", 1, held); else deviceStore.remove("notes");
+}
+
 const calDays = made.daysMade({ made: { "2026-03-01": ["b", "gone"], "2025-12-31": ["a"], "2026-02-30": ["a"] }, recipes: [{ id: "a" }, { id: "b" }], meals: [{ day: "2026-03-01" }, {}], tastes: ["2026-01-05"], journal: [{ date: "2026-03-01" }, { date: "" }, {}] });
 check("calendar: the days in order, without a day that never was, a recipe that is gone or an entry with no date",
   [...calDays].map(([d, x]) => [d, x.meals.length, x.recipes.map((r) => r.id), x.tastes.length, x.cooked.length]), [["2025-12-31", 0, ["a"], 0, 0], ["2026-01-05", 0, [], 1, 0], ["2026-03-01", 1, ["b"], 0, 1]]);
 check("calendar: what a year, a month and a day hold, in words", ["2026", "2026-03", "2026-01", "2025-12-31", "2027"].map((x) => made.tally(calDays, x)),
   ["1 meal, 1 recipe, 1 taste test and 1 from your journal", "1 meal, 1 recipe and 1 from your journal", "1 taste test", "1 recipe", "Nothing yet"]);
+check("calendar: pages are shared out so the columns end as level as they can, and one recipe's pages keep together",
+  [made.pack([1.39, 0.86, 0.46, 1.08, 1.39], ["eggs", "eggs", "port", "oil", "crudo"], 2), made.pack([1.4], ["eggs"], 1), made.pack([1.4], ["eggs"], 2, 1.1), made.pack([], [], 2)],
+  [[0, 0, 0, 1, 1], [0], [1], []]);
+check("calendar: more pages than any day has yet still come out close to level",
+  (() => { const ends = Array.from({ length: 14 }, (_, i) => 0.4 + (i % 5) * 0.25), way = made.pack(ends, ends.map((_, i) => i), 2), down = [0, 0]; way.forEach((c, i) => { down[c] += ends[i]; }); return [way.length, Math.abs(down[0] - down[1]) < 1]; })(), [14, true]);
 check("calendar: a month in weeks from Sunday", [made.monthWeeks("2026-12").map((w) => w.length), made.monthWeeks("2026-12")[0], made.monthWeeks("2026-02").length, made.monthWeeks("2028-02").flat().filter(Boolean).length],
   [[7, 7, 7, 7, 7], ["", "", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05"], 4, 29]);
 check("calendar: it opens on the last year with something in it", [made.openingYear(calDays, "2026-06-01"), made.openingYear(calDays, "2027-01-02"), made.openingYear(new Map(), "2027-01-02")], ["2026", "2026", "2027"]);
@@ -661,6 +703,7 @@ check("search: a same-day recipe is not found by them", ["2 day", "two day", "da
 check("search: the word recipe leaves the list as it was, tagged or not", [finds(beans(2), "recipe"), finds(beans(undefined), "recipes"), narrow(data.recipes, { query: "recipe" }).length], [true, true, data.recipes.length]);
 check("search on the real recipes: 2 day, 2-day, two day and the tag typed whole each find the larp",
   ["2 day", "2-day", "two day", "2-day recipe"].map((q) => narrow(data.recipes, { query: q }).some((x) => x.id === larp.id)), Array(4).fill(true));
+check("search: the oil is written out for a guest, and EVOO still finds it", (() => { const r = { title: "Dressing", ingredients: [{ items: [{ name: "nice extra virgin olive oil" }] }], steps: [] }, plain = { ...r, ingredients: [{ items: [{ name: "olive oil" }] }] }; return [finds(r, "evoo"), finds(r, "olive oil"), finds(plain, "evoo")]; })(), [true, true, false]);
 check("search: a word that is only in a step finds nothing, because steps are not searched",
   finds({ ...beans(2), steps: [{ section: "", items: ["Soak the beans overnight."] }] }, "overnight"), false);
 
@@ -973,7 +1016,7 @@ check("join: a cookbook recipe never takes one of his addresses, and nothing is 
   [["pad-thai-baby", false], ["my--toast", true]]);
 check("join: with none of his, the site is the cookbook", own.joinData(book, []).recipes.length === data.recipes.length && own.joinData(book, null).recipes.length === data.recipes.length, true);
 
-// what Add to your recipes keeps from a draft
+// what Share with fam keeps from a draft
 const toastDraft = { id: "d40", touched: 0, separate: false, fields: { ...emptyFields(), title: "Test Toast", minutes: "50", ingredients: "2 slices bread", steps: "Toast it." } };
 const fromNew = own.ownFromDraft(toastDraft, NOW, data.recipes, []);
 check("from draft: a new one asks for its title's slug, version 1, nothing to replace",

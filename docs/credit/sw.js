@@ -1,6 +1,6 @@
 /* Keeps Credit working offline: every file comes from the network when there is one and from the cache when
    there isn't. It only ever answers for the app's own files; nothing a person types passes through here. */
-const CACHE = "credit-v3";
+const CACHE = "credit-v4";
 const FILES = [
   "./",
   "index.html",

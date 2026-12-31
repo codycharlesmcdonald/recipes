@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "larp-chicken-and-sticky-rice",
-  "version": 3,
+  "version": 5,
   "created": "2026-11-22T22:40:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Larp Chicken & Sticky Rice",
   "section": "Proteins",
   "headnote": "This is my mom’s favorite Thai dish. It’s just really fuckin good. You do need a thai rice basket for this.",
@@ -80,7 +80,7 @@
         {
           "qty": "",
           "unit": "",
-          "name": "Rep pepper flakes",
+          "name": "red pepper flakes",
           "note": "to taste"
         }
       ]
@@ -102,13 +102,13 @@
         "Put rice in a Thai rice basket for 2 minutes, then flip",
         "After 10 more minutes, flip",
         "After 10 more minutes, flip",
-        "After 10 more minutes, put in a serving bowl or Thai rice basket"
+        "After 10 more minutes, when the grains are soft and stick together, put in a serving bowl or Thai rice basket"
       ]
     },
     {
       "section": "Chicken",
       "items": [
-        "Fry in light oil-cook, don’t brown",
+        "Fry in light oil-cook, don’t brown, until there’s no pink left",
         "Add ground rice",
         "Add fish sauce",
         "Add lime juice to taste",

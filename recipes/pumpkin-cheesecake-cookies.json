@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "pumpkin-cheesecake-cookies",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-25T21:07:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Pumpkin Cheesecake Cookies",
   "section": "Treats",
   "yield": "Makes 16",
@@ -147,12 +147,12 @@
         "Cream the butter and brown sugar in the stand mixer on high until fluffy, about 2 minutes",
         "Add the yolks and vanilla and mix about 1 minute until pale and fluffy",
         "Mix in the dried pumpkin and combine on medium",
-        "Mix in the dry ingredients on low",
+        "Mix in the dry ingredients on low, just until no dry flour is left",
         "Scoop into 16 portions of 2 tablespoons each, roll into balls, then flatten a little",
         "Place a cheesecake ball in the center of each and wrap the cookie around it",
         "Roll into rounds again",
         "Transfer 6 to each prepped baking sheet and freeze the rest",
-        "Bake 12 to 13 minutes, pull, and let cool 10 minutes before moving to a wire rack to finish cooling"
+        "Bake 12 to 13 minutes, until the edges are set and the middles still look soft, pull, and let cool 10 minutes before moving to a wire rack to finish cooling"
       ]
     }
   ],

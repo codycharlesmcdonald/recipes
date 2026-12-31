@@ -255,7 +255,7 @@ export function withRecipe(all, recipe, { wanted = "", replace = "" } = {}) {
 }
 
 export function ownFromDraft(draft, nowIso, book, mine) {
-  // What Add to your recipes keeps from a draft: { recipe, wanted, replace, editing, stored }.
+  // What Share with fam keeps from a draft: { recipe, wanted, replace, editing, stored }.
   // A draft opened from one of the visitor's recipes (and not marked separate) replaces it at its address, one
   // version past the later of the stored one and the one it was made from. A copy of a cookbook recipe wants
   // the cookbook's id and is one version past the cookbook's. A new draft or a separate one wants the title's
@@ -282,5 +282,5 @@ export function joinData(book, mine) {
     .map((r) => ({ ...r, own: true, _words: haystack(r).concat("yours") }))
     .sort((a, b) => { const x = a.title.toLowerCase(), y = b.title.toLowerCase(); return x < y ? -1 : x > y ? 1 : a.id < b.id ? -1 : 1; });
   return { sections: book.sections, book: cookbook, recipes: cookbook.concat(own), coming: Array.isArray(book.coming) ? book.coming : [],
-    ...Object.fromEntries(["made", "twins", "ends", "chapterPhotos", "dayPhotos"].map((k) => [k, book[k] && typeof book[k] === "object" ? book[k] : {}])) };
+    ...Object.fromEntries(["made", "twins", "ends", "chapterPhotos", "dayPhotos", "dayNotes"].map((k) => [k, book[k] && typeof book[k] === "object" ? book[k] : {}])) };
 }

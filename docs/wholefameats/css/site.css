@@ -353,17 +353,7 @@ button.star[aria-pressed="true"] .star-icon { fill: var(--accent-fill); stroke: 
 .ask-host { flex-basis: 100%; }
 .ask-host:empty { display: none; }
 
-/* ---------- a recipe: its top is a field of its chapter's tone, with the chapter's drawing ---------- */
-.recipe-top { position: relative; padding: 36px 0 26px; }
-.recipe-top > .art { position: absolute; right: 0; top: 24px; width: 168px; height: 168px; }
-.recipe-top > :not(.art) { position: relative; }
-.recipe-top .recipe-head { padding-right: 190px; }
-.recipe-top .actions .row.main button { background: var(--surface); border-color: transparent; }
-.recipe-top .actions .row.main button:hover, .recipe-top .actions .row.main button[aria-expanded="true"], .recipe-top .actions .row.main button[aria-pressed="true"] { border-color: var(--ink); }
-@media (hover: none) { .recipe-top .actions .row.main button.share:hover { border-color: transparent; } } /* a phone leaves the last thing tapped as if the pointer were on it */
-.recipe > .cols { margin-top: 34px; }
-.recipe > .beside { margin-top: 18px; }
-.recipe-head { max-width: 48rem; }
+/* ---------- a recipe: what it says. How its page is laid out is further down ---------- */
 .headnote { font: 400 19px/1.5 var(--sans); margin: 0 0 16px; max-width: 36rem; overflow-wrap: anywhere; }
 .meta { color: var(--ink-soft); margin: 0 0 6px; max-width: 40rem; text-wrap: pretty; overflow-wrap: anywhere; }
 .meta .tag-gap { word-spacing: 6px; } /* the space on each side of the tag: wider than a word space, and gone at the start or end of a line */
@@ -427,6 +417,12 @@ ul.shop label { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: ce
 ul.shop .thing { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, auto) minmax(12px, 1fr) minmax(0, auto); align-items: baseline; column-gap: 10px; }
 ul.shop .nm { font-weight: 600; overflow-wrap: anywhere; }
 ul.shop .amt { color: var(--ink-soft); text-align: right; overflow-wrap: anywhere; }
+ul.shop .from { grid-column: 1 / -1; font-size: 14px; line-height: 1.35; color: var(--ink-soft); }
+/* amounts that do not add up to one ("28 g + 1.5 tablespoons") get their own line on a phone */
+@media (max-width: 600px) {
+  ul.shop .sum .leader { display: none; }
+  ul.shop .sum .nm, ul.shop .sum .amt { grid-column: 1 / -1; text-align: left; }
+}
 ul.shop li.got .thing { text-decoration: line-through; color: var(--ink-soft); }
 ul.shop li.got .nm { font-weight: 400; }
 ul.shop li.got .leader { visibility: hidden; }
@@ -522,19 +518,6 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .cols.rail button.chip[aria-pressed="true"] { color: var(--head); text-decoration: underline; text-decoration-color: var(--accent-fill); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 }
 
-/* A wide window: the things to do with a recipe sit beside its title, so the ingredients start high on the page. */
-@media (min-width: 1200px) {
-  .recipe-top { display: grid; grid-template-columns: minmax(0, 1fr) 140px 30rem; column-gap: 36px; align-items: end; padding: 18px 0 22px; }
-  .recipe-top > .art { position: static; grid-column: 2; grid-row: 1; width: 140px; height: 140px; }
-  .recipe-top .actions .row.minor { justify-content: flex-end; }
-  .recipe-top .recipe-head { grid-column: 1; grid-row: 1; padding-right: 0; max-width: none; }
-  .recipe-top .actions { grid-column: 3; grid-row: 1; }
-  .actions { flex-direction: column; align-items: flex-end; gap: 0; margin: 0; }
-  /* what Download, Copy and Delete say, and Delete's question, open in that same column, under the links that
-     were pressed. Its width is the column's: the zero width keeps its words from widening the column. */
-  .recipe-top > .own-said, .recipe-top > .share-said { grid-column: 3; width: 0; min-width: 100%; }
-}
-
 /* Home in a computer window: the site's name is the hero's, so the top row leaves it out and keeps its place. */
 @media (min-width: 700px) {
   body[data-page="home"] .brand { visibility: hidden; }
@@ -550,7 +533,6 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   :root { --gutter: 32px; --nav-pad: 10px; }
   .brand { font-size: 20px; }
   .cols > .right { margin-top: 32px; }
-  .recipe > .cols > .right { margin-top: 0; }
   .cols.rail > .right { margin-top: 26px; }
   .cols.side > .right { margin-top: 0; margin-bottom: 26px; }
   .cols.side > .right:has(> .stack[hidden]) { margin-bottom: 0; }
@@ -600,20 +582,12 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .door-icon { width: 42px; height: 42px; margin-bottom: 8px; }
   .door-name { font-size: 13.5px; letter-spacing: -0.01em; }
   ol.doors .door-count { font-size: 12.5px; line-height: 1.35; }
-  .recipe-top { padding: 18px 0 20px; }
-  .recipe-top > .art { width: 112px; height: 112px; right: -8px; top: 10px; }
-  .recipe-top .recipe-head { padding-right: 0; }
-  .recipe-top .kicker, .recipe-top .recipe-title { padding-right: 100px; }
-  .recipe-top .recipe-title { min-height: 72px; font-size: 36px; }
   /* Browse: the names are one row that slides sideways, out to the edges of the screen, so the recipes start high */
   .filter { margin-bottom: 12px; }
   .filter .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(0px - var(--gutter)); padding: 4px var(--gutter); }
   .filter .chips::-webkit-scrollbar { display: none; }
   .filter button.chip { flex: none; }
   .filter-name { margin-bottom: 4px; }
-  /* what else to do with a recipe: small filled buttons, easier to hit than a line of links */
-  .actions .row.minor { gap: 8px; margin-top: 6px; }
-  .actions .row.minor a, .actions .row.minor button.linklike { padding: 0 14px; border-radius: 999px; background: var(--tint); color: var(--ink); font-size: 14px; text-decoration: none; }
   .door-what { display: none; }
   .results h2 { font-size: 23px; margin-top: 28px; }
   .headnote { font-size: 19px; }
@@ -621,14 +595,6 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .row-link .m { justify-self: start; justify-content: flex-start; text-align: left; } /* under the title, from the left; a long time and the tag go onto two lines before anything is cut off */
   ol.steps li { --num: 38px; font-size: 17px; }
   .stack, .add-own { max-width: none; }
-  /* a recipe's four buttons in one row */
-  .actions { gap: 0; margin-top: 14px; }
-  .actions .row.main { flex-wrap: nowrap; gap: 8px; width: 100%; }
-  .actions .row.main button { padding: 0 10px; font-size: 15px; white-space: nowrap; }
-  .actions .row.main button:not(.star, .share) { flex: 1 1 auto; }
-  /* the star and the plane stand alone here, as the star does in the lists; their words stay for a screen reader */
-  .actions button.star.with-text, .actions button.share.with-text { width: 44px; padding: 0; flex: none; }
-  .actions button.star.with-text > span, .actions button.share.with-text > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .row.minor:not(.actions *) { gap: 0 20px; }
   .row .push, .row .push.quiet-btn { margin-left: 0; margin-right: 0; }
   .row .push.quiet-btn { padding-left: 0; } /* on a row of its own, its words start on the page's left edge */
@@ -638,28 +604,25 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .pick > :not(.row) { max-width: calc(100% - 122px); }
   .pick-name { font-size: 24px; line-height: 25px; }
 }
-@media (max-width: 359px) {
-  .actions .row.main { flex-wrap: wrap; }
-}
-
 /* ---------- paper: one sheet where it fits, nothing that is only for the screen ---------- */
 @page { margin: 0.6in; }
 @media print {
   :root { --paper: #fff; --surface: #fff; --ink: #000; --ink-soft: #222; --head: #000; --line: #999; --rule: #999; --control: #444; --accent: #000; --accent-fill: #666; --warn: #000; }
   .bleed, body:not([data-tone="none"]) main > h1 { --ink: #000; --ink-soft: #222; --head: #000; background: none; box-shadow: none; clip-path: none; color: #000; }
   .art, .thumb { display: none !important; }
-  .recipe-top, main > h1 { display: block; padding: 0; }
-  .recipe-top .recipe-head, .recipe-top .recipe-title { padding: 0; min-height: 0; }
+  main.recipe { display: block; }
+  .recipe-head, main > h1 { display: block; padding: 0; margin: 0; }
+  .recipe-head .recipe-title { padding: 0; min-height: 0; }
   .results h2 { background: none; padding: 0; min-height: 0; }
   .tape { display: none; }
   .tape + .offscreen { position: static; width: auto; height: auto; clip-path: none; }
   body { font-size: 11pt; padding: 0; }
   .top, .skip, .actions, .panel, .kicker, a.back, .back-foot, .star, .status, .filter, .no-alcohol, .field, .row, .stack, details.help, .add-own, .remove, .pick-row, .when-boxes,
   .finish, .form, .drafts, .new-title, .preview-label, .keep-on, .guess-line, .count, .lede, .plan-note, .warn, .no-print,
-  .recipe-photo, .step-photo, .recipe-photos, .hand, .recipe-photo-was, .recipe-photos-was, .original, .chapter-lead, .chapter-photos, .own-line, .own-said, .share, .share-said, .cal-views, .own-ask, .mine-list, .newer, .note-panel, .suggest-panel, .admin-line, .journal-form,
+  .recipe-lead, .recipe-side, .recipe-more, .recipe-end, .to-shop, .own-word, .hand, .chapter-lead, .chapter-photos, .own-line, .own-said, .share, .share-said, .day-note button, .day-note form, .cal-views, .own-ask, .mine-list, .newer, .note-panel, .suggest-panel, .admin-line, .journal-form,
   main[data-page="draft"] > h1 { display: none !important; }
   .print-only { display: block; }
-  .recipe .ingredients[hidden] { display: block !important; } /* the shopping picker was open: the paper still gets the ingredients */
+  .recipe .ingredients[hidden], .recipe .need[hidden] { display: block !important; } /* the shopping picker was open: the paper still gets the ingredients */
   .book-line { font: 600 10pt/1.3 var(--sans); margin: 0 0 5pt; }
   main { max-width: none; padding: 0; }
   .home-search, .pick, .chapter-down { display: none !important; }
@@ -701,6 +664,7 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
   .shop-group h2 { font-size: 13pt; margin: 10pt 0 2pt; }
   ul.shop .thing { display: block; }
   ul.shop .leader { display: none; }
+  ul.shop .from { display: block; font-size: 9pt; }
   ol.timeline li { padding-bottom: 10pt; break-inside: avoid; }
   ol.timeline .what { font-size: 13pt; }
   .preview { border-top: 0; padding-top: 0; }
@@ -720,32 +684,99 @@ fieldset.time legend { font-weight: 600; color: var(--head); padding: 0; margin-
 a.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 14px; font: 600 16px/1.2 var(--sans); text-decoration: none; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); }
 a.button:hover { background: var(--head); }
 
-/* ---------- the handwritten page a recipe came from, at the foot of it ---------- */
-/* the photographs of a recipe: the best under its title, the rest after the steps */
-/* A recipe's photographs, square cornered and straight: the best one in the recipe's colour, set in from the left and
-   running off the right side of a phone; one that shows a step under that step; the rest after the last of them. */
-.recipe-photo img, .step-photo img, .recipe-photos img { display: block; width: 100%; height: auto; }
-.recipe-photo { margin: 20px calc(0px - var(--gutter)) 22px 58px; }
-.recipe-photo img { aspect-ratio: 1 / 0.93; object-fit: cover; }
-.recipe-photo.tall img { aspect-ratio: 1 / 1.12; }
-.step-photo { margin: 14px 0 8px; }
-.step-photo img + img { margin-top: 14px; }
-.recipe-photos { display: grid; grid-template-columns: 37% minmax(0, 1fr); grid-auto-flow: dense; gap: 16px; align-items: end; margin: 20px 0 40px; }
-.recipe-photos .across { grid-column: 1 / -1; width: calc(100% + var(--gutter)); margin-left: calc(0px - var(--gutter)); max-height: 104vw; object-fit: cover; object-position: 50% 65%; }
-.recipe-photos .small { grid-column: 1; }
-.recipe-photos .large { grid-column: 2; width: calc(100% + var(--gutter)); }
-/* the layout before that one, for the recipes still on it (NEW_LAYOUT in js/pages/recipe.js) */
-.recipe-photo-was { margin: 28px 0 4px; }
-.recipe-photo-was img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; border-radius: 18px; }
-.recipe-photos-was { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; max-width: 46rem; margin-top: 36px; }
-.recipe-photos-was img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
-.original { margin: 32px 0 8px; scroll-margin-top: 76px; }
-.original-pages { display: grid; gap: 16px; max-width: 40rem; margin-top: 16px; }
-.original-pages[hidden] { display: none; }
-.original-pages img { display: block; width: 100%; height: auto; border-radius: 10px; background: #fff; }
-/* the handwritten pages, on the recipe's colour, as if written on it */
-.hand { display: flex; flex-wrap: wrap; gap: 20px 44px; align-items: flex-start; margin-top: 34px; padding: 26px 0 34px; }
-.hand img { flex: 1 1 380px; min-width: 0; max-width: 560px; height: auto; object-fit: cover; object-position: top; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.5) brightness(1.12); }
+/* ---------- a recipe's page: words on the left, pictures on the right, on the recipe's color (Cody, Dec 27, 2026) ---------- */
+.recipe-head .kicker { margin: 0 0 14px; font-size: 17px; font-weight: 600; }
+.recipe-head .kicker .tape { height: 46px; margin-left: -8px; }
+.recipe-head .recipe-title { padding: 0; min-height: 0; max-width: none; text-wrap: balance; }
+.recipe-head .meta { margin: 0; }
+.own-word .status:empty { display: none; }
+.actions .row { margin-top: 0; }
+.recipe-head .actions { margin: 22px 0 0; }
+.recipe-head .actions .row.main { display: flex; flex-wrap: wrap; gap: 10px; }
+.recipe-head .actions .row.main button { background: #fff; border-color: transparent; }
+.recipe-head .actions .row.main button:hover, .recipe-head .actions .row.main button[aria-pressed="true"] { border-color: var(--ink); }
+@media (hover: none) { .recipe-head .actions .row.main button.share:hover { border-color: transparent; } } /* a phone leaves the last thing tapped as if the pointer were on it */
+.recipe-art .art { display: block; width: 100%; height: 100%; }
+.recipe-lead img, .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* the notebook page as it is, stains and all (Cody, Dec 27, 2026: "I like the stains!!"), laid on the recipe's color */
+.hand { background: var(--tone); }
+.hand img { display: block; width: 100%; height: auto; object-fit: cover; object-position: top; mix-blend-mode: multiply; }
+.recipe-words .cols { display: block; margin-top: 0; }
+.recipe-words .right h2 { margin-bottom: 14px; }
+/* the whole list, folded away, and the way onto the shopping list */
+.need { display: flex; align-items: center; gap: 18px; padding: 0 0 14px; margin: 0 0 30px; border-bottom: 1px solid var(--line); }
+.need[hidden] { display: none; }
+.need > h2:not(.everything) { flex: 1; margin: 0; }
+.need .everything button { justify-content: flex-start; min-height: 44px; }
+button.to-shop { flex: none; background: var(--tone); border-color: transparent; color: #1d1512; font-weight: 600; }
+.recipe .ingredients { margin-bottom: 36px; }
+.recipe .panel { --accent: var(--tone); --accent-fill: var(--tone); margin: 0 0 30px; outline: none; }
+.recipe .panel button.primary { background: var(--tone); border-color: var(--tone); color: #1d1512; }
+.recipe-more { display: grid; gap: 16px; margin: 0 0 40px; }
+.recipe-more > * { min-width: 0; }
+.recipe-end { border-top: 1px solid var(--line); padding: 14px 0 26px; }
+.recipe-end .row.minor { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; margin: 0; }
+.recipe-end .row.minor > * { color: var(--ink); }
+@media (max-width: 899px) {
+  main.recipe { position: relative; }
+  .recipe-head { padding: 20px 0 22px; }
+  .recipe-head.bleed { clip-path: inset(0 -100vmax); } /* no line of the page between the title and its photograph */
+  .recipe-head .kicker { margin-bottom: 16px; min-height: 40px; padding-right: 92px; }
+  .recipe-head .kicker .tape { height: 40px; }
+  .recipe-art { position: absolute; top: 6px; right: var(--gutter); width: 76px; height: 76px; }
+  .recipe-lead { background: var(--tone); margin: 0 calc(0px - var(--gutter)); padding: 0 var(--gutter) 22px; }
+  .recipe-lead img, .shot img { aspect-ratio: 1; height: auto; }
+  .recipe-words { padding: 20px 0 30px; }
+  .recipe-words .cols > .right { margin-top: 0; }
+  .need { flex-direction: column-reverse; align-items: stretch; gap: 8px; padding-bottom: 4px; margin-bottom: 26px; }
+  .need .everything button { justify-content: space-between; }
+  .need > h2:not(.everything) { padding: 14px 0 6px; }
+  button.to-shop { width: 100%; }
+  .recipe-side > .sticky > * + * { margin-top: 16px; }
+  .recipe-side + .recipe-more { margin-top: 16px; }
+  .recipe-end { margin-top: 30px; }
+}
+/* a tablet: the photograph is not as tall as the screen */
+@media (min-width: 641px) and (max-width: 899px) {
+  .recipe-lead img, .shot img { aspect-ratio: 3 / 2; }
+  .recipe-more { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .recipe-head .recipe-title { font-size: 36px; }
+  .recipe-head .actions { display: block; }
+  .recipe-head .actions .row.main { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+  .recipe-head .actions .row.main button { width: 100%; padding: 0 6px; font-size: 15px; justify-content: center; white-space: nowrap; }
+  /* what else there is to do: two even columns, each a whole thumb tall */
+  .recipe-end .row.minor { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .recipe-end .row.minor > * { justify-content: flex-start; padding: 0; background: none; border: 0; border-radius: 0; text-align: left; }
+}
+@media (min-width: 900px) {
+  main.recipe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; grid-template-rows: 1fr auto auto auto; padding-bottom: 8px; }
+  main.recipe::before { content: ""; grid-column: 1 / -1; grid-row: 1 / 3; background: var(--tone); box-shadow: 0 0 0 100vmax var(--tone); clip-path: inset(0 -100vmax); }
+  .recipe-head, .recipe-art, .recipe-lead { position: relative; }
+  .recipe-head.bleed { background: none; box-shadow: none; clip-path: none; }
+  .recipe-art { grid-column: 1; grid-row: 1; width: 148px; height: 148px; margin: 20px 0 0 -10px; }
+  .recipe-head { grid-column: 1; grid-row: 2; padding: 18px 0 0; margin-bottom: 40px; }
+  .recipe-lead { grid-column: 2; grid-row: 1 / 3; aspect-ratio: 1; margin: 28px 0 40px; }
+  .recipe-words { grid-column: 1; grid-row: 3; padding: 34px 0 44px; }
+  .recipe-words ol.steps > li { --left: 35%; --gap: 28px; }
+  .recipe-words ol.steps > li:last-child { margin-bottom: 0; }
+  .recipe-side { grid-column: 2; grid-row: 3; padding: 40px 0 44px; display: grid; align-items: start; } /* its pictures keep pace with the steps */
+  .recipe-side > .sticky { display: grid; gap: 40px; }
+  .shot { aspect-ratio: 1; }
+  .recipe-more { grid-column: 1 / -1; min-width: 0; gap: 36px; margin: 0 0 52px; }
+  .recipe-more.of-2, .recipe-more.of-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+  .recipe-more.of-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .recipe-more.of-1 .shot { aspect-ratio: 2 / 1; }
+  .recipe-end { grid-column: 1 / -1; }
+  /* with no photograph yet, the drawing takes its place */
+  .no-lead .recipe-art, .no-pictures .recipe-art { grid-column: 2; grid-row: 1 / 3; width: min(100%, 360px); height: auto; aspect-ratio: 1; margin: 20px 0 32px; justify-self: center; }
+  .no-lead .recipe-head, .no-pictures .recipe-head { grid-row: 1 / 3; align-self: center; margin: 0; padding: 28px 0 36px; }
+  /* with no page either, the words have both halves: what goes in on the left, what to do with it on the right */
+  .no-pictures .recipe-words { grid-column: 1 / -1; }
+  .no-pictures .recipe-words .cols:not(.beside) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+  .no-pictures .recipe-words ol.steps > li { --left: calc(50% - 24px); --gap: 48px; }
+}
 
 /* ---------- What's cookin'? the journal ---------- */
 .journal-form { max-width: 40rem; }
@@ -858,18 +889,39 @@ a.cal-day { color: #1d1512; font-weight: 700; }
 .sheet-lead { margin: 0 -58px 26px 40px; }
 .sheet-lead img { aspect-ratio: 5 / 4; object-fit: cover; transform: rotate(1.6deg); box-shadow: 0 10px 18px rgba(20, 12, 8, 0.34); }
 .sheet-list { list-style: none; margin: 0; padding: 0; }
-.sheet-list li { border-bottom: 1px solid rgba(29, 21, 18, 0.38); }
-.sheet-list a { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 13px 0 9px; color: var(--ink); text-decoration: none; }
+/* each recipe is on a strip of torn masking tape, so it is plain that it opens (Cody, Dec 27, 2026). The torn ends keep their
+   width and the middle stretches, however long the name is. */
+.sheet-list { display: grid; gap: 9px; max-width: 40rem; margin: 0 -8px; }
+.sheet-list a { display: grid; grid-template-columns: minmax(min-content, 1fr) auto 22px; align-items: center; gap: 10px; min-height: 58px; padding: 7px 26px 6px 24px; color: #1d1512; text-decoration: none; border-image: url(../tape/strip.webp) 0 92 0 62 fill / 0 34px 0 23px stretch; filter: drop-shadow(0 2px 2px rgba(20, 12, 8, 0.32)); transition: transform 0.15s ease; }
+.sheet-list li:nth-child(odd) a { transform: rotate(-0.5deg); }
+.sheet-list li:nth-child(even) a { transform: rotate(0.4deg); }
+.sheet-list a:hover { transform: translateX(3px); }
+.sheet-list svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .sheet-list strong { font: 400 clamp(24px, 6.6vw, 32px)/1.12 var(--display); text-wrap: balance; }
 .sheet-list a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.sheet-list span { flex: none; max-width: 38%; text-align: right; font-size: 15px; }
-.sheet-notes { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; margin: 30px -14px 0; }
-.sheet-notes img { flex: 1 1 280px; max-width: 460px; object-fit: cover; object-position: top; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.5) brightness(1.12); }
+.sheet-list span { max-width: 6.4em; text-align: right; font-size: 15px; line-height: 1.25; }
+/* each handwritten page is a sheet of paper of its own, cut off after its last line (pile() in pages/calendar.js) */
+.sheet-notes, .sheet-photos { display: flex; flex-direction: column; gap: 14px; margin: 30px 0 0; }
+.pile { display: contents; }
+.pile img { object-fit: cover; object-position: top; background: #f6f3ee; box-shadow: 0 6px 14px rgba(20, 12, 8, 0.3); transform: rotate(-0.4deg); }
+.pile img:nth-child(even) { transform: rotate(0.5deg); }
+.sheet-photos { margin-top: 22px; }
 .sheet-lead img + img { position: relative; width: 64%; aspect-ratio: auto; margin: -34px 0 0 -22px; transform: rotate(-2deg); }
-.sheet-photos { columns: 2 280px; column-gap: 16px; margin: 22px 0 0; }
-.sheet-photos img { break-inside: avoid; margin-bottom: 14px; background: rgba(29, 21, 18, 0.08); transform: rotate(-1.4deg); box-shadow: 0 8px 15px rgba(20, 12, 8, 0.3); }
-.sheet-photos img:nth-child(even) { transform: rotate(1.2deg); }
 .sheet + .cal-open:empty { display: none; }
+/* a note on the day, in handwriting (js/daynote.js) */
+.day-note { margin: 22px 0 0; max-width: 36rem; }
+.day-note .note-words { margin: 0 0 8px; font: 400 23px/1.35 var(--hand); white-space: pre-line; color: var(--ink); }
+.day-note button { min-height: 46px; padding: 0 18px; border: 1.6px solid var(--ink); border-radius: 999px; background: none; color: var(--ink); font-weight: 600; }
+.day-note button:hover { background: rgba(29, 21, 18, 0.1); }
+.day-note .note-open { display: inline-flex; align-items: center; gap: 9px; }
+.day-note .note-open svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.day-note label { display: block; margin: 0 0 6px; font-weight: 600; color: var(--ink); }
+.day-note textarea { display: block; width: 100%; min-height: 132px; margin: 0 0 12px; padding: 10px 14px; border: 1.6px solid var(--ink); border-radius: 12px; background: #fffaf0; color: #1d1512; font: 400 23px/1.35 var(--hand); resize: vertical; }
+.day-note textarea::placeholder { color: #6b5c52; opacity: 1; }
+.day-note button.primary { background: var(--ink); color: var(--paper); }
+.day-note .status { margin: 8px 0 0; color: var(--ink); }
+.day-note .status:empty { display: none; }
+.sheet .day-note button.primary { color: #fff8f3; }
 /* the photographs of a chapter in Browse, those that belong to no one recipe, hung like the ones on a day */
 .chapter-lead { margin: 26px 8px 22px; }
 .chapter-lead img { aspect-ratio: 3 / 2; object-fit: cover; transform: rotate(1.2deg); }
@@ -877,55 +929,42 @@ a.cal-day { color: #1d1512; font-weight: 700; }
 .chapter-photos img { break-inside: avoid; margin-bottom: 14px; transform: rotate(-1.4deg); }
 .chapter-photos img:nth-child(even) { transform: rotate(1.2deg); }
 .chapter-lead img, .chapter-photos img { display: block; width: 100%; height: auto; box-shadow: 0 8px 15px rgba(20, 12, 8, 0.3); }
-@media (min-width: 900px) {
-  .sheet { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 44px; max-width: 64rem; margin-right: 44px; }
-  .sheet > * { grid-column: 1 / -1; }
-  .sheet h2 { margin: 26px 0 24px; font-size: 76px; }
-  .sheet:has(.sheet-lead) h2, .sheet:has(.sheet-lead) .sheet-list { grid-column: 1; }
-  .sheet .sheet-lead { grid-column: 2; grid-row: 2 / 4; margin: 34px -74px 20px 0; }
-  .sheet-photos { columns: 3 260px; }
-  .sheet-photos:has(> :nth-child(4):last-child) { columns: 2; }  /* four in three columns leave a hole */
-}
-/* with room for it, the photograph stands beside the title and what to do with the recipe */
 @media (min-width: 721px) {
-  .recipe-top:has(> .recipe-photo) { display: grid; grid-template-columns: minmax(0, 1fr) min(44%, 31rem); grid-template-rows: 1fr auto auto; column-gap: 40px; align-items: start; padding: 26px 0 30px; }
-  .recipe-top:has(> .recipe-photo) > .art { display: none; }
-  .recipe-top:has(> .recipe-photo) .recipe-head { grid-column: 1; grid-row: 1; align-self: end; max-width: none; padding-right: 0; }
-  .recipe-top:has(> .recipe-photo) .actions { grid-column: 1; grid-row: 2; align-items: flex-start; margin-top: 20px; }
-  .recipe-top:has(> .recipe-photo) .actions .row.minor { justify-content: flex-start; }
-  .recipe-top > .recipe-photo { grid-column: 2; grid-row: 1 / 4; margin: 0; }
-  .recipe-top > .recipe-photo img, .recipe-top > .recipe-photo.tall img { aspect-ratio: 1 / 0.86; }
-  .recipe-top:has(> .recipe-photo) > .own-said, .recipe-top:has(> .recipe-photo) > .share-said { grid-column: 1; grid-row: 3; }
-  .recipe-photos { grid-template-columns: 34% minmax(0, 1fr); gap: 40px; max-width: 58rem; margin: 14px 0 48px; }
-  .recipe-photos .across, .recipe-photos .large { width: 100%; margin-left: 0; }
-  .recipe-photos .across { max-height: 620px; }
-  .recipe-photos .across:only-child { grid-column: 2; max-height: none; }
-  .step-photo img { max-width: 360px; }
-}
-@media (min-width: 1200px) {
-  .recipe-top:has(> .recipe-photo) { grid-template-columns: minmax(0, 1fr) 140px min(40%, 31rem); }
-  .recipe-top:has(> .recipe-photo) > .art { display: block; grid-column: 2; grid-row: 1; }
-  .recipe-top:has(> .recipe-photo) .actions, .recipe-top:has(> .recipe-photo) > .own-said, .recipe-top:has(> .recipe-photo) > .share-said { grid-column: 1 / 3; }
-  .recipe-top > .recipe-photo { grid-column: 3; }
+  .sheet { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 44px; max-width: 64rem; margin-right: 44px; }
+  .sheet > * { grid-column: 1 / -1; }
+  .sheet h2 { margin: 26px 0 24px; font-size: clamp(50px, 6.9vw, 76px); }
+  .sheet:has(.sheet-lead) h2, .sheet:has(.sheet-lead) .sheet-list, .sheet:has(.sheet-lead) .day-note { grid-column: 1; }
+  .sheet .sheet-lead { grid-column: 2; grid-row: 2 / 5; margin: 34px -74px 20px 0; }
+  .sheet-notes, .sheet-photos { flex-direction: row; gap: 18px; }
+  .pile { display: flex; flex-direction: column; gap: 16px; flex: 1 1 0; min-width: 0; }
+  .sheet:is(:has(.beside-title), :has(.alone)) { grid-template-rows: auto auto auto auto 1fr; }
+  .sheet > .alone { grid-column: 1; grid-row: 5; }
+  .sheet:has(.alone) .sheet-lead { grid-row: 2 / 6; align-self: start; }
+  .sheet:has(.beside-title) > :is(h2, .sheet-list, .day-note) { grid-column: 1; }
+  .sheet .beside-title { display: contents; }
+  .beside-title > .pile { grid-column: 1; grid-row: 5; margin-top: 26px; }
+  .beside-title > .pile-after { grid-column: 2; grid-row: 2 / 6; margin-top: 34px; }
 }
 @media (max-width: 720px) {
-  .recipe-photo-was { margin: 22px calc(0px - var(--gutter)) 4px; }
-  .recipe-photo-was img { aspect-ratio: 4 / 3; border-radius: 0; }
-  .hand img { flex: none; width: calc(100% + 20px); max-width: none; margin: 0 -10px; }
   .sheet { margin: 18px 10px 0 calc(0px - var(--gutter)); padding: 0 18px 30px var(--gutter); }
   .sheet-strip { margin: 0 -18px 0 calc(0px - var(--gutter)); padding: 4px 6px 4px var(--gutter); }
   .sheet-lead { margin: 0 -36px 22px 14px; }
-  .sheet-notes { margin: 26px -8px 0; }
+  .sheet-notes { margin: 26px -6px 0; }
+}
+/* the smallest phones: the chapter goes under the name, which needs the whole strip */
+@media (max-width: 359px) {
+  .sheet-list a { grid-template-columns: minmax(0, 1fr) 22px; gap: 0 8px; padding: 9px 24px 8px; }
+  .sheet-list span { grid-column: 1; grid-row: 2; max-width: none; text-align: left; }
+  .sheet-list svg { grid-column: 2; grid-row: 1 / 3; }
 }
 
 /* ---------- the cookbook layout: what a step takes in stands to its left (uses.json), on a screen ---------- */
 @media screen {
-  .beside { max-width: 58rem; }
-  .everything { margin: 0 0 26px; border-bottom: 1px solid var(--line); }
+  .everything { flex: 1; margin: 0; }
   .everything button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--head); font: 600 17px/1.3 var(--sans); text-align: left; }
   .everything button::after { content: ""; width: 9px; height: 9px; margin: -5px 6px 0 12px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
   .everything button[aria-expanded="true"]::after { transform: rotate(225deg); margin-top: 5px; }
-  .everything:has([aria-expanded="true"]) { margin-bottom: 0; }
+  .need:has(.everything [aria-expanded="true"]) { margin-bottom: 0; }
   .beside .ingredients { margin-bottom: 36px; }
   .beside ol.steps > li { --left: 37%; --gap: 16px; display: grid; grid-template-columns: var(--left) minmax(0, 1fr); column-gap: var(--gap); margin: 0 0 20px; padding: 0; max-width: none; }
   .beside ol.steps > li::before { left: calc(var(--left) + var(--gap)); }
@@ -934,7 +973,6 @@ a.cal-day { color: #1d1512; font-weight: 700; }
   .beside ul.uses li { counter-increment: none; display: block; margin: 0 0 10px; padding: 0 0 0 12px; text-indent: -12px; max-width: none; font: 600 16px/1.4 var(--sans); color: var(--head); overflow-wrap: break-word; }
   .beside ul.uses li::before { content: none; }
   .beside ul.uses .n { font-weight: 400; color: var(--ink-soft); }
-  .beside ol.steps .step-photo { grid-column: 2; }
   .beside ol.steps .step-line { grid-column: 2; margin: 0; padding: 38px 0 4px; }
   .beside ol.steps .step-line input[type="checkbox"] { left: -7px; top: -7px; }
   .beside ol.steps li:has(> .step-line input:checked) .uses { opacity: 0.55; }

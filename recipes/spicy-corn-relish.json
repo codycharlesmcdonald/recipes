@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "spicy-corn-relish",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-27T08:52:00Z",
-  "updated": "2026-12-27T08:52:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Spicy Corn Relish",
   "section": "Staples",
   "total_minutes": 30,
@@ -84,7 +84,7 @@
         "Boil the corn 3 minutes, pull, ice down, and cut from the cob",
         "In a heavy pot, add the vinegar, sugar, water and salt, and bring to a boil",
         "Stir until the sugar is dissolved, and add the onion",
-        "Reduce the heat to a simmer, 5 minutes",
+        "Reduce the heat to a simmer, 5 minutes, until the onion is soft",
         "Add the garlic and Thai chili, and simmer another 5",
         "Add the corn and pickle, and mix for 1 minute over the simmer",
         "Remove and let cool, pack into a jar, and refrigerate"

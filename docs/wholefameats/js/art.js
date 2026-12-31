@@ -135,7 +135,7 @@ export function art(chapter, cls = "") {
   return svg;
 }
 
-// The chapters' names as Cody wrote them on masking tape, photographed on December 27, 2026 and cut out: the picture
+// The chapters' names as Cody wrote them on masking tape, photographed on December 27, 2026, cut out and colored butter: the picture
 // in tape/ and its width at 138 high. A chapter with no strip keeps its name in type.
 const TAPE = {
   Brekky: ["brekky", 426], Bites: ["bites", 326], "Soups & Salads": ["soups-salads", 690],

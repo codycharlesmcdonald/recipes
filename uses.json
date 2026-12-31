@@ -5,7 +5,7 @@
   [],
   [],
   ["yolk", "salt"],
-  ["nice EVOO"],
+  ["nice extra virgin olive oil"],
   ["lemon juice"]
  ],
  "apple-cider-spritz": [
@@ -76,7 +76,7 @@
   [],
   [],
   [],
-  ["Baileys", "Kalua"]
+  ["Baileys", "Kahlúa"]
  ],
  "bordelaise": [
   ["red wine", "shallot", "thyme", "bay leaf", "peppercorns"],
@@ -109,12 +109,12 @@
   []
  ],
  "caesar-salad": [
-  ["stale baguette", "EVOO", "Maldon salt"],
+  ["stale baguette", "extra virgin olive oil", "Maldon salt"],
   [],
   ["large romaine head"],
   ["garlic", "anchovies", "salt"],
   ["egg yolk", "dijon", "lemon"],
-  ["EVOO#2"],
+  ["extra virgin olive oil#2"],
   ["parmigiano reggiano"]
  ],
  "cattle-coffee": [
@@ -122,7 +122,7 @@
   []
  ],
  "charred-sprouts-with-bacon-and-dates": [
-  ["bacon", "EVOO"],
+  ["bacon", "extra virgin olive oil"],
   [],
   ["brussels sprouts"],
   [],
@@ -148,7 +148,7 @@
   []
  ],
  "chicken-and-peaches-with-pan-sauce": [
-  ["chicken thighs", "EVOO", "rosemary", "lemon", "kosher salt", "black pepper"],
+  ["chicken thighs", "extra virgin olive oil", "rosemary", "lemon", "kosher salt", "black pepper"],
   ["flour"],
   ["thick bacon"],
   [],
@@ -170,7 +170,7 @@
   ["bread crumbs"],
   [],
   [],
-  ["EVOO"],
+  ["extra virgin olive oil"],
   ["pomodoro"],
   [],
   ["parmesan", "mozzarella"],
@@ -186,7 +186,7 @@
   ["salt#2", "lemon", "capers", "butter"]
  ],
  "chimichurri": [
-  ["parsley", "dried oregano", "smoked paprika", "shallot", "EVOO"],
+  ["parsley", "dried oregano", "smoked paprika", "shallot", "extra virgin olive oil"],
   ["kosher salt", "black pepper", "red wine vinegar"]
  ],
  "chipotle-chicken": [
@@ -206,7 +206,7 @@
   ["chicken thighs", "salt"],
   [],
   ["cognac", "pinot", "chicken stock", "tomato paste", "garlic", "bay leaf", "thyme"],
-  ["butter#2", "EVOO", "pearl onions"],
+  ["butter#2", "extra virgin olive oil", "pearl onions"],
   ["beef stock", "bay leaf#2", "thyme#2"],
   ["flour", "butter#3"],
   [],
@@ -249,7 +249,7 @@
   ["feta", "corn starch"],
   ["neutral oil"],
   [],
-  ["arugula", "EVOO"],
+  ["arugula", "extra virgin olive oil"],
   ["prosciutto", "hot honey"],
   []
  ],
@@ -292,7 +292,7 @@
   [],
   [],
   [],
-  ["good EVOO"],
+  ["good extra virgin olive oil"],
   ["garlic"],
   ["red pepper flakes", "smoked paprika"],
   ["shrimp", "kosher salt"],
@@ -301,10 +301,10 @@
  ],
  "garlic-bread": [
   ["garlic"],
-  ["EVOO", "salt and pepper"],
+  ["extra virgin olive oil", "salt and pepper"],
   [],
   ["shallot"],
-  ["EVOO#2"],
+  ["extra virgin olive oil#2"],
   [],
   [],
   ["salted Irish butter"],
@@ -363,7 +363,7 @@
   ["halibut"],
   [],
   [],
-  ["EVOO", "lemon juice", "soy sauce"],
+  ["extra virgin olive oil", "lemon juice", "soy sauce"],
   ["herb oil", "yuzu furikake", "habanero"]
  ],
  "happy-camp-chili-rice": [
@@ -431,7 +431,7 @@
   []
  ],
  "hot-italian-mushroom-rigatoni": [
-  ["mushrooms", "EVOO"],
+  ["mushrooms", "extra virgin olive oil"],
   ["shallot"],
   ["spicy Italian sausage"],
   ["heavy whipping cream", "tomato paste", "red wine"],
@@ -468,7 +468,7 @@
   ["ground rice seasoning"],
   ["Fish sauce"],
   ["lime juice"],
-  ["Rep pepper flakes"],
+  ["red pepper flakes"],
   [],
   []
  ],
@@ -483,11 +483,11 @@
  ],
  "leek-tarte-and-dough": [
   ["AP flour", "salt"],
-  ["EVOO"],
+  ["extra virgin olive oil"],
   ["cold water"],
   [],
   [],
-  ["leeks", "EVOO#2"],
+  ["leeks", "extra virgin olive oil#2"],
   ["Chablis"],
   [],
   ["eggs", "cream", "chèvre", "pepper"],
@@ -639,7 +639,7 @@
  ],
  "pizza-dough": [
   ["bread flour", "instant yeast", "salt"],
-  ["EVOO", "warm water"],
+  ["extra virgin olive oil", "warm water"],
   [],
   [],
   [],
@@ -732,19 +732,19 @@
  ],
  "seared-shrimp-and-cauliflower-puree": [
   ["cauliflower"],
-  ["garlic", "EVOO", "salt"],
+  ["garlic", "extra virgin olive oil", "salt"],
   ["spinach", "lemon juice"],
   ["shrimp"],
   ["hazelnuts", "shallot crisps"]
  ],
  "shallot-crisps-and-oil": [
   ["shallot"],
-  ["olive oil (EVOO)"],
+  ["extra virgin olive oil"],
   [],
   []
  ],
  "shrimp-risotto": [
-  ["mushrooms", "thyme", "EVOO"],
+  ["mushrooms", "thyme", "extra virgin olive oil"],
   ["shallot"],
   ["vegetable stock"],
   ["roasted garlic", "arborio rice"],
@@ -757,7 +757,7 @@
   []
  ],
  "sofrito": [
-  ["culantro", "cilantro", "white onion", "green bell pepper", "red bell pepper", "cubanelle pepper", "garlic", "ají dulce pepper", "EVOO", "salt", "oregano"],
+  ["culantro", "cilantro", "white onion", "green bell pepper", "red bell pepper", "cubanelle pepper", "garlic", "ají dulce pepper", "extra virgin olive oil", "salt", "oregano"],
   []
  ],
  "solstice-spritz": [
@@ -817,7 +817,7 @@
  "steak-au-poivre": [
   ["peppercorn mignonette"],
   ["steaks"],
-  ["EVOO", "butter"],
+  ["extra virgin olive oil", "butter"],
   [],
   ["shallot", "beef stock"],
   ["cognac"],
@@ -896,7 +896,7 @@
  ],
  "walkaway-ratatouille": [
   [],
-  ["EVOO", "onions", "garlic", "salt and pepper"],
+  ["extra virgin olive oil", "onions", "garlic", "salt and pepper"],
   ["herbes de Provence", "pepper flakes", "bay leaf"],
   ["eggplant", "Roma tomatoes", "salt and pepper"],
   [],
@@ -905,7 +905,7 @@
   [],
   [],
   ["basil", "parsley", "sherry vinegar"],
-  ["EVOO#2", "basil"]
+  ["extra virgin olive oil#2", "basil"]
  ],
  "washington-red-apple": [
   ["Crown Royal", "sour apple liqueur", "cranberry juice"],

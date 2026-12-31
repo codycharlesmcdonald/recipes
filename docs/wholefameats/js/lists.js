@@ -14,7 +14,8 @@ export function photo(p, lazy = true) {
 // a handwritten page, down to its last line of writing (pages.json, through tools/build.py)
 export function handPage(src, alt, data) {
   const img = h("img", { src, width: "1100", height: "1525", loading: "lazy", decoding: "async", alt });
-  img.style.aspectRatio = "1100 / " + Math.round(1525 * (data.ends[src] || data.ends[data.twins[src]] || 1));
+  img.end = data.ends[src] || data.ends[data.twins[src]] || 1;
+  img.style.aspectRatio = "1100 / " + Math.round(1525 * img.end);
   return img;
 }
 

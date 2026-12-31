@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "happy-camp-chili-rice",
-  "version": 2,
+  "version": 3,
   "created": "2026-12-25T19:30:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Happy Camp Chili Rice",
   "section": "Noods & Rice",
   "total_minutes": 35,
@@ -57,7 +57,7 @@
       "section": "",
       "items": [
         "Mix everything but the topping cheese thoroughly in a big casserole pan",
-        "Top with the rest of the cheese and bake at 350° for about 25 minutes"
+        "Top with the rest of the cheese and bake at 350° for about 25 minutes, until the cheese is melted and the edges bubble"
       ]
     }
   ]

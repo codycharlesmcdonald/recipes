@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "red-curry-and-paste",
-  "version": 1,
+  "version": 2,
   "created": "2026-11-23T02:00:00Z",
-  "updated": "2026-11-23T02:00:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Red Curry (& Paste)",
   "section": "Proteins",
   "total_minutes": 45,
@@ -138,8 +138,8 @@
     {
       "section": "Curry Paste",
       "items": [
-        "Soak chilis",
-        "Mush it in a pestle and mortar"
+        "Soak chilis until soft",
+        "Mush it in a pestle and mortar until it’s a paste"
       ]
     }
   ]

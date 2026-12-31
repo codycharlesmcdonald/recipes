@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "negroni",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-25T20:56:00Z",
-  "updated": "2026-12-25T20:56:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Negroni",
   "section": "Drinks",
   "total_minutes": 5,
@@ -50,7 +50,7 @@
     {
       "section": "",
       "items": [
-        "Stir the vermouth, Campari and gin with ice",
+        "Stir the vermouth, Campari and gin with ice until cold",
         "Strain into a glass over fresh ice",
         "Garnish with the orange peel"
       ]

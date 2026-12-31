@@ -154,7 +154,7 @@ function nothingToLose() {
   const at = document.activeElement;
   if (!keeping() || (at && at.matches("input:not([type=checkbox], [type=radio]), textarea, select") && at.value)) return false;
   if (["home", "browse", "saved", "calendar"].includes(app.dataset.page)) return true;
-  return app.dataset.page === "recipe" && !app.querySelector("input:checked, .panel, .recipe-extra > *, .own-ask > *, .original-pages > *");
+  return app.dataset.page === "recipe" && !app.querySelector("input:checked, .panel, .recipe-extra > *, .own-ask > *");
 }
 
 function drawAgain() {

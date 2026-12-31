@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "tomatini",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-25T21:07:00Z",
-  "updated": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Tomatini",
   "section": "Drinks",
   "total_minutes": 5,
@@ -68,7 +68,7 @@
     {
       "section": "",
       "items": [
-        "Muddle the basil, tomatoes, salt and sugar",
+        "Muddle the basil, tomatoes, salt and sugar until the tomatoes burst",
         "Add the gin, vermouth and ice, and stir until frosty",
         "Strain into a glass",
         "Garnish with a cherry tomato and a basil leaf"

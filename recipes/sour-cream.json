@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "id": "sour-cream",
-  "version": 2,
+  "version": 4,
   "created": "2026-12-25T21:07:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Sour Cream",
   "section": "Staples",
-  "total_minutes": 1445,
+  "total_minutes": 1440,
   "total_minutes_estimated": true,
   "active_minutes": 5,
   "days": 2,
@@ -39,7 +39,7 @@
       "section": "",
       "items": [
         "Mix in a glass jar",
-        "Cover with a towel and a rubber band, and let it sit out 24 hours at 72° to 78°",
+        "Cover with a towel and a rubber band, and let it sit out 24 hours at 72° to 78°, until it’s thick and smells tangy",
         "Stir well, cover, and refrigerate"
       ]
     }

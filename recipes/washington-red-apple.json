@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "washington-red-apple",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-25T20:56:00Z",
-  "updated": "2026-12-25T20:56:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Washington Red Apple",
   "section": "Drinks",
   "total_minutes": 5,
@@ -44,7 +44,7 @@
     {
       "section": "",
       "items": [
-        "Shake everything with ice",
+        "Shake everything with ice until cold",
         "Strain into a glass over fresh ice"
       ]
     }

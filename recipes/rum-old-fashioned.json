@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "rum-old-fashioned",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-25T19:30:00Z",
-  "updated": "2026-12-25T19:30:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Rum Old Fashioned",
   "section": "Drinks",
   "total_minutes": 5,
@@ -68,7 +68,7 @@
     {
       "section": "",
       "items": [
-        "Mix everything but the garnish with ice, till the ice is 1 inch over the line, and stir",
+        "Mix everything but the garnish with ice, till the ice is 1 inch over the line, and stir until cold",
         "Garnish with the orange peel and cinnamon stick"
       ]
     }

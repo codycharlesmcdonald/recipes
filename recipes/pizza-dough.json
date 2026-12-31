@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "pizza-dough",
-  "version": 2,
+  "version": 4,
   "created": "2026-12-25T21:07:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Pizza Dough",
   "section": "Bread & Dough",
   "total_minutes": 105,
@@ -40,7 +40,7 @@
         {
           "qty": "1",
           "unit": "tablespoon",
-          "name": "EVOO",
+          "name": "extra virgin olive oil",
           "note": ""
         },
         {
@@ -59,7 +59,7 @@
         "Mix the flour, yeast and salt in a stand mixer",
         "While it’s running, add the oil and water and run until dough forms. Rest 2 minutes, then run another 30 seconds or so",
         "If the dough is sticky, add flour as needed",
-        "Transfer to a floured counter and knead by hand about 1 minute",
+        "Transfer to a floured counter and knead by hand about 1 minute, until smooth",
         "Place in a large, greased bowl and cover tight with plastic wrap",
         "Rise until doubled, 1 to 1 1/2 hours, or refrigerate 8 to 16 hours"
       ]

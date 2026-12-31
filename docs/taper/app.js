@@ -19,16 +19,19 @@
   const BACKUP_FIRST_AFTER = 3;                // days of logs before the first backup reminder
   const BACKUP_EVERY = 14;                     // days between backup reminders after that
   const UNIT_MAX = 24;
+  const AMOUNT_MAX = 9999;                     // the most of the good thing one offset or one entry can hold
 
   let state = load();
   let renderedDay = null;
   let historyShown = HISTORY_PAGE;
   let editing = null;                          // the logged time open in History for changing or removing
   let editingPlan = false;
+  let editingOffset = false;
+  let pickedCredit = null;                     // the logged good thing open in History for removing
   let welcomeOpen = false;                     // About Taper in Settings shows the welcome again
   let lastLogAt = 0;
   let toastTimer = null;
-  let toastEntry = null;
+  let toastEntry = null;                       // what Undo takes back: a function
   let tooltips = [];                           // { host, hide } for the charts on screen
 
   const $ = sel => document.querySelector(sel);
@@ -36,7 +39,7 @@
   // ---------- storage ----------
 
   function blank() {
-    return { v: 1, unit: null, entries: [], plan: null, autoPlanned: false, dayStart: 0, range: 30, backedUp: 0 };
+    return { v: 1, unit: null, entries: [], plan: null, autoPlanned: false, dayStart: 0, range: 30, backedUp: 0, offset: null, credits: [] };
   }
 
   function validPlan(p) {
@@ -59,11 +62,28 @@
       if (raw.plan.auto === true) s.plan.auto = true;
     }
     s.unit = cleanUnit(raw.unit);
+    const what = raw.offset && cleanUnit(raw.offset.what);
+    if (what && goodAmount(raw.offset.per)) s.offset = { what, per: raw.offset.per };
+    if (Array.isArray(raw.credits)) {
+      const seen = new Set();
+      for (const c of raw.credits) {
+        const w = c && cleanUnit(c.what);
+        if (!w || !Number.isFinite(c.t) || !goodAmount(c.n) || !goodAmount(c.per) || seen.has(Math.round(c.t))) continue;
+        seen.add(Math.round(c.t));
+        s.credits.push({ t: Math.round(c.t), n: c.n, per: c.per, what: w });
+      }
+      s.credits.sort((a, b) => a.t - b.t);
+    }
     s.autoPlanned = raw.autoPlanned === true || !!s.plan;
     if (Number.isFinite(raw.backedUp) && raw.backedUp > 0) s.backedUp = raw.backedUp;
     if (DAY_START_CHOICES.includes(raw.dayStart)) s.dayStart = raw.dayStart;
     if (RANGES.includes(raw.range)) s.range = raw.range;
     return s;
+  }
+
+  // a function, not a const: load() runs at the top of the script and needs it already there
+  function goodAmount(n) {
+    return typeof n === "number" && Number.isFinite(n) && n > 0 && n <= AMOUNT_MAX;
   }
 
   function cleanUnit(u) {
@@ -128,6 +148,31 @@
     if (first && first > today) first = today;
     return first;
   }
+
+  // ---------- offsets ----------
+  // A good thing, like a mile run, takes some off the same day's count when it's held against the limit. The count
+  // itself, the averages and the charts stay as logged. Each entry keeps the rate it was logged at, so changing the
+  // offset later leaves past days alone. Nothing carries over to another day.
+
+  function takenOff(key) {
+    let sum = 0;
+    for (const c of state.credits) if (dayKey(c.t) === key) sum += c.n / c.per;
+    return Math.floor(sum + 1e-9);
+  }
+
+  const netOf = (count, key) => Math.max(0, count - takenOff(key));
+
+  const amount = n => String(Math.round(n * 100) / 100);
+  const amountOf = (n, what) => amount(n) + " " + (n === 1 ? single(what) : what);
+
+  // "3 miles", or "3 miles and 2 workouts" when a day holds more than one kind
+  function creditWords(list) {
+    const by = new Map();
+    for (const c of list) by.set(c.what, (by.get(c.what) || 0) + c.n);
+    return Array.from(by, e => amountOf(e[1], e[0])).join(" and ");
+  }
+
+  const creditsOn = key => state.credits.filter(c => dayKey(c.t) === key);
 
   // ---------- plan ----------
 
@@ -203,9 +248,29 @@
     $("#count-note").textContent = limit === null ? unitWord(count) + " today" : "of " + limit + " today";
     const each = single(state.unit);
     $("#log-label").textContent = "Log " + article(each) + each;
-    renderMeter(count, limit);
+    renderMeter(netOf(count, today), limit);
+    renderCredit(today, count);
     renderSince(now);
     renderNudge(now);
+  }
+
+  function renderCredit(today, count) {
+    const list = creditsOn(today), note = $("#credit-note");
+    note.hidden = !list.length;
+    if (list.length) {
+      const off = takenOff(today), did = creditWords(list);
+      const c = list[list.length - 1];
+      note.textContent = off
+        ? cap(did) + " took " + off + " off, so " + netOf(count, today) + (netOf(count, today) === 1 ? " counts" : " count") + " today."
+        : cap(did) + " so far. It takes " + amountOf(c.per, c.what) + " to take 1 off.";
+    }
+    const o = state.offset;
+    $("#credit-toggle").hidden = !o;
+    if (!o) toggleCredit(false);
+    else {
+      $("#credit-toggle-label").textContent = "Log " + o.what;
+      $("#credit-n-label").textContent = cap(o.what);
+    }
   }
 
   // Reminds once there's a few days of log and no recent backup, since the log lives only on this phone.
@@ -275,8 +340,47 @@
     if (t - lastLogAt < DOUBLE_TAP_MS) return;
     lastLogAt = t;
     insertEntry(t);
-    toast("Logged at " + F.time.format(t), t);
+    toast("Logged at " + F.time.format(t), () => removeEntry(t));
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  }
+
+  function toggleCredit(open) {
+    $("#credit").hidden = !open;
+    $("#credit-toggle").setAttribute("aria-expanded", String(open));
+    $("#credit-error").hidden = true;
+    if (open) {
+      const now = Date.now();
+      $("#credit-n").value = amount(state.offset.per);
+      $("#credit-at").value = localInputValue(now);
+      $("#credit-at").max = localInputValue(now);
+    }
+  }
+
+  function addCredit(ev) {
+    ev.preventDefault();
+    const err = $("#credit-error"), o = state.offset;
+    const fail = text => { err.textContent = text; err.hidden = false; };
+    const n = Math.round(Number($("#credit-n").value) * 100) / 100;
+    const at = $("#credit-at").value;
+    let t = at ? new Date(at).getTime() : NaN;
+    err.hidden = true;
+    if (!goodAmount(n)) return fail("Type how many " + o.what + ".");
+    if (!Number.isFinite(t)) return fail("Pick a date and time.");
+    if (t > Date.now()) return fail("That time hasn't happened yet.");
+    while (state.credits.some(c => c.t === t)) t++;
+    state.credits.push({ t, n, per: o.per, what: o.what });
+    state.credits.sort((a, b) => a.t - b.t);
+    save();
+    toggleCredit(false);
+    render();
+    toast("Logged " + amountOf(n, o.what) + (dayKey(t) === dayKey(Date.now()) ? "" : " on " + shortDay(dayKey(t))), () => removeCredit(t));
+  }
+
+  function removeCredit(t) {
+    state.credits = state.credits.filter(c => c.t !== t);
+    if (pickedCredit === t) pickedCredit = null;
+    save();
+    render();
   }
 
   function localInputValue(ms) {
@@ -318,13 +422,13 @@
       return;
     }
     toggleMissed(false);
-    toast("Added one at " + F.time.format(t) + " on " + shortDay(dayKey(t)), t);
+    toast("Added one at " + F.time.format(t) + " on " + shortDay(dayKey(t)), () => removeEntry(t));
   }
 
-  function toast(text, entry) {
+  function toast(text, takeBack) {
     $("#toast-text").textContent = text;
-    toastEntry = entry;
-    $("#toast-undo").hidden = entry == null;
+    toastEntry = takeBack;
+    $("#toast-undo").hidden = !takeBack;
     $("#toast").hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(hideToast, TOAST_MS);
@@ -337,7 +441,7 @@
   }
 
   function undo() {
-    if (toastEntry != null) removeEntry(toastEntry);
+    if (toastEntry) toastEntry();
     lastLogAt = 0;
     hideToast();
   }
@@ -382,7 +486,7 @@
       const done = w.days.filter(d => d.key !== today);
       const use = done.length ? done : w.days;
       const limits = w.days.map(d => d.limit).filter(v => v !== null);
-      return { key: w.key, value: mean(use.map(d => d.count)), limit: limits.length ? mean(limits) : null };
+      return { key: w.key, value: mean(use.map(d => d.count)), net: mean(use.map(d => netOf(d.count, d.key))), limit: limits.length ? mean(limits) : null };
     });
   }
 
@@ -453,7 +557,7 @@
 
     const planned = done.filter(d => d.limit !== null);
     if (planned.length) {
-      const within = planned.filter(d => d.count <= d.limit).length;
+      const within = planned.filter(d => netOf(d.count, d.key) <= d.limit).length;
       stat(box, "Within limit", String(within), "of " + plural(planned.length, "day", "days"));
     } else if (done.length) {
       const low = done.reduce((a, d) => (d.count < a.count ? d : a), done[0]);
@@ -499,6 +603,8 @@
     const hasAvg = r.days.some(d => d.avg !== null);
     $("#day-title").textContent = cap(state.unit) + " per day";
     const items = [{ key: "bar", label: cap(state.unit) }];
+    const hasOff = r.days.some(d => d.count && takenOff(d.key));
+    if (hasOff) items.push({ key: "ghost", label: "Offset" });
     if (hasAvg) items.push({ key: "avg", label: "7-day average" });
     if (hasLimit) items.push({ key: "limit", label: "Daily limit" });
     legend(items);
@@ -507,6 +613,8 @@
       value: d.count,
       limit: d.limit,
       avg: d.avg,
+      off: takenOff(d.key),
+      net: netOf(d.count, d.key),
       title: d.key === r.today ? "Today, " + F.monthDay.format(dateOf(d.key)) : shortDay(d.key),
       tick: n <= 7 ? F.weekday.format(dateOf(d.key)) : F.monthDay.format(dateOf(d.key))
     }));
@@ -520,15 +628,18 @@
       rows: p => {
         const rows = [{ key: "bar", value: String(p.value), label: unitWord(p.value) }];
         if (p.avg !== null) rows.push({ key: "avg", value: one(p.avg), label: "7-day average" });
+        if (p.off) rows.push({ key: "ghost", value: String(p.net), label: "after offset" });
         if (p.limit !== null) rows.push({ key: "limit", value: String(p.limit), label: "limit" });
         return rows;
       }
     });
 
     const head = ["Day", cap(state.unit), "7-day avg"];
+    if (hasOff) head.push("After offset");
     if (hasLimit) head.push("Limit");
     table("#day-table", head, r.days.slice().reverse().map(d => {
       const row = [shortDay(d.key), String(d.count), d.avg === null ? "" : one(d.avg)];
+      if (hasOff) row.push(String(netOf(d.count, d.key)));
       if (hasLimit) row.push(d.limit === null ? "" : String(d.limit));
       return row;
     }));
@@ -538,9 +649,14 @@
     const weeks = byWeek(r.days, r.today);
     const hasLimit = weeks.some(w => w.limit !== null);
     $("#day-title").textContent = "Average per day, by week";
-    legend(hasLimit ? [{ key: "bar", label: "Average per day" }, { key: "limit", label: "Average limit" }] : []);
+    const hasOff = weeks.some(w => w.net < w.value);
+    const items = [{ key: "bar", label: "Average per day" }];
+    if (hasOff) items.push({ key: "ghost", label: "Offset" });
+    if (hasLimit) items.push({ key: "limit", label: "Average limit" });
+    legend(items);
     const points = weeks.map(w => ({
       value: w.value,
+      net: w.net,
       limit: w.limit,
       avg: null,
       title: "Week of " + F.monthDay.format(dateOf(w.key)),
@@ -555,14 +671,17 @@
       label: "Average " + state.unit + " per day for each week since " + longDay(r.start) + ". Show the numbers below the chart for every value.",
       rows: p => {
         const rows = [{ key: "bar", value: one(p.value), label: "a day on average" }];
+        if (p.net < p.value) rows.push({ key: "ghost", value: one(p.net), label: "after offset" });
         if (p.limit !== null) rows.push({ key: "limit", value: one(p.limit), label: "average limit" });
         return rows;
       }
     });
     const head = ["Week of", "Per day"];
+    if (hasOff) head.push("After offset");
     if (hasLimit) head.push("Limit");
     table("#day-table", head, weeks.slice().reverse().map(w => {
       const row = [F.monthDay.format(dateOf(w.key)), one(w.value)];
+      if (hasOff) row.push(one(w.net));
       if (hasLimit) row.push(w.limit === null ? "" : one(w.limit));
       return row;
     }));
@@ -602,7 +721,8 @@
   }
 
   // ---------- one column chart, drawn as SVG ----------
-  // points: { value, limit, avg, title, tick }. Columns for value, a step line for limit, a line for avg.
+  // points: { value, net, limit, avg, title, tick }. Columns for value, a step line for limit, a line for avg.
+  // When an offset took some off, the column is solid up to net and the rest, up to value, is a dashed outline.
 
   const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -678,8 +798,15 @@
     const barW = Math.min(cigs ? 14 : 24, Math.max(1, band - 2));
     const bars = o.points.map((p, i) => {
       if (!(p.value > 0)) return null;
-      const h = (p.value / sc.top) * PH;
       const x = LEFT + band * i + (band - barW) / 2;
+      const solid = p.net === undefined ? p.value : p.net;
+      const h = (solid / sc.top) * PH;
+      if (solid < p.value) {
+        const gap = solid > 0 ? 2 : 0, thin = barW < 6, inset = thin ? 0 : 0.75;
+        const top = y(p.value) + inset, gh = Math.max(1, y(solid) - gap - inset - top);
+        svgEl("rect", { x: x + inset, y: top, width: barW - inset * 2, height: gh, rx: thin ? 0 : 2, class: "ghost" + (thin ? " thin" : "") }, svg);
+      }
+      if (!(solid > 0)) return null;
       if (cigs) return cigBar(x, TOP + PH - h, barW, h, PH, svg);
       return svgEl("path", { d: barPath(x, TOP + PH - h, barW, h), class: "bar" }, svg);
     });
@@ -920,6 +1047,47 @@
     render();
   }
 
+  // ---------- offset settings ----------
+
+  function renderOffset() {
+    const o = state.offset, form = $("#offset-form"), each = single(state.unit);
+    if (editingOffset && form.hidden) {
+      $("#offset-per").value = o ? amount(o.per) : "1";
+      $("#offset-what").value = o ? o.what : "";
+      $("#offset-error").hidden = true;
+    }
+    form.hidden = !editingOffset;
+    $("#offset-actions").hidden = editingOffset;
+    $("#offset-end").hidden = !o;
+    $("#offset-edit-label").textContent = o ? "Change offset" : "Set an offset";
+    $("#offset-unit").textContent = "takes off 1 " + each;
+    $("#offset-summary").textContent = o
+      ? cap(amountOf(o.per, o.what)) + (o.per === 1 ? " takes 1 " : " take 1 ") + each + " off the same day's count."
+      : "Do something good and let it count against " + article(each) + each + ", like a mile run.";
+  }
+
+  function saveOffset(ev) {
+    ev.preventDefault();
+    const err = $("#offset-error");
+    const fail = text => { err.textContent = text; err.hidden = false; };
+    const per = Math.round(Number($("#offset-per").value) * 100) / 100;
+    const what = cleanUnit($("#offset-what").value) || cleanUnit($("#offset-what").placeholder);
+    if (!goodAmount(per)) return fail("Type how many it takes.");
+    state.offset = { what, per };
+    editingOffset = false;
+    toggleCredit(false);
+    save();
+    render();
+  }
+
+  function endOffset() {
+    if (!window.confirm("Turn off the offset? What you've logged stays.")) return;
+    state.offset = null;
+    editingOffset = false;
+    save();
+    render();
+  }
+
   // ---------- history ----------
 
   function renderHistory(now) {
@@ -986,7 +1154,56 @@
     li.appendChild(wrap);
 
     if (editing !== null && times.includes(editing)) li.appendChild(editRow(editing));
+
+    const credits = creditsOn(key);
+    if (credits.length) li.appendChild(creditRow(key, credits));
     return li;
+  }
+
+  function creditRow(key, credits) {
+    const box = document.createElement("div");
+    box.className = "credits";
+    const off = takenOff(key);
+    const wrap = document.createElement("div");
+    wrap.className = "times";
+    for (const c of credits) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "time credit" + (pickedCredit === c.t ? " picked" : "");
+      b.textContent = amountOf(c.n, c.what) + " at " + F.time.format(c.t);
+      b.setAttribute("aria-label", "Remove " + b.textContent);
+      b.setAttribute("aria-expanded", String(pickedCredit === c.t));
+      b.addEventListener("click", () => { pickedCredit = pickedCredit === c.t ? null : c.t; render(); });
+      wrap.appendChild(b);
+    }
+    if (off) {
+      const o = document.createElement("span");
+      o.className = "off";
+      o.textContent = off + " off";
+      wrap.appendChild(o);
+    }
+    box.appendChild(wrap);
+    const open = credits.find(c => c.t === pickedCredit);
+    if (open) {
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "danger";
+      remove.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>Remove';
+      remove.addEventListener("click", () => {
+        removeCredit(open.t);
+        toast("Removed " + amountOf(open.n, open.what) + ".", null);
+      });
+      const cancel = document.createElement("button");
+      cancel.type = "button";
+      cancel.className = "link";
+      cancel.textContent = "Cancel";
+      cancel.addEventListener("click", () => { pickedCredit = null; render(); });
+      const buttons = document.createElement("div");
+      buttons.className = "buttons";
+      buttons.append(remove, cancel);
+      box.appendChild(buttons);
+    }
+    return box;
   }
 
   // Change the time of one logged, or remove it. Saving the same minute changes nothing.
@@ -1056,10 +1273,13 @@
   }
 
   function csvFile() {
-    const rows = ["time,local_time,day"];
-    for (const t of state.entries) {
-      const d = new Date(t);
-      rows.push(d.toISOString() + "," + keyOf(d) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + "," + dayKey(t));
+    const rows = ["time,local_time,day,what,amount"];
+    const text = w => (/^[=+@-]/.test(w) ? '"\'' : '"') + w.replace(/"/g, '""') + '"';   // a spreadsheet never runs it
+    const all = state.entries.map(t => ({ t, what: state.unit || "", n: 1 })).concat(state.credits).sort((a, b) => a.t - b.t);
+    for (const e of all) {
+      const d = new Date(e.t);
+      rows.push(d.toISOString() + "," + keyOf(d) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + "," + dayKey(e.t) +
+        "," + text(e.what) + "," + amount(e.n));
     }
     return new File([rows.join("\n") + "\n"], "taper-log-" + keyOf(new Date()) + ".csv", { type: "text/csv" });
   }
@@ -1124,6 +1344,9 @@
     const planNote = incoming.plan ? " and use the backup's plan" : "";
     if (!window.confirm("Add " + plural(fresh.length, "entry", "entries") + " from this backup" + planNote + "?")) return;
     state.entries = state.entries.concat(fresh).sort((a, b) => a - b);
+    const haveCredits = new Set(state.credits.map(c => c.t));
+    state.credits = state.credits.concat(incoming.credits.filter(c => !haveCredits.has(c.t))).sort((a, b) => a.t - b.t);
+    if (incoming.offset) state.offset = incoming.offset;
     if (incoming.plan) state.plan = incoming.plan;
     if (incoming.unit) state.unit = incoming.unit;
     state.autoPlanned = state.autoPlanned || incoming.autoPlanned;
@@ -1160,6 +1383,7 @@
     renderToday(now, counts);
     renderTrends(now, counts);
     renderPlan(now, counts);
+    renderOffset();
     renderHistory(now);
     renderSettings();
     renderedDay = dayKey(now);
@@ -1187,6 +1411,16 @@
     $("#toast-undo").addEventListener("click", undo);
     $("#missed-toggle").addEventListener("click", () => toggleMissed($("#missed").hidden));
     $("#missed").addEventListener("submit", addMissed);
+
+    $("#credit-toggle").addEventListener("click", () => toggleCredit($("#credit").hidden));
+    $("#credit").addEventListener("submit", addCredit);
+    $("#offset-form").addEventListener("submit", saveOffset);
+    $("#offset-edit").addEventListener("click", () => { editingOffset = true; render(); });
+    $("#offset-cancel").addEventListener("click", () => { editingOffset = false; render(); });
+    $("#offset-end").addEventListener("click", endOffset);
+    for (const b of document.querySelectorAll("#offset-form .picks button")) {
+      b.addEventListener("click", () => { $("#offset-what").value = b.textContent; });
+    }
 
     for (const b of document.querySelectorAll(".range button")) {
       b.addEventListener("click", () => {
@@ -1250,7 +1484,7 @@
   window.Taper = {
     get state() { return state; },
     dayKey, addDays, daysBetween, limitOn, nextDrop, zeroDay, niceScale, since, tidy, buildRange, byWeek, backupFile, csvFile,
-    single, makePlanFrom, cigMode,
+    single, makePlanFrom, cigMode, takenOff, netOf,
     tooltips: () => tooltips,
     render
   };

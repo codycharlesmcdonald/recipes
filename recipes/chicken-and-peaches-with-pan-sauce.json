@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "chicken-and-peaches-with-pan-sauce",
-  "version": 2,
+  "version": 4,
   "created": "2026-12-25T19:30:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Chicken & Peaches with Pan Sauce",
   "section": "Proteins",
   "total_minutes": 45,
@@ -30,7 +30,7 @@
         {
           "qty": "2",
           "unit": "tablespoons",
-          "name": "EVOO",
+          "name": "extra virgin olive oil",
           "note": ""
         },
         {
@@ -117,9 +117,9 @@
         "Heat a large cast iron pan over medium-high and fry the bacon until crisp",
         "Remove the bacon and drain on paper towels",
         "Sear the chicken till gold on each side, about 5 minutes",
-        "Reduce the heat to medium-low, add the wine and water, and simmer about 5 minutes, till cooked through",
+        "Reduce the heat to medium-low, add the wine and water, and simmer about 5 minutes, till cooked through, with no pink left in the middle",
         "Arrange the bacon, peaches and mozzarella in the pan, and drizzle the honey over the peaches",
-        "Roast about 5 minutes, then broil about 1 minute until the peaches are charred",
+        "Roast about 5 minutes, until the mozzarella starts to melt, then broil about 1 minute until the peaches are charred",
         "Plate the chicken topped with peaches, drizzle with pan sauce, and top with fresh basil. Serve in light portions"
       ]
     }

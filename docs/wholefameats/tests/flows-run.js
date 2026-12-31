@@ -2,7 +2,7 @@
 // and reads what the page shows. Loaded only by flows.js, and only on this computer (see local-only.js),
 // because it empties and fills the site's own storage. Run with tools/run_tests.py <site> tests/flows.html
 import { browseHash, haystack, narrow, chapterList, chapterOf, mergedLines, daysLabel, shortTime, totalText, timeFacts, slug, isNoAlcohol, countText, MEALS, TASTES } from "../js/lib.js";
-import { realIngredients } from "../js/shopping-list.js";
+import { realIngredients, rows } from "../js/shopping-list.js";
 import { draftFromRecipe, recipeFromDraft, recipeFileText } from "../js/recipe-format.js";
 import { dateValue, defaultDay } from "../js/plan.js";
 import { NOT_KEPT } from "../js/state.js";
@@ -234,7 +234,7 @@ try {
     button("Drinks").click();
     $('.results a[href^="#/r/"]').click();
     await until("the recipe", () => app().dataset.page === "recipe");
-    check("back: from a chapter, by its name, and the chapter is not said again", [backs()[0], $(".kicker")], ["Back to Drinks", null]);
+    check("back: from a chapter, by its name, over the chapter's own strip of tape", [backs()[0], $$(".kicker .tape").length, $("a.back").getBoundingClientRect().bottom <= $(".kicker").getBoundingClientRect().top + 1], ["Back to Drinks", 1, true]);
     $("a.back").click();
     await until("Browse", () => app().dataset.page === "browse");
     check("back: to the same chapter", win().location.hash, "#/browse?chapter=Drinks");
@@ -453,13 +453,13 @@ try {
       check("recipe: and one tap on it crosses the step off", [struck(), style(box).backgroundImage, box.labels[0] === steps[1].querySelector("label")], [["none", "line-through", "none"], "none", true]);
       hit.click();
     }
-    check("recipe: in a computer window the ingredients start in the top third", $(".ingredients h2").getBoundingClientRect().top < 330, true);
+    check("recipe: in a computer window the ingredients start on the first screen, beside the steps", [$(".need h2").getBoundingClientRect().top < 560, $(".ingredients").getBoundingClientRect().right < $(".method").getBoundingClientRect().left], [true, true]);
     check("recipe: the ingredients column never scrolls inside itself", noInnerScroll($(".recipe .cols .left")), ["visible", true, true]);
     // a window shorter than the ingredient list
     frame.setAttribute("height", "500");
     await open("#/r/my--plain-thai");
     await until("the ingredients marked taller than the window", () => $(".recipe .cols .left").classList.contains("tall"));
-    win().scrollTo(0, 800);
+    win().scrollTo(0, 1100);
     await settled(() => Math.round($(".recipe .cols .left").getBoundingClientRect().bottom) === 500 - 16);
     const col = $(".recipe .cols .left").getBoundingClientRect();
     check("recipe: in a short window the ingredients ride up until their last line shows, then stay there beside the steps",
@@ -531,24 +531,27 @@ try {
     await open("#/r/larp-chicken-and-sticky-rice");
     await go("#/r/larp-chicken-and-sticky-rice", "recipe");
     check("recipe: no line calls its time a guess", [text($(".meta span")), /guess|change that in Prep/i.test(text($(".recipe-head") || $(".recipe")))], [timeFacts(larp).ready + ".", false]);
-    await go("#/r/latkes", "recipe");
-    check("recipe: its best photo is above the ingredients and the others are after the steps",
-      [$$(".recipe-photo-was img, .recipe .beside, .recipe-photos-was img").map((x) => x.getAttribute("src") || "steps"), !!$(".recipe-photos-was ~ .original")], [["photos/latkes.webp", "steps", "photos/latkes-up-close.webp"], !!$(".original")]);
-    await go("#/r/charred-sprouts-with-bacon-and-dates", "recipe");
-    check("recipe: its best photo is in its color, the others after the steps, and the handwritten page last",
-      [$$(".recipe-photo img, .recipe .beside, .step-photo img, .recipe-photos img, .hand").map((x) => x.getAttribute("src") || x.classList[0]), $(".recipe-top .recipe-photo img").getAttribute("src"), $(".recipe").lastElementChild.className],
-      [["photos/sprouts-in-the-pan.webp", "beside", "photos/steak-sprouts-and-mash.webp", "hand"], "photos/sprouts-in-the-pan.webp", "hand bleed"]);
+    // the page Cody picked: words on the left, pictures on the right, on the recipe's color
+    const shown = () => $$(".recipe-lead img, .recipe-words, .recipe-side img, .recipe-more img").map((x) => x.getAttribute("src") || "words");
+    const at = (x) => $(x).getBoundingClientRect(), even = () => [at(".recipe-lead"), at(".recipe-side")].every((b) => Math.round(b.left) > Math.round(at(".recipe-words").right) && Math.abs(b.width - at(".recipe-words").width) < 1);
+    await go("#/r/mashed-potatoes", "recipe");
+    check("recipe: the best photo is beside the title, and the handwritten page and the next photo are beside the steps, in two even columns",
+      [shown(), even(), at(".recipe-lead").top < at(".recipe-title").top, $(".recipe-art .art") !== null, styleOf($(".hand")).backgroundColor === "rgb(230, 203, 166)"],
+      [["photos/prime-rib-plate.webp", "words", "notes/mashed-potatoes-1.webp", "photos/mash-in-the-mixer.webp"], true, true, true, true]);
+    win().scrollTo(0, 900);
+    await settled(() => at(".recipe-side > .sticky").bottom > at(".recipe-lead").bottom);
+    check("recipe: scrolled down, the pictures keep to their own column, never over the photo above it", [at(".recipe-side > .sticky").top >= at(".recipe-side").top, at(".recipe-side > .sticky").bottom <= at(".recipe-side").bottom], [true, true]);
+    win().scrollTo(0, 0);
     await go("#/r/spicy-tuna-crispy-rice", "recipe");
-    const tray = $(".step-photo").closest("li");
-    check("recipe: a photo that shows a step stands under that step, and the rest come after them all, one across, then a large and a small",
-      [$$(".step-photo").length, text(tray.querySelector(".step-line")).includes("flatten with equal size baking sheet"), $(".step-photo img").getAttribute("src"), $$(".recipe-photos img").map((x) => x.className)],
-      [1, true, "photos/rice-in-the-tray.webp", ["across", "large", "small"]]);
-    check("recipe: no photo is wider than the page lets it be", [app().scrollWidth <= win().innerWidth, $$(".recipe-photos img").every((x) => x.getBoundingClientRect().width > 40)], [true, true]);
+    const tuna = data.recipes.find((x) => x.id === "spicy-tuna-crispy-rice"), everyOne = [...tuna.photos.map((p) => p.src), "words", ...tuna.scans].sort();
+    check("recipe: with more pictures than words, the last ones go across under them, and every one is there once",
+      [[...shown()].sort(), $$(".recipe-more img").length, at(".recipe-more").top >= at(".recipe-words").bottom, app().scrollWidth <= win().innerWidth], [everyOne, 2, true, true]);
     const noShot = data.recipes.find((x) => !x.photos && x.scans), nothing = data.recipes.find((x) => !x.photos && !x.scans);
     await go("#/r/" + noShot.id, "recipe");
-    const bare = [$$(".recipe-photo-was, .step-photo, .recipe-photos-was").length, $$(".original").length];
+    check("recipe: with no photo yet, its drawing stands where the photo would, and its page is beside the steps",
+      [$(".recipe-lead"), at(".recipe-art").left > at(".recipe-head").right, shown()], [null, true, ["words", ...noShot.scans]]);
     await go("#/r/" + nothing.id, "recipe");
-    check("recipe: one with no photo has only its page, and one with neither has neither", [bare, $$(".recipe-photo-was, .recipe-photos-was, .original, .hand").length], [[0, 1], 0]);
+    check("recipe: with neither, there is no empty column beside the steps", [shown(), $(".recipe-side"), Math.round(at(".recipe-words").width) === Math.round(at(".recipe-end").width)], [["words"], null, true]);
     await go("#/r/no-such-recipe", "recipe");
     check("recipe: an unknown id is said plainly", text($("#app p")), "That recipe is not here.");
     await go("#/nowhere", "missing");
@@ -595,8 +598,22 @@ try {
     const parts = () => $$(".sheet > *").map((x) => x.className || x.tagName.toLowerCase());
     await go("#/calendar/2025-12-25", "calendar");
     check("calendar: a day with recipes is a page: the best photo, the recipes, the handwritten pages, then the other photos",
-      [text($(".sheet h2")), parts()], ["December 25, 2025", ["sheet-strip", "h2", "sheet-lead", "sheet-list", "sheet-notes", "sheet-photos"]]);
-    check("calendar: a photograph of the day itself comes after those of its dishes", $$(".sheet-photos img").pop().getAttribute("src"), data.dayPhotos["2025-12-25"].at(-1).src);
+      [text($(".sheet h2")), parts()], ["December 25, 2025", ["sheet-strip", "h2", "sheet-lead", "sheet-list", "day-note", "sheet-notes", "sheet-photos"]]);
+    const inOrder = (where) => $$(where + " img").sort((a, b) => a.style.order - b.style.order).map((i) => i.getAttribute("src"));
+    check("calendar: a photograph of the day itself comes after those of its dishes", inOrder(".sheet-photos").at(-1), data.dayPhotos["2025-12-25"].at(-1).src);
+    // the pages and the photographs lie in columns with nothing left empty (Cody, Dec 27, 2026)
+    const box = (x) => x.getBoundingClientRect(), piles = (where) => $$(where + " .pile").map((p) => [...p.children].map(box));
+    const level = (where) => { const ends = piles(where).map((p) => Math.max(...p.map((b) => b.bottom))); return Math.max(...ends) - Math.min(...ends) < 24; };
+    const across = (where) => Math.round(Math.max(...piles(where).flat().map((b) => b.right)) - Math.min(...piles(where).flat().map((b) => b.left)) - box($(where)).width) > -6;
+    const close = (where) => piles(where).every((p) => p.every((b, i) => !i || b.top - p[i - 1].bottom < 20));
+    await go("#/calendar/2026-09-11", "calendar");
+    const eggs = data.recipes.find((r) => r.id === "turkish-eggs").scans;
+    check("calendar: the handwritten pages of a full day lie in two columns that end level, close together, edge to edge",
+      [piles(".sheet-notes").map((p) => p.length).sort(), level(".sheet-notes"), across(".sheet-notes"), close(".sheet-notes"), inOrder(".sheet-notes").slice(0, 2)], [[2, 3], true, true, true, eggs]);
+    check("calendar: each is its own sheet, stains and all", [styleOf($(".pile img")).filter, styleOf($(".pile img")).mixBlendMode, styleOf($(".pile img")).boxShadow === "none"], ["none", "normal", false]);
+    await go("#/calendar/2025-11-23", "calendar");
+    check("calendar: its other photographs end level too", [$$(".sheet-photos img").length, level(".sheet-photos"), across(".sheet-photos"), close(".sheet-photos")], [4, true, true, true]);
+    await go("#/calendar/2025-12-25", "calendar");
     check("calendar: its recipes lead to theirs, and it says which day of the week it was",
       [$$(".sheet-list a").map((a) => a.getAttribute("href").slice(4)), text($(".sheet-strip .offscreen")), text($(".sheet .ringed"))], [data.made["2025-12-25"], "Thursday", "Th"]);
     await until("its pictures", () => $$(".sheet img").every((i) => { i.loading = "eager"; return i.complete && i.naturalWidth; }));
@@ -604,13 +621,37 @@ try {
     // every dated recipe has its handwritten page since Dec 27, 2026, so the page is asked for with those left out
     const aloof = document.createElement("div");
     calendar(aloof, { ...data, recipes: data.recipes.map((r) => ({ ...r, scans: undefined })) }, { arg: "2025-12-21" });
-    check("calendar: a day with no handwritten page has none", [...aloof.querySelectorAll(".sheet > *")].map((x) => x.className || x.tagName.toLowerCase()), ["sheet-strip", "h2", "sheet-lead", "sheet-list"]);
+    check("calendar: a day with no handwritten page has none", [...aloof.querySelectorAll(".sheet > *")].map((x) => x.className || x.tagName.toLowerCase()), ["sheet-strip", "h2", "sheet-lead", "sheet-list", "day-note"]);
     check("calendar: two photographs hang together at the top, none left alone under the pages", [aloof.querySelectorAll(".sheet-lead img").length, aloof.querySelectorAll(".sheet-photos").length], [2, 0]);
     const bare = Object.keys(data.made).find((d) => data.made[d].every((id) => { const r = data.recipes.find((x) => x.id === id); return !r.photos && r.scans; }));
     await go("#/calendar/" + bare, "calendar");
-    check("calendar: and one with no photographs has none", parts(), ["sheet-strip", "h2", "sheet-list", "sheet-notes"]);
+    check("calendar: and one with no photographs has none", parts(), ["sheet-strip", "h2", "sheet-list", "day-note", "sheet-notes beside-title"]);
+    await go("#/calendar/2026-06-27", "calendar");
+    check("calendar: with none, the pages go up beside the title, and the rest go on under the list",
+      [Math.abs(box($(".pile-after")).top - box($(".sheet h2")).top) < 20, box($(".pile-after")).left > box($(".sheet-list")).right, box($(".pile")).top > box($(".day-note")).bottom, $$(".pile img").length], [true, true, true, 7]);
+    await go("#/calendar/2026-12-05", "calendar");
+    await go("#/calendar/2025-12-21", "calendar");
+    check("calendar: one page stands right under the list, beside the photograph", [$(".sheet-notes").classList.contains("alone"), box($(".sheet-notes")).top < box($(".sheet-lead")).bottom, box($(".sheet-notes img")).right < box($(".sheet-lead")).left], [true, true, true]);
     await go("#/calendar/2026-12-05", "calendar");
     check("calendar: two recipes from one handwritten page show it once", $$(".sheet-notes img").map((i) => i.alt), ["The handwritten page for Horseradish Cream Sauce (Sour) and Horseradish Cream Sauce (Hot)"]);
+    // a note on a day, kept on the device
+    const words = "Snowed in.\nTwo sauces, one winner.", type = (x) => { $("#day-note").value = x; button("Save").click(); };
+    button("Add a note").click();
+    check("note: the box opens empty, ready to type in", [$("#day-note").value, win().document.activeElement.id], ["", "day-note"]);
+    button("Cancel").click();
+    check("note: Cancel leaves nothing", [$(".note-words"), Boolean(button("Add a note"))], [null, true]);
+    button("Add a note").click();
+    type("  " + words + " ");
+    check("note: Save puts the words on the day, line by line, and says where they are kept", [$(".note-words").textContent, text($(".day-note .status"))], [words, "Saved on this device."]);
+    await go("#/calendar/" + TASTES[0], "calendar");
+    check("note: another day has none of it, and a day with no recipes takes one too", [$(".note-words"), Boolean(button("Add a note"))], [null, true]);
+    await reload();
+    await go("#/calendar/2026-12-05", "calendar");
+    check("note: it is there on the next visit", $(".note-words").textContent, words);
+    button("Edit note").click();
+    check("note: Edit starts from what it says", $("#day-note").value, words);
+    type("");
+    check("note: saved empty, it is gone", [$(".note-words"), text($(".day-note .status")), Boolean(button("Add a note"))], [null, "Note removed.", true]);
     await go("#/calendar/" + TASTES[0], "calendar");
     check("taste test: its day says his words, with no page after it", [text($(".cal-taste h3")), text($(".cal-taste p")), $$('#app a[href*="taste"]').length],
       ["I did a taste test this day!", "That\u2019s all I can tell you. It was some top secret shit, but it tasted good as hell.", 0]);
@@ -727,7 +768,7 @@ try {
     check("shopping: joke lines are never offered", text($(".panel")).includes("drummers"), false);
     check("shopping: a tick in the picker does not cross the line out", win().getComputedStyle($(".panel ul.ing input:checked + span")).textDecorationLine, "none");
     check("shopping: the picker takes the place of the ingredient list, so there is one list on the page, not two",
-      [$(".panel").parentElement === $(".recipe .beside .left"), $(".ingredients").hidden && $(".everything").hidden, $$("ul.ing").filter((u) => u.getClientRects().length).length], [true, true, 1]);
+      [$(".panel").parentElement === $(".recipe .beside .left"), $(".ingredients").hidden && $(".need").hidden, $$("ul.ing").filter((u) => u.getClientRects().length).length], [true, true, 1]);
     boxes[0].click();
     check("shopping: unticking counts down", text($(".panel button.primary")), "Add " + (real.length - 1) + " to the shopping list");
     $(".panel button.primary").click();
@@ -736,7 +777,7 @@ try {
     $(".panel button.primary").click();
     check("shopping: adding the same again does not double it", text($(".panel .status")), (real.length - 1) + " were already on the list. See the shopping list");
     button("Close").click();
-    check("shopping: closing the picker brings the folded list back as it was", [$(".panel"), $(".everything").hidden, $(".ingredients").hidden, button("Add to shopping list").getAttribute("aria-expanded")], [null, false, true, "false"]);
+    check("shopping: closing the picker brings the folded list back as it was", [$(".panel"), $(".need").hidden, $(".ingredients").hidden, button("Add to shopping list").getAttribute("aria-expanded")], [null, false, true, "false"]);
     $(".everything button").click();
     button("Add to shopping list").click();
     const during = $(".ingredients").hidden;
@@ -747,11 +788,16 @@ try {
     $(".panel button.primary").click();
     await go("#/shopping", "shopping");
     const wanted = real.slice(1).concat(realIngredients(burgers));
+    // the lines the page should show, in its own order: what both recipes share, then each recipe's own
+    const wantedItems = [[padThai, real.slice(1)], [burgers, realIngredients(burgers)]].flatMap(([r, all]) => all.map((i, n) => ({ key: r.id + n, recipeId: r.id, recipeTitle: r.title, name: i.name, qty: i.qty || "", unit: i.unit || "", got: false })));
+    const lines = rows(wantedItems).sort((a, b) => (b.from.length > 1) - (a.from.length > 1));
     const items = () => $$("ul.shop li");
     const said = () => text($("#app .right > .status"));
-    check("shopping: grouped by recipe, each heading a link back", $$(".shop-group h2 a").map((a) => [text(a), a.getAttribute("href")]),
-      [["Pad Thai, Baby", "#/r/pad-thai-baby"], ["Simple Bangin Burgers", "#/r/simple-bangin-burgers"]]);
-    check("shopping: the things added are on the list", [items().length, text(items()[0].querySelector(".nm")), text(items()[0].querySelector(".amt"))], [wanted.length, "Garlic", "2 cloves"]);
+    check("shopping: what both need first, then grouped by recipe, each heading a link back", [text($(".shop-group h2")), $$(".shop-group h2 a").map((a) => [text(a), a.getAttribute("href")])],
+      ["Combined", [["Pad Thai, Baby", "#/r/pad-thai-baby"], ["Simple Bangin Burgers", "#/r/simple-bangin-burgers"]]]);
+    check("shopping: the things added are on the list", [items().length, text(items()[0].querySelector(".nm")), text(items()[0].querySelector(".amt"))], [lines.length, "Garlic", "4 cloves"]);
+    check("shopping: the same thing from two recipes is one line, with both names under it", [items().filter((li) => text(li.querySelector(".nm")) === "Garlic").length, text(items()[0].querySelector(".from")), lines.length < wanted.length],
+      [1, "Pad Thai, Baby \u00b7 Simple Bangin Burgers", true]);
     check("shopping: Copy list is the main action, the one filled button, and it is a button, not a link",
       [$$("#app .primary").map((b) => [b.tagName, text(b)]), button("Copy list").getAttribute("aria-disabled"), button("Copy list").title], [[["BUTTON", "Copy list"]], null, ""]);
     check("shopping: Copy list comes before the list in the page, and sits to its right in a computer window",
@@ -763,21 +809,22 @@ try {
     Object.defineProperty(win().navigator, "clipboard", { configurable: true, value: { writeText: async (words) => { copied = words; } } });
     button("Copy list").click();
     await settled(() => copied !== null && said());
-    check("shopping: Copy list copies what is left to get, one per line, the same thing from two recipes once with both amounts",
-      [copied, mergedLines(wanted).includes("Garlic (2 cloves + 2 cloves)"), mergedLines(wanted).length < wanted.length], [mergedLines(wanted).join("\n"), true, true]);
+    check("shopping: Copy list copies what is left to get, one per line, the same thing from two recipes once, added up",
+      [copied, mergedLines(wanted).includes("Garlic (4 cloves)"), mergedLines(wanted).length < wanted.length], [mergedLines(wanted).join("\n"), true, true]);
     check("shopping: and says how many, and what to do next, naming no app", said(), "Copied " + mergedLines(wanted).length + ". Paste it wherever you keep your list.");
     items()[1].querySelector("input").click();
-    check("shopping: tick one as got", [items()[1].className, text($(".count"))], ["got", (wanted.length - 1) + " to get, 1 got. Kept on this device."]);
+    check("shopping: tick one as got", [items()[1].className, text($(".count"))], ["got", (lines.length - 1) + " to get, 1 got. Kept on this device."]);
     copied = null;
     button("Copy list").click();
     await settled(() => copied !== null);
-    check("shopping: a ticked thing is not copied", copied, mergedLines(wanted.filter((_, n) => n !== 1)).join("\n"));
+    const untold = mergedLines(wantedItems.filter((x) => !lines[1].keys.includes(x.key))).join("\n");
+    check("shopping: a ticked thing is not copied", copied, untold);
     win().navigator.clipboard.writeText = async () => { throw new Error("refused by the test"); };
     button("Copy list").click();
     await settled(() => $(".copybox"));
     check("shopping: where the browser will not copy, the list is put in a box to copy by hand, and the page says so",
       [$(".copybox") && $(".copybox").value, said(), focused() === $(".copybox")],
-      [mergedLines(wanted.filter((_, n) => n !== 1)).join("\n"), "This browser would not copy. The text is in the box below: select it and copy it.", true]);
+      [untold, "This browser would not copy. The text is in the box below: select it and copy it.", true]);
     // pressed twice before the browser has answered the first press: still one box
     let refusals = 0;
     win().navigator.clipboard.writeText = async () => { refusals += 1; throw new Error("refused by the test"); };
@@ -787,12 +834,12 @@ try {
     check("shopping: Copy list pressed twice where copying is refused leaves one box, not two", [refusals, $$(".copybox").length, focused() === $(".copybox")], [2, 1, true]);
     delete win().navigator.clipboard; // the browser's own again
     button("Clear ticked").click();
-    check("shopping: clear ticked", [items().length, said()], [wanted.length - 1, "Took 1 off the list."]);
+    check("shopping: clear ticked", [items().length, said()], [lines.length - 1, "Took 1 off the list."]);
     type($("#own-item"), "Paper towels");
     $("form.add-own").requestSubmit();
     // its heading is not "Your own": that is what the site calls the recipes he adds
     check("shopping: something of his own, in its own group at the end, under a heading no recipe could have", [items().length, text($$(".shop-group h2").pop()), text(items().pop().querySelector(".nm")), $("#own-item").value],
-      [wanted.length, "Not from a recipe", "Paper towels", ""]);
+      [lines.length, "Not from a recipe", "Paper towels", ""]);
     type($("#own-item"), "🧄");
     $("form.add-own").requestSubmit();
     type($("#own-item"), "🍋");
@@ -803,17 +850,17 @@ try {
     items().pop().querySelector("button.remove").click();
     items()[0].querySelector("button.remove").click();
     check("shopping: remove one, and the keyboard stays in the list, on the thing that moved up", [items().length, said(), focused() === items()[0].querySelector("button.remove")],
-      [wanted.length - 1, "Removed garlic.", true]);
+      [lines.length - 1, "Removed garlic.", true]);
     await reload();
-    check("shopping: kept on the device across a reload", items().length, wanted.length - 1);
+    check("shopping: kept on the device across a reload", items().length, lines.length - 1);
     audit("shopping");
     await go("#/", "home");
-    check("home: the shopping count", doorCounts().Shopping, (wanted.length - 1) + " to get");
+    check("home: the shopping count", doorCounts().Shopping, (lines.length - 1) + " to get");
     await go("#/shopping", "shopping");
     button("Clear all").click();
-    check("shopping: clearing all asks first, inside the page", [text($(".ask-q")), items().length], ["Clear the whole list?", wanted.length - 1]);
+    check("shopping: clearing all asks first, inside the page", [text($(".ask-q")), items().length], ["Clear the whole list?", lines.length - 1]);
     button("Keep it").click();
-    check("shopping: kept", [$(".ask"), items().length], [null, wanted.length - 1]);
+    check("shopping: kept", [$(".ask"), items().length], [null, lines.length - 1]);
     button("Clear all").click();
     button("Yes, clear it").click();
     check("shopping: cleared, and the keyboard is on the add box", [items().length, said(), button("Clear all").closest(".stack").hidden, focused() === $("#own-item")], [0, "The list is empty.", true, true]);
@@ -990,7 +1037,7 @@ try {
     check("draft: no drafts yet, so no list", $(".drafts"), null);
     check("draft: a finished draft is added to his recipes, and the recipe file is still there to take it further",
       [text($(".finish h2")), $$(".finish button.primary").map(text), [...$(".finish .row").querySelectorAll("button")].map(text), text($(".finish")).includes("It goes in the recipes folder.")],
-      ["Add it to your recipes", ["Add to your recipes"], ["Add to your recipes", "Download recipe file", "Copy recipe file"], true]);
+      ["Share with fam", ["Share with fam"], ["Share with fam", "Download recipe file", "Copy recipe file"], true]);
     check("draft: the form says the total time is required", text($("fieldset.time legend")), "Total time, start to finish (every recipe needs one)");
     check("draft: that some browsers clear what is kept is said to everyone, as a fact, with the one thing that always works",
       text($(".lapse")), "Some browsers clear what a site keeps on a device after a week or so without a visit. To keep a draft for good, download its recipe file.");
@@ -1434,7 +1481,7 @@ try {
     const planIds = () => kept("plan", { items: [] }).items.map((x) => x.id);
     const shopNames = () => kept("shopping", []).map((x) => x.name);
     const draftTitles = () => kept("drafts", []).map((d) => d.fields.title);
-    const said = () => text($(".own-said .status"));
+    const said = () => text($(".own-said .status")), arrived = () => text($(".recipe-head .own-word .status"));
     const finishSaid = () => text($(".finish .status"));
     const ownRow = (href) => $$("ul.rows li").find((li) => li.querySelector(".row-link").getAttribute("href") === href) || null;
     const onPage = (hash) => until("the page " + hash, () => app().dataset.page === "recipe" && app().dataset.hash === hash);
@@ -1467,18 +1514,18 @@ try {
       if (win().navigator.storage) win().navigator.storage.persist = () => { persisted += 1; return win().Promise.resolve(true); };
       check("yours: Draft adds a finished draft to his recipes, with one main button, and says what that does",
         [text($(".finish h2")), $$(".finish button.primary").map(text), text($(".finish p")), $("#f-title").value],
-        ["Add it to your recipes", ["Add to your recipes"],
-          "Adding it puts the recipe into the site. It shows in Browse beside the cookbook's recipes, marked Yours, and you can star it, shop for it and plan it. It is kept on this device, and nobody else sees it.",
+        ["Share with fam", ["Share with fam"],
+          "For now, this saves the recipe on this device, and nobody else sees it. To get it to everyone, send Cody the recipe file. Here, it shows in Browse beside the cookbook's recipes, marked Yours, and you can star it, shop for it and plan it.",
           "Test Toast"]);
-      const buttonRow = button("Add to your recipes").closest(".row");
+      const buttonRow = button("Share with fam").closest(".row");
       const airUnder = Math.round($(".finish .lasts").getBoundingClientRect().top - buttonRow.getBoundingClientRect().bottom);
       check("yours: the line under the three buttons has air above it, as the buttons have above them", [airUnder >= 12 && airUnder <= 20, text($(".finish .lasts")).startsWith("The recipe file is the copy that lasts")],
         [true, true]);
-      button("Add to your recipes").click();
+      button("Share with fam").click();
       await onPage("#/r/my--test-toast");
       const toast = mineNow()[0];
       check("yours: added, it opens on its own page, which says so and says where it is kept",
-        [win().location.hash, text($("h1")), said(), text($(".recipe-head .meta .yours")), text($(".own-line"))],
+        [win().location.hash, text($("h1")), arrived(), text($(".recipe-head .meta .yours")), text($(".own-line"))],
         ["#/r/my--test-toast", "Test Toast", "Added to your recipes. It is in Browse now, marked Yours.", "Yours",
           "This recipe is yours, not part of the cookbook. It is kept on this device, and a browser can clear what a site keeps, so the recipe file is the copy that lasts."]);
       check("yours: it is kept as a recipe file at an address of its own, and the draft it came from is gone",
@@ -1549,7 +1596,7 @@ try {
       button("Save changes").click();
       await onPage("#/r/my--test-toast");
       check("yours: saved, the page shows the change and says which version it is now; the star stays and the draft goes",
-        [said(), $$("ol.steps li").map(text), mineIds(), mineNow()[0].version, mineNow()[0].created === toast.created, starsNow().includes("my--test-toast"),
+        [arrived(), $$("ol.steps li").map(text), mineIds(), mineNow()[0].version, mineNow()[0].created === toast.created, starsNow().includes("my--test-toast"),
           kept("drafts", []).some((d) => d.origin && d.origin.id === "my--test-toast")],
         ["Saved your changes. This is version 2.", ["Toast the bread.", "Butter it well."], ["my--test-toast"], 2, true, true, false]);
 
@@ -1575,14 +1622,14 @@ try {
         ["Test Toast was changed again on this device while the question was open. Save this draft over that change too?", "Don't save", 4, "3 people", "draft"]);
       button("Yes, save over it").click();
       await onPage("#/r/my--test-toast");
-      check("yours: saved over it, it is the version after the one kept now, never a number already used", [said(), mineNow()[0].version, mineNow()[0].notes, "yield" in mineNow()[0]],
+      check("yours: saved over it, it is the version after the one kept now, never a number already used", [arrived(), mineNow()[0].version, mineNow()[0].notes, "yield" in mineNow()[0]],
         ["Saved your changes. This is version 5.", 5, ["Eat it hot."], false]);
 
       // the same title again: never over the one he has
       const twoHash = await newDraft("Test Toast");
       check("yours: a new draft with the title of one of his says it is kept beside it, not over it", text($(".finish p.warn")),
         "You already have a recipe called Test Toast. Added, this one is kept beside it, not over it. Change the title to tell them apart.");
-      button("Add to your recipes").click();
+      button("Share with fam").click();
       await onPage("#/r/my--test-toast-2");
       check("yours: added at an address of its own; the browser is asked once to keep what the site saves",
         [mineIds(), win().navigator.storage ? persisted : 1, twoHash !== win().location.hash], [["my--test-toast-2", "my--test-toast"], 1, true]);
@@ -1590,8 +1637,8 @@ try {
       await until("his recipe as a draft", () => app().dataset.page === "draft" && $("#f-title"));
       $("#f-separate").click();
       await until("the separate copy's own address", () => /^#\/draft\/[a-z0-9]+$/.test(win().location.hash));
-      check("yours: marked as a separate recipe, it is added, not saved over", [text($(".finish h2")), $$(".finish button.primary").map(text)], ["Add it to your recipes", ["Add to your recipes"]]);
-      button("Add to your recipes").click();
+      check("yours: marked as a separate recipe, it is added, not saved over", [text($(".finish h2")), $$(".finish button.primary").map(text)], ["Share with fam", ["Share with fam"]]);
+      button("Share with fam").click();
       check("yours: one that reads word for word like one of his is not added, with a link to it",
         [finishSaid(), $(".finish .status a").getAttribute("href"), mineIds().length, app().dataset.page],
         ["Not added. You already have this recipe, word for word: Test Toast.", "#/r/my--test-toast-2", 2, "draft"]);
@@ -1606,8 +1653,8 @@ try {
       check("yours: Delete asks first, inside the page, with the keyboard on Keep it",
         [text($(".own-said .ask-q")), text(focused())],
         ["Delete Test Toast from this device? It comes off Saved and out of the meal plan. Things from it on the shopping list stay. Without its recipe file it is gone for good.", "Keep it"]);
-      const asked = $(".own-said .ask").getBoundingClientRect(), things = $(".actions").getBoundingClientRect(), links = $(".row.minor").getBoundingClientRect();
-      check("yours: in a wide window the question opens in the column of the links, right under them, and the title's column keeps its width",
+      const asked = $(".own-said .ask").getBoundingClientRect(), things = $(".recipe-end").getBoundingClientRect(), links = $(".row.minor").getBoundingClientRect();
+      check("yours: in a wide window the question opens right under the links, and the title keeps its width",
         [win().innerWidth >= 1200, asked.left >= things.left - 1, asked.right <= things.right + 1, asked.top >= links.bottom - 1 && asked.top - links.bottom < 40,
           Math.abs($(".recipe-head").getBoundingClientRect().width - headWide) < 1],
         [true, true, true, true, true]);
@@ -1637,7 +1684,7 @@ try {
       check("yours: Download recipe file hands over a file the cookbook can take as it is",
         [said(), dlName, dl.id, ["own", "_words", "pdf", "base"].filter((k) => k in dl), dl.title, dlWords.endsWith("}\n")],
         ["Downloaded test-toast-2.json. Look in Downloads.", "test-toast-2.json", "test-toast-2", [], "Test Toast", true]);
-      check("yours: in a wide window what it says opens under the links too", $(".own-said .status").getBoundingClientRect().left >= $(".actions").getBoundingClientRect().left - 1, true);
+      { const word = $(".own-said .status").getBoundingClientRect(), links = $(".row.minor").getBoundingClientRect(); check("yours: in a wide window what it says opens under the links too", [word.left >= links.left - 1, word.top >= links.bottom - 1 && word.top - links.bottom < 40], [true, true]); }
       let copied = null;
       win().navigator.clipboard.writeText = async (t) => { copied = t; };
       button("Copy recipe file").click();
@@ -1746,7 +1793,7 @@ try {
         $("#f-separate").click();
         await until("the separate copy's own address", () => /^#\/draft\/[a-z0-9]+$/.test(win().location.hash));
         const idsNow = mineIds();
-        button("Add to your recipes").click();
+        button("Share with fam").click();
         check("yours: a separate copy, word for word, of a cookbook recipe whose address is not its title's slug is not added, with a link to it",
           [finishSaid(), hrefOf(".finish .status a"), mineIds(), app().dataset.page],
           ["Not added. This reads word for word like " + unslugged.title + " in the cookbook. Change something first.", "#/r/" + unslugged.id, idsNow, "draft"]);
@@ -1766,14 +1813,14 @@ try {
       check("yours: a copy of a cookbook recipe says it is kept beside the cookbook's, and with no version of his own yet there is nothing to warn about",
         [text($(".note p")), text($("label[for=f-separate]")), text($(".finish h2")), $(".finish p.warn").hidden],
         ["This is a copy of " + padThai.title + " from the cookbook. Added to your recipes, it is your version, kept on this device beside the cookbook's. Tick the box if it has become a different recipe.",
-          "Make this a separate recipe", "Add it to your recipes", true]);
-      button("Add to your recipes").click();
+          "Make this a separate recipe", "Share with fam", true]);
+      button("Share with fam").click();
       check("yours: unchanged, there is nothing to add", finishSaid(), "Nothing is changed, so there is nothing to add. The cookbook already has this recipe.");
       $("#f-separate").click();
       await until("the separate copy's own address", () => /^#\/draft\/[a-z0-9]+$/.test(win().location.hash));
       check("yours: marked separate with the cookbook's title, it says it would be kept beside it", text($(".finish p.warn")),
         "The cookbook has a recipe called " + padThai.title + ". Added, this one is kept beside it as your version. Change the title to make it a recipe of its own.");
-      button("Add to your recipes").click();
+      button("Share with fam").click();
       check("yours: a word-for-word copy of a cookbook recipe is not added, with a link to it",
         [finishSaid(), $(".finish .status a").getAttribute("href"), mineIds().includes("my--pad-thai-baby")],
         ["Not added. This reads word for word like " + padThai.title + " in the cookbook. Change something first.", "#/r/pad-thai-baby", false]);
@@ -1782,10 +1829,10 @@ try {
       await until("the copy's own address", () => /^#\/draft\/[a-z0-9]+$/.test(win().location.hash));
       check("yours: a changed copy's file still goes into the cookbook in place of the recipe", text($("details.help p")),
         "This is " + padThai.id + ".json, version " + (padThai.version + 1) + ". It is a changed copy of " + padThai.title + ". If it goes into the cookbook, it replaces " + padThai.title + " there.");
-      button("Add to your recipes").click();
+      button("Share with fam").click();
       await onPage("#/r/my--pad-thai-baby");
       check("yours: a changed copy is kept beside the cookbook's as his version, and its page links to the cookbook's",
-        [said(), $$(".own-line").map(text)[1], $$(".own-line a").map((a) => a.getAttribute("href")), mineNow()[0].base, mineNow()[0].version, text($("h1"))],
+        [arrived(), $$(".own-line").map(text)[1], $$(".own-line a").map((a) => a.getAttribute("href")), mineNow()[0].base, mineNow()[0].version, text($("h1"))],
         ["Added to your recipes. It is in Browse now, marked Yours.", "It is your version of " + padThai.title + ", which is in the cookbook.", ["#/r/pad-thai-baby"], padThai.id,
           padThai.version + 1, padThai.title]);
       await go("#/r/pad-thai-baby", "recipe");
@@ -1828,7 +1875,7 @@ try {
       proto.setItem = function () { throw new (win().DOMException)("no room", "QuotaExceededError"); };
       const mineWas = localStorage.getItem("grub.mine");
       try {
-        button("Add to your recipes").click();
+        button("Share with fam").click();
         check("yours: with no room left for it nothing changes, and the draft stays",
           [finishSaid(), localStorage.getItem("grub.mine") === mineWas, app().dataset.page, draftTitles().includes("Full Toast")],
           ["Not added. There is no room left for it on this device. The draft is still here. Download the recipe file to keep it, or delete a recipe or a draft you no longer need and try again.", true, "draft", true]);
@@ -1858,7 +1905,7 @@ try {
       }
       check("yours: a newer format is never read; every page says to reload, and Prep keeps his planned recipes in the plan though it cannot show them",
         newerSaid, [["home", newer, 0], ["browse", newer, 0], ["recipe", newer, 0], ["prep", newer, 0], [[padThai.id], [padThai.id, "my--planned-toast"]], ["draft", newer, 0]]);
-      button("Add to your recipes").click();
+      button("Share with fam").click();
       check("yours: and nothing is written over it", [finishSaid(), localStorage.getItem("grub.mine")],
         ["Not added. A newer version of this site has been used in this browser. Reload the page and try again. The draft is still here.", JSON.stringify({ v: 2, data: { later: true } })]);
       store("mine", [{ ...dl, id: "my--planned-toast", title: "Planned Toast" }]);
@@ -1868,7 +1915,7 @@ try {
 
       // 200 is the most a device keeps
       store("mine", Array.from({ length: 200 }, (_, n) => ({ ...dl, id: "my--cap-" + n, title: "Cap " + n })));
-      button("Add to your recipes").click();
+      button("Share with fam").click();
       check("yours: no more than 200 on one device", [finishSaid(), mineNow().length],
         ["Not added. This device already holds 200 of your recipes, the most the site keeps. Delete one you no longer need, or download this one's recipe file.", 200]);
 
@@ -1878,7 +1925,7 @@ try {
       check("yours: a damaged entry is left out and the rest still show", $$("ul.rows .yours").map((m) => text(m.closest("li").querySelector(".t"))), ["Whole"]);
       localStorage.setItem("grub.mine", "not a stored value");
       await go(fullHash, "draft");
-      button("Add to your recipes").click();
+      button("Share with fam").click();
       await onPage("#/r/my--full-toast");
       check("yours: a stored value that is not his recipes at all is replaced by the next one added", mineIds(), ["my--full-toast"]);
     } finally {
@@ -1985,7 +2032,7 @@ try {
       type($("#f-ingredients"), "1 slice bread");
       type($("#f-steps"), "Toast it.");
       check("not kept: Draft does not say an added recipe is kept", text($(".finish p")).endsWith(NOT_KEPT), true);
-      button("Add to your recipes").click();
+      button("Share with fam").click();
       check("not kept: added for the visit only, said plainly, with a link to it, and the draft stays",
         [text($(".finish .status")), $(".finish .status a").getAttribute("href"), app().dataset.page, $("#f-title").value],
         ["This browser is not letting the site save anything, so the recipe is in the site only until the page is closed or reloaded. The draft is still here. Download the recipe file to keep it. See the recipe",
@@ -2028,7 +2075,8 @@ try {
     button("Add to shopping list").click();
     $(".panel button.primary").click();
     button("Close").click();
-    check("phone: a recipe's four buttons sit in one row", [$$(".actions .row.main button").length, new Set($$(".actions .row.main button").map((b) => Math.round(b.getBoundingClientRect().top))).size, $(".actions .row.main").scrollWidth <= $(".actions .row.main").clientWidth], [4, 1, true]);
+    { const list = $(".to-shop").getBoundingClientRect(), row = $(".actions .row.main").getBoundingClientRect(); check("phone: the way onto the shopping list is right over the steps, as wide as the page", [Math.round(list.width) === Math.round(row.width), list.height >= 43.5, list.bottom < $(".method").getBoundingClientRect().top], [true, true, true]); }
+    check("phone: a recipe's three buttons sit in one row", [$$(".actions .row.main button").length, new Set($$(".actions .row.main button").map((b) => Math.round(b.getBoundingClientRect().top))).size, $(".actions .row.main").scrollWidth <= $(".actions .row.main").clientWidth], [3, 1, true]);
     button("Plan a meal").click();
     await until("the prep page", () => app().dataset.page === "prep");
     await go("#/shopping", "shopping");
@@ -2114,42 +2162,26 @@ try {
       ["fixed", 844, 390, ["Draft", "Shopping", "Prep", "Cookin'", "Saved", "Browse"]]);
   });
 
-  await flow("the original note at the foot of a recipe", async () => {
-    wipe();
-    const r = data.recipes.find((x) => (x.scans || []).length > 1 && x.id !== "spicy-tuna-crispy-rice");
-    await open("#/r/" + r.id);
-    const pics = () => $$(".original-pages img");
-    const all = $$(".recipe > *");
-    check("original note: a button at the very foot of the recipe, closed, with no picture asked for", [all[all.length - 1].className, button("See the original note").getAttribute("aria-expanded"), pics().length], ["original", "false", 0]);
-    button("See the original note").click();
-    await until("the scans", () => pics().length === r.scans.length && pics().every((i) => i.complete && i.naturalWidth > 0), 8000);
-    check("original note: opens every page in order, each at its real shape", [pics().map((i) => i.getAttribute("src")), pics().every((i) => i.naturalWidth === 1100 && i.naturalHeight === 1525), pics()[1].alt],
-      [r.scans, true, "The handwritten recipe for " + r.title + ", page 2 of " + r.scans.length]);
-    check("original note: the pages fit the screen", app().scrollWidth <= app().clientWidth, true);
-    audit("original note open");
-    button("Close the original note").click();
-    check("original note: the same button puts it away", [pics().length, styleOf($(".original-pages")).display, button("See the original note").getAttribute("aria-expanded")], [0, "none", "false"]);
-    const none = data.recipes.find((x) => !x.scans);
-    await go("#/r/" + none.id, "recipe");
-    check("original note: a recipe with no scan has no button", $(".original"), null);
-  });
-
-  await flow("the handwritten page at the foot of a recipe", async () => {
+  await flow("the handwritten page of a recipe", async () => {
     wipe();
     const r = data.recipes.find((x) => x.id === "spicy-tuna-crispy-rice");
     await open("#/r/" + r.id);
     const pics = () => $$(".hand img");
     check("handwritten page: every one, in order, each saying what it is", [pics().map((i) => i.getAttribute("src")), pics()[1].alt], [r.scans, "The handwritten recipe for " + r.title + ", page 2 of " + r.scans.length]);
     pics().forEach((i) => { i.loading = "eager"; });
-    await until("the scans", () => pics().every((i) => i.complete && i.naturalWidth > 0), 8000);
-    check("handwritten page: down to its last line of writing, with none of it squeezed", pics().map((i) => {
+    await until("the pages", () => pics().every((i) => i.complete && i.naturalWidth > 0), 8000);
+    const shape = () => pics().map((i) => {
       const { width, height } = i.getBoundingClientRect(), end = data.ends[i.getAttribute("src")] || 1;
       return [i.naturalWidth, i.naturalHeight, Math.abs(height / width - (1525 * end) / 1100) < 0.02];
-    }), r.scans.map(() => [1100, 1525, true]));
-    check("handwritten page: on the recipe's own color, and it fits the screen", [$(".hand").dataset.tone, app().scrollWidth <= app().clientWidth], [$(".recipe-top").dataset.tone, true]);
+    });
+    check("handwritten page: down to its last line of writing, with none of it squeezed", shape(), r.scans.map(() => [1100, 1525, true]));
+    check("handwritten page: on the recipe's own color, and it fits the screen", [$$(".hand").map((x) => x.dataset.tone), app().scrollWidth <= app().clientWidth], [r.scans.map(() => $(".recipe-head").dataset.tone), true]);
     audit("handwritten page");
     pics().forEach((i) => i.dispatchEvent(new (win().Event)("error")));
     check("handwritten page: with none that load, nothing is left of it", $(".hand"), null);
+    const none = data.recipes.find((x) => !x.scans);
+    await go("#/r/" + none.id, "recipe");
+    check("handwritten page: a recipe with no page leaves no room for one", $(".hand"), null);
   });
 
   await flow("note card, suggestions, the journal and admin", async () => {
@@ -2169,7 +2201,7 @@ try {
 
     button("Suggest a change").click();
     const mail = () => decodeURIComponent($(".suggest-panel a.button").getAttribute("href"));
-    check("suggest: starts from the recipe's title, in an email to Cody", [$("#s-text").value, mail().startsWith("mailto:cody@pantsonmyhead.com?subject=Whole Fam Eats suggestion: " + r.title + ", title")], [r.title, true]);
+    check("suggest: starts from the recipe's title, in an email to food@", [$("#s-text").value, mail().startsWith("mailto:food@pantsonmyhead.com?subject=Whole Fam Eats suggestion: " + r.title + ", title")], [r.title, true]);
     pick($("#s-part"), "Steps");
     check("suggest: the steps, numbered, when Steps is picked", $("#s-text").value.startsWith("1. "), true);
     type($("#s-text"), "1. Less garlic.");

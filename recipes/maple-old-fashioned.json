@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "maple-old-fashioned",
-  "version": 1,
+  "version": 2,
   "created": "2026-12-25T21:07:00Z",
-  "updated": "2026-12-25T21:07:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Maple Old Fashioned",
   "section": "Drinks",
   "total_minutes": 5,
@@ -50,7 +50,7 @@
     {
       "section": "",
       "items": [
-        "Stir everything with ice",
+        "Stir everything with ice until cold",
         "Strain over a big rock"
       ]
     }

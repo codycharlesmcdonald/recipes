@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "hot-italian-mushroom-rigatoni",
-  "version": 2,
+  "version": 4,
   "created": "2026-12-25T21:07:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Hot Italian Mushroom Rigatoni",
   "section": "Noods & Rice",
   "total_minutes": 45,
@@ -28,7 +28,7 @@
         {
           "qty": "",
           "unit": "",
-          "name": "EVOO",
+          "name": "extra virgin olive oil",
           "note": ""
         },
         {
@@ -84,7 +84,7 @@
         "When they’re translucent, add the shallot and sauté until lightly browned",
         "Add the sausage and cook until browned",
         "Pour in the cream, tomato paste and red wine",
-        "Boil the rigatoni",
+        "Boil the rigatoni until it’s tender with a little bite left",
         "Add the parmesan to the sauce and spoon in some pasta water",
         "Stir until smooth and it coats a spoon",
         "Serve over the rigatoni"

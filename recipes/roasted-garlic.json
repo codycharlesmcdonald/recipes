@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "roasted-garlic",
-  "version": 1,
+  "version": 2,
   "created": "2026-11-23T02:00:00Z",
-  "updated": "2026-11-23T02:00:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Roasted Garlic",
   "section": "Staples",
   "total_minutes": 40,
@@ -47,7 +47,7 @@
         "Remove stem from garlic, leaving root",
         "Place root-down in sheet of foil, wrap",
         "Top with salt and pepper, carefully drizzle in shallot oil",
-        "Bake 30 min at 350"
+        "Bake 30 min at 350, until the cloves are soft when you press them"
       ]
     }
   ],

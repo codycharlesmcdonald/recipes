@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "grilled-cheese",
-  "version": 2,
+  "version": 3,
   "created": "2026-11-22T22:40:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Grilled Cheese",
   "section": "Sammies & Burgs",
   "source": "Cody",
@@ -82,7 +82,7 @@
         "Rub one side of sliced focaccia with salt and parmesan and lay face down",
         "Top with cheese and ribs",
         "Same treatment to the other slice and set it on top.",
-        "Flip and dance, and don’t spill it everywhere."
+        "Flip and dance, and don’t spill it everywhere. It’s done when both sides are golden and the cheese has melted."
       ]
     }
   ],

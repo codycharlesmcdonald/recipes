@@ -29,6 +29,20 @@ h1 { font: 400 calc(58 * var(--u))/calc(56 * var(--u)) Capra, Georgia, serif; le
 .share-said { width: 100%; text-align: right; background: var(--paper); }
 .share-said p:not(:empty) { padding: 4px 10px; }
 .share-said textarea { width: 100%; font: inherit; }
+/* a note on the day (js/daynote.js) */
+.day-note { padding: 0 18px 18px; max-width: 38rem; }
+.note-words { margin: 0 0 10px; font: 400 24px/1.35 "Patrick Hand", Noteworthy, "Bradley Hand", "Segoe Print", cursive; white-space: pre-line; }
+.day-note button { min-height: 46px; padding: 0 18px; border: 1.6px solid; border-radius: 999px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.day-note button:hover { background: rgba(29, 21, 18, .1); }
+.day-note .note-open { display: inline-flex; align-items: center; gap: 9px; }
+.day-note svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.day-note label { display: block; margin: 0 0 6px; }
+.day-note textarea { display: block; width: 100%; min-height: 132px; margin: 0 0 12px; padding: 10px 14px; border: 1.6px solid; border-radius: 12px; background: #fffaf0; color: inherit; font: 400 24px/1.35 "Patrick Hand", Noteworthy, "Bradley Hand", "Segoe Print", cursive; resize: vertical; }
+.day-note textarea::placeholder { color: #6b5c52; opacity: 1; }
+.day-note .row { display: flex; gap: 10px; }
+.day-note button.primary { background: var(--ink); color: #fff8f3; }
+.day-note button:focus-visible, .day-note textarea:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.day-note .status:not(:empty) { padding-top: 8px; }
 /* the handwritten pages, then the photographs */
 .hand { padding: calc(16 * var(--u)) 0 0 calc(4 * var(--u)); }
 .menu { width: calc(352 * var(--u)); }
@@ -60,6 +74,7 @@ footer a:focus-visible { outline-color: #fff; outline-offset: -6px; }
   .keep { top: 24px; right: 18px; }
   .plate { width: 720px; left: auto; right: -66px; top: 160px; }
   ul { grid-column: 1 / -1; columns: 2; column-gap: 40px; padding-top: 10px; } li { break-inside: avoid; }
+  #note { grid-column: 1 / -1; }
   .hand { padding: 26px 0 40px 12px; } .menu { width: 100%; } .list { width: 330px; margin: 10px 0 0 110px; }
   .photos { height: 1060px; }
   .butter { width: 470px; left: 0; top: 40px; } .stove { width: 460px; right: -44px; top: 510px; } .roast { width: 300px; left: -6px; top: 740px; }

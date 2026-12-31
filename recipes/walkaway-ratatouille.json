@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "walkaway-ratatouille",
-  "version": 2,
+  "version": 5,
   "created": "2026-12-25T19:30:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-29T07:16:00Z",
   "title": "Walkaway Ratatouille",
   "section": "Veggies & Sides",
   "source": "Annie Petito",
@@ -25,7 +25,7 @@
         {
           "qty": "1/3",
           "unit": "cup",
-          "name": "EVOO",
+          "name": "extra virgin olive oil",
           "note": ""
         },
         {
@@ -115,7 +115,7 @@
         {
           "qty": "1",
           "unit": "tablespoon",
-          "name": "EVOO",
+          "name": "extra virgin olive oil",
           "note": "to finish"
         }
       ]
@@ -127,11 +127,11 @@
       "items": [
         "Set the oven rack to the middle and preheat to 400°",
         "Heat the 1/3 cup EVOO in a Dutch oven to a shimmer. Add the onions, garlic, salt and pepper, and cook till the onions are translucent",
-        "Add the herbes de Provence, pepper flakes and bay leaf, and cook, stirring, for 1 minute",
+        "Add the herbes de Provence, pepper flakes and bay leaf, and cook, stirring, for 1 minute, until fragrant",
         "Stir in the eggplant and tomatoes, and sprinkle with 1/2 teaspoon salt and 1/4 teaspoon pepper",
         "Cook uncovered in the oven 40 to 45 minutes, until the veggies are brown",
         "Pull and mash until silky",
-        "Stir in the zucchini, bell peppers, salt and pepper, and return to the oven. Cook uncovered 20 to 25 minutes",
+        "Stir in the zucchini, bell peppers, salt and pepper, and return to the oven. Cook uncovered 20 to 25 minutes, until the zucchini starts to soften",
         "Pull, cover, and wait until the zucchini is pierceable, 10 to 15 minutes",
         "Scrape down the fond and stir",
         "Stir in half the basil, the parsley and the vinegar, and salt to taste",

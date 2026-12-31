@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "spicy-tuna-crispy-rice",
-  "version": 2,
+  "version": 3,
   "created": "2026-11-23T02:00:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Spicy Tuna Crispy Rice",
   "section": "Bites",
   "total_minutes": 3000,
@@ -198,7 +198,7 @@
       "section": "Day 3: crispy rice",
       "items": [
         "Divide rice into 1/2-inch by 2-inch small blocks",
-        "Heat 1/2 inch fry oil in deep carbon steel pan",
+        "Heat 1/2 inch fry oil in deep carbon steel pan, until a grain of rice sizzles right away",
         "Using long tweezers, place rice blocks in 30 sec intervals to avoid boiling pan",
         "Turn and remove when golden brown all over"
       ]

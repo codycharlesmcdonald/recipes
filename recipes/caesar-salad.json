@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "caesar-salad",
-  "version": 2,
+  "version": 4,
   "created": "2026-12-25T19:30:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Caesar Salad",
   "section": "Soups & Salads",
   "total_minutes": 40,
@@ -29,7 +29,7 @@
         {
           "qty": "2",
           "unit": "tablespoons",
-          "name": "EVOO",
+          "name": "extra virgin olive oil",
           "note": ""
         },
         {
@@ -93,7 +93,7 @@
         {
           "qty": "",
           "unit": "",
-          "name": "EVOO",
+          "name": "extra virgin olive oil",
           "note": "have a bottle ready"
         },
         {
@@ -110,9 +110,9 @@
       "section": "",
       "items": [
         "Dice the bread small and toss with the EVOO and Maldon salt",
-        "Bake at 350° for 15 minutes",
+        "Bake at 350° for 15 minutes, until golden and crunchy",
         "Chop and rinse the romaine",
-        "Plane the garlic right into a mortar, add the anchovies, top with the salt, and mash",
+        "Plane the garlic right into a mortar, add the anchovies, top with the salt, and mash to a paste",
         "In a mixing bowl, whisk the yolk, dijon and lemon juice until a little foamy",
         "While mixing, drop the EVOO into the dressing until emulsified. Don’t break the sauce",
         "Mix in the parm and the anchovy mixture"

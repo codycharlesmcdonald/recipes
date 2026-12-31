@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "mayo",
-  "version": 3,
+  "version": 4,
   "created": "2026-12-25T19:30:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Mayo",
   "section": "Sauce",
   "total_minutes": 10,
@@ -63,7 +63,7 @@
       "section": "",
       "items": [
         "In a 1 pint mise cup, use an immersion blender to mix everything but the oil",
-        "Starting drop by drop, pour in the oil and blend"
+        "Starting drop by drop, pour in the oil and blend until thick"
       ]
     }
   ]

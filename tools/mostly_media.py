@@ -53,7 +53,8 @@ def posts(raw):
     out = []
     for it in chan.findall("item"):
         link = (it.findtext("link") or "").strip()
-        title = (it.findtext("title") or "").strip()
+        # Substack escapes some posts' words twice, so the feed hands over "We&#8217;ll" for "We’ll"
+        title = html.unescape(it.findtext("title") or "").strip()
         if not link.startswith(HOME + "/p/") or not title:
             continue
         when = parsedate_to_datetime(it.findtext("pubDate"))
@@ -62,12 +63,12 @@ def posts(raw):
         out.append({
             "img": img if img.startswith("https://substackcdn.com/") else "",
             "title": title,
-            "sub": (it.findtext("description") or "").strip(),
+            "sub": html.unescape(it.findtext("description") or "").strip(),
             "link": link,
             "date": when,
         })
     out.sort(key=lambda p: p["date"], reverse=True)
-    return (chan.findtext("description") or "").strip(), out
+    return html.unescape(chan.findtext("description") or "").strip(), out
 
 
 def page(desc, items):
@@ -96,7 +97,7 @@ def home_block(items):
         img = (f'        <img src="{e(p["img"])}" alt="" loading="lazy" referrerpolicy="no-referrer">\n' if p["img"] else "")
         rows.append(
             '      <li>\n'
-            f'        <a href="{e(p["link"])}">\n'
+            f'        <a href="{e(p["link"])}"{"" if img else ' class="no-pic"'}>\n'
             + img
             + '        <span class="post">\n'
             f'          <time datetime="{d.date().isoformat()}">{d.strftime("%B")} {d.day}, {d.year}</time>\n'

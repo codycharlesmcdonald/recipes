@@ -85,8 +85,18 @@
     <p class="hero"><span id="count">0</span> <span id="count-note"></span></p>
     <div id="meter" class="meter" aria-hidden="true" hidden></div>
     <p id="meter-note" class="note" hidden></p>
+    <p id="credit-note" class="note" hidden></p>
     <p id="since" class="note"></p>
     <button id="log" class="primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span id="log-label">Log one</span></button>
+    <button id="credit-toggle" class="tinted wide" type="button" aria-expanded="false" aria-controls="credit" hidden><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span id="credit-toggle-label">Log miles</span></button>
+    <form id="credit" class="missed credit-form" novalidate hidden>
+      <label for="credit-n" id="credit-n-label">Miles</label>
+      <input id="credit-n" type="number" inputmode="decimal" min="0.01" max="9999" step="any" required>
+      <label for="credit-at">When</label>
+      <input id="credit-at" type="datetime-local" required>
+      <button type="submit" class="solid"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Add</button>
+      <p id="credit-error" class="error" hidden></p>
+    </form>
     <button id="missed-toggle" class="link" type="button" aria-expanded="false" aria-controls="missed"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Add one I missed</button>
     <form id="missed" class="missed" novalidate hidden>
       <label for="missed-at">When</label>
@@ -154,6 +164,34 @@
       <div class="buttons">
         <button type="submit" class="solid"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Save plan</button>
         <button id="plan-cancel" type="button" class="link">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="offset" aria-labelledby="offset-h">
+    <h2 id="offset-h">Offset</h2>
+    <p id="offset-summary"></p>
+    <p class="note offset-note">It counts toward your daily limit only. Your real count stays, the charts show what came off as a dashed top, and nothing carries over to the next day.</p>
+    <div id="offset-actions" class="buttons">
+      <button id="offset-edit" type="button" class="tinted"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg><span id="offset-edit-label">Set an offset</span></button>
+      <button id="offset-end" type="button" class="link danger-text" hidden><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Turn off</button>
+    </div>
+    <form id="offset-form" class="plan-form" novalidate hidden>
+      <div class="field">
+        <input id="offset-per" type="number" inputmode="decimal" min="0.01" max="9999" step="any" aria-label="How many it takes" required>
+        <input id="offset-what" type="text" placeholder="miles" maxlength="24" autocomplete="off" autocapitalize="none" aria-label="The good thing you do">
+        <span id="offset-unit"></span>
+      </div>
+      <div class="picks" aria-label="Ideas">
+        <button type="button">miles</button>
+        <button type="button">workouts</button>
+        <button type="button">push-ups</button>
+        <button type="button">walks</button>
+      </div>
+      <p id="offset-error" class="error" hidden></p>
+      <div class="buttons">
+        <button type="submit" class="solid"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Save offset</button>
+        <button id="offset-cancel" type="button" class="link">Cancel</button>
       </div>
     </form>
   </section>

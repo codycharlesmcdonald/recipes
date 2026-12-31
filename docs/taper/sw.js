@@ -1,6 +1,6 @@
 /* Keeps Taper working offline: every file comes from the network when there is one and from the cache when
    there isn't. */
-const CACHE = "taper-v6";
+const CACHE = "taper-v8";
 const FILES = [
   "./",
   "index.html",

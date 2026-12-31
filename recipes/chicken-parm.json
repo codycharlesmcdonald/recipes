@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "chicken-parm",
-  "version": 2,
+  "version": 4,
   "created": "2026-12-25T19:30:00Z",
-  "updated": "2026-12-27T07:43:00Z",
+  "updated": "2026-12-28T17:54:00Z",
   "title": "Chicken Parm",
   "section": "Proteins",
   "total_minutes": 60,
@@ -40,7 +40,7 @@
         {
           "qty": "",
           "unit": "",
-          "name": "EVOO",
+          "name": "extra virgin olive oil",
           "note": ""
         }
       ]
@@ -77,12 +77,12 @@
         "Crack the egg into a mixing bowl and whisk with a fork",
         "Lay foil over a baking sheet and cover it with the crumbs",
         "Dredge the bird through the egg, then the crumbs, and pass it to a second baking sheet",
-        "Refrigerate 20 minutes",
-        "Sear the bird on each side in a skillet and set it on a drying rack. This keeps the bottom crispy",
+        "Refrigerate 20 minutes, until the crumbs stick and don’t rub off",
+        "Sear the bird on each side in a skillet until the crumbs are golden, and set it on a drying rack. This keeps the bottom crispy",
         "Pour the pomodoro into the skillet and simmer on medium for 2 minutes",
         "Correct the sauce to taste",
         "Spoon the sauce conservatively onto the chicken, and top with parm and mozzarella",
-        "Broil the chicken on the rack until the mozz gets browned but before the crumbs get burnt. The last 90 seconds require all your attention",
+        "Broil the chicken on the rack until the mozz gets browned but before the crumbs get burnt. The chicken should have no pink left in the middle. The last 90 seconds require all your attention",
         "Scoop ’n plate"
       ]
     }

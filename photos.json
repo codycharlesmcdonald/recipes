@@ -177,6 +177,14 @@
       "alt": "Brooke giving the camera the finger in the kitchen, with the soup crocks on the counter behind her",
       "size": [720, 922],
       "dish": false
+    },
+    "chicken-and-dumplings": {
+      "alt": "A bowl of chicken and dumplings with peas, carrots, parsley and a drizzle of hot sauce, on a bamboo mat",
+      "size": [768, 840]
+    },
+    "chicken-and-dumplings-simmering": {
+      "alt": "Browned chicken thighs simmering with thyme in a creamy broth, in a Dutch oven",
+      "size": [768, 1024]
     }
   },
   "recipes": {
@@ -197,12 +205,8 @@
     "hot-italian-mushroom-rigatoni": ["homemade-rigatoni"],
     "turkish-eggs": ["turkish-eggs-in-a-bowl", "turkish-eggs"],
     "french-onion-soup": ["french-onion-soup"],
-    "mapo-tofu": ["mapo-tofu"]
-  },
-  "steps": {
-    "spicy-tuna-crispy-rice": {"rice-in-the-tray": "flatten with equal size baking sheet"},
-    "mashed-potatoes": {"mash-in-the-mixer": "Mix in cream and potatoes"},
-    "chimichurri": {"chimichurri": "in a bowl"}
+    "mapo-tofu": ["mapo-tofu"],
+    "chicken-and-dumplings": ["chicken-and-dumplings", "chicken-and-dumplings-simmering"]
   },
   "chapters": {
     "Noods & Rice": ["pasta-drying-on-a-chair", "ravioli-being-filled", "rigatoni-off-the-kitchenaid", "fresh-pasta-and-olive-oil", "hanging-the-pasta"],
