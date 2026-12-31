@@ -728,6 +728,7 @@ button.to-shop { flex: none; background: var(--tone); border-color: transparent;
   .recipe-head.bleed { clip-path: inset(0 -100vmax); } /* no line of the page between the title and its photograph */
   .recipe-head .kicker { margin-bottom: 16px; min-height: 40px; padding-right: 92px; }
   .recipe-head .kicker .tape { height: 40px; }
+  .recipe-head > a.back + .book-line + .recipe-title { margin-top: 40px; } /* no chapter: the title still starts under the drawing */
   .recipe-art { position: absolute; top: 6px; right: var(--gutter); width: 76px; height: 76px; }
   .recipe-lead { background: var(--tone); margin: 0 calc(0px - var(--gutter)); padding: 0 var(--gutter) 22px; }
   .recipe-lead img, .shot img { aspect-ratio: 1; height: auto; }

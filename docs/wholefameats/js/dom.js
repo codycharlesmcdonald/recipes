@@ -89,7 +89,7 @@ export async function copyWithFallback(text, status, host, okMessage) {
   return false;
 }
 
-// A line one page leaves for the next one to show: Draft says "Added to your recipes" on the recipe's own
+// A line one page leaves for the next one to show: Draft says where a new recipe went on the recipe's own
 // page. The next page takes it or it is dropped, so it never shows up later somewhere else.
 let word = null;
 export function leaveWord(text) { word = text; }
