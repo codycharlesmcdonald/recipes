@@ -8,7 +8,7 @@ import { addToPlan } from "../plan.js";
 import { recipeFileText, recipeFileName } from "../recipe-format.js";
 import { recipeHead, recipeColumns } from "../recipe-view.js";
 import { backLink, wayBack } from "../back.js";
-import { isOwnId, plainId, twinOf, sameWords, recipeFileOf } from "../own.js";
+import { SAVED_NOT_SENT, isOwnId, plainId, twinOf, sameWords, recipeFileOf } from "../own.js";
 import { photo, handPage, starButton, shareButton } from "../lists.js";
 import * as state from "../state.js";
 import { SITE_TITLE } from "./home.js";
@@ -231,7 +231,15 @@ export function recipe(app, data, route) {
   const [share, shareSaid] = file ? [null, null] : shareButton(r.title, "r/" + r.id + "/");
 
   const arrived = statusLine();
-  arrived.textContent = takeWord() || ""; // "Added to your recipes", left by Draft
+  arrived.textContent = takeWord() || ""; // left by Draft
+  // just shared: the file that gets it to Cody is one press away, right under the words that say so
+  const sendIt = file && arrived.textContent === SAVED_NOT_SENT ? h("div", { class: "send-it" }) : null;
+  if (sendIt) {
+    const done = statusLine(), box = h("div", {});
+    sendIt.append(h("button", { type: "button", onclick: () => {
+      copyWithFallback(recipeFileText(file), done, box, "Copied. Now paste it in a text to Cody.");
+    } }, "Copy recipe file"), done, box);
+  }
 
   // Version A, which Cody picked on Dec 27, 2026: in a computer window the words are on the left and the pictures on the
   // right, two even columns from the title down. On a phone it is one column: the title and the best photograph on the
@@ -249,7 +257,7 @@ export function recipe(app, data, route) {
   app.className = "recipe" + (lead ? "" : scans.length ? " no-lead" : " no-pictures");
   wear(tone);
   put(app,
-    h("header", { class: "recipe-head bleed", "data-tone": tone }, backLink(way), recipeHead(r), ownLines(r, data, askDelete), file ? h("div", { class: "own-word" }, arrived) : null,
+    h("header", { class: "recipe-head bleed", "data-tone": tone }, backLink(way), recipeHead(r), ownLines(r, data, askDelete), file ? h("div", { class: "own-word" }, arrived, sendIt) : null,
       h("div", { class: "actions" }, h("div", { class: "row main" }, starButton(r, { withText: true }), share, planIt)), shareSaid),
     h("div", { class: "recipe-art" }, art(drawingOf(r))),
     lead ? h("div", { class: "recipe-lead" }, photo(lead, false)) : null,

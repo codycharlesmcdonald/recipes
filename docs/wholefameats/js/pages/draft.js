@@ -11,7 +11,7 @@ import { CHAPTERS, JOKE, emptyFields, totalMinutes, timeProblem, draftFromRecipe
   recipeFileText, recipeFileName, daysFromField, daysField, daysWords, daysProblem } from "../recipe-format.js";
 import { recipeHead, recipeColumns } from "../recipe-view.js";
 import { stepAside } from "../back.js";
-import { OWN_MARK, MAX_OWN, MAX_FILES, TOO_BIG, isOwnId, plainId, cleanRecipe, sameWords, sameWordsIn, recipeFileOf, readRecipeFile, ownFromDraft, joinData } from "../own.js";
+import { OWN_MARK, SAVED_NOT_SENT, MAX_OWN, MAX_FILES, TOO_BIG, isOwnId, plainId, cleanRecipe, sameWords, sameWordsIn, recipeFileOf, readRecipeFile, ownFromDraft, joinData } from "../own.js";
 import { recipeRows } from "../lists.js";
 import * as state from "../state.js";
 import { SITE_TITLE } from "./home.js";
@@ -353,7 +353,7 @@ export function draft(app, data, route) {
     const { result, id } = state.keepMyRecipe(p.recipe, { wanted: p.wanted, replace: p.replace });
     if (result === "kept") {
       if (d.id) state.deleteDraft(d.id);
-      leaveWord(editing ? "Saved your changes. This is version " + p.recipe.version + "." : "Added to your recipes. It is in Browse now, marked Yours.");
+      leaveWord(editing ? "Saved your changes. This is version " + p.recipe.version + "." : SAVED_NOT_SENT);
       stepAside();
       location.replace("#/r/" + id); // Back leads to where he was before the draft, not to a draft that is gone
       return;
