@@ -12,6 +12,7 @@ import { emptyPlan, addToPlan, removeFromPlan, setPlanMinutes, usableMinutes, re
   mealMsOf, dateValue, defaultDay, planDay } from "../js/plan.js";
 import { makeStore, PREFIX } from "../js/store.js";
 import * as own from "../js/own.js";
+import * as fam from "../js/fam.js";
 import { localOnly } from "./local-only.js";
 import * as install from "../js/install.js";
 import { fromPage, placeName, wayBack } from "../js/back.js";
@@ -1015,6 +1016,27 @@ check("join: a cookbook recipe never takes one of his addresses, and nothing is 
   own.joinData({ sections: [], recipes: [{ ...padThai, id: "my--toast" }, padThai, padThai] }, [mine1()]).recipes.map((x) => [x.id, x.own === true]),
   [["pad-thai-baby", false], ["my--toast", true]]);
 check("join: with none of his, the site is the cookbook", own.joinData(book, []).recipes.length === data.recipes.length && own.joinData(book, null).recipes.length === data.recipes.length, true);
+
+// recipes shared with the fam, on their way to Cody's okay
+const nog = { ...mine1({ title: "Eggnog" }), id: "whatever", from: "  Casey\n", base: "eggnog", photos: [{ src: "photos/x.webp" }], pdf: "pdf/x-v1.pdf", link: "https://example.com" };
+nog.ingredients = [{ section: "", items: [{ qty: "6", unit: "", name: "eggs", note: "", link: "https://example.com/buy" }] }];
+const gotNog = fam.readShared(JSON.stringify(nog), "eggnog-2");
+check("shared: a file is read as text and nothing more, at the address of the file and not the one written in it",
+  [gotNog.id, gotNog.title, gotNog.from, gotNog.waiting, ["base", "photos", "pdf", "link"].filter((k) => k in gotNog), "link" in gotNog.ingredients[0].items[0]], ["eggnog-2", "Eggnog", "Casey", true, [], false]);
+check("shared: what is no recipe, or is missing what every recipe needs, is not shown",
+  ["", "{", "[]", "{}", JSON.stringify({ ...nog, title: " " }), JSON.stringify({ ...nog, steps: [] }), JSON.stringify({ ...nog, ingredients: [] }), JSON.stringify({ ...nog, total_minutes: 0 })].map((x) => fam.readShared(x, "eggnog-2")).concat(fam.readShared(JSON.stringify(nog), "../eggnog")),
+  Array(9).fill(null));
+check("shared: every kind of first name ends up one short line", [" Jo\u202e ", "a".repeat(90), 7, null].map(fam.firstName).map((x) => x.length), [2, 40, 0, 0]);
+check("shared: its address", [parseRoute("#/shared/eggnog-2"), parseRoute("#/shared/"), parseRoute("#/shared/../x"), parseRoute("#/shared/my--x")].map((x) => [x.name, x.arg]), [["shared", "eggnog-2"], ["missing", null], ["missing", null], ["missing", null]]);
+const sentNog = [];
+const sendNog = (answer) => fam.sendToFam(mine1({ title: "Eggnog" }), { name: " Casey ", took: 61234.7, to: "https://example.com/in", ask: async (to, o) => { sentNog.push([to, o]); return answer(); } });
+check("shared: a recipe counts as sent only when the other end says it has it, and what it says is wrong is passed on",
+  [await sendNog(() => new Response('{"ok":true,"link":"x"}')), await sendNog(() => new Response('{"error":"That is 20 today."}', { status: 429 })), await sendNog(() => new Response('{"ok":true}', { status: 500 })), await sendNog(() => new Response("<html>")), await sendNog(() => { throw new Error("no signal"); })],
+  [{ ok: true, error: "" }, { ok: false, error: "That is 20 today." }, { ok: false, error: "" }, { ok: false, error: "" }, { ok: false, error: "" }]);
+const nogBody = JSON.parse(sentNog[0][1].body);
+check("shared: what is sent is the recipe file, the first name, the box people leave empty and the time taken, and no cookies",
+  [sentNog[0][0], sentNog[0][1].method, sentNog[0][1].credentials, Object.keys(nogBody), nogBody.name, nogBody.website, nogBody.took, nogBody.recipe.id, own.sameWords(nogBody.recipe, mine1({ title: "Eggnog" }))],
+  ["https://example.com/in", "POST", "omit", ["recipe", "name", "website", "took"], "Casey", "", 61235, "toast", true]);
 
 // what Share with fam keeps from a draft
 const toastDraft = { id: "d40", touched: 0, separate: false, fields: { ...emptyFields(), title: "Test Toast", minutes: "50", ingredients: "2 slices bread", steps: "Toast it." } };

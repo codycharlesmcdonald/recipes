@@ -12,6 +12,7 @@ import { CHAPTERS, JOKE, emptyFields, totalMinutes, timeProblem, draftFromRecipe
 import { recipeHead, recipeColumns } from "../recipe-view.js";
 import { stepAside } from "../back.js";
 import { OWN_MARK, MAX_OWN, MAX_FILES, TOO_BIG, isOwnId, plainId, cleanRecipe, sameWords, sameWordsIn, recipeFileOf, readRecipeFile, ownFromDraft, joinData } from "../own.js";
+import { SHARE_TO, MAX_FROM, sendToFam } from "../fam.js";
 import { recipeRows } from "../lists.js";
 import * as state from "../state.js";
 import { SITE_TITLE } from "./home.js";
@@ -278,6 +279,7 @@ export function draft(app, data, route) {
     // the recipe goes.
     say(finishHead, editing ? "Save your changes" : "Share with fam");
     say(finishLead, (editing ? "Saving puts these changes into your recipe. "
+      : SHARE_TO ? "Cody looks at it first, then everyone sees it. Your own copy stays on this device. "
       : kept ? "For now, this saves the recipe on this device, and nobody else sees it. To get it to everyone, send Cody the recipe file. " : "")
       + (kept ? editing ? "It is kept on this device, and nobody else sees it."
         : "Here, it shows in Browse beside the cookbook's recipes, marked Yours, and you can star it, shop for it and plan it." : state.NOT_KEPT));
@@ -347,13 +349,13 @@ export function draft(app, data, route) {
     return recipeFileOf(planned(ownList()).recipe);
   }
 
-  function keep(p) {
+  function keep(p, word = "Added to your recipes. It is in Browse now, marked Yours.") {
     // the one write: { result, id } from state.keepMyRecipe, said in the status line, or on the recipe's page
     const editing = Boolean(p.stored);
     const { result, id } = state.keepMyRecipe(p.recipe, { wanted: p.wanted, replace: p.replace });
     if (result === "kept") {
       if (d.id) state.deleteDraft(d.id);
-      leaveWord(editing ? "Saved your changes. This is version " + p.recipe.version + "." : "Added to your recipes. It is in Browse now, marked Yours.");
+      leaveWord(editing ? "Saved your changes. This is version " + p.recipe.version + "." : word);
       stepAside();
       location.replace("#/r/" + id); // Back leads to where he was before the draft, not to a draft that is gone
       return;
@@ -399,7 +401,30 @@ export function draft(app, data, route) {
       "Yes, save over it", "Don't save", () => add({ version: s.version, updated: s.updated }), () => addButton.focus());
       return;
     }
-    keep(p);
+    if (SHARE_TO && !editing) shareIt(p); else keep(p);
+  }
+
+  function shareIt(p) {
+    // Asks for a first name, right under the button, and sends the recipe. The draft is let go only once it is sent.
+    const name = h("input", { type: "text", id: "share-name", autocomplete: "given-name", maxlength: String(MAX_FROM) });
+    const website = h("input", { type: "text", id: "share-website", tabindex: "-1", autocomplete: "off" });
+    const said = statusLine();
+    const send = h("button", { type: "submit", class: "primary" }, "Send it");
+    saveAsk.replaceChildren(h("form", { class: "share-ask", onsubmit: async (e) => {
+      e.preventDefault();
+      if (send.disabled) return;
+      if (!name.value.trim()) { said.textContent = "It needs your first name, so everyone knows who it's from."; name.focus(); return; }
+      send.disabled = true;
+      said.textContent = "Sending.";
+      const { ok, error } = await sendToFam(p.recipe, { name: name.value, website: website.value, took: performance.now() });
+      send.disabled = false;
+      if (ok) { keep(p, "Sent. Cody looks at it first, then everyone sees it."); return; }
+      said.textContent = "Not sent. " + (error || "Check the signal and press Send it again.") + " The draft is still here.";
+    } },
+    h("label", { class: "field", for: "share-name" }, h("span", {}, "Your first name"), name),
+    h("label", { class: "offscreen", "aria-hidden": "true", for: "share-website" }, "Leave this empty", website),
+    h("div", { class: "row" }, send, h("button", { type: "button", onclick: () => { saveAsk.replaceChildren(); addButton.focus(); } }, "Not now")), said));
+    name.focus();
   }
 
   function noteOf() {

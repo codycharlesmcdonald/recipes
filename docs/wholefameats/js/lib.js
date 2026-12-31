@@ -38,13 +38,14 @@ export function realWhen(when) {
 }
 
 export function parseRoute(hash) {
-  // "#/", "#/browse?chapter=Grub", "#/saved", "#/shopping", "#/prep", "#/draft", "#/draft?copy=<recipe id>", "#/draft/<id>", "#/r/<id>",
+  // "#/", "#/browse?chapter=Grub", "#/saved", "#/shopping", "#/prep", "#/draft", "#/draft?copy=<recipe id>", "#/draft/<id>", "#/r/<id>", "#/shared/<id>",
   // "#/calendar", "#/calendar/2026", "#/calendar/2026-12", "#/calendar/2026-12-25"; "#/taste/2026-05-19" is an older address of that day
   const [path, search = ""] = String(hash || "").replace(/^#/, "").split("?");
   const query = new URLSearchParams(search);
   let m;
   if (!path.startsWith("/") || path === "/") return { name: "home", arg: null, query }; // "", "#/", and a bare "#app" from the skip link
   if ((m = path.match(/^\/r\/([a-z0-9-]+)$/))) return { name: "recipe", arg: m[1], query };
+  if ((m = path.match(/^\/shared\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/))) return { name: "shared", arg: m[1], query };
   if ((m = path.match(/^\/draft\/([a-z0-9]+)$/))) return { name: "draft", arg: m[1], query };
   if ((m = path.match(/^\/calendar(?:\/([0-9-]+))?\/?$/)) && (!m[1] || realWhen(m[1]))) return { name: "calendar", arg: m[1] || null, query };
   if ((m = path.match(/^\/taste\/([0-9-]+)\/?$/)) && TASTES.includes(m[1])) return { name: "calendar", arg: m[1], query };

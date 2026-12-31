@@ -42,6 +42,12 @@ function ownLines(r, data, onDelete) {
   return lines;
 }
 
+function sharedLines(r) {
+  // who sent a recipe shared with the fam and, until Cody puts it live, that it is not in the cookbook
+  return [r.from ? h("p", { class: "own-line" }, "Shared by " + r.from + ".") : null,
+    r.waiting ? h("p", { class: "own-line" }, "Waiting for Cody's okay. It isn't in the cookbook yet, so you only get here with its link.") : null];
+}
+
 function shoppingPicker(r, close) {
   // Shown in the ingredients column, in place of the ingredient list: the same lines, each with a tick that
   // means "add this one".
@@ -113,7 +119,7 @@ function besideWords(r, hands, shots) {
 }
 
 export function recipe(app, data, route) {
-  const r = data.recipes.find((x) => x.id === route.arg);
+  const r = route.shown || data.recipes.find((x) => x.id === route.arg); // shown: one that waits, from js/pages/shared.js
   if (!r) {
     document.title = SITE_TITLE;
     app.className = "";
@@ -183,7 +189,7 @@ export function recipe(app, data, route) {
   cardBtn.addEventListener("click", () => toggle(cardBtn, (close) => notePanel(r, close)));
   const suggestBtn = h("button", { type: "button", class: "linklike", "aria-expanded": "false" }, "Suggest a change");
   suggestBtn.addEventListener("click", () => toggle(suggestBtn, (close) => suggestPanel(r, close)));
-  const github = state.admin() ? sourceEditHref(r) : "";
+  const github = state.admin() && !r.waiting ? sourceEditHref(r) : "";
 
   // his own recipe: its file, and Delete, answered in a line of their own right under the links that were pressed
   const status = statusLine();
@@ -228,7 +234,10 @@ export function recipe(app, data, route) {
   ] : [edit];
 
   // one of his own recipes is on this device alone: its link would open nothing for anyone else, its recipe file does
-  const [share, shareSaid] = file ? [null, null] : shareButton(r.title, "r/" + r.id + "/");
+  // A shared recipe that waits is in no list, so what would put it in one on this device (Save, Plan a meal, We cooked
+  // this, a draft) is left off its page, and so is Share: Cody has not said yes to it.
+  const waiting = r.waiting === true;
+  const [share, shareSaid] = file || waiting ? [null, null] : shareButton(r.title, "r/" + r.id + "/");
 
   const arrived = statusLine();
   arrived.textContent = takeWord() || ""; // "Added to your recipes", left by Draft
@@ -249,8 +258,8 @@ export function recipe(app, data, route) {
   app.className = "recipe" + (lead ? "" : scans.length ? " no-lead" : " no-pictures");
   wear(tone);
   put(app,
-    h("header", { class: "recipe-head bleed", "data-tone": tone }, backLink(way), recipeHead(r), ownLines(r, data, askDelete), file ? h("div", { class: "own-word" }, arrived) : null,
-      h("div", { class: "actions" }, h("div", { class: "row main" }, starButton(r, { withText: true }), share, planIt)), shareSaid),
+    h("header", { class: "recipe-head bleed", "data-tone": tone }, backLink(way), recipeHead(r), sharedLines(r), ownLines(r, data, askDelete), file ? h("div", { class: "own-word" }, arrived) : null,
+      waiting ? null : h("div", { class: "actions" }, h("div", { class: "row main" }, starButton(r, { withText: true }), share, planIt)), shareSaid),
     h("div", { class: "recipe-art" }, art(drawingOf(r))),
     lead ? h("div", { class: "recipe-lead" }, photo(lead, false)) : null,
     h("div", { class: "recipe-words" }, cols, h("p", { class: "back-foot" }, backLink(way))), // reached again after the last step
@@ -261,10 +270,10 @@ export function recipe(app, data, route) {
         h("button", { type: "button", class: "linklike", onclick: () => window.print() }, "Print"),
         pdf ? h("a", { href: pdf, target: "_blank", rel: "noopener" }, "Tablet PDF") : null,
         cardBtn,
-        h("a", { href: "#/cookin?dish=" + r.id }, "We cooked this"),
+        waiting ? null : h("a", { href: "#/cookin?dish=" + r.id }, "We cooked this"),
         suggestBtn,
         github ? h("a", { href: github, target: "_blank", rel: "noopener" }, "Edit on GitHub") : null,
-        ownActions)),
+        waiting ? null : ownActions)),
       file ? said : null, extra));
   return () => wake.stop();
 }

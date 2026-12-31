@@ -13,6 +13,7 @@ import { shopping } from "./pages/shopping.js";
 import { prep } from "./pages/prep.js";
 import { draft } from "./pages/draft.js";
 import { recipe } from "./pages/recipe.js";
+import { shared } from "./pages/shared.js";
 import { cookin } from "./pages/cookin.js";
 import { admin } from "./pages/admin.js";
 import { calendar } from "./pages/calendar.js";
@@ -21,7 +22,7 @@ import { pageTurned, setUp as setUpInstall, updateLine, whenBack, whenUpdate } f
 const FONT = "https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap";
 
 const app = document.getElementById("app");
-const PAGES = { home, browse, saved, shopping, prep, draft, recipe, cookin, admin, calendar };
+const PAGES = { home, browse, saved, shopping, prep, draft, recipe, shared, cookin, admin, calendar };
 // each page's own tone; Home and a recipe put on the tone of the dish they show
 const TONES = { browse: "butter", shopping: "peach", prep: "sky", cookin: "chili", saved: "bubblegum", draft: "lilac", calendar: "butter" };
 // what a page is called while the recipes are still on their way to it
@@ -52,7 +53,7 @@ function waiting(r) {
 }
 
 function mark(r) {
-  const section = r.name === "recipe" ? "browse" : r.name;
+  const section = r.name === "recipe" || r.name === "shared" ? "browse" : r.name;
   for (const a of document.querySelectorAll("#nav a")) {
     if (a.getAttribute("href") === "#/" + section) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }

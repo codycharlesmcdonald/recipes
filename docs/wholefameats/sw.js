@@ -15,7 +15,7 @@
 
    The site is never shown inside a frame. The tests show it in one, and the tests pages themselves, and both must
    see the files as they are on the server, so neither is answered from here. */
-const VERSION = "199da0f2dc2e";
+const VERSION = "50b3ff7bdb1d";
 const SHELL = "wholefameats-shell-" + VERSION;
 const DATA = "wholefameats-data";
 const WAIT_MS = 3000;
@@ -33,6 +33,7 @@ const FILES = [
   "js/art.js",
   "js/daynote.js",
   "js/dom.js",
+  "js/fam.js",
   "js/install.js",
   "js/lib.js",
   "js/lists.js",
@@ -72,6 +73,7 @@ const FILES = [
   "js/pages/prep.js",
   "js/pages/recipe.js",
   "js/pages/saved.js",
+  "js/pages/shared.js",
   "js/pages/shopping.js"
 ];
 const RECIPES = "data/recipes.json";

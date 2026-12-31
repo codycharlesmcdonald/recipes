@@ -2233,6 +2233,44 @@ try {
     check("admin: switched off, no link", $("a[href*='github.com']"), null);
     wipe();
   });
+
+  // A recipe someone shared, before Cody puts it live: it has a page the moment its file is up, and is in no list
+  await flow("shared", async () => {
+    wipe();
+    const file = JSON.stringify({ schema: 1, id: "aioli", title: "Grandma's Eggnog", from: "Casey", total_minutes: 15, headnote: "<b>best</b> https://example.com",
+      ingredients: [{ section: "", items: [{ qty: "6", unit: "", name: "eggs", note: "" }] }], steps: [{ section: "", items: ["Whisk."] }] });
+    let up = false;
+    await go("#/", "home");
+    const real = win().fetch.bind(win());
+    win().fetch = (what, o) => (String(what) === "data/shared/grandmas-eggnog.json" ? Promise.resolve(new (win().Response)(up ? file : "", { status: up ? 200 : 404 })) : real(what, o));
+    win().location.hash = "#/shared/grandmas-eggnog";
+    await until("it to say it is not up", () => text($("h1")) === "Not up yet");
+    check("shared: a link to one that is not up yet says so, with a way to ask again", $$("#app button, #app a").map(text), ["Try again", "Browse the recipes"]);
+    up = true;
+    button("Try again").click();
+    await until("the recipe", () => text($("h1")) === "Grandma's Eggnog");
+    check("shared: once its file is up it has a page, which says who sent it and that it waits", $$(".own-line").map(text),
+      ["Shared by Casey.", "Waiting for Cody's okay. It isn't in the cookbook yet, so you only get here with its link."]);
+    check("shared: nothing on its page puts it in a list, and what was typed is only ever text",
+      [$$(".recipe-head button, .row.minor button, .row.minor a").map(text), $$("#app a[href^='http']").length, text($(".headnote"))],
+      [["Print", "Note card", "Suggest a change"], 0, "<b>best</b> https://example.com"]);
+    const wide = frame.style.width;
+    frame.style.width = "390px";
+    await settled(() => win().innerWidth === 390);
+    check("shared: with no chapter, the title still starts under the drawing on a phone",
+      $(".recipe-title").getBoundingClientRect().top >= $(".recipe-art").getBoundingClientRect().bottom, true);
+    frame.style.width = wide;
+    const shows = [];
+    for (const [hash, page] of [["#/", "home"], ["#/browse", "browse"], ["#/browse?q=grandma", "browse"], ["#/saved", "saved"], ["#/prep", "prep"], ["#/shopping", "shopping"], ["#/cookin", "cookin"], ["#/calendar", "calendar"], ["#/draft", "draft"]]) {
+      await go(hash, page);
+      if (/grandma's eggnog|grandmas-eggnog/i.test($("#app").textContent + $$("#app a").map((a) => a.href).join(" "))) shows.push(hash);
+    }
+    check("shared: it is in no list, no search and no calendar", shows, []);
+    win().location.hash = "#/shared/aioli";
+    await until("the cookbook's own page", () => win().location.hash === "#/r/aioli" && app().dataset.page === "recipe" && $(".recipe-title"));
+    check("shared: once the cookbook has it, its old link leads there", [win().location.hash, text($("h1")), $(".own-line"), /^Back to Aioli/i.test(text($("a.back")))], ["#/r/aioli", data.recipes.find((r) => r.id === "aioli").title, null, false]);
+    wipe();
+  });
 } finally {
   wipe();
   for (const [k, v] of aside) localStorage.setItem(k, v);
